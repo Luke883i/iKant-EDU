@@ -163,7 +163,7 @@ def main():
  a=argparse.ArgumentParser();a.add_argument('--archive',required=True);a.add_argument('--head',required=True);a.add_argument('--digest',required=True);a.add_argument('--original-archive');a.add_argument('--original-head');a.add_argument('--original-digest');a.add_argument('--transport-mutant-archive');a.add_argument('--transport-mutant-head');a.add_argument('--transport-mutant-digest');a.add_argument('--out',required=True);args=a.parse_args()
  assert hashlib.sha256(pathlib.Path(args.archive).read_bytes()).hexdigest()==args.digest
  with tempfile.TemporaryDirectory(prefix='clm-n1-') as td:
-  w=pathlib.Path(td);root=w/'candidate';v=load(ROOT/'scripts/verify-session-handoff.py');verified=v.verify_and_extract(args.archive,args.head,args.digest,root);assert verified['files']==34
+  w=pathlib.Path(td);root=w/'candidate';v=load(ROOT/'scripts/verify-session-handoff.py');verified=v.verify_and_extract(args.archive,args.head,args.digest,root);assert verified['files']==36
   n,mut=mutations(root,w);results=[]
   if args.original_archive:
    original=w/'original';v.verify_and_extract(args.original_archive,args.original_head,args.original_digest,original)

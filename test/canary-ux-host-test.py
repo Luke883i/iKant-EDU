@@ -229,7 +229,7 @@ def private_negative(m):
 def main():
  p=argparse.ArgumentParser();p.add_argument('--archive',required=True);p.add_argument('--head',required=True);p.add_argument('--digest',required=True);p.add_argument('--out',required=True);a=p.parse_args();archive=pathlib.Path(a.archive).resolve()
  with tempfile.TemporaryDirectory(prefix='ux-n6-received-') as td:
-  root=pathlib.Path(td)/'verified';v=load(ROOT/'scripts/verify-session-handoff.py');assert v.verify_and_extract(archive,a.head,a.digest,root)['files']==34
+  root=pathlib.Path(td)/'verified';v=load(ROOT/'scripts/verify-session-handoff.py');assert v.verify_and_extract(archive,a.head,a.digest,root)['files']==36
   path=root/'scripts/host-continuity.py';n,mutants=mutate(path);neg=private_negative(load(path));journeys=[journey(root,archive,a.head,a.digest,False),journey(root,archive,a.head,a.digest,True)]
  result={'schema':'canary-ux-n6-local-evidence/1','authority':0,'structural_assertions':n,'mutants':mutants,'private_negative_assertions':neg,'journeys':journeys,'neutral':'SURVIVED','restored':'PASS','positive_canary':'NOT_RUN_NO_REAL_GRANT'};pathlib.Path(a.out).write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result));assert all(x['result']=='KILLED' for x in mutants.values()),'mutants survived'
 if __name__=='__main__':main()

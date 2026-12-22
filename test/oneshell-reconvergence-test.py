@@ -30,7 +30,7 @@ assert len(raw)<=1048576 and hashlib.sha256(raw).hexdigest()==digest0
 base_tmp=tempfile.TemporaryDirectory(prefix='ikant-base-authenticated-');base=pathlib.Path(base_tmp.name)
 import io
 with zipfile.ZipFile(io.BytesIO(raw)) as z:
-    expected_entries=34 if received else 30
+    expected_entries=36 if received else 30
     infos=z.infolist();assert len(infos)==expected_entries and len({i.filename for i in infos})==expected_entries
     for i in infos:
         q=pathlib.PurePosixPath(i.filename)
@@ -54,14 +54,14 @@ def fixture(tmp):
     for src in base.rglob('*'):
         if src.is_file() and src.name!='source-lock.json':
             rel=src.relative_to(base);dest=root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(cand/rel,dest)
-    helpers=sorted({'scripts/host-brand-transport.py', 'scripts/host-continuity.py', 'scripts/host-diary-attachment.mjs', 'scripts/host-brand-plan.py'})
+    helpers=sorted({'scripts/host-brand-transport.py', 'scripts/host-continuity.py', 'scripts/host-diary-attachment.mjs', 'scripts/host-brand-plan.py', 'scripts/oneshell-consumer.py', 'scripts/oneshell-last-mile.py'})
     for rel in helpers:
         dest=root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(cand/rel,dest)
     run(['git','init','-q',str(root)]);run(['git','add','.'],cwd=root)
     run(['git','-c','user.name=Local fixture','-c','user.email=fixture@example.invalid','commit','-qm','Synthetic handoff fixture; NOT GitHub successor'],cwd=root)
     head=run(['git','rev-parse','HEAD'],cwd=root);tree=run(['git','rev-parse','HEAD^{tree}'],cwd=root)
     lock=json.loads((base/'source-lock.json').read_text());lock['head']=head;lock['tree']=tree
-    lock['handoff_host']['profile']='FIELD3_HOST_EXTENSION/2'
+    lock['handoff_host']['profile']='FIELD3_HOST_EXTENSION/3'
     existing={x['path'] for x in lock['handoff_host']['components']}
     lock['handoff_host']['components'].extend({'path':path} for path in helpers if path not in existing)
     for row in lock['blobs']+lock['handoff_setup']+lock['handoff_host']['components']+[lock['handoff_verifier'],lock['handoff_brand']]:
@@ -70,7 +70,7 @@ def fixture(tmp):
     archive=tmp/'candidate-fixture.zip'
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         for p in sorted(x for x in root.rglob('*') if x.is_file() and '.git' not in x.parts):z.write(p,p.relative_to(root))
-    assert len(zipfile.ZipFile(archive).namelist())==34
+    assert len(zipfile.ZipFile(archive).namelist())==36
     return root,archive,sha(archive.read_bytes()),head,tree
 
 def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
@@ -83,7 +83,7 @@ def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
     def rpc(**o):
         with socket.socket(socket.AF_UNIX) as s:
             s.settimeout(4);s.connect(str(target/'port'));s.sendall(json.dumps(o).encode()+b'\n');return json.loads(s.makefile('rb').readline())
-    successor=json.loads((root/'source-lock.json').read_text()).get('handoff_host',{}).get('profile')=='FIELD3_HOST_EXTENSION/2'
+    successor=json.loads((root/'source-lock.json').read_text()).get('handoff_host',{}).get('profile') in ('FIELD3_HOST_EXTENSION/2','FIELD3_HOST_EXTENSION/3')
     pin=None
     def dispatch(**o):
         if successor:o['expectedPin']=pin

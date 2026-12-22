@@ -18,11 +18,13 @@ MAX_FILE = 262144
 MAX_ENTRIES = 64
 VERIFIER_PATH = "scripts/verify-session-handoff.py"
 BRAND_PATH = "assets/branding/ikant-oneshell.png"
-FIELD_HOST_PROFILE = "FIELD3_HOST_EXTENSION/2"
+FIELD_HOST_PROFILE = "FIELD3_HOST_EXTENSION/3"
 FIELD_HOST_LEGACY = {"scripts/session-host-carrier.py", "scripts/oneshell-field-projection.py",
                     "assets/branding/ikant-voice-avatar.png"}
 FIELD_HOST_FILES = FIELD_HOST_LEGACY | {'scripts/host-brand-transport.py', 'scripts/host-continuity.py', 'scripts/host-brand-plan.py', 'scripts/host-diary-attachment.mjs'}
-FIELD_HOST_PROFILES = {"FIELD3_HOST_EXTENSION/1": FIELD_HOST_LEGACY, FIELD_HOST_PROFILE: FIELD_HOST_FILES}
+FIELD_HOST_V2 = FIELD_HOST_FILES
+FIELD_HOST_FILES = FIELD_HOST_V2 | {"scripts/oneshell-consumer.py", "scripts/oneshell-last-mile.py"}
+FIELD_HOST_PROFILES = {"FIELD3_HOST_EXTENSION/1": FIELD_HOST_LEGACY, "FIELD3_HOST_EXTENSION/2": FIELD_HOST_V2, FIELD_HOST_PROFILE: FIELD_HOST_FILES}
 BRAND_TITLES = {"iKant OneShell", "OneShell v.1.0 - iKant"}
 SETUP_FILES = {
     "project/PROMPT.md", "project/ONESHELL_PRESENTATION.md",

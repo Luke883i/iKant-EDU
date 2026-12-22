@@ -292,8 +292,15 @@ diary=dict(schema=m.DIARY,source_head=h,request_id='fixture-1',turn=1,status='DO
 snap['last_terminal']=dict(request_id='fixture-1',turn=1,owner_observed={k:r[k] for k in ('request_id','turn','seq','answer_sha256','state_sha256')},diary_status=diary['status'],diary_reason=diary['reason'],basis='OWNER_AND_DIARY_OBSERVED')
 kw=dict(expected_head=h,expected_blob=c._CARRIER_BLOB,expected_sha=c._CARRIER_SHA256,root=root)
 # Invoke actual unchanged Carrier.field_plan with an isolated synthetic object.
-fake=types.SimpleNamespace(mu=threading.RLock(),field_extension=(m,{'blob':'f'*40},matrix),projection_status=lambda:snap,head=h,field_source=root,field_owner=owner,field_diary=diary,focus_pending=None)
+fake=types.SimpleNamespace(mu=threading.RLock(),field_extension=(m,{'blob':'f'*40},matrix),projection_status=lambda:snap,head=h,field_source=root,field_owner=owner,field_diary=diary,focus_pending=None,diary_command=None)
 field=c.Carrier.field_plan(fake,'markdown_only');check(field['status']=='LOCAL_PLAN_COMPILED');check(field['brand_obligation']['roles']==['logo','voice']);check(field['plan']['A']==A)
+# A pending diary control must suppress new A and the voice role, even with cached owner data.
+try:
+ fake.diary_command='revoke';snap['diary_control_pending']=True
+ blocked=c.Carrier.field_plan(fake,'markdown_only');check(blocked['status']=='LOCAL_PLAN_COMPILED');check(blocked['plan']['phase']=='NO_NEW_A' and blocked['plan']['A']=='' and blocked['brand_obligation']['roles']==['logo']);check(not blocked['plan']['actions'] and any('DIARY_CONTROL_PENDING' in edge for edge in blocked['plan']['edge']))
+finally:
+ fake.diary_command=None;snap['diary_control_pending']=False
+check(c.Carrier.field_plan(fake,'markdown_only')==field)
 # The fixture models the settled state of the new managed carrier.
 check(field['brand_obligation']['A_sha256']==m.sha(A));check(field['brand_obligation']['fresh_admission']=='HOST_OBSERVATION_REQUIRED');check(m.composition_contract(field)['A']==A);check(field['native_ui_attested'] is False)
 args=dict(head=h,trusted_head=h,phase='ADMITTED',frame_id='fixture-frame-1',assets=assets,capabilities=['inline_contour_512'],surface='synthetic-chat',configuration='test-v1',adapters={'inline_contour_512':'shape'},rights={'logo':True,'voice':True},allow_geometry=True,field=field,expected_plan_sha256=field['plan_sha256'],fresh_admission=True,owner_observation=dict(head=h,turn=r['turn'],seq=r['seq'],answer_sha256=r['answer_sha256'],request_sha256=r['request_sha256'],state_sha256=r['state_sha256'],new_turn=owner['new_turn']))

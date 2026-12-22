@@ -54,7 +54,7 @@ def run(root, head, *, verified=None, work=None, reference_out=None):
     check(all(p.brand.checked(r,b) for r,b in assets.items()))
     if verified is not None:
         read=p.v3_handoff_assets(root,head=head,trusted_head=head)
-        check(read=={'assets':assets,'metadata':metadata});check(verified['files']==34)
+        check(read=={'assets':assets,'metadata':metadata});check(verified['files']==36)
         reject(lambda:p.v3_handoff_assets(root,head=head,trusted_head='0'*40),'V3_PIN_INVALID')
         # Physical lesions in the freshly extracted synthetic test tree only.
         voice=root/'assets/branding/ikant-voice-avatar.png'; original=voice.read_bytes()

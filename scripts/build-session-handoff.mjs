@@ -14,8 +14,8 @@ const ROOT=resolve(fileURLToPath(new URL('..',import.meta.url)));
 export const REPOSITORY='Luke883i/iKant-EDU';
 export const VERIFIER_PATH='scripts/verify-session-handoff.py';
 export const BRAND_PATH=ONESHELL_BRAND.logo_path;
-export const FIELD_HOST_FILES=Object.freeze(['scripts/session-host-carrier.py','scripts/oneshell-field-projection.py','assets/branding/ikant-voice-avatar.png','scripts/host-brand-plan.py','scripts/host-brand-transport.py','scripts/host-continuity.py','scripts/host-diary-attachment.mjs']);
-export const FIELD_HOST_PROFILE='FIELD3_HOST_EXTENSION/2';
+export const FIELD_HOST_FILES=Object.freeze(['scripts/session-host-carrier.py','scripts/oneshell-field-projection.py','assets/branding/ikant-voice-avatar.png','scripts/host-brand-plan.py','scripts/host-brand-transport.py','scripts/host-continuity.py','scripts/host-diary-attachment.mjs','scripts/oneshell-consumer.py','scripts/oneshell-last-mile.py']);
+export const FIELD_HOST_PROFILE='FIELD3_HOST_EXTENSION/3';
 // Installation materials are verified as data, never executed as runtime owners.
 export const SETUP_FILES=Object.freeze([
  'project/PROMPT.md','project/ONESHELL_PRESENTATION.md',

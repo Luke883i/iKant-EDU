@@ -24,7 +24,7 @@ KEYS = ['ESITO','A','B','PROVA','EDGE','NEXT']
 CARRIER = 'scripts/session-host-carrier.py'
 COMPILER = 'scripts/oneshell-field-projection.py'
 AVATAR = 'assets/branding/ikant-voice-avatar.png'
-HOST_HELPERS = {'scripts/host-brand-transport.py', 'scripts/host-continuity.py', 'scripts/host-diary-attachment.mjs', 'scripts/host-brand-plan.py'}
+HOST_HELPERS = {'scripts/host-brand-transport.py', 'scripts/host-continuity.py', 'scripts/host-diary-attachment.mjs', 'scripts/host-brand-plan.py', 'scripts/oneshell-consumer.py', 'scripts/oneshell-last-mile.py'}
 HOST_FILES = {CARRIER,COMPILER,AVATAR} | HOST_HELPERS
 HOST_COUNT = 27 + len(HOST_FILES)
 PIN_KEYS = ('source_head','session','epoch','child_pid','carrier_sha256','carrier_blob')
@@ -80,7 +80,7 @@ def package(root,tmp,check):
         check(name+' private modes',all(stat.S_IMODE((out/k).stat().st_mode)==0o600 for k in payload))
         if count==HOST_COUNT:rows=payload;receipt=json.loads(r.stdout);verified=out;archive=p;archive_digest=digest
         else:check('legacy profile retained','handoff_host' not in json.loads(payload['source-lock.json']))
-    check('extension receipt exact set',{x['path'] for x in receipt['handoff_host']['components']}==HOST_FILES and receipt['handoff_host']['profile']=='FIELD3_HOST_EXTENSION/2')
+    check('extension receipt exact set',{x['path'] for x in receipt['handoff_host']['components']}==HOST_FILES and receipt['handoff_host']['profile']=='FIELD3_HOST_EXTENSION/3')
     check('owner binding',receipt['presentation_binding']['sha']==git(root,'rev-parse','HEAD:'+OWNER))
     for name,change in [
         ('missing helper',lambda d:d.pop(CARRIER)),('altered compiler',lambda d:d.__setitem__(COMPILER,b'invalid')),
@@ -97,7 +97,7 @@ def package(root,tmp,check):
 
 
 def brand_and_extension(tmp,head,verified,receipt,check):
-    check('successor extension exact',receipt['handoff_host']['profile']=='FIELD3_HOST_EXTENSION/2' and {r['path'] for r in receipt['handoff_host']['components']}==HOST_FILES)
+    check('successor extension exact',receipt['handoff_host']['profile']=='FIELD3_HOST_EXTENSION/3' and {r['path'] for r in receipt['handoff_host']['components']}==HOST_FILES)
     def load(path,name):
         spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
     carrier=load(verified/CARRIER,'r43_carrier');helper=verified/'scripts/host-continuity.py';saved=helper.read_bytes()

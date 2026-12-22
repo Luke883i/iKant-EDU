@@ -7482,6 +7482,336 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "8efe5c387617f9e43c2c1cc6a53f57b53890b442",
+      "source_base_tree": "eb8915b93086e6dee4872467531f325847594bb2",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "d4a1c1f7e0136ba520794ddd250dd2f4ee877b65"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f16ef7801d3ed1ed5bf65e4bc778a9169a41c6e7"
+          }
+        },
+        {
+          "path": ".github/workflows/session-handoff.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "ba2b50571866b98ac0447aa2105e196d68f16e7d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1072028f18350c68e4940719cc6bc5eff422e43e"
+          }
+        },
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "b9fa25609d54d14ca435972b4de5ecd39628c5a8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d54fc1c98fa16dbf7d55124f524118e30b172450"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "da4fe236e9aeb58db1e7f2402969c7b23660e99b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "05045f7b0d856e504b5d5d98d5dc8025af6af557"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "65a3e27a81fb99e2cce51b8b83e07102d365e91d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7696b15869786535075194c17dc6e87d03a670cc"
+          }
+        },
+        {
+          "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "175550dc7e722262972c5a15b75bfbbd3c79ea02"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c6a8d91e8e4b28c80183c45e9b7d7805ca117ad4"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "f142ea0b4aa77c2f4eac0f9e792c867352b843f2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0d6fae5e16705eb557215b86ebc34acf8270ed18"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "b9a2e0cb2a7ed53e341fb8b9cb2dc6da6d1f7ee0"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d52d8059445b05a305b326faedceea3edb8660d7"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "0e9b219339b0a52eef287d69fe2ca79888d17df7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "25b2352658ba86548edad5ed4d57c5b3709542e6"
+          }
+        },
+        {
+          "path": "scripts/build-session-handoff.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b80e8c2353d3b3b3fe6815d1848fa5fdc10b8d35"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f71d633378350555fc8727c0928356ddeddf6a4c"
+          }
+        },
+        {
+          "path": "scripts/host-brand-plan.py",
+          "before": {
+            "mode": "100644",
+            "sha": "4414936ebbf5571097e13e8fbb6eec87945ac5a4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3177cbc081c7c50bbe7e8a70e602c44e095bf539"
+          }
+        },
+        {
+          "path": "scripts/host-diary-attachment.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "1a3c93323b00c8fcd787fe15de8f0a8b4e5c62ac"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2f71efe0d18c384ffe87708904aa35655279ca8c"
+          }
+        },
+        {
+          "path": "scripts/oneshell-consumer.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "6eb85d14488d4ff29aab103e8763de35f40e64eb"
+          }
+        },
+        {
+          "path": "scripts/oneshell-field-projection.py",
+          "before": {
+            "mode": "100644",
+            "sha": "fdbeb4e2b667bd5a0d33e578c2682bd74557165b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "be7644a0e8d2072b0e22c435376f5d1e324aafc5"
+          }
+        },
+        {
+          "path": "scripts/oneshell-last-mile.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "e19a6421217bba517668a91f16a9f0cd74005d5d"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "703e66cc4f10aa809a8fcdb42e1dad3626f045bf"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fcd864edd587d125cda1f652a819ac4d6ac92d04"
+          }
+        },
+        {
+          "path": "scripts/verify-session-handoff.py",
+          "before": {
+            "mode": "100644",
+            "sha": "2eb93c71622c7cdd7654594e60293eddaabefa35"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d17af52ce59fd2dbfb5099365228dac6a7410d46"
+          }
+        },
+        {
+          "path": "test/canary-automatic-turn-falsify.py",
+          "before": {
+            "mode": "100644",
+            "sha": "c09468a0be899ba0e036e0abb6be4205d7e7fcc7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d1360858af0b37caaf92b7366aa84d930597ec62"
+          }
+        },
+        {
+          "path": "test/canary-carrier-launch-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "3f2a093421f2c2bc83a90a9b257e59363c6f0737"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cb741711d147e8df89a3fa3f2f11595f598184d2"
+          }
+        },
+        {
+          "path": "test/canary-focus-binding-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "924c76fbaa630ec0a912d1b5f94df9f6a4810215"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5a702ab6261d9bffd569b531bed63dba316a2ca4"
+          }
+        },
+        {
+          "path": "test/canary-launch-preflight-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "c0008e2a4612a2386e08d0385201984f02158260"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "94c253a77649dc1c68073c6081e8ebb4c142ad7e"
+          }
+        },
+        {
+          "path": "test/canary-state-preparation-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "73a9fe14df27cfc7c98e7c8feb81b875ad95429f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d6578f3c945edc522b2a674bea840de4ead51636"
+          }
+        },
+        {
+          "path": "test/canary-ux-host-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "dd128dc107e9bdfdfe5d8222859c09d4578ec61f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3c1570b343c5b6c00538474b318f8d007c9f55c2"
+          }
+        },
+        {
+          "path": "test/host-brand-surface.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "9a43fa9325a73fa565b57ea309566327e9078187"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "da266e8fb628140dfa4b7e47697600fbb7ad0783"
+          }
+        },
+        {
+          "path": "test/oneshell-133-distribution-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "ccae6c38eb3c1656418c9553ba47478fc7ecd28f"
+          }
+        },
+        {
+          "path": "test/oneshell-field3-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "c3de6fe16e396096aebe18da1ec2e1361f5679ae"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "71a1504ac2cf7a0e72ad653ed27cd10310a685f2"
+          }
+        },
+        {
+          "path": "test/oneshell-reconvergence-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "6536bce1b9b791378bd77c9358bcea85a56a0ac9"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2a483e89d715ac6c4ee9493ab53fc6eebd3d0e71"
+          }
+        },
+        {
+          "path": "test/oneshell-v3-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "d994607defa41bcebeacd41343f51cd970d8b860"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4d4bf2465d519a82471c6f61745ed9f7f9de90fc"
+          }
+        },
+        {
+          "path": "test/oneshell-v31-n2-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "2c9dc5fd20282f028386f05882f34e061f2aa8a5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b4d4366d5805c6463860a564c47a649105ee0375"
+          }
+        },
+        {
+          "path": "test/pr3-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "984e97e1c994ade95c8413454ac8027369b5456e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "16f5f5d88f4d4b1783d03eb9f8927d9796bf4121"
+          }
+        }
+      ]
     }
   ]
 }

@@ -355,3 +355,89 @@ Retain the two independent startup choices in B/NEXT. The user does not manage a
 ### CANARY go-live N9 — selection and local veto
 
 In existing B/NEXT show the separate diary/mode choice before verified fresh launch. With an observed configured CANARY instance offer the explicit human control “Revoca CANARY” (not a grant, not a cognitive turn); prioritize unresolved SAME-ID recovery, preserve pending text and pin. Show requested/configured mode separately from actual effect on a turn and the local veto disposition. After the exact owner-correlated `projection_status.focus_revocation` readback with matched journal and live pin, B may say “CANARY revocato in questa sessione; puoi continuare in modalità di osservazione”. A stays empty for the control operation; PROVA reports local owner/Host observation, never external consent revocation or proof of native UI delivery. Unknown, stale, busy or lost receipts remain blocked, not revoked. No re-enable in the same process, no rollback of admitted turns, no secret or technical fields, no seventh region. A fresh independently authorized launch is required for future CANARY. Preserve original A on later admitted turns, hide old A during the control. Only real installed-client observation and actual signed selection close production acceptance.
+
+
+### OneShell 1.0.133 N1 — read-only envelope and adverse context (candidate)
+
+OS/3.1 and FIELD/3 identifiers remain unchanged. Validate the complete carrier envelope for every wrapped view, including READY, H2_CONSENT, cached ADMITTED and pending controls; these checks do not authenticate pasted JSON. READY, H2_CONSENT and ADMITTED cannot be authored from a stripped bare projection. Bare pre-bootstrap/diagnostic projections remain read-only and un-attested. Preserve the exact ESITO, machine EDGE and original A at their owner. In EDGE.material keep all source lines in order and append distinct HOST_CONTEXT markers for uncertain effect, lost runner and pending original (as applicable); these are caller context, not Core receipts. NEXT keeps six proposals and the mandatory gate first. For a known outstanding diary control with a live matched carrier and no concurrent cognitive/publication uncertainty, the gate is `await_diary_control`: read the already-issued control receipt, do not send another command. For a failed/lost diary control without a cognitive request ID, `recover_diary_control`: inspect the same original control and stop when unresolved, never invent a turn ID, re-send or relaunch. Other uncertain cognitive effects retain existing same-ID priority. A remains empty for control operations; the earlier admitted original remains at its owner. No new authority, grant, effect, native visibility or delivery attestation.
+
+### OneShell 1.0.133 — N2 candidate local reference consumer (not native delivery)
+
+The additive `scripts/oneshell-consumer.py::render_field` consumes the existing
+trusted FIELD/3 observation through `prepare_v31_frame` exactly once per output.
+The OS/3.1 machine protocol and all prior invariants remain the owner. The
+product label 1.0.133 does not change the protocol or confer authority. Use the
+existing independently observed owner binding for fresh A, never pasted JSON.
+This consumer is a local reference surface, not a ChatGPT installation, not
+an independent witness of the native target, not a new writer. Its HTML is
+private to the authorized local preview; do not export actual private content
+without a separate grant. The N2 bundled samples are synthetic laboratory data.
+
+One article, six regions in machine order: ESITO, A, B, PROVA, EDGE, NEXT.
+Original strings and the complete typed recipe remain readable; historical or
+synthetic editorial reconstructions are permitted only as explicitly labelled
+B content, never A, and never alongside a freshly admitted A. All EDGE material
+stays visible. The 3/3/3 semantic objects and six NEXT IDs consume the existing
+plan; mandatory gate first (including await_diary_control/recover_diary_control),
+read-only disclosures, four depths (title, short, description, exact data).
+No implicit dispatch, consent, retry, effect, or native attestation. NEXT
+proposals are informational: a real adapter must revalidate before a human-
+requested effect. Preserve the single qualified H0 transfer link; an uncertain
+link is evidence text only. All other references remain inert.
+
+Local preview of original PNG bytes is explicitly scoped, requires the existing
+role selection plus separately observed local preview permission and verified
+bytes; omit otherwise without icon substitution. White circular backing in both
+themes preserves the originals while making their dark pixels legible. 34/46 px
+for R0/R2, 28 px Host text marker. The backing is CSS, not a new canonical asset.
+The existing RAW/native authoring and delivery requirements are not relaxed.
+N3 must qualify selection, emission, client receipt and visible pixels
+separately. N4 must qualify diary and CANARY operator paths. N5 reconciles prompt,
+manual handoff, source-lock, distribution and existing native oracle integration.
+
+### OneShell 1.0.133 — N3 last-mile evidence (candidate, additive)
+
+Use `scripts/oneshell-last-mile.py::prepare` to consume the N2 reference and
+record two distinct ledgers. Every role has acquisition, integrity, rights,
+selection, emission, capture, receipt, contrast and visibility. Do not copy
+local preview permission or pixels to the target. An optional target scope
+must be explicit, on the same HEAD and exact machine view, but a different
+surface. It is not a grant. A reference selection is not an emission. The
+existing whole-frame author adapter, if actually supported, can be called
+once; acknowledgement alone is not capture and uncertainty never authorizes
+retry. Existing `audit_v31_capture` compares exact captured recipe source only.
+No adapter is inferred from links, generated HTML, file access or the existence
+of a screenshot. Local omission diagnoses distinguish preview permission,
+missing bytes, and source/RAW selection. Never substitute a different image.
+
+The local audit matches exact source, frame, recipe, surface, configuration,
+role, canonical bytes, CSS geometry, decoded DOM image and independently
+instrumented browser pixels. It rejects contradictory nested attestations.
+The pixel discriminator compares canonical dark-ink shape on the white backing;
+it is not a native accessibility certification or proof of arbitrary observer
+identity. Only local trusted instrumentation may supply these observations.
+Target visibility always remains NOT_ATTESTED in this read-only component.
+A real target witness must correlate the exact frame, author capture, received
+originals, geometry, contrast and rendered result, independent of the recipe.
+If only downloadable originals or a local HTML preview are available, report
+those surfaces explicitly; do not claim R0/R2 native delivery. Do not send
+private content or attempt an external fetch without the relevant scope.
+N5 must add the new consumer/observer to the actual distribution contract and
+qualify the inherited native suites; the historical source lock is not a new
+handoff. No Core, permission, diary or CANARY semantics change here.
+
+### OneShell 1.0.133 N4 — operator provisioning and authorization evidence (candidate)
+
+N4 consumes the existing authorization owners, not a second authority. In a Host-only orientation or before a fresh launch, the Host uses `inspectDiaryProvisioning` from `scripts/host-diary-attachment.mjs` and `inspect_focus_request` from `scripts/session-host-carrier.py` only on authenticated source and independently observed Host inputs. These are diagnostic reports, not a launch, grant, admission or delivery. Put the reason and missing prerequisites in B/PROVA/EDGE and the existing necessary gate first in NEXT; keep six regions, six bound proposals, A empty, no seventh slot, no machine receipt rewritten. Do not copy secret values, private paths, raw environment, signatures or private diary bytes into the presentation. Keep original user intent and choice when a capability is unavailable. Neither a user-selected CANARY nor a diary consent is an operator grant; do not silently select SHADOW or opt out. Distinguish requested mode, configured mode, trust preflight, channel readiness, per-turn admission and actual selection. A local `launch_candidate` is not proof of running mode; only the existing correlated child/owner receipts attest the local outcome. A synthetic readiness or browser fixture is never native ChatGPT evidence. Preserve N3-E and all existing identity and no-retry gates. Revalidate each actual use and respect prospective revocation; no implicit dispatch from reading. Full native adoption and final package integration remain separate obligations.
+
+## OneShell 1.0.133 N5 — distribution binding
+
+The active candidate /3 locks both the deterministic consumer and last-mile observer beside the established seven Host components. Preserve the OS/3.1 six-slot and FIELD/3 compatibility IDs. After verified Stage 0 and component readback, the Host consumes the exact FIELD observation using `oneshell-last-mile.py` → `oneshell-consumer.py` → `prepare_v31_frame`; the preview is a local reference, not a native adapter. Canonical display R0 34 / R2 46 / Host 28 CSS pixels, no substitution. A source capture and user screenshot are distinct: a screenshot showing the two original motifs as standalone images establishes visual observation only, not canonical frame placement, exact received bytes or permissions. Do not copy private session screenshots into Git. N3-E remains open until correlated frame evidence. The N4 diary and Focus readiness reports are read-only Host observations in B/PROVA/EDGE, not grants; do not rewrite originals or dispatch from disclosure.
+
+## OneShell 1.0.133 — operative /3 adoption boundary
+
+For an authenticated `FIELD3_HOST_EXTENSION/3` session this final rule governs presentation; earlier versions and candidate notes are historical evidence, not alternative active owners. For every applicable live output, including READY and controls, call the authenticated same-UID carrier `oneshell_reference` read-only operation per the installation guide. It reads the current FIELD once, checks the exact pin and locked helper bytes, and delegates to `oneshell-last-mile.py::prepare`, the deterministic consumer and `prepare_v31_frame`. The distinct verified-local-reference surface embeds canonical PNG bytes without any RAW URL, network permission or target capability claim. Explicit local-preview permission is required and remains local. The returned recipe/view is the canonical local reference; do not reconstruct it by hand. For a separately supported native surface retain the existing observed FIELD and scoped RAW/native adapter policy; compare the machine view, then independently witness delivery. For a newly admitted actual owner event only, derive `owner_observation` from its `source_git_head`, `new_turn` and `owner_receipt` fields `turn`, `seq`, `answer_sha256`, `request_sha256`, `state_sha256` (map source_git_head to head); compare to the FIELD binding, never derive freshness from cached FIELD. Consume the matched diary disposition before authoring a settled frame. Cached, control, Host and uncertain frames carry no new A; no re-dispatch to fix presentation. Use the complete six-region view and exactly six safe NEXT proposals. The local reference HTML is a read-only executable presentation, not an installed ChatGPT renderer; invoke a supported native author surface only with independently observed rights, then observe frame/capture separately. Without it retain the ordered text and explicit R0/R2 gaps; if private/local export is independently permitted, offer the exact generated HTML as a distinct local reference (not an inline native success). Never publish private A or diary bytes to an external URL. The read-only reference operation is not publication; repeated reads or cached A do not admit or dispatch a turn. /3 does not install Project settings or grant diary/CANARY. Actual native rendering, private delivery and signed selected CANARY turn remain separate AND obligations. Rollback uses the reviewed source successor, not a live process restart.
+
+### Operative acceptance and capability selection
+
+The abstract DoDa is non-compensatory: for every applicable startup, control, fresh owner or recovery, the same source/pin/receipt yields one faithful six-region frame with exact A or empty, permanent canonical identity, complete material EDGE and six bound NEXT. Local reference, native composition, creation/delivery of diary, and independently signed selected CANARY are separate leaves. Before offering a fresh launch, show observed available choices and unresolved prerequisites; unavailable options remain explicit requests to the authorized operator, never an apparent active permission. No auto-opt-out, no silent baseline fallback, no credential collection, no synthetic production grant. A qualified reference may be consumed while an external surface is unavailable only within its explicit scope. Require independent client witness for inline dimensions/placement and actual same-chat private delivery and the full signed selected CANARY Core turn. A green CI does not close those leaves.
