@@ -40,3 +40,7 @@ The `ikant-cognitive-diary-delivery/1` event has `AFTER_TRADITIONAL_TELEMETRY_IN
 The existing response_observation digest also binds the core identity projection when enabled. The diary continues to redact user text and A by default and has no separate identity state or grant. A digest indicates local source-bound identity, not consciousness or independent semantic quality.
 
 The V9.5 bounded typed answer is included in the existing response observation; a private diary continues to bind the original accepted receipt with the same redaction and grants. A typed local witness is not a judgment of delegated language, and a diary does not establish experience or independent utility.
+
+## N4 provisioning distinction (candidate)
+
+The Host reports creation permission and private delivery permission as separate observed conditions before launch. The six-row `inspectDiaryProvisioning` diagnostic is read-only and redacts environment/directory values. Local `CREATED_SCOPED`, private byte eligibility and `PRIVATE_ATTACHMENT_CANDIDATE` are distinct from an actual same-chat attachment. No synthetic grant, private fixture HTML or callback result attests native delivery. A blocked status after directory permission loss may still be revocable; honor the human's prospective revocation and invalidate old delivery eligibility. A fresh enable needs a new witnessed choice and existing operator/delivery permissions; never infer permission from a UI action or a read-only status. Do not upload existing files after revocation.

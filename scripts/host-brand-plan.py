@@ -632,7 +632,7 @@ def v3_handoff_assets(root, *, head, trusted_head):
     if (lock.get('repository'),lock.get('head'),lock.get('handoff_profile'))!=(brand.REPOSITORY,head,'OS2_SINGLE_OWNER'):
         raise ValueError('V3_LOCK_INVALID')
     host=lock.get('handoff_host',{})
-    if host.get('profile')!='FIELD3_HOST_EXTENSION/2': raise ValueError('V3_HOST_PROFILE_INVALID')
+    if host.get('profile') not in ('FIELD3_HOST_EXTENSION/2','FIELD3_HOST_EXTENSION/3'): raise ValueError('V3_HOST_PROFILE_INVALID')
     rows=[lock.get('handoff_brand',{})]+host.get('components',[])
     assets={}; metadata={}
     for role,(name,blob,digest,size,_) in brand.SPECS.items():

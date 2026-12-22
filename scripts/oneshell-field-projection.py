@@ -692,14 +692,28 @@ def field31_view(expected, *, expected_plan_sha256, owner_observation=None, pend
          all(type(v) is str for v in originals.values()) and
          (not source_A or originals['ESITO']==composition['status'] and originals['EDGE'] in composition['edge']),
          'FIELD31_ORIGINALS_INVALID')
-    if owner_observation is not None:
-        need(phase=='ADMITTED' and type(owner_observation) is dict and canonical_hash(owner_observation)==canonical_hash(binding['owner_binding'])
-             and owner_observation.get('new_turn') is True, 'FIELD31_FRESHNESS_INVALID')
+    # Carrier envelopes are checked for every wrapped phase, not only fresh A.
+    # Bare offline/pre-bootstrap projections remain usable for diagnostics;
+    # READY, consent and admitted views must not shed their carrier envelope.
+    need(expected.get('authored_match')=='NOT_ATTESTED' and expected.get('native_delivery')=='NOT_ATTESTED',
+         'FIELD31_PROJECTION_ATTESTATION_INVALID')
+    envelope_keys={'schema','status','source_head','new_turn','reading_effect','native_ui_attested',
+                   'publication','composition_sha256','compiler','carrier_blob','carrier_sha256'}
+    if envelope_keys.intersection(expected) or phase in ('READY','H2_CONSENT','ADMITTED'):
+        compiler=expected.get('compiler')
         need(expected.get('schema')=='ikant-host-field-adoption/1' and expected.get('status')=='LOCAL_PLAN_COMPILED'
              and expected.get('source_head')==binding['head'] and expected.get('new_turn') is False
              and expected.get('reading_effect')=='NONE' and expected.get('native_ui_attested') is False
              and expected.get('publication')=='READ_ONLY_EXISTING_EVENT'
-             and expected.get('composition_sha256')==canonical_hash(composition), 'FIELD31_CARRIER_ENVELOPE_INVALID')
+             and expected.get('composition_sha256')==canonical_hash(composition)
+             and type(compiler) is dict and compiler.get('path')=='scripts/oneshell-field-projection.py'
+             and typed_value(compiler.get('sha'),'git') and typed_value(compiler.get('sha256'),'sha256')
+             and typed_value(expected.get('carrier_blob'),'git') and typed_value(expected.get('carrier_sha256'),'sha256')
+             and expected.get('carrier_blob')==facts.get('HOST.carrier_blob')
+             and expected.get('carrier_sha256')==facts.get('HOST.carrier_sha256'), 'FIELD31_CARRIER_ENVELOPE_INVALID')
+    if owner_observation is not None:
+        need(phase=='ADMITTED' and type(owner_observation) is dict and canonical_hash(owner_observation)==canonical_hash(binding['owner_binding'])
+             and owner_observation.get('new_turn') is True, 'FIELD31_FRESHNESS_INVALID')
     # Cached ADMITTED without a separate fresh event must not be re-authored.
     # Unknown delivery/pending effects have precedence even if an owner exists.
     uncertain=(uncertain_effect or phase=='UNRESOLVED' or any(facts.get('HOST.'+k) is True for k in
@@ -716,7 +730,18 @@ def field31_view(expected, *, expected_plan_sha256, owner_observation=None, pend
     actions=composition['actions']
     need(type(actions) is list and all(type(a) is dict and a==DIARY_ACTIONS.get(a.get('intent')) for a in actions)
          and len({a['intent'] for a in actions})==len(actions) and (not actions or phase=='H2_CONSENT'), 'FIELD31_ACTION_INVALID')
-    if uncertain: gate='reconcile_same_id'
+    # A diary control is serialized but has no cognitive request ID. Wait for
+    # its existing acknowledgement; never route it to a new turn/reconcile.
+    diary_wait=(facts.get('HOST.diary_control_pending') is True and not uncertain_effect
+                and phase!='UNRESOLVED' and not runner_lost
+                and not any(facts.get('HOST.'+k) is True for k in ('pending','reconciling','failed','delivery_gap'))
+                and facts.get('HOST.journal_readback')=='MATCHED_LOCAL_READBACK')
+    diary_uncertain=(facts.get('HOST.diary_control_pending') is True and not diary_wait
+                     and not uncertain_effect and phase!='UNRESOLVED'
+                     and facts.get('HOST.pending') is False and facts.get('HOST.reconciling') is False)
+    if diary_wait: gate='await_diary_control'
+    elif diary_uncertain: gate='recover_diary_control'
+    elif uncertain: gate='reconcile_same_id'
     elif phase in ('H0_INITIAL','H0_REFRESH'): gate='handoff_transfer' if link else 'recover_handoff_metadata'
     elif phase=='H1_BLOCKED': gate='verify_handoff'
     elif runner_lost: gate='recover_runner'
@@ -726,6 +751,15 @@ def field31_view(expected, *, expected_plan_sha256, owner_observation=None, pend
     ids=(gate,)+_FIELD31_READ_ONLY if gate else _FIELD31_DIALOGUE if fresh or phase=='READY' else _FIELD31_HOST
     proposals=[{'id':i,'kind':'NECESSARY_PROPOSAL' if i==gate else 'READ_ONLY' if i in _FIELD31_HOST else 'OPTIONAL_PROPOSAL',
                 'dispatch':False,'revalidate':True} for i in ids]
+    material=list(composition['edge'])
+    # Keep original machine EDGE intact. Only append caller context, never
+    # present it as a new carrier/owner observation.
+    if uncertain_effect: material.append('HOST_CONTEXT_UNCERTAIN_EFFECT — esito incerto; verificare la richiesta originale senza reinvio.')
+    if runner_lost and not any(x.startswith('PROCESS_NOT_LIVE') for x in material):
+        material.append('HOST_CONTEXT_RUNNER_LOST — continuità non disponibile; verificare il runner originale.')
+    if pending_original: material.append('HOST_CONTEXT_PENDING_ORIGINAL — richiesta originale da conservare; nessun invio implicito.')
+    if diary_wait: material.append('HOST_CONTEXT_DIARY_WAIT — attendere la ricevuta del controllo già inviato; nessun nuovo controllo o turno.')
+    if diary_uncertain: material.append('HOST_CONTEXT_DIARY_UNCERTAIN — verificare il controllo originale; nessun ID cognitivo da riconciliare, nessun reinvio.')
     result={'schema':'ikant-oneshell-display-contract/3.1','version':'OneShell v3.1 — Ambiente: iKant-EDU',
             'source_head':binding['head'],'source_plan_sha256':binding['plan_sha256'],'phase':phase,'order':KEYS[:],
             'frame_count':1,'authority':0,'new_turn':False,'reading_effect':'NONE','native_visibility':'NOT_ATTESTED',
@@ -737,7 +771,7 @@ def field31_view(expected, *, expected_plan_sha256, owner_observation=None, pend
                         'new_image_attempt_eligible':not uncertain,'permission':'REVALIDATE_EXISTING_TRANSPORT','visibility':'NOT_ATTESTED'},
             'B':{'host':composition['host'],'machine_original':originals.get('B')},
             'PROVA':{'atoms':atoms,'summaries':composition['summaries'],'machine_original':originals.get('PROVA'),'link':link},
-            'EDGE':{'material':composition['edge'],'machine_original':originals.get('EDGE'),
+            'EDGE':{'material':material,'machine_original':originals.get('EDGE'),
                     'freshness':'OBSERVED_CALLER_BINDING' if fresh else 'NO_NEW_A','presentation':'NOT_ATTESTED'},
             'NEXT':{'original':originals.get('NEXT'),'observed':composition['next'],'gate':gate,'proposals':proposals,
                     'diary_intents':actions if gate=='decide_diary' else [],'pending_original_retained':pending_original,

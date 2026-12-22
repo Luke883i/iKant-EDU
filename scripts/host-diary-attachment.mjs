@@ -81,3 +81,25 @@ export function prepareDiaryLaunch({head,trustedHead,session,stage0Verified=fals
  if(decision==='OPT_OUT')return result('LAUNCH_CANDIDATE','EXPLICIT_OPT_OUT_PREBOUND_DORMANT',{launch:true,env:{IKANT_DIARY_AUTO_ENABLED:'0',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'0',IKANT_DIARY_APPROVED_SESSION:session,IKANT_DIARY_OUTPUT_DIR:authorizedDirectory},afterLaunch:'STATUS_THEN_OPT_OUT_ACK',authorization:'HOST_OBSERVED_CLAIMS_NOT_INDEPENDENTLY_ATTESTED'});
  return result('LAUNCH_CANDIDATE','BOTH_GRANTS_AND_SESSION_CHOICE_OBSERVED',{launch:true,env:{IKANT_DIARY_AUTO_ENABLED:'1',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:session,IKANT_DIARY_OUTPUT_DIR:authorizedDirectory},afterLaunch:'REQUIRE_READY_SCOPED_AND_STATUS',authorization:'HOST_OBSERVED_CLAIMS_NOT_INDEPENDENTLY_ATTESTED'});
 }
+
+/** N4: diagnostic projection of the existing launch gate. No grant provider,
+ * no environment values returned, no attachment or process launch. Input must
+ * be observed by the authorized Host, not copied from chat. */
+export function inspectDiaryProvisioning(observation={}) {
+ if(observation===null||typeof observation!=='object'||Array.isArray(observation))observation={};
+ const plan=prepareDiaryLaunch(observation);
+ const checks=[];
+ const add=(id,ok,owner)=>checks.push({id,status:ok?'OBSERVED_SCOPED':'MISSING_OR_UNVERIFIED',owner});
+ const valid=plan.reason!=='INVALID_OBSERVATION';
+ add('SOURCE_VERIFIED',valid&&observation.stage0Verified===true,'STAGE_ZERO');
+ add('SESSION_CHOICE',valid&&observation.decisionObserved===true&&observation.decisionSession===observation.session&&['APPROVE','OPT_OUT'].includes(observation.decision),'USER');
+ add('CREATION_PERMISSION',valid&&observation.operatorPermission==='GRANTED','OPERATOR');
+ add('PRIVATE_DELIVERY_PERMISSION',valid&&observation.deliveryPermission==='GRANTED','HOST_DELIVERY_OPERATOR');
+ add('PRIVATE_WRITE_PROBE',valid&&observation.privateTempWrite===true,'AUTHORIZED_HOST');
+ let directory=false;
+ if(valid&&observation.operatorPermission==='GRANTED'&&observation.deliveryPermission==='GRANTED'&&observation.privateTempWrite===true&&observation.stage0Verified===true&&observation.liveProcess===false){
+  try {const d=observation.authorizedDirectory;directory=typeof d==='string'&&isAbsolute(d)&&realpathSync(d)===d; if(directory){const s=lstatSync(d);directory=s.isDirectory()&&!s.isSymbolicLink()&&(s.mode&0o777)===0o700&&s.uid===process.getuid();}} catch {directory=false;}
+ }
+ add('PRIVATE_DIRECTORY',directory,'AUTHORIZED_HOST');
+ return {schema:'ikant-diary-provisioning/1',scope:'HOST_OBSERVED_CLAIMS_NOT_INDEPENDENTLY_ATTESTED',status:plan.status,reason:plan.reason,checks,choice:valid?observation.decision:'UNKNOWN',launch_candidate:plan.launch===true,after_launch:plan.afterLaunch??null,grant_created:false,authority:0,new_turn:false,reading_effect:'NONE',native_delivery:'NOT_ATTESTED'};
+}

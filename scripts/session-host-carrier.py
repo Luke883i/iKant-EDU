@@ -21,8 +21,8 @@ import unicodedata
 import uuid
 import types
 
-FIELD_HOST_PROFILE = "FIELD3_HOST_EXTENSION/2"
-FIELD_HOST_FILES = frozenset(['assets/branding/ikant-voice-avatar.png', 'scripts/host-brand-plan.py', 'scripts/host-brand-transport.py', 'scripts/host-continuity.py', 'scripts/host-diary-attachment.mjs', 'scripts/oneshell-field-projection.py', 'scripts/session-host-carrier.py'])
+FIELD_HOST_PROFILE = "FIELD3_HOST_EXTENSION/3"
+FIELD_HOST_FILES = frozenset(['assets/branding/ikant-voice-avatar.png', 'scripts/host-brand-plan.py', 'scripts/host-brand-transport.py', 'scripts/host-continuity.py', 'scripts/host-diary-attachment.mjs', 'scripts/oneshell-field-projection.py', 'scripts/session-host-carrier.py', 'scripts/oneshell-consumer.py', 'scripts/oneshell-last-mile.py'])
 FIELD_HOST_COUNT = 27 + len(FIELD_HOST_FILES)
 
 KEYS = ('ESITO', 'A', 'B', 'PROVA', 'EDGE', 'NEXT')
@@ -261,6 +261,48 @@ def focus_launch_preflight(source, focus, *, node='node'):
     require(packet['status']!='PREFLIGHT_SCOPED' or packet['ledger'] in ('GENESIS_ONLY','WATERMARK_CHECK_DEFERRED_TO_CORE'), 'FOCUS_PREFLIGHT_OUTPUT_INVALID')
     return packet
 
+def inspect_focus_request(source, head, session, requested_mode, environ, *, check_channel=False, node='node'):
+    """N4 read-only requested/configured/preflight/channel split. No grant, launch,
+    reservation, publication or implicit mode change. Only observed operator env.
+    Caller must use an authenticated source; check_channel is a separately
+    authorized readiness exchange, not permission to publish a binding."""
+    require(GIT.fullmatch(head) and NAME.fullmatch(session) and requested_mode in ('OFF','SHADOW','CANARY') and type(check_channel) is bool, 'FOCUS_READINESS_SCOPE')
+    report = {'schema':'ikant-focus-provisioning/1','source_head':head,'session':session,
+              'requested_mode':requested_mode,'configured_mode':'NOT_OBSERVED',
+              'configuration':'NOT_OBSERVED','trust_preflight':'NOT_RUN','channel':'NOT_RUN',
+              'missing_fields':[],'reason':None,'launch_candidate':False,
+              'turn_authorization':'NOT_ATTESTED','selection':'NOT_ATTESTED',
+              'grant_created':False,'authority':0,'new_turn':False,'native_delivery':'NOT_ATTESTED'}
+    mode=environ.get(FOCUS_MODE)
+    if mode in ('OFF','SHADOW','CANARY'):report['configured_mode']=mode
+    if requested_mode=='CANARY':
+        report['missing_fields']=sorted(k for k in FOCUS_KEYS if not environ.get(k))
+        if not environ.get('IKANT_OPERATOR_FOCUS_CHANNEL'):report['missing_fields'].append('IKANT_OPERATOR_FOCUS_CHANNEL')
+    if mode!=requested_mode:
+        report['reason']='FOCUS_MODE_NOT_PROVISIONED' if mode is None else 'FOCUS_REQUEST_CONFIGURATION_MISMATCH'
+        return report
+    try:
+        selected=operator_focus_environment(environ,requested=True)
+        report['configuration']='VALIDATED_SCOPED'
+        packet=focus_launch_preflight(source,selected,node=node)
+        report['trust_preflight']=packet['status']
+        if packet['status']=='BASELINE_ONLY' and requested_mode!='CANARY':
+            report['launch_candidate']=True;return report
+        if packet['status']!='PREFLIGHT_SCOPED':report['reason']=packet['status'];return report
+        if not check_channel:
+            report['reason']='OPERATOR_CHANNEL_READINESS_NOT_AUTHORIZED';return report
+        if not environ.get('IKANT_OPERATOR_FOCUS_CHANNEL'):
+            report['reason']='OPERATOR_CHANNEL_UNAVAILABLE';return report
+        import runpy
+        scoped=runpy.run_path(str(pathlib.Path(source)/'scripts/host-continuity.py'))['channel_preflight'](packet,head,session,environ)
+        report['channel']='SCOPED' if scoped['status']=='PREFLIGHT_SCOPED' else 'UNAVAILABLE'
+        if report['channel']=='SCOPED':report['launch_candidate']=True
+        else:report['reason']='OPERATOR_CHANNEL_UNAVAILABLE'
+    except GuardError as exc:
+        report['reason']=str(exc)
+    return report
+
+
 class Carrier:
     """One fixed child, one session, one in-flight request. No event-log archive."""
     def __init__(self, directory, source, head, session, *, lock_path=None, env=None, node='node', field_extension=None, focus_env=None, allow_prepare=False):
@@ -336,6 +378,7 @@ class Carrier:
  'child_pid': self.process.pid if self.process is not None else None,
  'phase': self.phase, 'pending': self.pending, 'owner_observed': self.owner,
  'diary_mode': self.diary_mode,
+ **({'diary_control_pending':self.diary_command} if self.diary_command is not None else {}),
  'last_terminal': self.last_terminal, 'delivery': 'NOT_ATTESTED',
  'delivery_gap': self.delivery_gap, **({'preparation':self.prepared_state} if self.prepared_state else {}), **({'focus_publication':self.focus_pending} if self.focus_pending else {}), **(self.preparation_owner.revocation_journal(self) if self.preparation_owner else {})}
 
@@ -389,8 +432,9 @@ class Carrier:
                   'revoke': ('diary_revoke', 'CALLER_REVOKES_PRIVATE_DIARY')}
         require(operation in events, 'DIARY_OPERATION_INVALID')
         with self.mu:
-            require(self.boot and not self.focus_pending and self.focus_query is None and not self.pending and not self.diary_command
-                    and not self.reconciling and not self.failed and not self.closed, 'DIARY_OPERATION_BLOCKED')
+            require(self.diary_command is None, 'DIARY_CONTROL_PENDING')
+            require(self.boot and not self.focus_pending and self.focus_query is None and not self.pending
+                    and not self.reconciling and not self.failed and not self.closed and not self.delivery_gap, 'DIARY_OPERATION_BLOCKED')
             require(operation == 'status'
                     or (operation == 'opt_out' and self.diary_mode == 'UNDECIDED')
                     or (operation == 'enable' and self.diary_mode != 'ACTIVE')
@@ -400,6 +444,9 @@ class Carrier:
             e = {'event': name, 'session': self.session}
             if ack is not None:
                 e['ack'] = ack
+            # Persist the existing control before attempting its single send.
+            # A failed/uncertain write leaves it pending; no automatic retry.
+            self._save()
             self._send(e)
 
     def opt_out(self):
@@ -511,11 +558,25 @@ class Carrier:
             require(e.get('new_turn') is False, 'DIARY_CONTROL_NEW_TURN')
             if op == 'status':
                 require(e.get('event') == 'diary_status' and e.get('session') == self.session, 'DIARY_STATUS_NOT_CORRELATED')
+                require(set(e)=={'schema','event','session','status','reason','can_enable','can_revoke','new_turn','authority','authorization'}
+                        and e.get('schema') == 'ikant-cognitive-diary-status/1'
+                        and type(e.get('authority')) is int and e['authority'] == 0
+                        and e.get('authorization') == 'CALLER_CLAIMS_NOT_INDEPENDENTLY_ATTESTED'
+                        and e.get('status') in ('AVAILABLE','ACTIVE','BLOCKED','OPTED_OUT','REVOKED')
+                        and type(e.get('can_enable')) is bool and type(e.get('can_revoke')) is bool
+                        and (not e['can_enable'] or (e['status'] in ('AVAILABLE','OPTED_OUT','REVOKED') and e.get('reason') is None))
+                        and (not e['can_revoke'] or (e['status'] in ('ACTIVE','BLOCKED') and self.diary_mode=='ACTIVE'))
+                        and (e['status']!='ACTIVE' or (e['can_revoke'] and e.get('reason') is None))
+                        and (e['status']!='BLOCKED' or (isinstance(e.get('reason'),str) and bool(e['reason']))), 'DIARY_STATUS_SHAPE_INVALID')
                 self.diary_enable_eligible = e.get('can_enable') is True
                 self.diary_status_observed = {k:e.get(k) for k in ('status','reason','can_enable')}
             elif op == 'opt_out':
                 require(e.get('event') == 'diary_opted_out' and e.get('session') == self.session
-                        and e.get('status') == 'OPTED_OUT', 'OPT_OUT_NOT_CORRELATED')
+                        and e.get('status') == 'OPTED_OUT'
+                        and set(e)=={'schema','event','session','status','new_turn','authority','authorization'}
+                        and e.get('schema') == 'ikant-cognitive-diary-status/1'
+                        and type(e.get('authority')) is int and e['authority']==0
+                        and e.get('authorization') == 'CALLER_CLAIMS_NOT_INDEPENDENTLY_ATTESTED', 'OPT_OUT_NOT_CORRELATED')
                 self.diary_mode = 'OPTED_OUT'
                 self.diary_ready = True
                 self.diary_status_observed = None
@@ -523,8 +584,11 @@ class Carrier:
             elif op == 'enable':
                 self.diary_enable_eligible = False  # fresh status required for another offer
                 require((e.get('event') == 'diary_enabled' and e.get('status') == 'READY_SCOPED'
-                         and e.get('session') == self.session)
-                        or (e.get('event') == 'diary_enable_blocked' and e.get('status') == 'BLOCKED'),
+                         and set(e)=={'event','status','reason','session','authorization','new_turn'}
+                         and e.get('session') == self.session and e.get('reason') is None
+                         and e.get('authorization') == 'CALLER_CLAIMS_NOT_INDEPENDENTLY_ATTESTED')
+                        or (e.get('event') == 'diary_enable_blocked' and e.get('status') == 'BLOCKED'
+                            and set(e)=={'event','status','reason','new_turn'} and isinstance(e.get('reason'),str) and bool(e['reason'])),
                         'DIARY_ENABLE_NOT_CORRELATED')
                 if e['event'] == 'diary_enabled':
                     self.diary_mode = 'ACTIVE'
@@ -533,7 +597,8 @@ class Carrier:
                 else:
                     self.diary_status_observed = {'status':'BLOCKED','reason':e.get('reason'),'can_enable':False}
             elif op == 'revoke':
-                require(e.get('event') == 'diary_revoked' and e.get('session') == self.session, 'DIARY_REVOKE_NOT_CORRELATED')
+                require(e.get('event') == 'diary_revoked' and e.get('session') == self.session
+                        and set(e)=={'event','session','new_turn'}, 'DIARY_REVOKE_NOT_CORRELATED')
                 self.diary_mode = 'REVOKED'
                 self.diary_ready = True
                 self.diary_status_observed = None
@@ -610,6 +675,7 @@ class Carrier:
             else:
                 self._unresolved()
         elif schema == OWNER and e.get('status') == 'NO_VERIFIED_OWNER_ANSWER':
+            require(self.diary_command is None, 'DIARY_CONTROL_UNCERTAIN')
             require((e.get('oneshell') or {}).get('slots', {}).get('A') == '' and e.get('new_turn') is False,
                     'FAILURE_WITH_ANSWER')
             self.reconciling = False
@@ -704,6 +770,7 @@ class Carrier:
     'journal_readback': check, 'owner_observed': self.owner,
     'last_terminal': self.last_terminal,
     'reconciling': self.reconciling, 'diary_control_pending': self.diary_command is not None,
+    'diary_control_operation': self.diary_command,
     'authority': 0, 'native_ui_attested': False,
     'focus_launch': {'mode_requested': self.focus_launch_mode,
     'configuration': 'FORWARDED_AT_LAUNCH' if self.focus_launch_mode=='CANARY' else 'BASELINE',
@@ -728,6 +795,8 @@ class Carrier:
             try:
                 if self.focus_pending:
                     frame=module.empty_frame('NO_NEW_A','Pubblicazione CANARY da riconciliare.',snapshot=snapshot,**kw)
+                elif self.diary_command is not None:
+                    frame = module.empty_frame('NO_NEW_A','Controllo diario in corso; nessuna nuova A.',snapshot=snapshot,**kw)
                 elif self.field_owner is not None:
                     frame = module.admitted_frame(self.field_owner, self.field_diary, snapshot, **kw)
                 elif self.boot and self.diary_ready and snapshot['child_alive'] and not any((self.focus_query,self.pending,self.failed,self.diary_command,self.reconciling,self.delivery_gap)):
@@ -872,7 +941,15 @@ def serve_local(carrier):
                     elif op == 'reconcile' and set(obj) == {'op'}:
                         carrier.reconcile(); result = {'status': 'READBACK_ATTEMPTED'}
                     elif op in ('opt_out', 'enable', 'revoke', 'status_diary') and set(obj) == {'op'}:
-                        carrier.diary('status' if op == 'status_diary' else op); result = {'status': 'CONTROL_ATTEMPTED'}
+                        with carrier.mu:
+                            if carrier.diary_command is not None:
+                                # No send, no queue, no synthetic opt-out. The Host
+                                # retains the human choice and reads the existing ack.
+                                result = {'status':('DIARY_CONTROL_UNCERTAIN' if carrier.failed or carrier.closed or carrier.delivery_gap or carrier.process.poll() is not None else 'DIARY_CONTROL_PENDING'),
+                                          'operation':carrier.diary_command,
+                                          'automatic_retry':False,'new_turn':False,'authority':0}
+                            else:
+                                carrier.diary('status' if op == 'status_diary' else op); result = {'status': 'CONTROL_ATTEMPTED'}
                     elif op == 'projection_status' and set(obj) == {'op'}:
                         result = {'status': 'OBSERVATION_ONLY', 'projection': carrier.projection_status()}
                     elif op == 'field_plan' and set(obj) == {'op', 'capability'}:
@@ -943,7 +1020,7 @@ def authenticated_stage_zero(archive, expected_sha, head, source, sibling):
         pin(helper, lock.get('handoff_verifier') or {}, name)
         if len(infos) == FIELD_HOST_COUNT:
             cname = 'scripts/session-host-carrier.py'
-            carrier = bounded(cname, 65536)
+            carrier = bounded(cname, 131072)
             host = lock.get('handoff_host') or {}
             rows = [x for x in host.get('components', []) if x.get('path') == cname]
             require(host.get('profile') == FIELD_HOST_PROFILE and len(rows) == 1,
@@ -976,8 +1053,10 @@ if __name__ == '__main__':
     p.add_argument('--session', required=True)
     p.add_argument('--operator-focus-env', action='store_true', help='Fresh verified FIELD/3 launch only; forward existing operator configuration, never issue authorization')
     p.add_argument('--focus-preflight-only', action='store_true', help='Authenticated archive read-only readiness; no carrier, journal, ticket reservation or turn')
+    p.add_argument('--operator-readiness-only', choices=('OFF','SHADOW','CANARY'), help='Read-only requested/configured/preflight diagnostic on a verified FIELD archive; no channel exchange or launch')
     p.add_argument('--operator-k2-preparation',action='store_true')
     args = p.parse_args()
+    require(not args.operator_readiness_only or (args.archive is not None and not args.focus_preflight_only and not args.operator_k2_preparation and not args.operator_focus_env),'READINESS_ARCHIVE_ONLY')
     require(not args.operator_k2_preparation or (args.archive is not None and not args.focus_preflight_only),'PREPARATION_FIELD_REQUIRED')
     require(not args.focus_preflight_only or args.operator_focus_env, 'FOCUS_EXPLICIT_SELECTION_REQUIRED')
     require(not args.operator_focus_env or args.archive is not None, 'FOCUS_ARCHIVE_REQUIRED')
@@ -1023,6 +1102,12 @@ if __name__ == '__main__':
                   'IKANT_DIARY_OUTPUT_DIR')
     env = {k: os.environ[k] for k in diary_keys if k in os.environ}
     require(not args.operator_focus_env or field_extension is not None, 'FOCUS_FIELD_REQUIRED')
+    if args.operator_readiness_only:
+        require(field_extension is not None,'FOCUS_FIELD_REQUIRED')
+        report=inspect_focus_request(source,args.head,args.session,args.operator_readiness_only,os.environ)
+        # Ambient diary flags are not independently observed permissions. Report names only.
+        print(json.dumps({'source_head':args.head,'archive_sha256':args.expected_archive_sha256,'cognitive_runtime_started':False,'focus':report,'diary_environment_fields':sorted(env),'diary_permissions':'NOT_ATTESTED','authority':0},separators=(',',':')))
+        sys.exit(0 if report['launch_candidate'] else 2)
     if args.focus_preflight_only:
         try:
             focus_env = operator_focus_environment(os.environ, requested=True)
