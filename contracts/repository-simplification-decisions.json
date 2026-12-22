@@ -7738,6 +7738,17 @@
           }
         },
         {
+          "path": "test/host-brand-surface.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "9a43fa9325a73fa565b57ea309566327e9078187"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "da266e8fb628140dfa4b7e47697600fbb7ad0783"
+          }
+        },
+        {
           "path": "test/oneshell-133-distribution-test.py",
           "before": null,
           "after": {
