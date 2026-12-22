@@ -4,6 +4,45 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  candidate-census-proposal:
+    name: Generate exact candidate census proposal (read-only repository)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      receipt: ${{ steps.census.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - name: Generate and verify census in the disposable checkout only
+        id: census
+        run: |
+          set -euo pipefail
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("receipt="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns,r.census_sha256,r.strategy_sha256].join("/"))' >> "$GITHUB_OUTPUT"
+      - name: Upload proposed generated receipt (not approval)
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-census-proposal-${{ github.event.pull_request.head.sha }}
+          path: contracts/architecture-census-receipt.json
+          retention-days: 7
+  candidate-census-witness:
+    needs: candidate-census-proposal
+    if: github.event_name == 'pull_request'
+    name: "Candidate census receipt ${{ needs.candidate-census-proposal.outputs.receipt }}"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - run: echo "Generated source census proposal; existing voting checks remain mandatory."
   roadmap-alignment:
     name: Roadmap alignment governance
     runs-on: ubuntu-latest
