@@ -2558,7 +2558,7 @@
       {
         "path": ".github/workflows/session-handoff.yml",
         "before": "100644 blob ba2b50571866b98ac0447aa2105e196d68f16e7d",
-        "after": "100644 blob 4dded27a3bd51e9fbc042836f8df63bfca70cbc8"
+        "after": "100644 blob 1072028f18350c68e4940719cc6bc5eff422e43e"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
@@ -2568,7 +2568,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 6e3439d1a51bbcb2a34a0f106c9a40538901f87a",
-        "after": "100644 blob 7cd5a8dade6217eec449a789b914573b69a8092c"
+        "after": "100644 blob 7a43fd4a862a9db084e684276f8a75318477a87e"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -2691,7 +2691,7 @@
     "decision": "KEEP",
     "intent": "Transplant N6 OneShell candidate with deterministic presentation, evidence-bound branding, governed diary/Focus readiness and profile 3 distribution.",
     "before_assessment": "PR177 base with 4/4 observed successful workflows; forensic N0 audit found FIELD and presentation/authorization gaps. N6 local qualification frozen.",
-    "after_assessment": "Exact 12 source postimages match N6 and native integration patches are transplanted; original Core and PNG blobs unchanged. The source successor and documentation pins are reconciled by GitHub object readback. Native full CI, generated census, independent delivery and authentic operator permissions remain open.",
+    "after_assessment": "Exact 12 source postimages match N6 and native integration patches are transplanted; original Core and PNG blobs unchanged. The source successor and documentation pins are reconciled by GitHub object readback. Native full CI, generated census, independent delivery and authentic operator permissions remain open. Handoff trigger extended to the OneShell branch family because the previous name filter excluded this candidate. Main artifact selection remains pinned to main; all package verification stays voting.",
     "next_action": "Run native checks on the exact candidate, resolve failing oracles at their root, reconcile generated census and qualify external witnesses without merge.",
     "rollback": "Revert the semantic branch commits, restore previous profile and generated receipts; retain historical owner/diary/nonce ledgers and never redispatch uncertain effects.",
     "falsifiers": [
@@ -2730,6 +2730,12 @@
         "counterexample": "Any historical test or generated source inventory mismatch blocks acceptance",
         "oracle": "Product Integrity Verification, Conversation Handoff Package and native roadmap verification",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "OneShell maintenance branches exercise the exact received handoff",
+        "counterexample": "Branch excluded by push filter; no Conversation Handoff Package run for candidate",
+        "oracle": ".github/workflows/session-handoff.yml trigger and exact-SHA workflow readback",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
