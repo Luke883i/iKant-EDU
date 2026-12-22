@@ -61,3 +61,27 @@ if __name__=='__main__':
     elif len(sys.argv)==3:
         print(json.dumps({'status':probe(sys.argv[1],json.loads(sys.argv[2])),'new_turn':False,'native_chat_continuity':'NOT_ATTESTED'}))
     else: raise SystemExit('USAGE')
+
+# Narrow K2 preparation never becomes a turn or a grant. The caller must
+# provide an observed original child event and the actual pending command.
+def prepare_data(data,ack):
+    fields={'claimId','statement','sourceId','sourceType','relation','observedAt','sourceFingerprint','sourceBody','expiresAt'}
+    return (ack=='CALLER_REQUESTED_LOCAL_HYPOTHESIS_ONLY' and type(data) is dict
+            and set(data)<=fields and all(type(data.get(k)) is str and data[k].strip() for k in ('claimId','statement','sourceId'))
+            and data.get('sourceType') in ('user','document') and data.get('relation') in ('SUPPORT','CONTRADICT')
+            and all(type(v) is str or v is None for v in data.values())
+            and len(json.dumps(data,ensure_ascii=False,separators=(',',':')).encode('utf-16-le'))<=16384)
+
+def preparation_matches(e,pending,prior,head,readback):
+    import hashlib
+    try:
+        raw=json.dumps(['ADD_EVIDENCE',pending['data'],pending['session'],False],ensure_ascii=False,separators=(',',':'))
+        fp=hashlib.sha256(raw.encode()).hexdigest()
+        keys={'schema','status','basis','request_id','session','source_git_head','request_sha256','new_turn','answer','oneshell','authority','external_truth','seq','turn','state_sha256'}
+        return (set(e)==keys and e['schema']=='ikant-edu-k2-preparation/1' and e['status']=='APPLIED'
+                and e['basis']==('SAME_ID_LOCAL_READBACK' if readback else 'OWNER_COMMAND_OBSERVED')
+                and e['request_id']==pending['requestId'] and e['session']==pending['session'] and e['source_git_head']==head and e['request_sha256']==fp
+                and e['new_turn'] is False and e['answer'] is None and e['oneshell'] is None and type(e['authority']) is int and e['authority']==0 and e['external_truth']=='NOT_ATTESTED'
+                and type(e['seq']) is int and type(e['turn']) is int and 0<=e['turn']<e['seq']<=9007199254740991
+                and type(prior['seq']) is int and type(prior['turn']) is int and e['seq']==prior['seq']+1 and e['turn']==prior['turn'] and re.fullmatch('[0-9a-f]{64}',e['state_sha256']) is not None)
+    except (ValueError,TypeError,KeyError,AttributeError):return False

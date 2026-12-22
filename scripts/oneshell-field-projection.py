@@ -759,3 +759,51 @@ def compare_field31_view(expected, authored, *, expected_plan_sha256, owner_obse
         matched=False
     return {'matched':matched,'authority':0,'new_turn':False,
             'native_visibility':'NOT_ATTESTED','source_plan_sha256':expected_plan_sha256}
+
+# Strict correlation of a sidecar to an already validated owner event. This
+# checks local bytes only; calling it on pasted JSON never proves provenance.
+_FOCUS_SELECTION_KEYS = frozenset(('schema','status','source_head','pre_state_sha256','pre_state_seq',
+    'request_sha256','authorization_sha256','baseline_mode','selected_mode','scope','request_id','turn','seq',
+    'answer_sha256','state_sha256','receipt_sha256','authority','external'))
+
+
+def focus_selection_matches(event, mode, owner, head, prior):
+    try:
+        w=event.get('focus_selection'); r=event['owner_receipt']
+        if mode!='CANARY' or type(w) is not dict or set(w)!=_FOCUS_SELECTION_KEYS:
+            return False
+        if not (w['schema']=='ikant-focus-turn-observation/1'
+                and w['status']=='LOCAL_SELECTION_NOT_INDEPENDENT_AUTHORITY'
+                and w['source_head']==head and event.get('source_git_head')==head
+                and w['baseline_mode']=='VERIFY' and w['selected_mode']=='ANSWER'
+                and type(w['authority']) is int and w['authority']==0 and w['external']=='NOT_ATTESTED'
+                and all(type(w[k]) is int and 0<=w[k]<=9007199254740991 for k in ('pre_state_seq','turn','seq'))
+                and w['turn']>0 and w['pre_state_seq']+1==w['seq']
+                and all(type(w[k]) is str and HEX64.fullmatch(w[k]) for k in ('pre_state_sha256','request_sha256','authorization_sha256','answer_sha256','state_sha256','receipt_sha256'))
+                and all(type(w[k]) is type(r[k]) and w[k]==r[k] for k in ('scope','request_id','turn','seq','request_sha256','answer_sha256','state_sha256'))
+                and all(type(w[k]) is type(owner[k]) and w[k]==owner[k] for k in ('request_id','turn','seq','answer_sha256','state_sha256'))
+                and w['receipt_sha256']==sha(json.dumps(r,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False))):
+            return False
+        if prior is not None:
+            if not (type(prior.get('seq')) is int and prior.get('seq')==w['pre_state_seq'] and prior.get('state_sha256')==w['pre_state_sha256']
+                    and type(prior.get('turn')) is int and prior['turn']+1==w['turn']):
+                return False
+        else:
+            # Missing earlier owner evidence must not be treated as continuity.
+            if w['turn']!=1 or w['pre_state_seq']!=0:return False
+        return True
+    except (KeyError,TypeError,ValueError,AttributeError):
+        return False
+
+
+def focus_terminal_matches(focus, terminal, check, phase, pending, failed, closed, delivery_gap, reconciling):
+    seen=terminal.get('owner_observed') or {}
+    return (type(focus) is dict and check=='MATCHED_LOCAL_READBACK' and phase=='TERMINAL'
+            and pending is None and failed is False and closed is False and delivery_gap is False
+            and reconciling is False and terminal.get('basis')=='OWNER_AND_DIARY_OBSERVED'
+            and terminal.get('request_id')==focus.get('request_id')
+            and type(terminal.get('turn')) is int and terminal['turn']==focus.get('turn')
+            and all(k in seen and k in focus and type(focus[k]) is type(seen[k]) and focus[k]==seen[k]
+                    for k in ('request_id','turn','seq','answer_sha256','state_sha256')))
+
+

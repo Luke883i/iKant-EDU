@@ -1,0 +1,71 @@
+{
+  "schema": "ikant-canary-last-mile-doda/1",
+  "authority": 0,
+  "scope": "DEVELOPMENT_CANDIDATE_ONLY",
+  "base": "419d52030b84188d58075bc512ab22e78a958afd",
+  "acceptance": "AND_ALL_GATES_NO_COMPENSATION",
+  "release": "NOT_AUTHORIZED",
+  "gates": [
+    {
+      "id": "C1",
+      "obligation": "Authenticated source and governed launch",
+      "status": "PASS_SCOPED",
+      "checklist": "34 locked objects; six pin fields; no inherited focus grant; explicit operator configuration",
+      "evidence": "N1 received ZIP and 14 physical lesions"
+    },
+    {
+      "id": "C2",
+      "obligation": "Independent authorization readiness",
+      "status": "PASS_SCOPED",
+      "checklist": "Fail closed on missing trust roots, revocation or ledger; preflight read-only",
+      "evidence": "N2 128 assertions and 13 lesions; real trust artifacts absent"
+    },
+    {
+      "id": "C3",
+      "obligation": "Exact selection witness",
+      "status": "PASS_SCOPED",
+      "checklist": "Only actual selected alternative; exact request, prior state, answer, owner, journal; no inferred authority",
+      "evidence": "N3 89 assertions and 28 lesions; positive grant NOT_RUN"
+    },
+    {
+      "id": "C4",
+      "obligation": "Lawful state preparation",
+      "status": "PASS_SCOPED",
+      "checklist": "Explicit operator and human request; existing K2 ADD_EVIDENCE only; no A, persistence or implicit seed; exact same-ID readback",
+      "evidence": "N4 116 assertions, 25 physical lesions; real isolated VERIFY to ANSWER counterfactual, no CANARY selection"
+    },
+    {
+      "id": "C5a",
+      "obligation": "Native repository and deployment integrity",
+      "status": "OPEN",
+      "checklist": "Authentic BASE successor, full native CI, official received ZIP, rollback and installed Project readback",
+      "evidence": "Local authenticated subset only"
+    },
+    {
+      "id": "C5b",
+      "obligation": "Independent authorized positive effect",
+      "status": "BLOCKED_EXTERNAL",
+      "checklist": "Independent release, consent, ticket, revocation, nonce, real authority and reviewer; actual selected decision bound to turn",
+      "evidence": "No real grant or positive selection; no simulated grants"
+    }
+  ],
+  "metrics": {
+    "distinct_semantic_cases": 100000,
+    "max_model_divergences": 0,
+    "competing_policy_evaluations": 200000,
+    "competing_policies": 20,
+    "max_globally_surviving_policies": 0,
+    "physical_N4_mutants": 25,
+    "max_surviving_physical_mutants": 0,
+    "minimum_N4_assertions": 116,
+    "maximum_helper_bytes": 65536,
+    "required_handoff_entries": 34,
+    "expected_K2_seq_delta": 1,
+    "expected_K2_turn_delta": 0,
+    "maximum_live_session_effects": 0
+  },
+  "model_evidence": "a72c25c8fb510265dc40bac7af5bef854a0c2a1132e33767663c02670d2b60c3",
+  "minimality": "P4 selected among five declared alternatives and twenty rival policies; not universal optimum.",
+  "rollback": "Fresh authorized source epoch, SHADOW/OFF, retain nonce ledger and revocations, no replay or reset of live session.",
+  "positive_canary": "NOT_RUN_NO_REAL_GRANT"
+}

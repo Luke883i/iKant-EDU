@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "33f577591c24c3bce4c5dd427ce063b5570a3972",
+  "base_head": "419d52030b84188d58075bc512ab22e78a958afd",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "OneShell 3.1 cumulative N1/N2 and S4 integration; prior PR171 proposal retained without claiming canonical acceptance.",
+  "origin": "CANARY Last Mile N1-N4 cumulative proposal, post-PR174 authenticated source and local fixture; prior proposals and gaps preserved.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H2-H6",
-  "next_action": "Qualify authentic candidate native gates and independent installed Project; no merge or release until reviewed.",
+  "next_action": "Run authentic native preparation, census and exact candidate voting CI, then independently authorize and observe the actual positive CANARY selection on a fresh epoch.",
   "session": {
     "global": [
       {
@@ -1335,6 +1335,74 @@
         "owner": "Existing Host and repository owners",
         "oracle": "test/oneshell-v31-adoption-test.py; native preparation, census and CI",
         "rollback": "Reverse reviewed source successor on a fresh pin; no live restart or replay; preserve CANARY, consent and state."
+      },
+      {
+        "id": "CLM.C1",
+        "title": "Governed FIELD launch",
+        "needs": [],
+        "scope": "CANARY development only; no new authority",
+        "status": "PASS_SCOPED",
+        "owner": "Existing runtime, carrier and independent authorization owners",
+        "positive": "Exact local and native witnesses appropriate to the obligation",
+        "negative": "Deny implicit grant, replay, unsupported state, or unobserved positive effect",
+        "oracle": "contracts/canary-last-mile-doda.json; received package regression and independent review",
+        "rollback": "Fresh authorized SHADOW/OFF source epoch; preserve revocation and nonce ledger, no live replay."
+      },
+      {
+        "id": "CLM.C2",
+        "title": "Read-only trust readiness",
+        "needs": [
+          "CLM.C1"
+        ],
+        "scope": "CANARY development only; no new authority",
+        "status": "PASS_SCOPED",
+        "owner": "Existing runtime, carrier and independent authorization owners",
+        "positive": "Exact local and native witnesses appropriate to the obligation",
+        "negative": "Deny implicit grant, replay, unsupported state, or unobserved positive effect",
+        "oracle": "contracts/canary-last-mile-doda.json; received package regression and independent review",
+        "rollback": "Fresh authorized SHADOW/OFF source epoch; preserve revocation and nonce ledger, no live replay."
+      },
+      {
+        "id": "CLM.C3",
+        "title": "Actual selection witness",
+        "needs": [
+          "CLM.C2"
+        ],
+        "scope": "CANARY development only; no new authority",
+        "status": "PASS_SCOPED",
+        "owner": "Existing runtime, carrier and independent authorization owners",
+        "positive": "Exact local and native witnesses appropriate to the obligation",
+        "negative": "Deny implicit grant, replay, unsupported state, or unobserved positive effect",
+        "oracle": "contracts/canary-last-mile-doda.json; received package regression and independent review",
+        "rollback": "Fresh authorized SHADOW/OFF source epoch; preserve revocation and nonce ledger, no live replay."
+      },
+      {
+        "id": "CLM.C4",
+        "title": "Lawful narrow K2 preparation and same-ID recovery",
+        "needs": [
+          "CLM.C3"
+        ],
+        "scope": "CANARY development only; no new authority",
+        "status": "PASS_SCOPED",
+        "owner": "Existing runtime, carrier and independent authorization owners",
+        "positive": "Exact local and native witnesses appropriate to the obligation",
+        "negative": "Deny implicit grant, replay, unsupported state, or unobserved positive effect",
+        "oracle": "contracts/canary-last-mile-doda.json; received package regression and independent review",
+        "rollback": "Fresh authorized SHADOW/OFF source epoch; preserve revocation and nonce ledger, no live replay."
+      },
+      {
+        "id": "CLM.C5",
+        "title": "Native and independent positive effect",
+        "needs": [
+          "CLM.C4"
+        ],
+        "scope": "CANARY development only; no new authority",
+        "status": "OPEN",
+        "owner": "Existing runtime, carrier and independent authorization owners",
+        "positive": "Exact local and native witnesses appropriate to the obligation",
+        "negative": "Deny implicit grant, replay, unsupported state, or unobserved positive effect",
+        "oracle": "contracts/canary-last-mile-doda.json; received package regression and independent review",
+        "rollback": "Fresh authorized SHADOW/OFF source epoch; preserve revocation and nonce ledger, no live replay."
       }
     ]
   },
@@ -1850,6 +1918,26 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CLM.C1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CLM.C2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CLM.C3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CLM.C4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CLM.C5",
         "fields": []
       },
       {
@@ -2418,6 +2506,26 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CLM.C1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CLM.C2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CLM.C3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CLM.C4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CLM.C5",
         "fields": []
       },
       {
@@ -3287,6 +3395,36 @@
       "action": "KEEP_GAP",
       "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
       "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:CLM.C1",
+      "action": "KEEP_GAP",
+      "reason": "Keep CANARY proposal explicit without changing canonical benchmark or promoting independent acceptance.",
+      "evidence": "N4 finite model and isolated received-package negative/structural witnesses; native and external qualification open."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:CLM.C2",
+      "action": "KEEP_GAP",
+      "reason": "Keep CANARY proposal explicit without changing canonical benchmark or promoting independent acceptance.",
+      "evidence": "N4 finite model and isolated received-package negative/structural witnesses; native and external qualification open."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:CLM.C3",
+      "action": "KEEP_GAP",
+      "reason": "Keep CANARY proposal explicit without changing canonical benchmark or promoting independent acceptance.",
+      "evidence": "N4 finite model and isolated received-package negative/structural witnesses; native and external qualification open."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:CLM.C4",
+      "action": "KEEP_GAP",
+      "reason": "Keep CANARY proposal explicit without changing canonical benchmark or promoting independent acceptance.",
+      "evidence": "N4 finite model and isolated received-package negative/structural witnesses; native and external qualification open."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:CLM.C5",
+      "action": "KEEP_GAP",
+      "reason": "Keep CANARY proposal explicit without changing canonical benchmark or promoting independent acceptance.",
+      "evidence": "N4 finite model and isolated received-package negative/structural witnesses; native and external qualification open."
     }
   ],
   "source_decisions": [],
@@ -3435,156 +3573,184 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "33f577591c24c3bce4c5dd427ce063b5570a3972",
-    "previous_packet": "28b1165108b81ca80d2b34d779568b55fed4556b",
+    "base_head": "419d52030b84188d58075bc512ab22e78a958afd",
+    "previous_packet": "26e43ef480da1bf9b1409efef7c0337b36935e22",
     "changes": [
       {
         "path": ".github/workflows/session-handoff.yml",
-        "before": "100644 blob 0893c96e0c3cfa2c52510b26eee77762c3681fd5",
-        "after": "100644 blob e22d21f8d038f00e94e63972435f0f71613759c6"
+        "before": "100644 blob e22d21f8d038f00e94e63972435f0f71613759c6",
+        "after": "100644 blob 5080d32aa796639989bd36d22d283dbdb9cbd1cb"
       },
       {
         "path": "README.md",
-        "before": "100644 blob 55848108fb32b530273ee510fbe2ae0e1aa79fa7",
-        "after": "100644 blob 70d1e2132ff6af295f73066ca3c37a17860d1a7a"
+        "before": "100644 blob 70d1e2132ff6af295f73066ca3c37a17860d1a7a",
+        "after": "100644 blob b0b7ef9f204a14a2dfb2fb29b55831e645f890bc"
+      },
+      {
+        "path": "contracts/canary-last-mile-doda.json",
+        "before": null,
+        "after": "100644 blob 2cd6d8623c8b08d7c481f37e26ab1d13f5eb15f3"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob c423afb5dd77e9a6537e0151903e9a1fb4e5b84d",
-        "after": "100644 blob c4e9c3902e8777d380417ac5362601c32b7e4085"
+        "before": "100644 blob c4e9c3902e8777d380417ac5362601c32b7e4085",
+        "after": "100644 blob 6569f4bc7c0d7015752badf7f23979a0a057a051"
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "before": "100644 blob 2cad5a6cd7d006d829095a6b3cc2944d837da27e",
+        "after": "100644 blob fb10d2c72a0470279580a61dc25219c706851d71"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 1019207da729dec991e512ea7c3810c7b18d89b4",
-        "after": "100644 blob 5d672ccf5445d62ba60bfdb32c12398680f55341"
+        "before": "100644 blob 5d672ccf5445d62ba60bfdb32c12398680f55341",
+        "after": "100644 blob 64a3efc77c16ff863734e2721e3fa88c8642848d"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 7528d895a85976c0f9efeec971f4bd4947687e5e",
-        "after": "100644 blob 441c9994c0c80351f83fb099771450e7d6bb9226"
+        "before": "100644 blob 441c9994c0c80351f83fb099771450e7d6bb9226",
+        "after": "100644 blob 0ab57034637c9d20cdf2ae3b095d6d9f0472bafc"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 3f8777c72246112d7d45979dfc75e42cf6897360",
-        "after": "100644 blob 552e7a25c024425e1ef96d7cb0d82fbc99a62c5d"
+        "before": "100644 blob 552e7a25c024425e1ef96d7cb0d82fbc99a62c5d",
+        "after": "100644 blob 4a3893dc667b3964a96597517221e8b6254fa507"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 965cb51c773c1952007e7f597b98ca0ec0176bcb",
-        "after": "100644 blob 2b2560cdd4a1657981d6089ca8410df1b9261be4"
+        "before": "100644 blob 2b2560cdd4a1657981d6089ca8410df1b9261be4",
+        "after": "100644 blob 0531e669227444cb8d14568a6e3ae30a33e1c47b"
       },
       {
-        "path": "project/PROMPT.md",
-        "before": "100644 blob 621a3a43d627cd4eb782c9693190d47917c07429",
-        "after": "100644 blob a8a34ea4e79f1b84a55885abaa990bee37d8b350"
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob 588057a00d0b1814ab36027afc3781a799176d45",
+        "after": "100644 blob f2e3df4d83c489ac8d0a21378f6412ceb424c208"
       },
       {
-        "path": "scripts/host-brand-plan.py",
-        "before": "100644 blob 32719917c30cc0adb764e5a91d3511cbc4af9646",
-        "after": "100644 blob 4414936ebbf5571097e13e8fbb6eec87945ac5a4"
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 50e42c3761a88e392ae7305778f64d30bb064c47",
+        "after": "100644 blob f179fb0d0e33d7e8ae673f8556df4656a726ce63"
       },
       {
-        "path": "scripts/host-brand-transport.py",
-        "before": "100644 blob aa775aed0691b704642f0d5fd9ff5f5920ab9fc3",
-        "after": "100644 blob cacef5a57888c3bf8abf1fc3a32e14ac97db6afd"
+        "path": "scripts/host-continuity.py",
+        "before": "100644 blob 6c9c6de5c8e97b0307714101ff08a53695ce0c0e",
+        "after": "100644 blob 58f4fdc146701e2df7d6dd9e4afd95a8602f2513"
       },
       {
         "path": "scripts/oneshell-field-projection.py",
-        "before": "100644 blob 51c05f63c17d914411b6b36167c7e208783ebcb2",
-        "after": "100644 blob b43a34185846113a63b554c3844fe78db6ab10e2"
+        "before": "100644 blob b43a34185846113a63b554c3844fe78db6ab10e2",
+        "after": "100644 blob fdbeb4e2b667bd5a0d33e578c2682bd74557165b"
       },
       {
-        "path": "test/host-last-mile-adoption.test.mjs",
-        "before": null,
-        "after": "100644 blob 276c97403233d12158026001c4fe4524e127d5b5"
+        "path": "scripts/session-host-carrier.py",
+        "before": "100644 blob f6266af0dad22a960d596d851df98c3d2e905ede",
+        "after": "100644 blob 189894e6966c95b2add9fe533777456731e0f10b"
       },
       {
-        "path": "test/oneshell-v3-browser-test.py",
-        "before": null,
-        "after": "100644 blob 715a019ddbc37d1a553f0e9f27e6ab307f6acb4f"
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob 9602572958938154ea7268f9c5c04f0b0b41b643",
+        "after": "100644 blob 0348deece361127f6077a5b7b6c478fcfc0e13a7"
       },
       {
-        "path": "test/oneshell-v3-test.py",
-        "before": null,
-        "after": "100644 blob d994607defa41bcebeacd41343f51cd970d8b860"
+        "path": "src/core.mjs",
+        "before": "100644 blob 22f4fbd74056b957922dcc754f1170fa9b1604b8",
+        "after": "100644 blob ee61ec08368b020fb7ce8f9f5ba443914bd78b10"
       },
       {
-        "path": "test/oneshell-v3.test.mjs",
-        "before": null,
-        "after": "100644 blob e816e2d64bc8a3910ee288e4fad024310ab1179f"
+        "path": "src/decision-control-admission.mjs",
+        "before": "100644 blob 514fb861c13713b388984324d0a7c0a13c9b3246",
+        "after": "100644 blob 473b623b65f8d4eb74fc21e1cd84a425c29e466c"
       },
       {
-        "path": "test/oneshell-v31-adoption-test.py",
-        "before": null,
-        "after": "100644 blob 41229c42e6c1228e77e1deb76b0bfb7552e3e7f7"
+        "path": "src/focus-trust-policy.mjs",
+        "before": "100644 blob 22b57c5ab0c75c55abde6057ea5964d058b1cbe5",
+        "after": "100644 blob bb1d3a62a6be2f0c03839645cfe9340c5d542e18"
       },
       {
-        "path": "test/oneshell-v31-n2-test.py",
+        "path": "src/session-chat.mjs",
+        "before": "100644 blob 0ee7b244f4db409bb8f01d969fd0d01bf1340da9",
+        "after": "100644 blob ebac4038c59d7b16bb3c282d6827085ab03c9ff1"
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob 1b02b3129ccebd79dc84cf9ace98a800e82aa2e8",
+        "after": "100644 blob 6fe585a0870a4b9a06bb81bd83a67352d14870d8"
+      },
+      {
+        "path": "test/canary-carrier-launch-test.py",
         "before": null,
-        "after": "100644 blob 2c9dc5fd20282f028386f05882f34e061f2aa8a5"
+        "after": "100644 blob 3f2a093421f2c2bc83a90a9b257e59363c6f0737"
+      },
+      {
+        "path": "test/canary-focus-binding-test.py",
+        "before": null,
+        "after": "100644 blob 924c76fbaa630ec0a912d1b5f94df9f6a4810215"
+      },
+      {
+        "path": "test/canary-launch-preflight-test.py",
+        "before": null,
+        "after": "100644 blob c0008e2a4612a2386e08d0385201984f02158260"
+      },
+      {
+        "path": "test/canary-semantic-reticulum.py",
+        "before": null,
+        "after": "100644 blob 535a545acd6ab34fb5d11b0cb4823d3bb29dfa7a"
+      },
+      {
+        "path": "test/canary-state-preparation-test.py",
+        "before": null,
+        "after": "100644 blob 73a9fe14df27cfc7c98e7c8feb81b875ad95429f"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Install minimal OneShell 3.1 Host projection and authoring path without changing cognitive admission or CANARY.",
-    "before_assessment": "FIELD view and practical RAW authoring were separate; permanent identity and typed next required a single consumption path.",
-    "after_assessment": "Scoped integrated local historical-core test and physical mutations passed. Original PNGs and Core tree unchanged. Exact post-PR172 native qualification pending. Native Surface Unification exposed stale measured anatomy after six new test paths; refreshed README and distribution perimeters from the exact candidate tree; inherited oracle unchanged, final replay pending. Surface Unification native voting replay passed, including all four physical surface lesions; the received package also passed. Product Integrity exposed stale census and the historical OneShell presentation README link label as an invalid positive baseline; restore the label without changing the oracle, regenerate census natively, replay full suite and physical falsifier. On d17f3bd census and roadmap witnesses matched; Product Integrity exposed a lost bootstrap prompt guarantee during the 8k compression: no mandatory manual Markdown Source. Restore the exact guarantee without relaxing the byte ceiling or changing the inherited oracle. Native replay and refreshed census required.",
-    "next_action": "Execute authentic native prepare, inventory, census, exact-head voting CI and independent client witness.",
-    "rollback": "Reverse reviewed source successor on a fresh pin; no live restart or replay; preserve CANARY, consent and state.",
+    "intent": "Make CANARY reachable through lawful explicit preparation, with scoped state readback and original per-turn evidence.",
+    "before_assessment": "FIELD filtered focus configuration and did not expose a narrow preparation route; positive direct tests use pre-seeded state.",
+    "after_assessment": "Finite model 100000 rows, zero divergences, 200000 competing-policy evaluations with twenty distinguishable policies; local N1-N4 fixtures and physical lesions passed. Two explicit K2 commands lead to actual VERIFY-to-ANSWER counterfactual, not authorized selection. Native full CI and independent positive grant remain open. Exact PR175 native CI exposed unreconciled cognitive source consumers: stale diary coordinate pin, adaptive adoption pins and learning checkpoint pin, and active Knowledge Triangle core pin. Refresh the exact current blobs, retain and test the authentic predecessor checkpoint, preserve all inherited oracle thresholds; replay native tests and regenerate census.",
+    "next_action": "Run authentic native preparation, census and exact candidate voting CI, then independently authorize and observe the actual positive CANARY selection on a fresh epoch.",
+    "rollback": "Reviewed inverse source transition, fresh authorized SHADOW/OFF epoch; retain nonce ledger, revocations and existing session; no replay.",
     "falsifiers": [
       {
-        "hypothesis": "Original PNG identity in every phase including idle A; logo 34, avatar 46, Host 28; ordered six regions",
-        "counterexample": "Missing, substituted or unverified asset; false admission; extra region",
-        "oracle": "test/oneshell-v31-adoption-test.py; actual independent client visual witness",
+        "hypothesis": "FIELD propagation does not inherit unauthorized configuration",
+        "counterexample": "Inherited environment or omission of selected mode is rejected",
+        "oracle": "test/canary-carrier-launch-test.py",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Fresh verified owner event gives byte-exact A; idle/Host/duplicate remain empty",
-        "counterexample": "Stale event, boolean/integer identity collision, changed A or forged receipt",
-        "oracle": "test/oneshell-v31-n2-test.py; test/oneshell-v31-adoption-test.py",
+        "hypothesis": "Readiness performs no write or grant",
+        "counterexample": "Missing trust roots, bad snapshot or ledger and false grant",
+        "oracle": "test/canary-launch-preflight-test.py",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Six typed intents in 3x2 presentation with necessary recovery first; read-only disclosure",
-        "counterexample": "Uncertain effect cannot dispatch, optional proposal cannot authorize; altered ordering rejected",
-        "oracle": "test/oneshell-v31-n2-test.py; test/oneshell-v31-adoption-test.py; client accessibility witness",
+        "hypothesis": "Witness follows actual selected and committed alternative",
+        "counterexample": "Ordinary ANSWER, stale receipt or forged selection",
+        "oracle": "test/canary-focus-binding-test.py",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "prepare_v31_frame consumes field31_view; one author invocation; typed capture and post-download oracles",
-        "counterexample": "Disconnected view, duplicate author invocation or mutated recipe; no fake capture",
-        "oracle": "test/oneshell-v31-adoption-test.py; .github/workflows/session-handoff.yml",
+        "hypothesis": "Narrow explicit preparation with same-ID recovery",
+        "counterexample": "Missing human/operator authorization, invalid scope, replay or receipt omission",
+        "oracle": "test/canary-state-preparation-test.py; isolated fault experiment",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Authentic BASE source succession, prepare, census and exact-head inherited voting CI; unchanged src and CANARY",
-        "counterexample": "Stale base, changed core, broken handoff or missing native evidence blocks qualification",
-        "oracle": "scripts/roadmap-alignment.mjs; scripts/architecture-census.mjs; inherited voting CI",
-        "status": "NOT_RUN"
+        "hypothesis": "Finite model satisfies declared noncompensatory constraints",
+        "counterexample": "Twenty rival policies have concrete counterexamples in declared domain",
+        "oracle": "test/canary-semantic-reticulum.py",
+        "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Independent installed Project prompt and visible compact assets through actual first and subsequent turns",
-        "counterexample": "Local fixture or authored recipe is not client delivery, no permission or release inferred",
-        "oracle": "Actual independent installed client witness and review",
+        "hypothesis": "Full candidate native and independent positive effect required",
+        "counterexample": "Local fixture or hypothetical model cannot substitute for real grants",
+        "oracle": "Existing native voting CI and independent authorization/review",
         "status": "BLOCKED_EXTERNAL"
       },
       {
-        "hypothesis": "Repository anatomy and distribution sizes measure the complete pinned candidate tree.",
-        "counterexample": "New test paths leave the older 562-file snapshot inconsistent with the 568-file current path set.",
-        "oracle": "test/repository-simplification-contract.test.mjs — Engineering measured anatomy covers the complete pinned tree and distribution boundaries",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "OneShell Project source oracle has a passing baseline and rejects forged evidence claims.",
-        "counterexample": "Changing the historical README navigation label breaks the positive oracle before the prompt forgery can be evaluated.",
-        "oracle": "test/e2e.test.mjs — ONESHELL Project contract; test/falsify.mjs — oneshell_prompt_forge",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "OneShell 3.1 retains bootstrap independence from manual storyboard installation.",
-        "counterexample": "The compressed prompt omitted the no mandatory manual Markdown Source guarantee, causing the inherited positive bootstrap source oracle to fail.",
-        "oracle": "test/handoff-link-live-contract.test.mjs — Bootstrap evolution source: initial orientation, optional storyboard and immutable boundaries",
+        "hypothesis": "CANARY Last Mile preserves active downstream source pins and historical checkpoint continuity.",
+        "counterexample": "Native SOURCE_DRIFT:src/core.mjs and CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED plus delivery and triangle failures expose omitted successor consumers.",
+        "oracle": "test/repository-simplification-contract.test.mjs; test/k2-session-handoff.test.mjs; test/adaptive-recurrent-learning.test.mjs; native Knowledge Triangle campaign",
         "status": "REFUTED"
       }
     ],
@@ -3595,17 +3761,17 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "A parallel renderer or Core change would enlarge authority and duplication; reuse existing FIELD/3 and RAW owner.",
-      "risk": "Independent installed client geometry and actual delivery remain unknown; historical-core fixture does not attest post-PR172 CI.",
-      "survivors": "All canonical, prior session gaps, CANARY, consent and independent acceptance obligations preserved.",
-      "stop_or_replan_reason": "KEEP canonical ENGINEERING; no independent witness or verified advance.",
+      "alternative": "Use narrow existing K2 plus same-ID readback instead of automatic seed, direct bypass or unrestricted command lane.",
+      "risk": "Actual external issuers, release and independent benefit not attested; 65536-byte helper cap has narrow remaining headroom.",
+      "survivors": "All inherited canonical, prior session and external obligations retained; StateVault, source lock and original A preserved.",
+      "stop_or_replan_reason": "KEEP canonical ENGINEERING. Local bounded reachability is not independent acceptance.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
-          "decision": "REQUALIFIED",
-          "reason": "OneShell 3.1 existing Host owner contract or coupled package dependency; no Core, CANARY, state or permission change.",
-          "consumer_evidence": "Local scoped historical-core fixture only; exact successor and independent installed client still open.",
+          "decision": "UPDATED",
+          "reason": "Existing owner or coupled source dependency; no new cognitive writer or authority.",
+          "consumer_evidence": "Scoped isolated fixture and preserved original behavior; full exact native and independent acceptance pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "README.md",
@@ -3613,17 +3779,23 @@
             "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/decision-control-admission.mjs",
+            "src/focus-trust-policy.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-v31-n2-test.py"
+            "test/canary-state-preparation-test.py",
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UPDATED",
-          "reason": "OneShell 3.1 existing Host owner contract or coupled package dependency; no Core, CANARY, state or permission change.",
-          "consumer_evidence": "Local scoped historical-core fixture only; exact successor and independent installed client still open.",
+          "reason": "Existing owner or coupled source dependency; no new cognitive writer or authority.",
+          "consumer_evidence": "Scoped isolated fixture and preserved original behavior; full exact native and independent acceptance pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "README.md",
@@ -3631,71 +3803,93 @@
             "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/decision-control-admission.mjs",
+            "src/focus-trust-policy.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-v31-n2-test.py"
+            "test/canary-state-preparation-test.py",
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
         "PROMPT": {
-          "decision": "UPDATED",
-          "reason": "OneShell 3.1 existing Host owner contract or coupled package dependency; no Core, CANARY, state or permission change.",
-          "consumer_evidence": "Local scoped historical-core fixture only; exact successor and independent installed client still open.",
+          "decision": "REQUALIFIED",
+          "reason": "Existing owner or coupled source dependency; no new cognitive writer or authority.",
+          "consumer_evidence": "Scoped isolated fixture and preserved original behavior; full exact native and independent acceptance pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-v31-n2-test.py"
+            "test/canary-state-preparation-test.py",
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UPDATED",
-          "reason": "OneShell 3.1 existing Host owner contract or coupled package dependency; no Core, CANARY, state or permission change.",
-          "consumer_evidence": "Local scoped historical-core fixture only; exact successor and independent installed client still open.",
+          "reason": "Existing owner or coupled source dependency; no new cognitive writer or authority.",
+          "consumer_evidence": "Scoped isolated fixture and preserved original behavior; full exact native and independent acceptance pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-v31-n2-test.py"
+            "test/canary-state-preparation-test.py",
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UPDATED",
-          "reason": "OneShell 3.1 existing Host owner contract or coupled package dependency; no Core, CANARY, state or permission change.",
-          "consumer_evidence": "Local scoped historical-core fixture only; exact successor and independent installed client still open.",
+          "reason": "Existing owner or coupled source dependency; no new cognitive writer or authority.",
+          "consumer_evidence": "Scoped isolated fixture and preserved original behavior; full exact native and independent acceptance pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-v31-n2-test.py"
+            "test/canary-state-preparation-test.py",
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
         "DIARY": {
-          "decision": "REQUALIFIED",
-          "reason": "OneShell 3.1 existing Host owner contract or coupled package dependency; no Core, CANARY, state or permission change.",
-          "consumer_evidence": "Local scoped historical-core fixture only; exact successor and independent installed client still open.",
+          "decision": "UPDATED",
+          "reason": "Existing owner or coupled source dependency; no new cognitive writer or authority.",
+          "consumer_evidence": "Scoped isolated fixture and preserved original behavior; full exact native and independent acceptance pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-v31-n2-test.py"
+            "test/canary-state-preparation-test.py",
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         }
       }
