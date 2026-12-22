@@ -7121,6 +7121,17 @@
           }
         },
         {
+          "path": "scripts/falsify-session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "6a6f820aeda300b507a209875af1f34c06535299"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "63db6c217ba1110a2ff58f14b59de27bf9df2605"
+          }
+        },
+        {
           "path": "scripts/focus-operator-broker.py",
           "before": null,
           "after": {

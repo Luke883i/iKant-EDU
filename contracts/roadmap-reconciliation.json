@@ -3805,7 +3805,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 64a3efc77c16ff863734e2721e3fa88c8642848d",
-        "after": "100644 blob b56bf5049e6bab98e089072188f0ce9c0a196691"
+        "after": "100644 blob a133b5559efffb818485074a6ec843e018852cb1"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -3836,6 +3836,11 @@
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob f179fb0d0e33d7e8ae673f8556df4656a726ce63",
         "after": "100644 blob 07dd95c44a42b673797a67d136a80530c85c8c99"
+      },
+      {
+        "path": "scripts/falsify-session-host-carrier.py",
+        "before": "100644 blob 6a6f820aeda300b507a209875af1f34c06535299",
+        "after": "100644 blob 63db6c217ba1110a2ff58f14b59de27bf9df2605"
       },
       {
         "path": "scripts/focus-operator-broker.py",
@@ -3898,7 +3903,7 @@
     "decision": "KEEP",
     "intent": "Make explicit CANARY startup usable without end-user technical configuration through the original runtime binding and separately provisioned operator publication coordinator.",
     "before_assessment": "PR175 merged and native all green; original field path prepares lawful state, but no end-user focus selection or operator publication service. N5 and N6 local prototypes establish bounded scope, not production authority.",
-    "after_assessment": "N6 authenticated subset 240 assertions, 32 physical lesions; N7 81 assertions, 22 physical broker lesions, real two-hop negative transport, durable ID/address binding and read-only recovery, 57 binding and 112 Host structural assertions replayed on final local candidate plus received-package journeys. Exact blob transfer and consumer pins reconciled. Native full and external production acceptance remain open.",
+    "after_assessment": "N6 authenticated subset 240 assertions, 32 physical lesions; N7 81 assertions, 22 physical broker lesions, real two-hop negative transport, durable ID/address binding and read-only recovery, 57 binding and 112 Host structural assertions replayed on final local candidate plus received-package journeys. Exact blob transfer and consumer pins reconciled. Native full and external production acceptance remain open. Exact PR176 voting CI passed 19/21 workflows; both Product Integrity runs stopped on inherited physical campaign stale PENDING_GATE and CONSENT_GATE mutation anchors after addition of focus_query gate. All 26 edits now bind uniquely; preserve both intended single-gate removals and the new read-only gate. Require native positive, 25 killed, restoration and regenerated census.",
     "next_action": "Qualify exact candidate on native runner and official received ZIP; independently provision operator/issuer and observe positive client turn before release.",
     "rollback": "Reviewed inverse source transition before rollout; after authorized operation reconcile same ID, retain all attempt, nonce and revocation ledgers, explicitly approve fresh SHADOW/OFF epoch without replay.",
     "falsifiers": [
@@ -3961,6 +3966,12 @@
         "counterexample": "Synthetic keys, laboratory transport or green CI cannot prove the live service.",
         "oracle": "Independent operator and client witness, actual signed effect receipt",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Inherited carrier physical campaign remains executable after addition of the read-only focus gate.",
+        "counterexample": "Two historical anchors no longer match the extended turn guard; campaign aborts instead of exercising behavioral mutations.",
+        "oracle": "scripts/falsify-session-host-carrier.py; test/session-host-carrier.test.mjs",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
