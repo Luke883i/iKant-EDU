@@ -106,7 +106,7 @@ def journey(root,archive,head,digest,allowed):
     ck(call({'op':'complete','answer':'Attributed evidence conflicts: verify before concluding. The claim is not independently verified.'})['status']=='COMPLETION_ATTEMPTED','relay');e=m.poll(port)
    a=e['oneshell']['slots']['A'];r=e['owner_receipt'];ck(e['new_turn'] is True and r['seq']==3 and r['turn']==1 and a==e['visual']['slots']['A'] and hashlib.sha256(a.encode()).hexdigest()==r['answer_sha256'] and 'focus_selection' not in e,'ordinary original A and no false effect')
    diary=m.poll(port);ck(diary['reason']=='DIARY_EXPLICIT_OPT_OUT','diary');q=status();ck(q['prepared_state'] is None and q['focus_turn'] is None and q['journal_readback']=='MATCHED_LOCAL_READBACK' and not q['pending'],'fresh terminal; prior preparation retired')
-   return {'assertions':n,'allowed':True,'preparations':2,'actual_turns':1,'source_lock':34,'pin_fields':6,'positive_canary':'NOT_RUN_NO_REAL_GRANT'}
+   return {'assertions':n,'allowed':True,'preparations':2,'actual_turns':1,'source_lock':36,'pin_fields':6,'positive_canary':'NOT_RUN_NO_REAL_GRANT'}
   finally:
    if p.poll() is None:
     os.killpg(p.pid,signal.SIGTERM)
@@ -116,7 +116,7 @@ def journey(root,archive,head,digest,allowed):
 def main():
  p=argparse.ArgumentParser();p.add_argument('--archive',required=True);p.add_argument('--head',required=True);p.add_argument('--digest',required=True);p.add_argument('--out',required=True);a=p.parse_args();archive=pathlib.Path(a.archive).resolve();assert hashlib.sha256(archive.read_bytes()).hexdigest()==a.digest
  with tempfile.TemporaryDirectory(prefix='clm-n4-source-') as td:
-  root=pathlib.Path(td)/'verified';v=load(ROOT/'scripts/verify-session-handoff.py');assert v.verify_and_extract(archive,a.head,a.digest,root)['files']==34
+  root=pathlib.Path(td)/'verified';v=load(ROOT/'scripts/verify-session-handoff.py');assert v.verify_and_extract(archive,a.head,a.digest,root)['files']==36
   f=root/'scripts/host-continuity.py';orig=f.read_text();n=structural(load(f));mutants={}
   lesions={'ack':("ack=='CALLER_REQUESTED_LOCAL_HYPOTHESIS_ONLY' and ",''),'data_fields':('set(data)<=fields and ','') ,'relation':("data.get('relation') in ('SUPPORT','CONTRADICT')","True"),'source_type':("data.get('sourceType') in ('user','document')","True"),'scalar':('all(type(v) is str or v is None for v in data.values())','True'),'bound':("<=16384",'<=1000000'),'receipt_fields':('set(e)==keys and ','') ,'basis':("e['basis']==('SAME_ID_LOCAL_READBACK' if readback else 'OWNER_COMMAND_OBSERVED')",'True'),'request':("e['request_id']==pending['requestId'] and ",''),'session':("e['session']==pending['session'] and ",''),'head':("e['source_git_head']==head and ",''),'fingerprint':("e['request_sha256']==fp",'True'),'new_turn':("e['new_turn'] is False and ",''),'answer':("e['answer'] is None and ",''),'oneshell':("e['oneshell'] is None and ",''),'authority':("type(e['authority']) is int and e['authority']==0",'e[\'authority\']==0'),'external':("e['external_truth']=='NOT_ATTESTED'",'True'),'seq':("e['seq']==prior['seq']+1",'True'),'turn':("e['turn']==prior['turn']",'True'),'prior_type':("type(prior['seq']) is int and ",''),'state_digest':("re.fullmatch('[0-9a-f]{64}',e['state_sha256']) is not None",'True')}
   try:

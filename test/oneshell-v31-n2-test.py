@@ -5,6 +5,13 @@ import argparse, copy, datetime, hashlib, importlib.util, json, pathlib, tempfil
 def load(root,name):
  p=root/'scripts'/(name+'.py'); spec=importlib.util.spec_from_file_location(name,p); m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 
+def _reject_envelope(m,x,kw):
+ try:
+  m.field31_view(x,expected_plan_sha256=x['plan_sha256'],**kw)
+ except (ValueError,TypeError):return True
+ return False
+
+
 def evaluate(m,cases):
  count=0
  def check(ok,label):
@@ -21,7 +28,18 @@ def evaluate(m,cases):
   check(v['historical_A_disposition']==('RETAIN_AT_OWNER_NOT_NEW_A' if p['A'] and not active else 'NONE'),name+' history')
   check(v['ESITO']==p['status']['literal'] and v['B']=={'host':p['host'],'machine_original':p['originals'].get('B')},name+' status B')
   check(v['PROVA']=={'atoms':p['atoms'],'summaries':p['summaries'],'machine_original':p['originals'].get('PROVA'),'link':p['link']},name+' evidence')
-  check(v['EDGE']['material']==p['edge'] and v['EDGE']['machine_original']==p['originals'].get('EDGE'),name+' limits')
+  extra=[]; facts={a['id']:a['value'] for a in p['atoms']}
+  if kw.get('uncertain_effect'):extra.append('HOST_CONTEXT_UNCERTAIN_EFFECT — esito incerto; verificare la richiesta originale senza reinvio.')
+  if (kw.get('runner_lost') or facts.get('HOST.child_alive') is False) and not any(s.startswith('PROCESS_NOT_LIVE') for s in p['edge']):
+   extra.append('HOST_CONTEXT_RUNNER_LOST — continuità non disponibile; verificare il runner originale.')
+  if kw.get('pending_original'):extra.append('HOST_CONTEXT_PENDING_ORIGINAL — richiesta originale da conservare; nessun invio implicito.')
+  if gate=='await_diary_control':extra.append('HOST_CONTEXT_DIARY_WAIT — attendere la ricevuta del controllo già inviato; nessun nuovo controllo o turno.')
+  if gate=='recover_diary_control':extra.append('HOST_CONTEXT_DIARY_UNCERTAIN — verificare il controllo originale; nessun ID cognitivo da riconciliare, nessun reinvio.')
+  check(v['EDGE']['material']==p['edge']+extra and v['EDGE']['machine_original']==p['originals'].get('EDGE'),name+' limits and caller context')
+  # Every wrapped phase, including cached A and READY, must reject contradictory envelope fields.
+  if x.get('schema')=='ikant-host-field-adoption/1':
+   for field,bad in [('status','INVENTED'),('source_head','0'*40),('composition_sha256','0'*64),('new_turn',True),('publication','NEW_TURN'),('schema','FAKE'),('native_ui_attested',True)]:
+    badplan=copy.deepcopy(x);badplan[field]=bad;check(_reject_envelope(m,badplan,kw),name+' envelope '+field)
   n=v['NEXT'];check(n['original']==p['originals'].get('NEXT') and n['observed']==p['next'],name+' original next')
   check(n['gate']==gate,name+' gate');check(n['pending_original_retained']==kw.get('pending_original',False),name+' retained original')
   props=n['proposals']; ids=[a['id'] for a in props]
@@ -86,7 +104,7 @@ def run(root, head, verified, work):
   snap=copy.deepcopy(o2);snap.update(pending=True,reconciling=True)
   kw=dict(expected_head=head,expected_blob=o2['carrier_blob'],expected_sha=o2['carrier_sha256'],root=root)
   f=m.field3_frame(m.admitted_frame(event,diary,snap,**kw),snap);assert f['phase']=='UNRESOLVED';add('unresolved',m.field3_projection(f,matrix),'reconcile_same_id',uncertain=True,pending_original=True)
-  for label,flags,gate,u in [('lost runner',{'child_alive':False},'recover_runner',False),('delivery gap',{'delivery_gap':True},'reconcile_same_id',True),('diary pending',{'diary_control_pending':True},'reconcile_same_id',True),('journal unknown',{'journal_readback':'UNKNOWN'},'reconcile_same_id',True)]:
+  for label,flags,gate,u in [('lost runner',{'child_alive':False},'recover_runner',False),('delivery gap',{'delivery_gap':True},'reconcile_same_id',True),('diary pending',{'diary_control_pending':True},'await_diary_control',True),('journal unknown',{'journal_readback':'UNKNOWN'},'reconcile_same_id',True)]:
    s=copy.deepcopy(o2);s.update(flags);f=m.field3_frame(m.empty_frame('NO_NEW_A',label,snapshot=s,**kw),s);add(label,m.field3_projection(f,matrix),gate,uncertain=u)
   # The legacy projector and branding remain unchanged; semantic view is additive.
   assert m.brand_obligation(admitted)==admitted['brand_obligation']; assert m.composition_contract(admitted)['A']==event['oneshell']['slots']['A'];assert m.brand_obligation(ready)['roles']==['logo']
@@ -99,7 +117,7 @@ def run(root, head, verified, work):
  'shrink_avatar':("'display_px':46","'display_px':34"), 'stale_A':("and owner_observation is not None and not uncertain","and not uncertain"),
  'rewrite_A':("A=source_A if fresh else ''","A=source_A+' altered' if fresh else ''"), 'drop_history':("'RETAIN_AT_OWNER_NOT_NEW_A' if source_A and not fresh else 'NONE'","'NONE'"),
  'drop_status':("'ESITO':composition['status']","'ESITO':'PASS'"),'drop_B':("'host':composition['host']","'host':'invented'"),
- 'drop_proof':("'atoms':atoms","'atoms':[]"),'hide_edge':("'material':composition['edge']","'material':[]"),'drop_next':("'observed':composition['next']","'observed':'new'"),
+ 'drop_proof':("'atoms':atoms","'atoms':[]"),'hide_edge':("'material':material","'material':[]"),'drop_next':("'observed':composition['next']","'observed':'new'"),
  'bypass_digest':("expected_plan_sha256==binding['plan_sha256'] and ",""),'bypass_freshness':("canonical_hash(owner_observation)==canonical_hash(binding['owner_binding'])","True"),
  'gate_reconcile':("if uncertain: gate='reconcile_same_id'","if uncertain: gate='handoff_transfer'"),'drop_pending':("and pending_original: gate=","and False: gate="),
  'implicit_dispatch':("'dispatch':False","'dispatch':True"),'duplicate_next':("'perspective','revise'","'perspective','perspective'"),

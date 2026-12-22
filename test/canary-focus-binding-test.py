@@ -170,7 +170,7 @@ def journey(root,archive,head,digest):
 def main():
  a=argparse.ArgumentParser();a.add_argument('--archive',required=True);a.add_argument('--head',required=True);a.add_argument('--digest',required=True);a.add_argument('--out',required=True);args=a.parse_args();archive=pathlib.Path(args.archive).resolve();assert hashlib.sha256(archive.read_bytes()).hexdigest()==args.digest
  with tempfile.TemporaryDirectory(prefix='clm-n3-source-') as td:
-  root=pathlib.Path(td)/'verified';v=load(ROOT/'scripts/verify-session-handoff.py');assert v.verify_and_extract(archive,args.head,args.digest,root)['files']==34
+  root=pathlib.Path(td)/'verified';v=load(ROOT/'scripts/verify-session-handoff.py');assert v.verify_and_extract(archive,args.head,args.digest,root)['files']==36
   n,jn,mutants=mutate(root);j=journey(root,archive,args.head,args.digest)
  report={'schema':'clm-n3-local-evidence/1','structural_assertions':n,'node_assertions':jn,'mutants':mutants,'neutral':'SURVIVED','restored':'PASS','journey':j,'positive_canary':'NOT_RUN_NO_REAL_GRANT','authority':0}
  pathlib.Path(args.out).write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));assert all(x['result']=='KILLED' for x in mutants.values()),'survivors disclosed in report'

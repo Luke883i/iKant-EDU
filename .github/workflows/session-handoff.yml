@@ -117,6 +117,10 @@ jobs:
         env:
           RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}
         run: python3 -I -B test/oneshell-v31-adoption-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/oneshell31-results.json"
+      - name: Received OneShell 1.0.133 locked reference and readiness boundary
+        env:
+          RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}
+        run: python3 -I -B test/oneshell-133-distribution-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/oneshell133-results.json"
       - name: CANARY Last Mile finite policy model and received-package regressions
         env:
           RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}

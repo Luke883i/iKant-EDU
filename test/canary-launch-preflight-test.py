@@ -131,7 +131,7 @@ def main():
  a=argparse.ArgumentParser();a.add_argument('--archive',required=True);a.add_argument('--head',required=True);a.add_argument('--digest',required=True);a.add_argument('--out',required=True);args=a.parse_args();archive=pathlib.Path(args.archive).resolve()
  assert hashlib.sha256(archive.read_bytes()).hexdigest()==args.digest
  with tempfile.TemporaryDirectory(prefix='clm-n2-received-') as td:
-  root=pathlib.Path(td)/'source';spec=importlib.util.spec_from_file_location('verifier',ROOT/'scripts/verify-session-handoff.py');v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v);assert v.verify_and_extract(archive,args.head,args.digest,root)['files']==34
+  root=pathlib.Path(td)/'source';spec=importlib.util.spec_from_file_location('verifier',ROOT/'scripts/verify-session-handoff.py');v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v);assert v.verify_and_extract(archive,args.head,args.digest,root)['files']==36
   n,results=mutations(root);journeys=cli(root,archive,args.head,args.digest)
  report={'schema':'clm-n2-local-evidence/1','assertions':n,'mutants':results,'neutral':'SURVIVED','restored':'PASS','cli':journeys,'positive_canary':'NOT_RUN_NO_REAL_GRANT','authority':0}
  pathlib.Path(args.out).write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
