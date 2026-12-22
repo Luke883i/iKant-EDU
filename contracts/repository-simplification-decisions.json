@@ -7469,6 +7469,17 @@
             "mode": "100644",
             "sha": "d870925987155f417fb178c7abc0c979f45571ba"
           }
+        },
+        {
+          "path": "test/host-brand-surface.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "45980c1da1e435ad822f675680966b5561d2088b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9a43fa9325a73fa565b57ea309566327e9078187"
+          }
         }
       ]
     }

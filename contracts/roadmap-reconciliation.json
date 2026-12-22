@@ -3912,7 +3912,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob a133b5559efffb818485074a6ec843e018852cb1",
-        "after": "100644 blob 4f986b8acdf6d79f7dbab90b8376527396bdbaef"
+        "after": "100644 blob 6e3439d1a51bbcb2a34a0f106c9a40538901f87a"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -4003,6 +4003,11 @@
         "path": "test/canary-human-veto.test.mjs",
         "before": null,
         "after": "100644 blob d870925987155f417fb178c7abc0c979f45571ba"
+      },
+      {
+        "path": "test/host-brand-surface.test.mjs",
+        "before": "100644 blob 45980c1da1e435ad822f675680966b5561d2088b",
+        "after": "100644 blob 9a43fa9325a73fa565b57ea309566327e9078187"
       }
     ],
     "before_next": "ENGINEERING",
@@ -4010,7 +4015,7 @@
     "decision": "KEEP",
     "intent": "Close the ordinary-turn software gap and add an explicit correlated human local veto in the original trust owner, without new grant, new writer, restart or re-enable.",
     "before_assessment": "PR176 merged, 21/21 candidate and 4/4 main workflows succeeded. Broker and read-only binding present but ordinary carrier turn needs automation; no human local veto. N8 exact predecessor local proof available.",
-    "after_assessment": "N8 automatic original turn and N9 one-way process-local veto implemented; 189 inherited protocol assertions and 21 physical lesions replayed, plus 71 new protocol and 23 real no-key Node assertions, 21/21 new physical lesions, neutral/restored pass, Stage 0 34-entry lab package verified. Veto preserves configured launch mode, state, old receipts and ledgers. Core cognitive and StateVault bytes unchanged; Focus Trust Policy changes only effective local selection veto. Exact consumer pins and predecessor checkpoint reconciled. Native full and independent positive production gates open.",
+    "after_assessment": "N8 automatic original turn and N9 one-way process-local veto implemented; 189 inherited protocol assertions and 21 physical lesions replayed, plus 71 new protocol and 23 real no-key Node assertions, 21/21 new physical lesions, neutral/restored pass, Stage 0 34-entry lab package verified. Veto preserves configured launch mode, state, old receipts and ledgers. Core cognitive and StateVault bytes unchanged; Focus Trust Policy changes only effective local selection veto. Exact consumer pins and predecessor checkpoint reconciled. Native full and independent positive production gates open. Native isolated matrix succeeded in anatomy, migration, CRI and N8/N9 physical suites; bootstrap group exposed a legacy synthetic Carrier.field_plan fixture missing the new settled focus_pending field. Initialize that field to None without relaxing any oracle; rerun native bootstrap.",
     "next_action": "Qualify native exact candidate and official archive; provision independently authorized operator/issuer and observe positive selection, human veto and same-pin baseline follow-up in actual client.",
     "rollback": "Reviewed inverse before deployment; after operation retain attempt, nonce and revocation ledgers, reconcile same ID, no local re-enable or implicit new epoch.",
     "falsifiers": [
@@ -4097,6 +4102,12 @@
         "counterexample": "No-key laboratory, green CI, local status or signed fixture cannot prove independent production.",
         "oracle": "Actual operator/issuer and independent client witness",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Existing rendering oracle constructs a complete settled carrier fixture after managed publication changes.",
+        "counterexample": "Legacy synthetic carrier lacks focus_pending; native bootstrap group failed.",
+        "oracle": "test/host-brand-surface.test.mjs and native bootstrap group",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
