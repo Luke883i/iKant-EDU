@@ -3594,12 +3594,17 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob c4e9c3902e8777d380417ac5362601c32b7e4085",
-        "after": "100644 blob a40e58d92dcc219515d9296e4efc952f2e55d5a9"
+        "after": "100644 blob 6569f4bc7c0d7015752badf7f23979a0a057a051"
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "before": "100644 blob 2cad5a6cd7d006d829095a6b3cc2944d837da27e",
+        "after": "100644 blob fb10d2c72a0470279580a61dc25219c706851d71"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 5d672ccf5445d62ba60bfdb32c12398680f55341",
-        "after": "100644 blob e86d94bd9190251e2965ad78e6b2ccd18f65ecaa"
+        "after": "100644 blob 64a3efc77c16ff863734e2721e3fa88c8642848d"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -3617,6 +3622,16 @@
         "after": "100644 blob 0531e669227444cb8d14568a6e3ae30a33e1c47b"
       },
       {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob 588057a00d0b1814ab36027afc3781a799176d45",
+        "after": "100644 blob f2e3df4d83c489ac8d0a21378f6412ceb424c208"
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 50e42c3761a88e392ae7305778f64d30bb064c47",
+        "after": "100644 blob f179fb0d0e33d7e8ae673f8556df4656a726ce63"
+      },
+      {
         "path": "scripts/host-continuity.py",
         "before": "100644 blob 6c9c6de5c8e97b0307714101ff08a53695ce0c0e",
         "after": "100644 blob 58f4fdc146701e2df7d6dd9e4afd95a8602f2513"
@@ -3630,6 +3645,11 @@
         "path": "scripts/session-host-carrier.py",
         "before": "100644 blob f6266af0dad22a960d596d851df98c3d2e905ede",
         "after": "100644 blob 189894e6966c95b2add9fe533777456731e0f10b"
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob 9602572958938154ea7268f9c5c04f0b0b41b643",
+        "after": "100644 blob 0348deece361127f6077a5b7b6c478fcfc0e13a7"
       },
       {
         "path": "src/core.mjs",
@@ -3650,6 +3670,11 @@
         "path": "src/session-chat.mjs",
         "before": "100644 blob 0ee7b244f4db409bb8f01d969fd0d01bf1340da9",
         "after": "100644 blob ebac4038c59d7b16bb3c282d6827085ab03c9ff1"
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob 1b02b3129ccebd79dc84cf9ace98a800e82aa2e8",
+        "after": "100644 blob 6fe585a0870a4b9a06bb81bd83a67352d14870d8"
       },
       {
         "path": "test/canary-carrier-launch-test.py",
@@ -3682,7 +3707,7 @@
     "decision": "KEEP",
     "intent": "Make CANARY reachable through lawful explicit preparation, with scoped state readback and original per-turn evidence.",
     "before_assessment": "FIELD filtered focus configuration and did not expose a narrow preparation route; positive direct tests use pre-seeded state.",
-    "after_assessment": "Finite model 100000 rows, zero divergences, 200000 competing-policy evaluations with twenty distinguishable policies; local N1-N4 fixtures and physical lesions passed. Two explicit K2 commands lead to actual VERIFY-to-ANSWER counterfactual, not authorized selection. Native full CI and independent positive grant remain open.",
+    "after_assessment": "Finite model 100000 rows, zero divergences, 200000 competing-policy evaluations with twenty distinguishable policies; local N1-N4 fixtures and physical lesions passed. Two explicit K2 commands lead to actual VERIFY-to-ANSWER counterfactual, not authorized selection. Native full CI and independent positive grant remain open. Exact PR175 native CI exposed unreconciled cognitive source consumers: stale diary coordinate pin, adaptive adoption pins and learning checkpoint pin, and active Knowledge Triangle core pin. Refresh the exact current blobs, retain and test the authentic predecessor checkpoint, preserve all inherited oracle thresholds; replay native tests and regenerate census.",
     "next_action": "Run authentic native preparation, census and exact candidate voting CI, then independently authorize and observe the actual positive CANARY selection on a fresh epoch.",
     "rollback": "Reviewed inverse source transition, fresh authorized SHADOW/OFF epoch; retain nonce ledger, revocations and existing session; no replay.",
     "falsifiers": [
@@ -3721,6 +3746,12 @@
         "counterexample": "Local fixture or hypothetical model cannot substitute for real grants",
         "oracle": "Existing native voting CI and independent authorization/review",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "CANARY Last Mile preserves active downstream source pins and historical checkpoint continuity.",
+        "counterexample": "Native SOURCE_DRIFT:src/core.mjs and CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED plus delivery and triangle failures expose omitted successor consumers.",
+        "oracle": "test/repository-simplification-contract.test.mjs; test/k2-session-handoff.test.mjs; test/adaptive-recurrent-learning.test.mjs; native Knowledge Triangle campaign",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -3748,6 +3779,7 @@
             "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
+            "src/cognitive-backlog.mjs",
             "src/core.mjs",
             "src/decision-control-admission.mjs",
             "src/focus-trust-policy.mjs",
@@ -3755,7 +3787,9 @@
           ],
           "oracles": [
             "test/canary-state-preparation-test.py",
-            "test/canary-focus-binding-test.py"
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
         "HANDOFF": {
@@ -3769,6 +3803,7 @@
             "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
+            "src/cognitive-backlog.mjs",
             "src/core.mjs",
             "src/decision-control-admission.mjs",
             "src/focus-trust-policy.mjs",
@@ -3776,7 +3811,9 @@
           ],
           "oracles": [
             "test/canary-state-preparation-test.py",
-            "test/canary-focus-binding-test.py"
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
         "PROMPT": {
@@ -3787,12 +3824,15 @@
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
+            "src/cognitive-backlog.mjs",
             "src/core.mjs",
             "src/session-chat.mjs"
           ],
           "oracles": [
             "test/canary-state-preparation-test.py",
-            "test/canary-focus-binding-test.py"
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
         "ONESHELL": {
@@ -3803,12 +3843,15 @@
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
+            "src/cognitive-backlog.mjs",
             "src/core.mjs",
             "src/session-chat.mjs"
           ],
           "oracles": [
             "test/canary-state-preparation-test.py",
-            "test/canary-focus-binding-test.py"
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
@@ -3819,28 +3862,34 @@
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
+            "src/cognitive-backlog.mjs",
             "src/core.mjs",
             "src/session-chat.mjs"
           ],
           "oracles": [
             "test/canary-state-preparation-test.py",
-            "test/canary-focus-binding-test.py"
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
         "DIARY": {
-          "decision": "REQUALIFIED",
+          "decision": "UPDATED",
           "reason": "Existing owner or coupled source dependency; no new cognitive writer or authority.",
           "consumer_evidence": "Scoped isolated fixture and preserved original behavior; full exact native and independent acceptance pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
+            "src/cognitive-backlog.mjs",
             "src/core.mjs",
             "src/session-chat.mjs"
           ],
           "oracles": [
             "test/canary-state-preparation-test.py",
-            "test/canary-focus-binding-test.py"
+            "test/canary-focus-binding-test.py",
+            "test/k2-session-handoff.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs"
           ]
         }
       }

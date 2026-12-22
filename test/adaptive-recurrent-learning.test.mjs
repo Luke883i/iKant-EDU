@@ -970,3 +970,6 @@ test('Identity coherence source migration preserves the actual predecessor check
 
 // CANARY source successor retains the actual pre-CANARY method checkpoint, never its grant.
 test('CANARY source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('d6e2ce587d3599123dbb6697b17112e9c10aa4fd','5ac6a7d847e26e9e23d4b484496db645be322475cabdf09629f9cb97aa4b067b','59d1b89e60fd8ef0f0f4bc3e096e35d834db2587'));
+
+// CANARY Last Mile source successor: preserve the exact post-OneShell predecessor checkpoint, without carrying grants.
+test('CANARY Last Mile source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('419d52030b84188d58075bc512ab22e78a958afd','bfaed9d98f30788d10f702f62d2afd36180c0cfd8f5e064b7ff2eaeb7067f003','588057a00d0b1814ab36027afc3781a799176d45'));

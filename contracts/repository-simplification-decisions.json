@@ -6785,7 +6785,18 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "a40e58d92dcc219515d9296e4efc952f2e55d5a9"
+            "sha": "6569f4bc7c0d7015752badf7f23979a0a057a051"
+          }
+        },
+        {
+          "path": "contracts/knowledge-triangle.json",
+          "before": {
+            "mode": "100644",
+            "sha": "2cad5a6cd7d006d829095a6b3cc2944d837da27e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fb10d2c72a0470279580a61dc25219c706851d71"
           }
         },
         {
@@ -6822,6 +6833,28 @@
           }
         },
         {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "588057a00d0b1814ab36027afc3781a799176d45"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f2e3df4d83c489ac8d0a21378f6412ceb424c208"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "50e42c3761a88e392ae7305778f64d30bb064c47"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f179fb0d0e33d7e8ae673f8556df4656a726ce63"
+          }
+        },
+        {
           "path": "scripts/host-continuity.py",
           "before": {
             "mode": "100644",
@@ -6852,6 +6885,17 @@
           "after": {
             "mode": "100644",
             "sha": "189894e6966c95b2add9fe533777456731e0f10b"
+          }
+        },
+        {
+          "path": "src/cognitive-backlog.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "9602572958938154ea7268f9c5c04f0b0b41b643"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0348deece361127f6077a5b7b6c478fcfc0e13a7"
           }
         },
         {
@@ -6896,6 +6940,17 @@
           "after": {
             "mode": "100644",
             "sha": "ebac4038c59d7b16bb3c282d6827085ab03c9ff1"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "1b02b3129ccebd79dc84cf9ace98a800e82aa2e8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6fe585a0870a4b9a06bb81bd83a67352d14870d8"
           }
         },
         {
