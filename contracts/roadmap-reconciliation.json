@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "2ce2ad2d9ef0cf18031601835204692fa4ebe7ba",
+  "base_head": "2177320490098d66147352fb5058f9719739149b",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "CANARY UX N5-N7 cumulative proposal on authentic post-PR175 BASE. Preserve historical session proposals and explicit external gates.",
+  "origin": "CANARY managed FIELD N8-N9 cumulative proposal on merged PR176: automatic ordinary turn and one-way local human veto. External gates retained.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H2-H6",
-  "next_action": "Qualify exact candidate on native runner and official received ZIP; independently provision operator/issuer and observe positive client turn before release.",
+  "next_action": "Qualify native exact candidate and official archive; provision independently authorized operator/issuer and observe positive selection, human veto and same-pin baseline follow-up in actual client.",
   "session": {
     "global": [
       {
@@ -1506,6 +1506,62 @@
         "negative": "Deny implicit grant, uncorrelated publication, replay, state drift or false selected effect",
         "oracle": "contracts/canary-ux-doda.json; test/canary-operator-broker-falsify.py; received-package and independent review",
         "rollback": "Fresh authorized SHADOW/OFF source epoch; preserve nonce, revocation and publication attempt ledgers; no live replay."
+      },
+      {
+        "id": "CGO.G1",
+        "title": "Managed ordinary turn from explicit focus choice",
+        "needs": [],
+        "scope": "CANARY N8-N9 development candidate, local veto is not external revocation",
+        "status": "PASS_SCOPED",
+        "owner": "Existing carrier, Session Chat, Focus Trust Policy and separately authorized operator/issuer",
+        "positive": "Exact local protocol, no-key Node and native witnesses; actual positive independent authority and client required",
+        "negative": "Deny implicit grant, stale A, uncorrelated veto, re-enable, replay, state drift or post-veto selection",
+        "oracle": "contracts/canary-ux-doda.json; test/canary-human-veto.test.mjs; test/canary-automatic-turn.test.mjs; independent production reviewer",
+        "rollback": "Reviewed inverse before rollout; retain all ledgers, no live replay or re-enable; explicit new authorized epoch only."
+      },
+      {
+        "id": "CGO.G2",
+        "title": "Explicit human one-way local veto",
+        "needs": [
+          "CGO.G1"
+        ],
+        "scope": "CANARY N8-N9 development candidate, local veto is not external revocation",
+        "status": "PASS_SCOPED",
+        "owner": "Existing carrier, Session Chat, Focus Trust Policy and separately authorized operator/issuer",
+        "positive": "Exact local protocol, no-key Node and native witnesses; actual positive independent authority and client required",
+        "negative": "Deny implicit grant, stale A, uncorrelated veto, re-enable, replay, state drift or post-veto selection",
+        "oracle": "contracts/canary-ux-doda.json; test/canary-human-veto.test.mjs; test/canary-automatic-turn.test.mjs; independent production reviewer",
+        "rollback": "Reviewed inverse before rollout; retain all ledgers, no live replay or re-enable; explicit new authorized epoch only."
+      },
+      {
+        "id": "CGO.G3",
+        "title": "Original trust owner and same-pin follow-up",
+        "needs": [
+          "CGO.G2"
+        ],
+        "scope": "CANARY N8-N9 development candidate, local veto is not external revocation",
+        "status": "PASS_SCOPED",
+        "owner": "Existing carrier, Session Chat, Focus Trust Policy and separately authorized operator/issuer",
+        "positive": "Exact local protocol, no-key Node and native witnesses; actual positive independent authority and client required",
+        "negative": "Deny implicit grant, stale A, uncorrelated veto, re-enable, replay, state drift or post-veto selection",
+        "oracle": "contracts/canary-ux-doda.json; test/canary-human-veto.test.mjs; test/canary-automatic-turn.test.mjs; independent production reviewer",
+        "rollback": "Reviewed inverse before rollout; retain all ledgers, no live replay or re-enable; explicit new authorized epoch only."
+      },
+      {
+        "id": "CGO.G4",
+        "title": "Independent positive production and client acceptance",
+        "needs": [
+          "CGO.G1",
+          "CGO.G2",
+          "CGO.G3"
+        ],
+        "scope": "CANARY N8-N9 development candidate, local veto is not external revocation",
+        "status": "BLOCKED_EXTERNAL",
+        "owner": "Existing carrier, Session Chat, Focus Trust Policy and separately authorized operator/issuer",
+        "positive": "Exact local protocol, no-key Node and native witnesses; actual positive independent authority and client required",
+        "negative": "Deny implicit grant, stale A, uncorrelated veto, re-enable, replay, state drift or post-veto selection",
+        "oracle": "contracts/canary-ux-doda.json; test/canary-human-veto.test.mjs; test/canary-automatic-turn.test.mjs; independent production reviewer",
+        "rollback": "Reviewed inverse before rollout; retain all ledgers, no live replay or re-enable; explicit new authorized epoch only."
       }
     ]
   },
@@ -2021,6 +2077,22 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CGO.G1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CGO.G2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CGO.G3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CGO.G4",
         "fields": []
       },
       {
@@ -2637,6 +2709,22 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CGO.G1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CGO.G2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CGO.G3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CGO.G4",
         "fields": []
       },
       {
@@ -3626,6 +3714,30 @@
       "action": "KEEP_GAP",
       "reason": "Keep CANARY UX proposals explicit; no canonical scope or external gate promotion.",
       "evidence": "N5 finite model, N6 isolated binding and N7 broker negative/physical witnesses; exact candidate native and positive external evidence still required."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:CGO.G1",
+      "action": "KEEP_GAP",
+      "reason": "Keep proposed go-live obligations explicit; do not promote canonical or external acceptance.",
+      "evidence": "N8 189 assertions/21 physical lesions and N9 71+23 assertions/21 physical lesions; native and external positive evidence remain required."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:CGO.G2",
+      "action": "KEEP_GAP",
+      "reason": "Keep proposed go-live obligations explicit; do not promote canonical or external acceptance.",
+      "evidence": "N8 189 assertions/21 physical lesions and N9 71+23 assertions/21 physical lesions; native and external positive evidence remain required."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:CGO.G3",
+      "action": "KEEP_GAP",
+      "reason": "Keep proposed go-live obligations explicit; do not promote canonical or external acceptance.",
+      "evidence": "N8 189 assertions/21 physical lesions and N9 71+23 assertions/21 physical lesions; native and external positive evidence remain required."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:CGO.G4",
+      "action": "KEEP_GAP",
+      "reason": "Keep proposed go-live obligations explicit; do not promote canonical or external acceptance.",
+      "evidence": "N8 189 assertions/21 physical lesions and N9 71+23 assertions/21 physical lesions; native and external positive evidence remain required."
     }
   ],
   "source_decisions": [],
@@ -3774,138 +3886,133 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "2ce2ad2d9ef0cf18031601835204692fa4ebe7ba",
-    "previous_packet": "c8ac4d0184071b68720e2df98c0cf049f8807f29",
+    "base_head": "2177320490098d66147352fb5058f9719739149b",
+    "previous_packet": "a20177ebac6eb30fea6859ee35ea55d45693cac1",
     "changes": [
       {
         "path": ".github/workflows/session-handoff.yml",
-        "before": "100644 blob 5080d32aa796639989bd36d22d283dbdb9cbd1cb",
-        "after": "100644 blob 79e754ef5dfc1dd630a8174bea46838e8102121c"
+        "before": "100644 blob 79e754ef5dfc1dd630a8174bea46838e8102121c",
+        "after": "100644 blob ba2b50571866b98ac0447aa2105e196d68f16e7d"
       },
       {
         "path": "README.md",
-        "before": "100644 blob b0b7ef9f204a14a2dfb2fb29b55831e645f890bc",
-        "after": "100644 blob 8d827745b24ffa3d21bb237a18c69eab1a4b7817"
+        "before": "100644 blob 8d827745b24ffa3d21bb237a18c69eab1a4b7817",
+        "after": "100644 blob b9fa25609d54d14ca435972b4de5ecd39628c5a8"
       },
       {
         "path": "contracts/canary-ux-doda.json",
-        "before": null,
-        "after": "100644 blob 1d481ac3fd2f41c1767dbfb71304c12c0864b52d"
+        "before": "100644 blob 1d481ac3fd2f41c1767dbfb71304c12c0864b52d",
+        "after": "100644 blob 2b44e8fcaa5a90709c311e41ed8fb870da3d770e"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 6569f4bc7c0d7015752badf7f23979a0a057a051",
-        "after": "100644 blob 0406cf37e11bdc8b6889222b868960251ca9e313"
-      },
-      {
-        "path": "contracts/knowledge-triangle.json",
-        "before": "100644 blob fb10d2c72a0470279580a61dc25219c706851d71",
-        "after": "100644 blob b11b446462a62fb052e9a75521a755a07460e43a"
+        "before": "100644 blob 0406cf37e11bdc8b6889222b868960251ca9e313",
+        "after": "100644 blob da4fe236e9aeb58db1e7f2402969c7b23660e99b"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 64a3efc77c16ff863734e2721e3fa88c8642848d",
-        "after": "100644 blob a133b5559efffb818485074a6ec843e018852cb1"
+        "before": "100644 blob a133b5559efffb818485074a6ec843e018852cb1",
+        "after": "100644 blob 4f986b8acdf6d79f7dbab90b8376527396bdbaef"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 0ab57034637c9d20cdf2ae3b095d6d9f0472bafc",
-        "after": "100644 blob ab64eb7e89fb53aea24933a617f62f24353a20e2"
+        "before": "100644 blob ab64eb7e89fb53aea24933a617f62f24353a20e2",
+        "after": "100644 blob 65a3e27a81fb99e2cce51b8b83e07102d365e91d"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 4a3893dc667b3964a96597517221e8b6254fa507",
-        "after": "100644 blob 96fc60ff199ec39d826aed3041745129c9d37d9f"
+        "before": "100644 blob 96fc60ff199ec39d826aed3041745129c9d37d9f",
+        "after": "100644 blob f142ea0b4aa77c2f4eac0f9e792c867352b843f2"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 0531e669227444cb8d14568a6e3ae30a33e1c47b",
-        "after": "100644 blob ef21b8ebe1b89c9f182c660f41cd99bbbbd9886f"
+        "before": "100644 blob ef21b8ebe1b89c9f182c660f41cd99bbbbd9886f",
+        "after": "100644 blob b9a2e0cb2a7ed53e341fb8b9cb2dc6da6d1f7ee0"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob a8a34ea4e79f1b84a55885abaa990bee37d8b350",
-        "after": "100644 blob 6220c9879502f06f1771e751b057c348afafd256"
+        "before": "100644 blob 6220c9879502f06f1771e751b057c348afafd256",
+        "after": "100644 blob 0e9b219339b0a52eef287d69fe2ca79888d17df7"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob f2e3df4d83c489ac8d0a21378f6412ceb424c208",
-        "after": "100644 blob 89bba4ba11155054f865a4ff78c704cc3712d096"
+        "before": "100644 blob 89bba4ba11155054f865a4ff78c704cc3712d096",
+        "after": "100644 blob e3e4f983a3f162b78e92b0716affca31c5cd5bca"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob f179fb0d0e33d7e8ae673f8556df4656a726ce63",
-        "after": "100644 blob 07dd95c44a42b673797a67d136a80530c85c8c99"
-      },
-      {
-        "path": "scripts/falsify-session-host-carrier.py",
-        "before": "100644 blob 6a6f820aeda300b507a209875af1f34c06535299",
-        "after": "100644 blob 63db6c217ba1110a2ff58f14b59de27bf9df2605"
+        "before": "100644 blob 07dd95c44a42b673797a67d136a80530c85c8c99",
+        "after": "100644 blob 1fc9e76d29afb67fac999f54aaa64978c3dc7f06"
       },
       {
         "path": "scripts/focus-operator-broker.py",
-        "before": null,
-        "after": "100644 blob c8dde0cd446811b7c8fecbb052495a771b4733a9"
+        "before": "100644 blob c8dde0cd446811b7c8fecbb052495a771b4733a9",
+        "after": "100644 blob 5cc59ad8f09723c2fab53ab15715c2a2eefef4e7"
       },
       {
         "path": "scripts/host-continuity.py",
-        "before": "100644 blob 58f4fdc146701e2df7d6dd9e4afd95a8602f2513",
-        "after": "100644 blob 4b3cde97ed76c6356d8fa3f0a787328df6bb096b"
+        "before": "100644 blob 4b3cde97ed76c6356d8fa3f0a787328df6bb096b",
+        "after": "100644 blob be64ebef3ccf19c621c8058368e98594b0c964eb"
       },
       {
         "path": "scripts/session-host-carrier.py",
-        "before": "100644 blob 189894e6966c95b2add9fe533777456731e0f10b",
-        "after": "100644 blob 4d05682a26536e25c0b45520b75cef2fad87358b"
+        "before": "100644 blob 4d05682a26536e25c0b45520b75cef2fad87358b",
+        "after": "100644 blob 703e66cc4f10aa809a8fcdb42e1dad3626f045bf"
       },
       {
-        "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob 0348deece361127f6077a5b7b6c478fcfc0e13a7",
-        "after": "100644 blob c50b368964a48aabb4c3459c9121043b9dbfc64c"
-      },
-      {
-        "path": "src/core.mjs",
-        "before": "100644 blob ee61ec08368b020fb7ce8f9f5ba443914bd78b10",
-        "after": "100644 blob 3736c5ce76aaff71c0d7b7f7f1bc159f62f0f1c4"
+        "path": "src/focus-trust-policy.mjs",
+        "before": "100644 blob bb1d3a62a6be2f0c03839645cfe9340c5d542e18",
+        "after": "100644 blob eb5b9caad145e3049ff05cca55b02bee21c75661"
       },
       {
         "path": "src/session-chat.mjs",
-        "before": "100644 blob ebac4038c59d7b16bb3c282d6827085ab03c9ff1",
-        "after": "100644 blob 142aa3bfedcdf7e4df5c8bbacb932b650cef4858"
+        "before": "100644 blob 142aa3bfedcdf7e4df5c8bbacb932b650cef4858",
+        "after": "100644 blob e1cc6ac02266baf6f3e4ed8204ae4d6d99c085db"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob 6fe585a0870a4b9a06bb81bd83a67352d14870d8",
-        "after": "100644 blob c5dcbd0dfa3cc179a70be628eeae5438f3a4a444"
+        "before": "100644 blob c5dcbd0dfa3cc179a70be628eeae5438f3a4a444",
+        "after": "100644 blob 6587be72d36513d31e27c146948662dd9b7c90d3"
       },
       {
-        "path": "test/canary-operator-broker-falsify.py",
+        "path": "test/canary-automatic-turn-falsify.py",
         "before": null,
-        "after": "100644 blob a3f1ddd6386ef0055f75376a589d2be54f86093e"
+        "after": "100644 blob c09468a0be899ba0e036e0abb6be4205d7e7fcc7"
       },
       {
-        "path": "test/canary-operator-broker-test.py",
+        "path": "test/canary-automatic-turn-test.py",
         "before": null,
-        "after": "100644 blob 7b028742fd8c481094a22fd76bcf42268cdbd8c6"
+        "after": "100644 blob 47479e9a0c6b4d7d74f1039c492fe4d90cf317c2"
       },
       {
-        "path": "test/canary-ux-binding-test.mjs",
+        "path": "test/canary-automatic-turn.test.mjs",
         "before": null,
-        "after": "100644 blob 565c4504fe8a9d1b50a48d0edd36aacc08b20f42"
+        "after": "100644 blob cc93bab8026358706821fe8291eefd881dea06fe"
       },
       {
-        "path": "test/canary-ux-host-test.py",
+        "path": "test/canary-human-veto-falsify.py",
         "before": null,
-        "after": "100644 blob dd128dc107e9bdfdfe5d8222859c09d4578ec61f"
+        "after": "100644 blob 059de7e4dea3004779868edabd1ea482ab1893b8"
+      },
+      {
+        "path": "test/canary-human-veto-test.py",
+        "before": null,
+        "after": "100644 blob 831f7f155b4063a6b60a1861780e5cdd16e6fb59"
+      },
+      {
+        "path": "test/canary-human-veto.test.mjs",
+        "before": null,
+        "after": "100644 blob d870925987155f417fb178c7abc0c979f45571ba"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Make explicit CANARY startup usable without end-user technical configuration through the original runtime binding and separately provisioned operator publication coordinator.",
-    "before_assessment": "PR175 merged and native all green; original field path prepares lawful state, but no end-user focus selection or operator publication service. N5 and N6 local prototypes establish bounded scope, not production authority.",
-    "after_assessment": "N6 authenticated subset 240 assertions, 32 physical lesions; N7 81 assertions, 22 physical broker lesions, real two-hop negative transport, durable ID/address binding and read-only recovery, 57 binding and 112 Host structural assertions replayed on final local candidate plus received-package journeys. Exact blob transfer and consumer pins reconciled. Native full and external production acceptance remain open. Exact PR176 voting CI passed 19/21 workflows; both Product Integrity runs stopped on inherited physical campaign stale PENDING_GATE and CONSENT_GATE mutation anchors after addition of focus_query gate. All 26 edits now bind uniquely; preserve both intended single-gate removals and the new read-only gate. Require native positive, 25 killed, restoration and regenerated census.",
-    "next_action": "Qualify exact candidate on native runner and official received ZIP; independently provision operator/issuer and observe positive client turn before release.",
-    "rollback": "Reviewed inverse source transition before rollout; after authorized operation reconcile same ID, retain all attempt, nonce and revocation ledgers, explicitly approve fresh SHADOW/OFF epoch without replay.",
+    "intent": "Close the ordinary-turn software gap and add an explicit correlated human local veto in the original trust owner, without new grant, new writer, restart or re-enable.",
+    "before_assessment": "PR176 merged, 21/21 candidate and 4/4 main workflows succeeded. Broker and read-only binding present but ordinary carrier turn needs automation; no human local veto. N8 exact predecessor local proof available.",
+    "after_assessment": "N8 automatic original turn and N9 one-way process-local veto implemented; 189 inherited protocol assertions and 21 physical lesions replayed, plus 71 new protocol and 23 real no-key Node assertions, 21/21 new physical lesions, neutral/restored pass, Stage 0 34-entry lab package verified. Veto preserves configured launch mode, state, old receipts and ledgers. Core cognitive and StateVault bytes unchanged; Focus Trust Policy changes only effective local selection veto. Exact consumer pins and predecessor checkpoint reconciled. Native full and independent positive production gates open.",
+    "next_action": "Qualify native exact candidate and official archive; provision independently authorized operator/issuer and observe positive selection, human veto and same-pin baseline follow-up in actual client.",
+    "rollback": "Reviewed inverse before deployment; after operation retain attempt, nonce and revocation ledgers, reconcile same ID, no local re-enable or implicit new epoch.",
     "falsifiers": [
       {
         "hypothesis": "FIELD propagation does not inherit unauthorized configuration",
@@ -3972,6 +4079,24 @@
         "counterexample": "Two historical anchors no longer match the extended turn guard; campaign aborts instead of exercising behavioral mutations.",
         "oracle": "scripts/falsify-session-host-carrier.py; test/session-host-carrier.test.mjs",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Ordinary managed turn automatically uses exact original binding and scoped broker without retry or grant.",
+        "counterexample": "Wrong scope, absent channel, publication uncertainty, late reply, stale A or missing durable prewrite.",
+        "oracle": "test/canary-automatic-turn.test.mjs",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Explicit human veto stops local selection in the original process without replay, state write or external revocation claim.",
+        "counterexample": "Wrong pin/session/ID/ack, forged receipt, missing prewrite, omitted Core veto, broker after veto, stale A, re-enable.",
+        "oracle": "test/canary-human-veto.test.mjs",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Real authorized selection and withdrawal observed in installed client.",
+        "counterexample": "No-key laboratory, green CI, local status or signed fixture cannot prove independent production.",
+        "oracle": "Actual operator/issuer and independent client witness",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -3981,9 +4106,9 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Reuse original Core binding and independent issuer through a narrow operator coordinator, rather than a signer in Host, hot mode switch or new state writer.",
-      "risk": "Real operator/issuer and installed client not provisioned; prompt headroom remains 4 bytes; publication fence requires retained durable storage and independent authorization.",
-      "survivors": "All inherited canonical, prior session and external obligations retained; StateVault, source-lock inventory and original A preserved.",
+      "alternative": "Reuse N8 carrier and N7 broker with a restrictive one-way veto in original Focus Trust Policy; no new signer or writer, no hot enable or process restart.",
+      "risk": "External issuer and installed client still not observed; carrier and prompt headroom small; veto at settled boundary only, unresolved effects stop dispatch.",
+      "survivors": "All inherited canonical, prior session and external obligations retained; Core, StateVault, source-lock inventory and original A preserved.",
       "stop_or_replan_reason": "KEEP canonical ENGINEERING. Local negative and bounded reachability evidence is not independent production acceptance.",
       "affected_acceptance": "OPEN",
       "stalled": false,
@@ -4000,14 +4125,12 @@
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "src/cognitive-backlog.mjs",
-            "src/core.mjs",
+            "src/focus-trust-policy.mjs",
             "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/canary-ux-binding-test.mjs",
-            "test/canary-ux-host-test.py",
-            "test/canary-operator-broker-falsify.py",
+            "test/canary-human-veto.test.mjs",
+            "test/canary-automatic-turn.test.mjs",
             "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
@@ -4023,14 +4146,12 @@
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "src/cognitive-backlog.mjs",
-            "src/core.mjs",
+            "src/focus-trust-policy.mjs",
             "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/canary-ux-binding-test.mjs",
-            "test/canary-ux-host-test.py",
-            "test/canary-operator-broker-falsify.py",
+            "test/canary-human-veto.test.mjs",
+            "test/canary-automatic-turn.test.mjs",
             "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
@@ -4043,14 +4164,11 @@
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "src/cognitive-backlog.mjs",
-            "src/core.mjs",
             "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/canary-ux-binding-test.mjs",
-            "test/canary-ux-host-test.py",
-            "test/canary-operator-broker-falsify.py",
+            "test/canary-human-veto.test.mjs",
+            "test/canary-automatic-turn.test.mjs",
             "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
@@ -4063,14 +4181,11 @@
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "src/cognitive-backlog.mjs",
-            "src/core.mjs",
             "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/canary-ux-binding-test.mjs",
-            "test/canary-ux-host-test.py",
-            "test/canary-operator-broker-falsify.py",
+            "test/canary-human-veto.test.mjs",
+            "test/canary-automatic-turn.test.mjs",
             "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
@@ -4083,19 +4198,16 @@
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "src/cognitive-backlog.mjs",
-            "src/core.mjs",
             "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/canary-ux-binding-test.mjs",
-            "test/canary-ux-host-test.py",
-            "test/canary-operator-broker-falsify.py",
+            "test/canary-human-veto.test.mjs",
+            "test/canary-automatic-turn.test.mjs",
             "test/adaptive-recurrent-learning.test.mjs"
           ]
         },
         "DIARY": {
-          "decision": "UPDATED",
+          "decision": "REQUALIFIED",
           "reason": "Existing source owner or coupled delivered dependency; no new cognitive writer or authority.",
           "consumer_evidence": "Exact source delta and local no-grant evidence; full native and external qualification remain pending.",
           "changed_paths": [
@@ -4103,14 +4215,11 @@
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "src/cognitive-backlog.mjs",
-            "src/core.mjs",
             "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/canary-ux-binding-test.mjs",
-            "test/canary-ux-host-test.py",
-            "test/canary-operator-broker-falsify.py",
+            "test/canary-human-veto.test.mjs",
+            "test/canary-automatic-turn.test.mjs",
             "test/adaptive-recurrent-learning.test.mjs"
           ]
         }
