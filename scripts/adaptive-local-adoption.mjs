@@ -13,7 +13,7 @@ const pins={
  'src/core.mjs':'3736c5ce76aaff71c0d7b7f7f1bc159f62f0f1c4',
  'src/decision-control-admission.mjs':'473b623b65f8d4eb74fc21e1cd84a425c29e466c',
  'src/faculties.mjs':'6dd560f34479a605d1e472645d7ecaa74aaccfdc',
- 'src/focus-trust-policy.mjs':'bb1d3a62a6be2f0c03839645cfe9340c5d542e18',
+ 'src/focus-trust-policy.mjs':'eb5b9caad145e3049ff05cca55b02bee21c75661',
  'src/governed-session.mjs':'8116a256d0f4c5133df8c4ab112b7e79e415d674',
  'src/k3-release-candidate.mjs':'38595d06e889cd6572dd3396dfb27770d67a9f43',
  'src/m2-identity.mjs':'47a1ccd5504e5f62fb932c5b593c020cd0cef46b',
@@ -26,7 +26,7 @@ const pins={
  'src/render-ingress.mjs':'ba1fc45e11028f20e096645100ec36edc1389924',
  'src/server.mjs':'96157bc6a1830d4df979edba46a23006c05b7754',
  'src/session-bootstrap.mjs':'847ef338b1fc2978c7221c7ea78308141621a6b3',
- 'src/session-chat.mjs':'142aa3bfedcdf7e4df5c8bbacb932b650cef4858',
+ 'src/session-chat.mjs':'e1cc6ac02266baf6f3e4ed8204ae4d6d99c085db',
  'src/shared-ux-projection.mjs':'8a7144d0c06f324f99683e3a834455e50ee1baba',
  'src/store.mjs':'cc9200aca0d52d5d2da7313ea60705352ded7972',
  'src/witness-fence.mjs':'db7a4f2d441a326a2c67b1c1ce6ac1b0875a1c2b'};

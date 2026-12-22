@@ -976,3 +976,6 @@ test('CANARY Last Mile source migration preserves the actual predecessor checkpo
 
 // CANARY UX successor retains the exact post-PR175 predecessor checkpoint without grants.
 test('CANARY UX source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('2ce2ad2d9ef0cf18031601835204692fa4ebe7ba','2a6c68d1f7561a9bc57867242659e85eac78db48263ea339e2eef5f613738de9','f2e3df4d83c489ac8d0a21378f6412ceb424c208'));
+
+// Preserve the exact post-PR176 predecessor checkpoint without grants.
+test('CANARY human veto source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('2177320490098d66147352fb5058f9719739149b','ffd4df5e2970152e5bcab315cc5af68a2c5d818a379c0f6363b209e2b03a36f4','89bba4ba11155054f865a4ff78c704cc3712d096'));

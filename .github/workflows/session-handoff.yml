@@ -137,6 +137,8 @@ jobs:
           (cd "$RUNNER_TEMP/canary-ux-verified" && env -i PATH="$PATH" node test/canary-ux-binding-test.mjs)
           python3 -I -B test/canary-ux-host-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/canary-ux-n6.json"
           python3 -I -B test/canary-operator-broker-falsify.py
+          python3 -I -B test/canary-human-veto-test.py --root "$RUNNER_TEMP/canary-ux-verified"
+          python3 -I -B test/canary-automatic-turn-falsify.py
   upload-failure-witness:
     needs: build
     if: ${{ always() && needs.build.outputs.first_upload_issue != '' }}
