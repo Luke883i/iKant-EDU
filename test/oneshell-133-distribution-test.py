@@ -73,6 +73,56 @@ def compact_reference(page,view,images):
  if f.missing:assert all(label in f.originals['local-identity-gaps'] for role,label in (('logo','Logo'),('voice','Avatar iKant')) if role in f.missing)
  return True
 
+def ikcp_socket_checks(child,port,pin,brand,ck):
+ """Exercise the new route on the same real Node child and actual socket."""
+ before=child.projection_status();journal=(child.directory/'journal.json').read_bytes()
+ def send(action,**kw):
+  with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as conn:
+   conn.settimeout(15);conn.connect(str(port));conn.sendall((json.dumps(dict(op='ikcp',action=action,expectedPin=pin,**kw))+'\n').encode())
+   with conn.makefile('rb') as f:return json.loads(f.readline())
+ def blocked(label,r):ck('ikcp_reject_'+label,r['status']=='BLOCKED_OR_UNCERTAIN')
+ contract=send('contract',surface='native-test-fixture',configuration='desktop')['contract']
+ ck('ikcp_contract_main_scope',contract['head']==pin['source_head'] and contract['session']==pin['session'] and contract['profile']=='iKCP/0')
+ ck('ikcp_contract_readback',send('contract',surface='native-test-fixture',configuration='desktop')['contract']==contract)
+ blocked('scope_switch',send('contract',surface='foreign',configuration='desktop'))
+ js="import {bind} from './scripts/ikcp.mjs';import {readFileSync} from 'node:fs';console.log(JSON.stringify(bind(JSON.parse(readFileSync(0,'utf8')),'node-fixture','OPAQUE')));"
+ n=subprocess.run(['node','--input-type=module','-e',js],cwd=ROOT,input=json.dumps(contract),capture_output=True,text=True,check=True,timeout=10);host=json.loads(n.stdout)
+ h=lambda x:hashlib.sha256(json.dumps(x,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()
+ ck('ikcp_cross_language_contract',host['contract_sha256']==h([contract[k] for k in ('head','owner','session','surface','configuration','challenge','profile')]))
+ ck('ikcp_cross_language_pin',host['pin_sha256']==h([host[k] for k in ('contract_sha256','adapter','implementation')]))
+ blocked('forged_pin',send('bind',pin=dict(host,pin_sha256='0'*64)))
+ ck('ikcp_bound',send('bind',pin=host)['status']=='PIN_BOUND_SELF_DECLARED')
+ changed=dict(host,adapter='other');changed['pin_sha256']=h([changed[k] for k in ('contract_sha256','adapter','implementation')]);blocked('adapter_switch',send('bind',pin=changed))
+ def ref(fid,obs=None,allowed=True,**changes):
+  args=dict(pinSha256=host['pin_sha256'],frameId=fid,ownerObservation=obs,pendingOriginal=False,uncertainEffect=False,targetScope=dict(rights={'logo':allowed,'voice':allowed},public_fetch_allowed=allowed,public_attempt_authorized=allowed));args.update(changes);return send('reference',**args)
+ def report(frame,outcome='AUTHORED',capture=None,**changes):
+  body={k:v for k,v in frame['expected'].items() if k!='uncertain'};body.update(outcome=outcome,**changes);return send('report',pinSha256=host['pin_sha256'],report=body,capture=capture)
+ blocked('uncertain',ref('ikcp-uncertain',uncertainEffect=True))
+ blocked('wrong_frame_pin',ref('ikcp-wrong',pinSha256='0'*64))
+ frame=ref('ikcp-ready');recipe=frame['reference']['target_recipe'];e=frame['expected']
+ ck('ikcp_live_reference',frame['status']=='FRAME_CHALLENGE_ISSUED' and recipe['view']['A']=='' and e['recipe_sha256']==brand._bridge_hash(recipe))
+ ck('ikcp_exact_native_roles',[(r['placement'],r['display_px']) for r in recipe['roles']]==[('R0_HEADER',34),('R2_A_IDENTITY',46)] and all(r['uri'].startswith('https://raw.githubusercontent.com/Luke883i/iKant-EDU/'+pin['source_head']+'/') for r in recipe['roles']))
+ ck('ikcp_pending_readback',send('status')['expected']==e)
+ blocked('pending_frame',ref('ikcp-other'))
+ blocked('wrong_challenge',report(frame,challenge='0'*64))
+ blocked('self_pass',report(frame,outcome='PASS'))
+ images=[]
+ for r in recipe['roles']:
+  role=r['role'];name,blob,digest,size,dim=brand.brand.SPECS[role];px=r['display_px'];images.append(dict(role=role,anchor=r['placement'],uri=r['uri'],sha256=digest,natural=list(dim),geometry=[px,px],loaded=True,visible=True,alt_fallback=False,first=True,inside=True))
+ binding={k:recipe[k] for k in ('head','frame_id','surface','configuration')};binding['recipe_sha256']=e['recipe_sha256']
+ capture=dict(binding=binding,channel='NATIVE_CLIENT_CAPTURE',frame_count=1,order=recipe['view']['order'],images=images,overflow=False)
+ r=report(frame,capture=capture);ck('ikcp_match_not_witness',r['status']=='HOST_REPORT_MATCHED_OBSERVER_UNATTESTED' and r['capture_status']=='NATIVE_CAPTURE_CONTENT_MATCHED_OBSERVER_UNATTESTED' and r['native_visibility']=='NOT_ATTESTED' and r['authority']==0 and r['effect']=='NONE')
+ ck('ikcp_receipt_readback',send('status')['last']==r and send('status')['expected'] is None)
+ blocked('duplicate_report',report(frame))
+ blocked('reused_frame',ref('ikcp-ready'))
+ frame=ref('ikcp-denied',allowed=False);ck('ikcp_no_rights_no_uri',all(r['uri'] is None for r in frame['reference']['target_recipe']['roles']))
+ ck('ikcp_author_without_transport_not_success',report(frame)['status']=='HOST_REPORTED_TRANSPORT_UNQUALIFIED')
+ frame=ref('ikcp-alt');recipe=frame['reference']['target_recipe'];capture['binding']={k:recipe[k] for k in ('head','frame_id','surface','configuration')};capture['binding']['recipe_sha256']=frame['expected']['recipe_sha256'];capture['images'][0]['alt_fallback']=True
+ r=report(frame,capture=capture);ck('ikcp_alt_text_rejected',r['status']=='HOST_REPORT_MATCHED_CAPTURE_REFUTED' and r['capture_status']=='NATIVE_IMAGE_NOT_VISIBLE' and send('status')['transport_blocked'] is True)
+ frame=ref('ikcp-after-adverse');ck('ikcp_refuted_transport_fenced',all(r['uri'] is None for r in frame['reference']['target_recipe']['roles']));ck('ikcp_fenced_report',report(frame,outcome='UNAVAILABLE')['status']=='HOST_REPORTED_UNAVAILABLE')
+ ck('ikcp_no_journal_or_cognitive_effect',child.projection_status()==before and (child.directory/'journal.json').read_bytes()==journal)
+ return ref,report
+
 def run(archive,head,digest,verifier):
  checks=[]
  def ck(label,ok):
@@ -161,6 +211,8 @@ def run(archive,head,digest,verifier):
    helper=root/'scripts/oneshell-consumer.py';original_bytes=helper.read_bytes();helper.write_bytes(original_bytes+b'\n# changed after launch\n')
    try:ck('offline_reject_postlaunch_drift',reference('offline-drift')['status']=='BLOCKED_OR_UNCERTAIN')
    finally:helper.write_bytes(original_bytes)
+   ikref,ikreport=ikcp_socket_checks(child,port,pin,brand,ck)
+   stale=ikref('ikcp-stale')
    for i,question in enumerate(('Sei cosciente?','Quali sono i limiti di una ricevuta locale?'),1):
     request_id='os133-turn-'+str(i);child.turn(question,request_id,pin);event=child.next(15)
     if event.get('schema')==c.ENVELOPE:
@@ -169,6 +221,10 @@ def run(archive,head,digest,verifier):
     diary=child.next(15);ck('matched_diary_'+str(i),diary['request_id']==request_id and diary['reason']=='DIARY_EXPLICIT_OPT_OUT')
     fresh=child.field_plan();ck('admitted_field_'+str(i),fresh['plan']['phase']=='ADMITTED')
     observed={'head':event['source_git_head'],'new_turn':event['new_turn'],**{k:receipt[k] for k in ('turn','seq','answer_sha256','request_sha256','state_sha256')}}
+    if i==1:
+     ck('ikcp_stale_rejected',ikreport(stale)['status']=='REPORT_STALE_NOT_ATTESTED')
+     bound=ikref('ikcp-fresh',observed);ck('ikcp_exact_a',bound['reference']['target_recipe']['view']['A']==event['oneshell']['slots']['A'] and bound['reference']['manifestation']['manifest']['a_sha256']==receipt['answer_sha256']);ck('ikcp_fresh_report',ikreport(bound,outcome='UNAVAILABLE')['status']=='HOST_REPORTED_UNAVAILABLE')
+     cached=ikref('ikcp-cached');ck('ikcp_cached_a_empty',cached['reference']['target_recipe']['view']['A']=='');ikreport(cached,outcome='UNAVAILABLE')
     live_scope=dict(scope,expected_plan_sha256=fresh['plan_sha256'],frame_id=request_id)
     live=m.prepare(fresh,owner_observation=observed,local_preview_authorized=True,**live_scope)
     original=event['oneshell']['slots']['A'];view=live['consumer']['recipe']['view']

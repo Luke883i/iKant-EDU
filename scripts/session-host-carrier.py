@@ -825,7 +825,7 @@ class Carrier:
                 return {'status': 'FIELD_PROJECTION_BLOCKED', 'new_turn': False, 'reading_effect': 'NONE',
                         'native_ui_attested': False, 'reason': 'PLAN_NOT_QUALIFIED_KEEP_EXISTING_OWNER_A'}
 
-    def oneshell_reference(self, expected_pin, frame_id, owner_observation=None, *, local_preview_authorized=False, pending_original=False, uncertain_effect=False):
+    def oneshell_reference(self, expected_pin, frame_id, owner_observation=None, *, local_preview_authorized=False, pending_original=False, uncertain_effect=False, ikcp_target=None):
         """One read-only, no-network reference from the live verified carrier.
         Freshness is still an observed original event supplied by Host, not cached FIELD.
         Local display permission does not authorize native publication, diary or Focus.
@@ -851,9 +851,93 @@ class Carrier:
             brand=load_helper('host-brand-plan.py');assets=brand.v3_handoff_assets(self.field_source,head=self.head,trusted_head=self.head)
             last=load_helper('oneshell-last-mile.py');field=self.field_plan()
             require(field.get('status')=='LOCAL_PLAN_COMPILED','REFERENCE_FIELD_NOT_QUALIFIED')
-            packet=last.prepare(field,expected_plan_sha256=field['plan_sha256'],head=self.head,trusted_head=self.head,frame_id=frame_id,assets=assets['assets'],metadata=assets['metadata'],rights={r:local_preview_authorized for r in ('logo','voice')},surface='verified-local-reference',configuration='1.0.134',local_reference_only=True,local_preview_authorized=local_preview_authorized,owner_observation=owner_observation,pending_original=pending_original,uncertain_effect=uncertain_effect)
+            target_scope=None if ikcp_target is None else dict(expected_plan_sha256=field['plan_sha256'],head=self.head,trusted_head=self.head,frame_id=frame_id,assets=assets['assets'],metadata=assets['metadata'],owner_observation=owner_observation,pending_original=pending_original,uncertain_effect=uncertain_effect,**ikcp_target)
+            packet=last.prepare(field,expected_plan_sha256=field['plan_sha256'],head=self.head,trusted_head=self.head,frame_id=frame_id,assets=assets['assets'],metadata=assets['metadata'],rights={r:local_preview_authorized for r in ('logo','voice')},surface='verified-local-reference',configuration='1.0.134',local_reference_only=True,local_preview_authorized=local_preview_authorized,owner_observation=owner_observation,pending_original=pending_original,uncertain_effect=uncertain_effect,target_scope=target_scope)
             last.validate_packet(packet)
             return packet
+
+    def ikcp(self, obj):
+        """iKCP/0 live carrier negotiation; volatile evidence only, no cognitive effect."""
+        with self.mu:
+            require(self.field_extension is not None, 'IKCP_FIELD_REQUIRED')
+            snapshot=self.projection_status()
+            keys=('source_head','session','epoch','child_pid','carrier_sha256','carrier_blob')
+            pin=obj.get('expectedPin')
+            require(type(pin) is dict and set(pin)==set(keys) and all(type(pin[k]) is type(snapshot[k]) and pin[k]==snapshot[k] for k in keys),'IKCP_CARRIER_PIN_MISMATCH')
+            action=obj.get('action')
+            def out(status,**data):
+                return {'schema':'ikant-ikcp-carrier/0','status':status,'authority':0,'effect':'NONE','new_turn':False,'native_visibility':'NOT_ATTESTED',**data}
+            def hash_list(values):return digest(json.dumps(values,ensure_ascii=True,separators=(',',':'),allow_nan=False))
+            def token(v):return type(v) is str and re.fullmatch(r'[A-Za-z0-9_.:-]{1,128}',v) is not None
+            def hexdigest(v):return type(v) is str and SHA.fullmatch(v) is not None
+            def exact(value,fields):return type(value) is dict and set(value)==set(fields)
+            common={'op','action','expectedPin'}
+            # This state is intentionally not journaled or transferred across processes.
+            if not hasattr(self,'_ikcp_state'):
+                self._ikcp_state={'contract':None,'pin':None,'pending':None,'last':None,'ids':set(),'transport_blocked':False}
+            state=self._ikcp_state
+            if action=='status' and set(obj)==common:
+                return out('OBSERVATION_ONLY',contract=state['contract'],pin=state['pin'],expected=state['pending']['expected'] if state['pending'] else None,last=state['last'],transport_blocked=state['transport_blocked'])
+            require(self.boot and snapshot['journal_readback']=='MATCHED_LOCAL_READBACK' and snapshot['child_alive'] and not any((self.pending,self.failed,self.closed,self.delivery_gap,self.reconciling,self.diary_command,self.focus_query,self.focus_pending)), 'IKCP_CONTINUITY_BLOCKED')
+            # Reopen the same locked bytes before accepting any new negotiation.
+            pins=getattr(self.field_extension[0],'_reference_pins',None)
+            require(type(pins) is dict and set(pins)==FIELD_HOST_FILES|{'source-lock.json','project/ONESHELL_PRESENTATION.md'},'IKCP_SOURCE_NOT_BOUND')
+            for name,expected in pins.items():
+                path=self.field_source/name
+                require(path.resolve(strict=True)==path.absolute() and path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==expected,'IKCP_COMPONENT_MISMATCH')
+            if action=='contract' and set(obj)==common|{'surface','configuration'}:
+                require(token(obj['surface']) and obj['surface']!='verified-local-reference' and token(obj['configuration']),'IKCP_SCOPE_INVALID')
+                if state['contract'] is None:
+                    raw=(self.field_source/'project/ONESHELL_PRESENTATION.md').read_bytes()
+                    state['contract']={'head':self.head,'owner':hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(),'session':self.session,'surface':obj['surface'],'configuration':obj['configuration'],'challenge':uuid.uuid4().hex+uuid.uuid4().hex,'profile':'iKCP/0'}
+                c=state['contract'];require((c['surface'],c['configuration'])==(obj['surface'],obj['configuration']),'IKCP_SCOPE_IMMUTABLE')
+                return out('CONTRACT_ISSUED',contract=c)
+            c=state['contract'];require(c is not None,'IKCP_CONTRACT_REQUIRED')
+            if action=='bind' and set(obj)==common|{'pin'}:
+                p=obj['pin'];require(exact(p,('contract_sha256','adapter','implementation','pin_sha256')) and token(p['adapter']) and (p['implementation']=='OPAQUE' or hexdigest(p['implementation'])),'IKCP_BIND_INVALID')
+                require(p['contract_sha256']==hash_list([c[k] for k in ('head','owner','session','surface','configuration','challenge','profile')]) and p['pin_sha256']==hash_list([p[k] for k in ('contract_sha256','adapter','implementation')]),'IKCP_BIND_MISMATCH')
+                require(state['pin'] is None or state['pin']==p,'IKCP_PIN_IMMUTABLE')
+                state['pin']=dict(p);return out('PIN_BOUND_SELF_DECLARED',pin=p)
+            p=state['pin'];require(p is not None and obj.get('pinSha256')==p['pin_sha256'],'IKCP_PIN_REQUIRED')
+            common=common|{'pinSha256'}
+            if action=='reference' and set(obj)==common|{'frameId','ownerObservation','pendingOriginal','uncertainEffect','targetScope'}:
+                f=obj['frameId'];scope=obj['targetScope']
+                require(state['pending'] is None and type(f) is str and NAME.fullmatch(f) and f not in state['ids'] and len(state['ids'])<4096,'IKCP_FRAME_PENDING_OR_REUSED')
+                require(obj['uncertainEffect'] is False and type(obj['pendingOriginal']) is bool,'IKCP_RECONCILE_FIRST')
+                require(exact(scope,('rights','public_fetch_allowed','public_attempt_authorized')) and exact(scope['rights'],('logo','voice')) and all(type(x) is bool for x in (*scope['rights'].values(),scope['public_fetch_allowed'],scope['public_attempt_authorized'])),'IKCP_TARGET_SCOPE_INVALID')
+                target={'surface':c['surface'],'configuration':c['configuration'],**scope,**({'denied':['all']} if state['transport_blocked'] else {})}
+                packet=self.oneshell_reference(pin,f,obj['ownerObservation'],pending_original=obj['pendingOriginal'],ikcp_target=target)
+                recipe=packet['target_recipe'];require(type(recipe) is dict,'IKCP_TARGET_RECIPE_REQUIRED')
+                expected={'pin_sha256':p['pin_sha256'],'challenge':uuid.uuid4().hex+uuid.uuid4().hex,'frame_id':f,'recipe_sha256':packet['target_recipe_sha256'],'uncertain':False}
+                state['pending']={'expected':expected,'recipe':recipe,'snapshot_sha256':digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False))}
+                state['ids'].add(f)
+                return out('FRAME_CHALLENGE_ISSUED',expected=expected,reference=packet,implementation_assurance='SELF_DECLARED')
+            if action=='report' and set(obj)==common|{'report','capture'}:
+                report=obj['report'];capture=obj['capture'];pending=state['pending']
+                require(pending is not None,'IKCP_NO_PENDING_FRAME')
+                e=pending['expected']
+                require(exact(report,('pin_sha256','challenge','frame_id','recipe_sha256','outcome')) and all(report[k]==e[k] for k in ('pin_sha256','challenge','frame_id','recipe_sha256')) and report['outcome'] in ('AUTHORED','ADVERSE','UNAVAILABLE'),'IKCP_REPORT_MISMATCH')
+                stale=pending['snapshot_sha256']!=digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False))
+                # A stale or unavailable report can retire its own challenge, not certify a frame.
+                native='NATIVE_CAPTURE_NOT_OBSERVED'
+                if stale:
+                    status='REPORT_STALE_NOT_ATTESTED'
+                elif report['outcome']!='AUTHORED':
+                    status='HOST_REPORTED_'+report['outcome']
+                else:
+                    status='HOST_REPORT_MATCHED_OBSERVER_UNATTESTED' if all(r['uri'] for r in pending['recipe']['roles']) else 'HOST_REPORTED_TRANSPORT_UNQUALIFIED'
+                    if capture is not None:
+                        path=self.field_source/'scripts/host-brand-plan.py';raw=path.read_bytes()
+                        require(hashlib.sha256(raw).hexdigest()==pins['scripts/host-brand-plan.py'],'IKCP_COMPONENT_MISMATCH')
+                        module=types.ModuleType('ikcp_capture_owner');module.__file__=str(path);exec(compile(raw,str(path),'exec'),module.__dict__)
+                        native=module.audit_native_manifestation(pending['recipe'],capture)['status']
+                if not stale and (report['outcome'] in ('ADVERSE','UNAVAILABLE') or native not in ('NATIVE_CAPTURE_NOT_OBSERVED','NATIVE_CAPTURE_CONTENT_MATCHED_OBSERVER_UNATTESTED')):
+                    state['transport_blocked']=True
+                    if report['outcome']=='AUTHORED':status='HOST_REPORT_MATCHED_CAPTURE_REFUTED'
+                receipt=out(status,frame_id=e['frame_id'],challenge=e['challenge'],pin_sha256=e['pin_sha256'],recipe_sha256=e['recipe_sha256'],capture_status=native,implementation_assurance='SELF_DECLARED')
+                state['last']=receipt;state['pending']=None
+                return receipt
+            raise GuardError('IKCP_OPERATION_INVALID')
 
     def artifact_eligibility(self, event):
         with self.mu:
@@ -990,6 +1074,8 @@ def serve_local(carrier):
                         result = carrier.field_plan(obj['capability'])
                     elif op == 'oneshell_reference' and set(obj) == {'op','expectedPin','frameId','ownerObservation','localPreviewAuthorized','pendingOriginal','uncertainEffect'}:
                         result=carrier.oneshell_reference(obj['expectedPin'],obj['frameId'],obj['ownerObservation'],local_preview_authorized=obj['localPreviewAuthorized'],pending_original=obj['pendingOriginal'],uncertain_effect=obj['uncertainEffect'])
+                    elif op == 'ikcp':
+                        result=carrier.ikcp(obj)
                     elif op == 'attachment_context' and set(obj) == {'op', 'requestId'}:
                         require(isinstance(obj['requestId'], str) and NAME.fullmatch(obj['requestId']), 'REQUEST_ID_INVALID')
                         with carrier.mu:

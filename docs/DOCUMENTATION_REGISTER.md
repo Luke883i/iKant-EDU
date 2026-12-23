@@ -50,6 +50,8 @@
 
 ## ChatGPT Project, handoff and user-visible presentation
 
+- [docs/IKCP_CONTRACT_PIN.md](IKCP_CONTRACT_PIN.md) — candidate public iKCP/0 protocol, reproducibility, scope and DoDs.
+- [docs/ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md](ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md) — NMC candidate evidence and native capture limits.
 - [project/PROMPT.md](../project/PROMPT.md) — CANONICAL Host/Project instruction algorithm; not an execution hook.
 - [project/INSTALL_SESSION_CHAT.md](../project/INSTALL_SESSION_CHAT.md) — actual manual ZIP handoff and local Node bootstrap procedure.
 - [project/ONESHELL_PRESENTATION.md](../project/ONESHELL_PRESENTATION.md) — single six-region presentation owner.
