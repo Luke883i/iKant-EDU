@@ -7839,7 +7839,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "30693c6244167390901db564f0295eec083e3330"
+            "sha": "fae10a410b3331f46a393327d4e351caff309c32"
           }
         },
         {
@@ -7895,6 +7895,17 @@
           "after": {
             "mode": "100644",
             "sha": "c12fd92772f760a3d5f743c58bb9f5a584a6ed29"
+          }
+        },
+        {
+          "path": "test/oneshell-133-distribution-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "ccae6c38eb3c1656418c9553ba47478fc7ecd28f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a430509ad80f3f3dee1f2f82b6549f4f6d3e73cd"
           }
         },
         {

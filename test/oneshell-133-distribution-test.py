@@ -1,10 +1,51 @@
 #!/usr/bin/env python3
 """Received OneShell /3 reference journey; no native UI, real grants or network."""
 import argparse,base64,hashlib,importlib.util,json,os,pathlib,socket,subprocess,sys,tempfile,threading,time
+from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 
 def load(p):
  s=importlib.util.spec_from_file_location('os133_'+p.stem,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+
+def compact_reference(page,view,images):
+ """Independent structural oracle for local HTML, not native ChatGPT visibility."""
+ class Frame(HTMLParser):
+  def __init__(self):
+   super().__init__(convert_charrefs=True);self.articles=0;self.regions=[];self.details=0;self.depth=0;self.maxdepth=0;self.proposals=[];self.images=[];self.missing=[];self.links=[];self.capture=None;self.originals={};self.decorated=0;self.interactive=[]
+  def handle_starttag(self,tag,attrs):
+   a=dict(attrs);classes=a.get('class','').split()
+   if tag=='article':self.articles+=1
+   if tag=='section':self.regions.append(a.get('data-region'))
+   if tag=='details':self.details+=1;self.depth+=1;self.maxdepth=max(self.maxdepth,self.depth);assert 'open' not in a
+   if 'card' in classes or 'tile' in classes:self.decorated+=1
+   if tag in ('script','form','button','input','select','textarea','iframe'):self.interactive.append(tag)
+   if tag=='img':self.images.append((a.get('data-role'),a.get('width'),a.get('height')))
+   if 'data-missing-role' in a:self.missing.append(a['data-missing-role']);assert a.get('data-gap-reason')
+   if tag=='a':self.links.append(a.get('href'))
+   if 'data-intent' in a:self.proposals.append((a['data-intent'],a.get('data-dispatch'),a.get('data-revalidate'),'gate' in classes))
+   if a.get('id') in ('a-original','b-machine','prova-machine','edge-machine','next-machine','proof-atoms','local-identity-gaps'):
+    assert a['id'] not in self.originals;self.capture=(tag,a['id']);self.originals[a['id']]=''
+  def handle_endtag(self,tag):
+   if tag=='details':self.depth-=1;assert self.depth>=0
+   if self.capture and self.capture[0]==tag:self.capture=None
+  def handle_data(self,data):
+   if self.capture:self.originals[self.capture[1]]+=data
+ f=Frame();f.feed(page);f.close()
+ assert f.articles==1 and f.regions==['ESITO','A','B','PROVA','EDGE','NEXT']
+ assert f.details==5 and f.maxdepth==1 and f.depth==0 and f.decorated==0 and not f.interactive
+ assert f.proposals==[(p['id'],'false','true',p['id']==view['NEXT']['gate']) for p in view['NEXT']['proposals']]
+ assert len(f.proposals)==6
+ assert f.originals['a-original']==view['A']
+ for region,ident in (('B','b-machine'),('PROVA','prova-machine'),('EDGE','edge-machine')):
+  assert f.originals[ident]==(view[region]['machine_original'] or '')
+ assert f.originals['next-machine']==(view['NEXT']['original'] or '')
+ assert json.loads(f.originals['proof-atoms'])==view['PROVA']['atoms']
+ link=view['PROVA']['link'];expected=[link['url']] if link and view['NEXT']['link_disposition']=='QUALIFIED_TRANSFER' and view['NEXT']['operational_links_max']==1 else []
+ assert f.links==expected
+ assert f.images==[(role,px,px) for role,px in (('logo','34'),('voice','46')) if role in images]
+ assert f.missing==[role for role in ('logo','voice') if role not in images]
+ if f.missing:assert all(label in f.originals['local-identity-gaps'] for role,label in (('logo','Logo'),('voice','Avatar iKant')) if role in f.missing)
+ return True
 
 def run(archive,head,digest,verifier):
  checks=[]
@@ -46,6 +87,22 @@ def run(archive,head,digest,verifier):
    before=child.projection_status();offline=reference('offline-ready')
    ck('offline_reference_deterministic',offline==reference('offline-ready') and child.projection_status()==before)
    ck('offline_canonical_no_raw',offline['consumer']['html'].count('data:image/png;base64,')==2 and all(r['local']['selection']=='LOCAL_IMAGE_SELECTED' and r['uri_candidate'] is None for r in offline['roles']) and all(r['uri'] is None and r['local_embedded'] is True for r in offline['consumer']['recipe']['roles']))
+   ck('compact_ready_reference',compact_reference(offline['consumer']['html'],offline['consumer']['recipe']['view'],['logo','voice']))
+   page=offline['consumer']['html'];expected=offline['consumer']['recipe']['view']
+   for tag,old,new in (
+    ('region','data-region="A"','data-region="B"'),
+    ('original','id="a-original">','id="a-original">forged '),
+    ('nested','</details>','<details><summary>nested</summary></details></details>'),
+    ('card','</article>','<div class="card">extra</div></article>'),
+    ('dispatch','data-dispatch="false"','data-dispatch="true"'),
+    ('asset_size','width="34"','width="35"'),
+    ('proof','id="proof-atoms"','id="lost-atoms"'),
+    ('script','</article>','<script>0</script></article>')):
+    assert old in page,tag
+    try:compact_reference(page.replace(old,new,1),expected,['logo','voice'])
+    except (AssertionError,KeyError):ck('compact_negative_'+tag,True)
+    else:raise AssertionError('compact lesion survived '+tag)
+   ck('compact_neutral',compact_reference(page.replace('</article>','<!-- neutral --></article>',1),expected,['logo','voice']))
    ck('offline_no_native_grant',offline['native_visibility']=='NOT_ATTESTED' and offline['authority']==0 and offline['effect']=='NONE')
    ck('offline_exact_asset_bytes',all('data:image/png;base64,'+base64.b64encode(data).decode() in offline['consumer']['html'] for data in a['assets'].values()))
    isolated=dict(scope,surface='verified-local-reference',local_reference_only=True,public_fetch_allowed=False,public_attempt_authorized=False)
@@ -56,6 +113,7 @@ def run(archive,head,digest,verifier):
    except ValueError:ck('offline_reject_raw_scope_mixing',True)
    else:raise AssertionError('local scope mixed with RAW')
    denied=reference('offline-denied',allowed=False);ck('offline_permission_denial','data:image/png;base64,' not in denied['consumer']['html'] and all(r['local']['selection']!='LOCAL_IMAGE_SELECTED' for r in denied['roles']))
+   ck('compact_denied_reference',compact_reference(denied['consumer']['html'],denied['consumer']['recipe']['view'],[]))
    ck('offline_wrong_pin',reference('offline-wrong-pin',expected={**pin,'epoch':'wrong'})['status']=='BLOCKED_OR_UNCERTAIN')
    helper=root/'scripts/oneshell-consumer.py';original_bytes=helper.read_bytes();helper.write_bytes(original_bytes+b'\n# changed after launch\n')
    try:ck('offline_reject_postlaunch_drift',reference('offline-drift')['status']=='BLOCKED_OR_UNCERTAIN')
@@ -80,6 +138,7 @@ def run(archive,head,digest,verifier):
     ck('no_native_claim_'+str(i),live['native_visibility']=='NOT_ATTESTED' and live['authority']==0 and live['new_turn'] is False)
     before=child.projection_status();actual=reference(request_id,observed)
     ck('socket_original_A_'+str(i),actual['consumer']['recipe']['view']['A']==original and actual['consumer']['html'].count('data:image/png;base64,')==2)
+    ck('compact_fresh_reference_'+str(i),compact_reference(actual['consumer']['html'],actual['consumer']['recipe']['view'],['logo','voice']))
     ck('socket_cached_empty_'+str(i),reference(request_id)['consumer']['recipe']['view']['A']=='')
     ck('socket_wrong_owner_'+str(i),reference(request_id,{**observed,'turn':i+1})['status']=='BLOCKED_OR_UNCERTAIN')
     ck('socket_uncertain_no_new_A_or_assets_'+str(i),reference(request_id,observed,uncertain=True)['consumer']['recipe']['view']['A']=='' and all(r['local']['selection']!='LOCAL_IMAGE_SELECTED' for r in reference(request_id,observed,uncertain=True)['roles']))

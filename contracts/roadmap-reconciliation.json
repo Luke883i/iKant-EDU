@@ -627,7 +627,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 2a3ff0d11f4c4d582aa78c4eef5feea687062a9b",
-        "after": "100644 blob fa1e8de090a595a920d2cf3cf040debab124af81"
+        "after": "100644 blob e7f57183484c69cb0ad8f2eefedc4d48c83aa475"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -637,7 +637,7 @@
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob d52d8059445b05a305b326faedceea3edb8660d7",
-        "after": "100644 blob 30693c6244167390901db564f0295eec083e3330"
+        "after": "100644 blob fae10a410b3331f46a393327d4e351caff309c32"
       },
       {
         "path": "project/PROMPT.md",
@@ -665,6 +665,11 @@
         "after": "100644 blob c12fd92772f760a3d5f743c58bb9f5a584a6ed29"
       },
       {
+        "path": "test/oneshell-133-distribution-test.py",
+        "before": "100644 blob ccae6c38eb3c1656418c9553ba47478fc7ecd28f",
+        "after": "100644 blob a430509ad80f3f3dee1f2f82b6549f4f6d3e73cd"
+      },
+      {
         "path": "test/oneshell-field-projection-test.py",
         "before": "100644 blob 513d6a9af0c0e8443ff0b55df7475f706d0c27a3",
         "after": "100644 blob 1951a5e6a0f7cf9b7c3345ccc987c0ec41942eeb"
@@ -690,7 +695,7 @@
     "decision": "REPLAN",
     "intent": "Install the existing OneShell presentation as a minimum, evidence-bound product property; preserve all independent gates, main-only lineage and the original Core.",
     "before_assessment": "PR178 main with four observed successful workflows; repeated field deficiencies and C3 accepted 24/28 malformed H0 plan lesions. Branch protection is not observed as active.",
-    "after_assessment": "Eleven exact GOLD-C4 source blobs created and bound; local replay preserved 36 paired cases, 28/28 H0 lesions rejected and three physical C4 mutants discriminated. No new native candidate run observed, document contraction remains partial, no external grant or delivery proof. M02 requires administrative review not authorized here.",
+    "after_assessment": "Eleven exact GOLD-C4 source blobs created and bound; local replay preserved 36 paired cases, 28/28 H0 lesions rejected and three physical C4 mutants discriminated. No new native candidate run observed, document contraction remains partial, no external grant or delivery proof. M02 requires administrative review not authorized here. Native roadmap jobs 51323109669 and 51323100722 on initial candidate passed with 28/28 declared gaps and no missing explicit references. Initial handoff build and received suite succeeded. Static check of ten inherited tests revealed lost no-seventh-slot and subject-consent wording; restore the actual obligations in the active owner. A new independent local HTML parser passed all 36 C4 replay inputs and freezes five nonnested disclosures, one frame, six intents, exact permitted originals and canonical sizes. Integrate it into the existing received-package oracle with eight negative HTML lesions and a neutral control; native execution on this successor pending.",
     "next_action": "Use one candidate PR with inherited voting workflows, reconcile exact census and resolve native failures without weakening the oracles.",
     "rollback": "Revert this candidate delta and regenerate its source successor, census and roadmap. Never restart a live runtime or replay uncertain cognitive effects.",
     "falsifiers": [
@@ -717,6 +722,12 @@
         "counterexample": "Unprotected main, external target unavailable, grant not observed",
         "oracle": "Independent repository administration and native client witnesses",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "OneShell compact local composition and authorized originals remain stable",
+        "counterexample": "Extra region, nested disclosures, decorated card, dispatchable proposal, changed asset geometry, lost proof or executable script",
+        "oracle": "test/oneshell-133-distribution-test.py; independent parser passed 36 local fixtures; native lesion replay pending",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
