@@ -8002,15 +8002,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "48bae920d6fc965216acf4cd71a6356cda70c8d4"
-          }
-        },
-        {
-          "path": "docs/ONESHELL_134_MVP.md",
-          "before": null,
-          "after": {
-            "mode": "100644",
-            "sha": "7b2cb57cd40d3d61fb41146a48abbabf7e2a5397"
+            "sha": "1c19e87cebee56bfb0a450b7fd4524418f0d2a16"
           }
         },
         {
@@ -8032,7 +8024,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "94a0cc2567d85e8232d3eea827fa2015b8848d70"
+            "sha": "c1e687a553c48b1b04e7436247655cb790d2f390"
           }
         },
         {

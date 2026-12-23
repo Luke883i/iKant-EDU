@@ -607,17 +607,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 0afff94c04eac295ac918e9ffbbb9383dce46ecb",
-        "after": "100644 blob 48bae920d6fc965216acf4cd71a6356cda70c8d4"
+        "after": "100644 blob 1c19e87cebee56bfb0a450b7fd4524418f0d2a16"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 531b82ec109ce9911ffdf776cc8eceecc1773188",
-        "after": "100644 blob 99b24c73c9c8aa800bdd4e08449dbcdad84a6406"
-      },
-      {
-        "path": "docs/ONESHELL_134_MVP.md",
-        "before": null,
-        "after": "100644 blob 7b2cb57cd40d3d61fb41146a48abbabf7e2a5397"
+        "after": "100644 blob 73d7e68a1f0669b5a1fc794c00fd35e866d1ddb0"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -627,7 +622,7 @@
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob 95e21b34fb8adf5dc1085f89ed9428b70b0b20fc",
-        "after": "100644 blob 94a0cc2567d85e8232d3eea827fa2015b8848d70"
+        "after": "100644 blob c1e687a553c48b1b04e7436247655cb790d2f390"
       },
       {
         "path": "project/PROMPT.md",
@@ -660,7 +655,7 @@
     "decision": "REPLAN",
     "intent": "Reduce presentation discretion with the existing OneShell consumer and enforce exact manifestation binding; preserve main-only source and external acceptance.",
     "before_assessment": "PR179 main and four successful post-merge runs observed; local display and canonical asset channel are feasible, actual recurring native placements are not independently attested.",
-    "after_assessment": "Six MVP postimages verified; hardened manifest exact local replay: 13 positive cases, 22 DOM plus 5 physical source plus 5 carrier packet lesions rejected and restored, one isolated original turn, no live state mutation. Existing native received test extended. Full exact candidate native preparation, census and CI not yet run; no native adapter or external grant claimed.",
+    "after_assessment": "Six MVP postimages verified; hardened manifest exact local replay: 13 positive cases, 22 DOM plus 5 physical source plus 5 carrier packet lesions rejected and restored, one isolated original turn, no live state mutation. Existing native received test extended. Full exact candidate native preparation, census and CI not yet run; no native adapter or external grant claimed. Native initial candidate 13/21 workflow successes, eight failures, including DOC R01 and measured anatomy path-set mismatch. Diagnostic 51396387618 on the intermediate register repair passed 85 received checks and document tests. Retain the complete acceptance record by absorbing it into the existing presentation owner, without a new Markdown path; preserve the pinned anatomy and register oracles. Reconcile exact final native census before adoption.",
     "next_action": "Execute native preparation and inherited voting checks on exact candidate, then qualify actual main handoff and independent client witness only after reviewed merge.",
     "rollback": "Revert this exact candidate delta and regenerate the existing governance records; never replay a live cognitive effect or change consent to repair presentation.",
     "falsifiers": [
@@ -693,6 +688,12 @@
         "counterexample": "Omitted or relocated logo/avatar, absent adapter or unverified client readback",
         "oracle": "Independent target observation across three sessions",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "The new evidence note can be a separate tracked path without disturbing the inherited measured anatomy",
+        "counterexample": "DOC R01 and ANATOMY_TRACKED_PATHS fail on initial candidate; historical tree path set must remain exact",
+        "oracle": "test/documentation-reticulum.test.mjs and test/repository-simplification-contract.test.mjs",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
