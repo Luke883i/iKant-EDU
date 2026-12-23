@@ -7931,6 +7931,17 @@
           }
         },
         {
+          "path": "test/oneshell-field-projection.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "fe8d7f68697a1b50d822c308e0fdfa2ecabcb208"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fb5e12d02da7e0f487e854aeff7637cfb0b1759f"
+          }
+        },
+        {
           "path": "test/oneshell-presentation-owner.test.mjs",
           "before": {
             "mode": "100644",

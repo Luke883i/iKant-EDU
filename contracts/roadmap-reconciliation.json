@@ -632,7 +632,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 2a3ff0d11f4c4d582aa78c4eef5feea687062a9b",
-        "after": "100644 blob 9369143017193ebdea1c09fe630f582f7af9f9c6"
+        "after": "100644 blob 531b82ec109ce9911ffdf776cc8eceecc1773188"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -680,6 +680,11 @@
         "after": "100644 blob 1951a5e6a0f7cf9b7c3345ccc987c0ec41942eeb"
       },
       {
+        "path": "test/oneshell-field-projection.test.mjs",
+        "before": "100644 blob fe8d7f68697a1b50d822c308e0fdfa2ecabcb208",
+        "after": "100644 blob fb5e12d02da7e0f487e854aeff7637cfb0b1759f"
+      },
+      {
         "path": "test/oneshell-presentation-owner.test.mjs",
         "before": "100644 blob 8d05672d1f0c8c4e47ddfe67065b5999946c7a42",
         "after": "100644 blob 91e7f95e5634f4190460c5763580fd17378838f0"
@@ -705,7 +710,7 @@
     "decision": "REPLAN",
     "intent": "Install the existing OneShell presentation as a minimum, evidence-bound product property; preserve all independent gates, main-only lineage and the original Core.",
     "before_assessment": "PR178 main with four observed successful workflows; repeated field deficiencies and C3 accepted 24/28 malformed H0 plan lesions. Branch protection is not observed as active.",
-    "after_assessment": "Eleven exact GOLD-C4 source blobs created and bound; local replay preserved 36 paired cases, 28/28 H0 lesions rejected and three physical C4 mutants discriminated. No new native candidate run observed, document contraction remains partial, no external grant or delivery proof. M02 requires administrative review not authorized here. Native roadmap jobs 51323109669 and 51323100722 on initial candidate passed with 28/28 declared gaps and no missing explicit references. Initial handoff build and received suite succeeded. Static check of ten inherited tests revealed lost no-seventh-slot and subject-consent wording; restore the actual obligations in the active owner. A new independent local HTML parser passed all 36 C4 replay inputs and freezes five nonnested disclosures, one frame, six intents, exact permitted originals and canonical sizes. Integrate it into the existing received-package oracle with eight negative HTML lesions and a neutral control; native execution on this successor pending. On c31c5143, 19/21 workflow runs succeeded, including handoff and Scientific Validation. Both Product Integrity runs exposed stale documentation bindings for PROMPT, Presentation and Install guide after the generated census was reconciled. The 3 bindings were repinned from the exact candidate tree, preserving all semantic claims, reverse coverage and authority limits; native census regeneration and all tests remain necessary. On bac86fe8, 19/21 workflow runs passed; both Product Integrity runs exposed a regenerated census drift following documentation binding changes. Native expected census was identical in the two runs. MIC-01 now transplants the exact three proposed owner blobs and an additive source oracle into the existing test. One user-reported in-chat frame confirmed logo, avatar, compact composition and working disclosure; this is not independently measured geometry, repeatability or causality. Local source/abstract qualification repeated: 15 source lesions rejected, 512 positive configurations, 4544 negative configurations rejected. New native census and full exact candidate CI remain pending.",
+    "after_assessment": "Eleven exact GOLD-C4 source blobs created and bound; local replay preserved 36 paired cases, 28/28 H0 lesions rejected and three physical C4 mutants discriminated. No new native candidate run observed, document contraction remains partial, no external grant or delivery proof. M02 requires administrative review not authorized here. Native roadmap jobs 51323109669 and 51323100722 on initial candidate passed with 28/28 declared gaps and no missing explicit references. Initial handoff build and received suite succeeded. Static check of ten inherited tests revealed lost no-seventh-slot and subject-consent wording; restore the actual obligations in the active owner. A new independent local HTML parser passed all 36 C4 replay inputs and freezes five nonnested disclosures, one frame, six intents, exact permitted originals and canonical sizes. Integrate it into the existing received-package oracle with eight negative HTML lesions and a neutral control; native execution on this successor pending. On c31c5143, 19/21 workflow runs succeeded, including handoff and Scientific Validation. Both Product Integrity runs exposed stale documentation bindings for PROMPT, Presentation and Install guide after the generated census was reconciled. The 3 bindings were repinned from the exact candidate tree, preserving all semantic claims, reverse coverage and authority limits; native census regeneration and all tests remain necessary. On bac86fe8, 19/21 workflow runs passed; both Product Integrity runs exposed a regenerated census drift following documentation binding changes. Native expected census was identical in the two runs. MIC-01 now transplants the exact three proposed owner blobs and an additive source oracle into the existing test. One user-reported in-chat frame confirmed logo, avatar, compact composition and working disclosure; this is not independently measured geometry, repeatability or causality. Local source/abstract qualification repeated: 15 source lesions rejected, 512 positive configurations, 4544 negative configurations rejected. New native census and full exact candidate CI remain pending. On a6a17961 the native census witness matched the committed receipt. Product Integrity push run 51342851847 reported FIELD/1 wrapper mismatch 38 !== 36: the Python physical mutation inventory includes the original 36 plus HANDOFF_SCOPE and HANDOFF_VALUE, but its Node receipt assertion still expected 36. Correct the receiver to require the exact ordered inventory of all 38 identifiers and retain all KILLED, 50 controls/restorations, neutral equivalence and external limits. This is coverage reconciliation, not a weaker oracle. Native execution of the successor and regenerated census remain required.",
     "next_action": "Use one candidate PR with inherited voting workflows, reconcile exact census and resolve native failures without weakening the oracles.",
     "rollback": "Revert this candidate delta and regenerate its source successor, census and roadmap. Never restart a live runtime or replay uncertain cognitive effects.",
     "falsifiers": [
@@ -755,6 +760,12 @@
         "hypothesis": "Generated census is stable against the actual candidate source and governance tree",
         "counterexample": "ARCH DoD I0 detected census drift on bac86fe8 after documentation binding correction",
         "oracle": "scripts/architecture-census.mjs and Product Integrity Verification",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Every inherited and new FIELD physical mutation is represented in the native receipt oracle",
+        "counterexample": "Actual receipt count 38 versus stale Node assertion 36 in run 51342851847",
+        "oracle": "test/oneshell-field-projection.test.mjs exact ordered identifiers and KILLED predicate",
         "status": "REFUTED"
       }
     ],
