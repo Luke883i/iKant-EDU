@@ -7812,6 +7812,136 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "beb5f905bbc62a40c801dc416db457a3637d866a",
+      "source_base_tree": "8e74444980d22c98ba91c47507b64abd863c0a8d",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "0d6fae5e16705eb557215b86ebc34acf8270ed18"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5d03a07d94efe02c535bdb84b110c79e4c48bd26"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "d52d8059445b05a305b326faedceea3edb8660d7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "30693c6244167390901db564f0295eec083e3330"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "25b2352658ba86548edad5ed4d57c5b3709542e6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bf5c64f37e2d6fc009335edc55ccd83adee40502"
+          }
+        },
+        {
+          "path": "scripts/build-session-handoff.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f71d633378350555fc8727c0928356ddeddf6a4c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e63e562af52c407300702bdb0bfafbd0edd73797"
+          }
+        },
+        {
+          "path": "scripts/oneshell-consumer.py",
+          "before": {
+            "mode": "100644",
+            "sha": "6eb85d14488d4ff29aab103e8763de35f40e64eb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1af4f15ad666fddd588054ff1c5c970b45c4aba9"
+          }
+        },
+        {
+          "path": "scripts/oneshell-field-projection.py",
+          "before": {
+            "mode": "100644",
+            "sha": "be7644a0e8d2072b0e22c435376f5d1e324aafc5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b1d8a9dd05e10c5244419887545fdfb9d3ce99b1"
+          }
+        },
+        {
+          "path": "test/handoff-link-live-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "785636e7ed48a7f8afa47e39aea28e5b28f553d7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c12fd92772f760a3d5f743c58bb9f5a584a6ed29"
+          }
+        },
+        {
+          "path": "test/oneshell-field-projection-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "513d6a9af0c0e8443ff0b55df7475f706d0c27a3"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1951a5e6a0f7cf9b7c3345ccc987c0ec41942eeb"
+          }
+        },
+        {
+          "path": "test/oneshell-v31-n2-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "b4d4366d5805c6463860a564c47a649105ee0375"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6917d588f91c843fa3459d0a48c567e9da27ddfc"
+          }
+        },
+        {
+          "path": "test/session-chat-readiness.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "3fe1e934cd932b37ba739715870494da823b6ec4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "74439628798169584d0733a1c93492a68b60ad5d"
+          }
+        },
+        {
+          "path": "test/session-handoff.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "6e3b640c95e5e36e2e695e104ec11d1ec58d8ee4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3a767983c2e15a972f035763409b64fe61265e2c"
+          }
+        }
+      ]
     }
   ]
 }

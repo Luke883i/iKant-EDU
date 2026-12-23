@@ -76,7 +76,7 @@ def run(root, head, verified, work):
  def add(name,x,gate,active=False,uncertain=False,**kw):cases.append((name,x,kw,gate,active,uncertain))
  kw=dict(expected_head=head,expected_blob='1'*40,expected_sha='2'*64,root=root)
  now=datetime.datetime.now(datetime.timezone.utc)
- meta=dict(qualified=True,head=head,run_id=1,artifact_id=2,sha256='3'*64,expired=False,expires_at=(now+datetime.timedelta(days=1)).isoformat(),repository='Luke883i/iKant-EDU',workflow='Conversation Handoff Package',workflow_path='.github/workflows/session-handoff.yml',conclusion='success',status='completed',name='ikant-session-'+head)
+ meta=dict(qualified=True,run_head_branch='main',artifact_head_branch='main',head=head,run_id=1,artifact_id=2,sha256='3'*64,expired=False,expires_at=(now+datetime.timedelta(days=1)).isoformat(),repository='Luke883i/iKant-EDU',workflow='Conversation Handoff Package',workflow_path='.github/workflows/session-handoff.yml',conclusion='success',status='completed',name='ikant-session-'+head)
  for phase in ('H0_INITIAL','H0_REFRESH','H1_BLOCKED','HOST_ONLY','NO_NEW_A'):
   f=m.field3_frame(m.empty_frame(phase,'Isolated test observation',metadata=meta,now=now,**kw));x=m.field3_projection(f,matrix)
   add(phase,x,'handoff_transfer' if phase.startswith('H0') else 'verify_handoff' if phase=='H1_BLOCKED' else None,pending_original=True)

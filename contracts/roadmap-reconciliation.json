@@ -1,700 +1,76 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "8efe5c387617f9e43c2c1cc6a53f57b53890b442",
+  "base_head": "beb5f905bbc62a40c801dc416db457a3637d866a",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "OneShell 1.0.133 N0–N6 scoped proposal, normalized from frozen N6 reticulum; exact GitHub object readback. Native --prepare has not yet been executed; CI must verify this proposed comparison.",
+  "origin": "Normalized GOLD-C4 1/N through 6/N engineering proposal, with explicit uncovered canonical gates; exact main readback. Native --prepare and --verify pending.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "E2:H2-H6 / OneShell 1.0.133 N6 native qualification",
-  "next_action": "Run exact candidate native CI, recover generated census and verify the roadmap comparison; qualify authentic operator and client witnesses independently.",
+  "selected": "ENGINEERING / E2:H2-H6 / OneShell Gold-C4",
+  "next_action": "Execute the existing native CI on the exact candidate and reconcile census, source pins and consumer findings before independent review.",
   "session": {
-    "global": [
-      {
-        "id": "OS133-DESTINATION",
-        "title": "OneShell 1.0.133 semantic sovereignty and operational readiness",
-        "status": "LOCAL_ENGINEERING_QUALIFICATION_STOP_EXTERNAL_AND_NATIVE_TRANSPLANT_OPEN",
-        "scope": "Local engineering candidate, native CI and independent external conditions still open",
-        "stop": "REPLAN_OR_STOP_ON_NO_NEW_EVIDENCE_OR_UNKNOWN_EFFECT; NO_PROMOTION_BY_MISSING_WITNESS",
-        "authority": 0
-      }
-    ],
+    "global": [],
     "reticulum": [
       {
-        "id": "OS133-REQ-R01",
-        "name": "Handoff same HEAD",
-        "primary_slice": 5,
-        "external_witness": false,
-        "status": "BASE_RECONFIRMED_SUCCESSOR_ARTIFACT_PENDING"
+        "id": "GOLD_MAIN_ONLY",
+        "status": "PASS_SCOPED",
+        "positive": "Current main pin, observed run/artifact branch, coherent H0 typed proof; candidate artifacts laboratory-only",
+        "negative": "Missing or contradictory branch, digest, scope or identity must deny transfer"
       },
       {
-        "id": "OS133-REQ-R02",
-        "name": "Direct ZIP link",
-        "primary_slice": 5,
-        "external_witness": false,
-        "status": "BASE_RECONFIRMED_SUCCESSOR_ARTIFACT_PENDING"
+        "id": "GOLD_C1",
+        "title": "One active constitution and qualified contraction",
+        "status": "PARTIAL"
       },
       {
-        "id": "OS133-REQ-R03",
-        "name": "Independent digest",
-        "primary_slice": 5,
-        "external_witness": false,
-        "status": "BASE_RECONFIRMED_SUCCESSOR_ARTIFACT_PENDING"
+        "id": "GOLD_C2",
+        "title": "Exact runtime and original receipts",
+        "status": "PASS_SCOPED_REPLAY"
       },
       {
-        "id": "OS133-REQ-R04",
-        "name": "Archive auth",
-        "primary_slice": 5,
-        "external_witness": false,
-        "status": "LOCAL_SUCCESSOR_FIXTURE_PASS_AUTHENTIC_ARTIFACT_PENDING"
+        "id": "GOLD_C3",
+        "title": "Independent diary, Focus and persistence choices",
+        "status": "EXTERNAL_OPEN"
       },
       {
-        "id": "OS133-REQ-R05",
-        "name": "Source and assets",
-        "primary_slice": 5,
-        "external_witness": false,
-        "status": "LOCAL_SUCCESSOR_FIXTURE_PASS_AUTHENTIC_ARTIFACT_PENDING"
+        "id": "GOLD_C4",
+        "title": "Voice-first six regions and compact disclosure",
+        "status": "PASS_SCOPED_LOCAL"
       },
       {
-        "id": "OS133-REQ-R06",
-        "name": "Node version",
-        "primary_slice": 5,
-        "external_witness": false,
-        "status": "LOCAL_SUCCESSOR_FIXTURE_PASS_AUTHENTIC_ARTIFACT_PENDING"
+        "id": "GOLD_C5",
+        "title": "Original branding and native adoption",
+        "status": "BLOCKED_EXTERNAL"
       },
       {
-        "id": "OS133-REQ-R07",
-        "name": "FIELD carrier",
-        "primary_slice": 1,
-        "external_witness": false,
-        "status": "LOCAL_FIXTURE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R08",
-        "name": "Stable process",
-        "primary_slice": 1,
-        "external_witness": false,
-        "status": "LOCAL_FIXTURE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R09",
-        "name": "Diary opt-out",
-        "primary_slice": 4,
-        "external_witness": false,
-        "status": "LOCAL_SYNTHETIC_PROVISIONING_AND_REAL_ISOLATED_CHILD_PASS_SCOPED_EXTERNAL_REQUALIFY"
-      },
-      {
-        "id": "OS133-REQ-R10",
-        "name": "Separate Focus and diary",
-        "primary_slice": 4,
-        "external_witness": false,
-        "status": "LOCAL_SYNTHETIC_PROVISIONING_AND_REAL_ISOLATED_CHILD_PASS_SCOPED_EXTERNAL_REQUALIFY"
-      },
-      {
-        "id": "OS133-REQ-R11",
-        "name": "CANARY prerequisites",
-        "primary_slice": 1,
-        "external_witness": false,
-        "status": "LOCAL_SYNTHETIC_PROVISIONING_AND_REAL_ISOLATED_CHILD_PASS_SCOPED_EXTERNAL_REQUALIFY"
-      },
-      {
-        "id": "OS133-REQ-R12",
-        "name": "No fallback",
-        "primary_slice": 1,
-        "external_witness": false,
-        "status": "LOCAL_SYNTHETIC_PROVISIONING_AND_REAL_ISOLATED_CHILD_PASS_SCOPED_EXTERNAL_REQUALIFY"
-      },
-      {
-        "id": "OS133-REQ-R13",
-        "name": "COMPLETE",
-        "primary_slice": 1,
-        "external_witness": false,
-        "status": "UNCHANGED_NO_NEW_GRANT_REQUALIFY"
-      },
-      {
-        "id": "OS133-REQ-R14",
-        "name": "No synthetic greeting",
-        "primary_slice": 1,
-        "external_witness": false,
-        "status": "LOCAL_FIXTURE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R15",
-        "name": "No unadmitted A",
-        "primary_slice": 1,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R16",
-        "name": "Permanent A identity",
-        "primary_slice": 2,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R17",
-        "name": "Logo",
-        "primary_slice": 3,
-        "external_witness": true,
-        "status": "STANDALONE_VISUAL_USER_WITNESS_FRAME_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R18",
-        "name": "Avatar",
-        "primary_slice": 3,
-        "external_witness": true,
-        "status": "STANDALONE_VISUAL_USER_WITNESS_FRAME_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R19",
-        "name": "No substitutes",
-        "primary_slice": 3,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R20",
-        "name": "34/46/28 geometry",
-        "primary_slice": 3,
-        "external_witness": true,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R21",
-        "name": "Six ordered regions",
-        "primary_slice": 2,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R22",
-        "name": "One frame",
-        "primary_slice": 2,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R23",
-        "name": "Literal status/scope",
-        "primary_slice": 1,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R24",
-        "name": "Host attribution",
-        "primary_slice": 2,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R25",
-        "name": "Proof provenance",
-        "primary_slice": 3,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R26",
-        "name": "Material limits",
-        "primary_slice": 1,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R27",
-        "name": "Gate first",
-        "primary_slice": 2,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R28",
-        "name": "Six bound NEXT",
-        "primary_slice": 2,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R29",
-        "name": "Four depths",
-        "primary_slice": 2,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R30",
-        "name": "Read-only details",
-        "primary_slice": 2,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R31",
-        "name": "Consume recipe",
-        "primary_slice": 2,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R32",
-        "name": "Independent composition",
-        "primary_slice": 3,
-        "external_witness": true,
-        "status": "PARTIAL_LOCAL_DOM_AND_KEYBOARD_NOT_NATIVE"
-      },
-      {
-        "id": "OS133-REQ-R33",
-        "name": "Atlas",
-        "primary_slice": 5,
-        "external_witness": false,
-        "status": "BASE_RECONFIRMED_SUCCESSOR_ARTIFACT_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R34",
-        "name": "Installed prompt",
-        "primary_slice": 5,
-        "external_witness": true,
-        "status": "PROMPT_UPDATED_LOCAL_INSTALLATION_NOT_ATTESTED"
-      },
-      {
-        "id": "OS133-REQ-R35",
-        "name": "Native delivery",
-        "primary_slice": 3,
-        "external_witness": true,
-        "status": "LOCAL_REQUALIFIED_NATIVE_BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "OS133-REQ-R36",
-        "name": "Exact A",
-        "primary_slice": 2,
-        "external_witness": false,
-        "status": "LOCAL_REFERENCE_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R37",
-        "name": "Persistence grant",
-        "primary_slice": 4,
-        "external_witness": true,
-        "status": "DIARY_PERMISSION_SCOPE_LOCAL_FIXTURE_PASS_PERSISTENCE_NOT_EXERCISED"
-      },
-      {
-        "id": "OS133-REQ-R38",
-        "name": "Same-ID reconciliation",
-        "primary_slice": 1,
-        "external_witness": false,
-        "status": "LOCAL_PENDING_AND_VETO_CORRELATION_PASS_FULL_RECOVERY_PENDING"
-      },
-      {
-        "id": "OS133-REQ-R39",
-        "name": "Accessibility responsive theme",
-        "primary_slice": 2,
-        "external_witness": true,
-        "status": "PARTIAL_LOCAL_DOM_AND_KEYBOARD_NOT_NATIVE"
-      },
-      {
-        "id": "OS133-REQ-R40",
-        "name": "Native CI and independent acceptance",
-        "primary_slice": 6,
-        "external_witness": true,
-        "status": "LOCAL_REGRESSION_PASS_NATIVE_CI_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F01",
-        "name": "Recipe not consumed",
-        "primary_slice": 2,
-        "status": "LOCAL_REFERENCE_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F02",
-        "name": "Logo missing",
-        "primary_slice": 3,
-        "status": "NATIVE_BLOCKED_EXTERNAL_USER_REPORTED_DISPLAY_CAPTURE_NOT_AVAILABLE"
-      },
-      {
-        "id": "OS133-FINDING-F03",
-        "name": "Avatar missing",
-        "primary_slice": 3,
-        "status": "NATIVE_BLOCKED_EXTERNAL_USER_REPORTED_DISPLAY_CAPTURE_NOT_AVAILABLE"
-      },
-      {
-        "id": "OS133-FINDING-F04",
-        "name": "Substitutes",
-        "primary_slice": 3,
-        "status": "LOCAL_REFERENCE_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F05",
-        "name": "NEXT drift",
-        "primary_slice": 2,
-        "status": "LOCAL_REFERENCE_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F06",
-        "name": "No end-to-end comparison",
-        "primary_slice": 3,
-        "status": "REQUALIFY_PRIOR_AUDIT"
-      },
-      {
-        "id": "OS133-FINDING-F07",
-        "name": "READY envelope",
-        "primary_slice": 1,
-        "status": "LOCAL_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F08",
-        "name": "Adverse EDGE",
-        "primary_slice": 1,
-        "status": "LOCAL_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F09",
-        "name": "Undifferentiated transport reasons",
-        "primary_slice": 3,
-        "status": "REQUALIFY_PRIOR_AUDIT"
-      },
-      {
-        "id": "OS133-FINDING-F10",
-        "name": "Legacy/v3.1 layering",
-        "primary_slice": 1,
-        "status": "PARTIAL_COMPATIBILITY_PRESERVED_N2_CONSUMER_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F11",
-        "name": "Diary overlap",
-        "primary_slice": 1,
-        "status": "LOCAL_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F12",
-        "name": "Incomplete history",
-        "primary_slice": 1,
-        "status": "PARTIAL_IN_FLIGHT_JOURNAL_NOT_HISTORICAL_LOG"
-      },
-      {
-        "id": "OS133-FINDING-F13",
-        "name": "CANARY infrastructure",
-        "primary_slice": 4,
-        "status": "ACTUAL_OPERATOR_ENV_ABSENT_SYNTHETIC_CHANNEL_QUALIFIED_EXTERNAL_OPEN"
-      },
-      {
-        "id": "OS133-FINDING-F14",
-        "name": "CANARY readiness UX",
-        "primary_slice": 4,
-        "status": "N4_DIAGNOSTIC_PATCH_PASS_SCOPED_NATIVE_ADOPTION_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F15",
-        "name": "Density",
-        "primary_slice": 2,
-        "status": "LOCAL_REFERENCE_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F16",
-        "name": "Disclosure",
-        "primary_slice": 2,
-        "status": "LOCAL_REFERENCE_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F17",
-        "name": "Digest visibility",
-        "primary_slice": 5,
-        "status": "REQUALIFY_PRIOR_AUDIT"
-      },
-      {
-        "id": "OS133-FINDING-F18",
-        "name": "Header integration",
-        "primary_slice": 2,
-        "status": "LOCAL_REFERENCE_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F19",
-        "name": "Latency",
-        "primary_slice": 6,
-        "status": "REQUALIFY_PRIOR_AUDIT"
-      },
-      {
-        "id": "OS133-FINDING-F20",
-        "name": "Prompt not attested",
-        "primary_slice": 5,
-        "status": "REQUALIFY_PRIOR_AUDIT"
-      },
-      {
-        "id": "OS133-FINDING-F21",
-        "name": "Accessibility",
-        "primary_slice": 3,
-        "status": "REQUALIFY_PRIOR_AUDIT"
-      },
-      {
-        "id": "OS133-FINDING-F22",
-        "name": "Native delivery",
-        "primary_slice": 3,
-        "status": "NATIVE_BLOCKED_EXTERNAL_USER_REPORTED_DISPLAY_CAPTURE_NOT_AVAILABLE"
-      },
-      {
-        "id": "OS133-FINDING-F23",
-        "name": "A not exercised",
-        "primary_slice": 6,
-        "status": "ACTUAL_LAB_TURNS_EXERCISED_NOT_HISTORICAL_USER_SESSION"
-      },
-      {
-        "id": "OS133-FINDING-F24",
-        "name": "CI not fully attested in prior audit",
-        "primary_slice": 5,
-        "status": "BASE_4_OF_4_CANDIDATE_CI_NOT_RUN"
-      },
-      {
-        "id": "OS133-FINDING-F25",
-        "name": "Rule layering",
-        "primary_slice": 2,
-        "status": "REQUALIFY_PRIOR_AUDIT"
-      },
-      {
-        "id": "OS133-FINDING-F26",
-        "name": "Editorial sample visible in A despite empty machine A",
-        "primary_slice": 2,
-        "status": "LOCAL_REFERENCE_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F27",
-        "name": "Prior model mutation denominator incomplete (60 vs sum 53)",
-        "primary_slice": 2,
-        "status": "NEW_EXPLICIT_60_CASE_LEDGER_PASS_SCOPED_OLD_7_UNCLASSIFIED"
-      },
-      {
-        "id": "OS133-FINDING-F28",
-        "name": "Pending diary control after a prior turn retains stale A in source plan",
-        "primary_slice": 1,
-        "status": "LOCAL_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F29",
-        "name": "Generic owner failure can clear outstanding diary command",
-        "primary_slice": 1,
-        "status": "LOCAL_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F30",
-        "name": "Original black transparent logo loaded but practically illegible in dark theme",
-        "primary_slice": 2,
-        "status": "LOCAL_CSS_WHITE_BACKING_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F31",
-        "name": "Initial N2 local consumer omitted 28px Host identity hierarchy",
-        "primary_slice": 2,
-        "status": "LOCAL_TEXT_MARKER_GEOMETRY_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F32",
-        "name": "Local omission diagnosed as positive RAW selection when local permission or bytes are missing",
-        "primary_slice": 3,
-        "status": "LOCAL_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F33",
-        "name": "Carrier accepted contradictory diary control event shape; availability could be inferred from contradictory status, authority or flags",
-        "primary_slice": 4,
-        "status": "LOCAL_PHYSICAL_PATCH_PASS_SCOPED_NATIVE_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F34",
-        "name": "Readiness reasons did not expose requested/configured mode and all missing operator/diary prerequisites separately",
-        "primary_slice": 4,
-        "status": "LOCAL_DIAGNOSTIC_PATCH_PASS_SCOPED_NATIVE_ADOPTION_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F35",
-        "name": "Stage 0 manual count rejects 34/36 entry handoff",
-        "primary_slice": 5,
-        "status": "LOCAL_PATCH_PASS_SCOPED"
-      },
-      {
-        "id": "OS133-FINDING-F36",
-        "name": "Carrier exceeds 64 KiB Stage 0 component limit after N4",
-        "primary_slice": 5,
-        "status": "LOCAL_PATCH_PASS_SCOPED"
-      },
-      {
-        "id": "OS133-FINDING-F37",
-        "name": "Consumer and last-mile helper absent from locked distribution",
-        "primary_slice": 5,
-        "status": "LOCAL_PROFILE_PASS_NATIVE_BUILDER_PATCH_PENDING"
-      },
-      {
-        "id": "OS133-FINDING-F38",
-        "name": "Profile and version references inconsistent across active distribution consumers",
-        "primary_slice": 5,
-        "status": "LOCAL_DOCS_UPDATED_NATIVE_CONSUMER_PATCH_PENDING"
-      },
-      {
-        "id": "OS133-GATE-D-DIARY",
-        "requires": [
-          "independent creation grant",
-          "independent delivery grant",
-          "explicit human choice",
-          "same-session preflight/status",
-          "actual private delivery",
-          "revocation negative control"
-        ],
-        "status": "LOCAL_CREATION_AND_ATTACHMENT_CANDIDATE_PASS_SCOPED_REAL_GRANTS_AND_NATIVE_DELIVERY_BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "OS133-GATE-D-CANARY",
-        "requires": [
-          "operator trust configuration",
-          "authentic signed artifacts",
-          "real turn admission",
-          "owner-correlated selection evidence",
-          "veto/rollback"
-        ],
-        "status": "LAB_SIGNED_PREFLIGHT_CHANNEL_ADAPTER_SELECTION_AND_REAL_LOCAL_VETO_PASS_SCOPED_AUTHENTIC_OPERATOR_AND_FULL_SELECTED_TURN_OPEN"
-      },
-      {
-        "id": "OS133-GATE-D-BRAND",
-        "requires": [
-          "verified bytes",
-          "role rights",
-          "selected transport",
-          "actual author attempt and capture",
-          "native visibility witness"
-        ],
-        "status": "NATIVE_NOT_ATTESTED"
-      },
-      {
-        "id": "OS133-DODA-D01",
-        "name": "Identità grafica",
-        "status": "PARTIAL_EXTERNAL",
-        "reason": "Both standalone images observed by user; canonical frame placement and correlated target witness pending"
-      },
-      {
-        "id": "OS133-DODA-D02",
-        "name": "Sovranità semantica",
-        "status": "LOCAL_PASS_SCOPED",
-        "reason": "N2 consumer preserved and N3 matrix replayed"
-      },
-      {
-        "id": "OS133-DODA-D03",
-        "name": "Integrità A",
-        "status": "LOCAL_PASS_SCOPED",
-        "reason": "Actual isolated owner turns; no new user A"
-      },
-      {
-        "id": "OS133-DODA-D04",
-        "name": "Integrità contrattuale",
-        "status": "LOCAL_PASS_SCOPED",
-        "reason": "N1 plus N4 receipt shape"
-      },
-      {
-        "id": "OS133-DODA-D05",
-        "name": "Continuità",
-        "status": "PARTIAL",
-        "reason": "Same-pin veto/diary and no retry; full recovery requalification"
-      },
-      {
-        "id": "OS133-DODA-D06",
-        "name": "Completezza EDGE",
-        "status": "LOCAL_PASS_SCOPED",
-        "reason": "N1 plus N4 diagnostic data; actual native adoption pending"
-      },
-      {
-        "id": "OS133-DODA-D07",
-        "name": "NEXT governato",
-        "status": "LOCAL_PASS_SCOPED",
-        "reason": "N3 targeted replay; no dispatch"
-      },
-      {
-        "id": "OS133-DODA-D08",
-        "name": "Diario attivabile",
-        "status": "PARTIAL_EXTERNAL",
-        "reason": "Private local artifact and attachment candidate; real permissions/native delivery missing"
-      },
-      {
-        "id": "OS133-DODA-D09",
-        "name": "CANARY attivabile",
-        "status": "PARTIAL_EXTERNAL",
-        "reason": "Synthetic signed admission adapter, local readiness/veto; no full selected Core turn or authentic grant"
-      },
-      {
-        "id": "OS133-DODA-D10",
-        "name": "Fruibilità multiutente",
-        "status": "LOCAL_PASS_SCOPED",
-        "reason": "Local responsive/keyboard/contrast; native/accessibility external"
-      },
-      {
-        "id": "OS133-DODA-D11",
-        "name": "Trasparenza operativa",
-        "status": "PARTIAL_EXTERNAL",
-        "reason": "Readiness leaves and 9-stage branding; native witness missing"
-      },
-      {
-        "id": "OS133-DODA-D12",
-        "name": "Parità distribuzione",
-        "status": "PARTIAL_NATIVE",
-        "reason": "36-entry fixture end-to-end pass; native builder/test/workflow patch staged only; authentic CI and installed prompt pending"
-      },
-      {
-        "id": "OS133-DODA-D13",
-        "name": "Regressione e rollback",
-        "status": "PARTIAL_NATIVE",
-        "reason": "All 86 sampled physical lesions killed on cumulative candidate, reversible source patch; exact native suite pending"
-      },
-      {
-        "id": "OS133-DODA-D14",
-        "name": "Accettazione E2E",
-        "status": "OPEN_NATIVE_AND_EXTERNAL",
-        "reason": "Packaged local replay and cumulative apply/rollback pass; exact native CI, independent target and operator grants remain open"
+        "id": "GOLD_ANTI_REGRESSION",
+        "title": "Preserve all inherited and additional oracles, enforce voting checks",
+        "status": "M02_NOT_ATTESTED"
       }
     ],
     "local": [
       {
-        "id": "OS133-N0",
-        "title": "Forensic baseline",
-        "status": "FROZEN"
+        "id": "GOLD_INTEGRATION",
+        "needs": [],
+        "status": "CANDIDATE",
+        "title": "Single reversible PR with exact successor pins and qualified waste contraction"
       },
       {
-        "id": "OS133-N1",
-        "title": "FIELD integrity, adverse context and diary ordering",
-        "status": "LOCAL_PASS_SCOPED",
-        "positive": "176 local assertions and 19 physical lesions",
-        "negative": "Contradictory envelope and overlapped control"
+        "id": "GOLD_NATIVE_CI",
+        "needs": [
+          "GOLD_INTEGRATION"
+        ],
+        "status": "NOT_RUN",
+        "title": "Exact source native CI and census; fix root causes, not oracles"
       },
       {
-        "id": "OS133-N2",
-        "title": "Deterministic consumer",
-        "status": "LOCAL_PASS_SCOPED",
-        "positive": "152 browser combinations, 21 lesions",
-        "negative": "Stale or fabricated A, reordered NEXT"
-      },
-      {
-        "id": "OS133-N3",
-        "title": "Identity and last mile",
-        "status": "LOCAL_PASS_SCOPED_EXTERNAL_OPEN",
-        "positive": "32 browser combinations and 17 lesions",
-        "negative": "Asset substitution and false native witness"
-      },
-      {
-        "id": "OS133-N4",
-        "title": "Diary and CANARY readiness",
-        "status": "LOCAL_PASS_SCOPED_EXTERNAL_OPEN",
-        "positive": "72 diary, 52 Focus/veto and 18 synthetic adapter checks",
-        "negative": "Missing grant, replay, invalid receipt"
-      },
-      {
-        "id": "OS133-N5",
-        "title": "Profile 3 distribution",
-        "status": "LOCAL_PASS_SCOPED",
-        "positive": "30 distribution and 18 new local received-reference checks, 8 lesions",
-        "negative": "Wrong profile, missing locked component"
-      },
-      {
-        "id": "OS133-N6",
-        "title": "Native transplant and acceptance",
-        "status": "NATIVE_AND_EXTERNAL_OPEN",
-        "positive": "Exact local cumulative rollback; branch transplant",
-        "negative": "No claim of native or independent proof without actual witness"
+        "id": "GOLD_ADOPTION",
+        "needs": [
+          "GOLD_NATIVE_CI"
+        ],
+        "status": "BLOCKED_EXTERNAL",
+        "title": "Independent post-merge main handoff and native client acceptance; no merge authorized"
       }
     ]
   },
@@ -725,10 +101,6 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:GLOBAL:OS133-DESTINATION",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -745,6 +117,34 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_ANTI_REGRESSION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_C1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_C2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_C3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_C4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_C5",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_MAIN_ONLY",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
         "fields": []
       },
@@ -754,386 +154,6 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F16",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F17",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F18",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F19",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F20",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F21",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F22",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F23",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F24",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F25",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F26",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F27",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F28",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F29",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F30",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F31",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F32",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F33",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F34",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F35",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F36",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F37",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F38",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-GATE-D-BRAND",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-GATE-D-CANARY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-GATE-D-DIARY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R16",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R17",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R18",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R19",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R20",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R21",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R22",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R23",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R24",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R25",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R26",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R27",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R28",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R29",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R30",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R31",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R32",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R33",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R34",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R35",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R36",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R37",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R38",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R39",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R40",
         "fields": []
       },
       {
@@ -1149,35 +169,19 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:LOCAL:GOLD_ADOPTION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:GOLD_INTEGRATION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:GOLD_NATIVE_CI",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:LOCAL:OPERATE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N0",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N6",
         "fields": []
       },
       {
@@ -1211,10 +215,6 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:GLOBAL:OS133-DESTINATION",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -1231,6 +231,34 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_ANTI_REGRESSION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_C1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_C2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_C3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_C4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_C5",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:GOLD_MAIN_ONLY",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
         "fields": []
       },
@@ -1240,386 +268,6 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F16",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F17",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F18",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F19",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F20",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F21",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F22",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F23",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F24",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F25",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F26",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F27",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F28",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F29",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F30",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F31",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F32",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F33",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F34",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F35",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F36",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F37",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F38",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-GATE-D-BRAND",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-GATE-D-CANARY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-GATE-D-DIARY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R16",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R17",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R18",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R19",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R20",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R21",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R22",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R23",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R24",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R25",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R26",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R27",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R28",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R29",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R30",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R31",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R32",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R33",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R34",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R35",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R36",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R37",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R38",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R39",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R40",
         "fields": []
       },
       {
@@ -1635,35 +283,19 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:LOCAL:GOLD_ADOPTION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:GOLD_INTEGRATION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:GOLD_NATIVE_CI",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:LOCAL:OPERATE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N0",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS133-N6",
         "fields": []
       },
       {
@@ -1677,728 +309,170 @@
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:ENGINEERING",
-      "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:OPERATE",
-      "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:VERIFY",
-      "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:GOLD_ANTI_REGRESSION",
+      "action": "KEEP_GAP",
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:GOLD_C1",
+      "action": "KEEP_GAP",
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:GOLD_C2",
+      "action": "KEEP_GAP",
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:GOLD_C3",
+      "action": "KEEP_GAP",
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:GOLD_C4",
+      "action": "KEEP_GAP",
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:GOLD_C5",
+      "action": "KEEP_GAP",
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:GOLD_MAIN_ONLY",
+      "action": "KEEP_GAP",
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligations are preserved; the bounded OneShell proposal does not claim their closure or replace the benchmark.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
-      "id": "SESSION_ONLY:GLOBAL:OS133-DESTINATION",
+      "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:OS133-N0",
+      "id": "SESSION_ONLY:LOCAL:GOLD_ADOPTION",
       "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:OS133-N1",
+      "id": "SESSION_ONLY:LOCAL:GOLD_INTEGRATION",
       "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:OS133-N2",
+      "id": "SESSION_ONLY:LOCAL:GOLD_NATIVE_CI",
       "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:OS133-N3",
+      "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:OS133-N4",
+      "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OS133-N5",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OS133-N6",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D01",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D02",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D03",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D04",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D05",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D06",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D07",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D08",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D09",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D10",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D11",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D12",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D13",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-DODA-D14",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F01",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F02",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F03",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F04",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F05",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F06",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F07",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F08",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F09",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F10",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F11",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F12",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F13",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F14",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F15",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F16",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F17",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F18",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F19",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F20",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F21",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F22",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F23",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F24",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F25",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F26",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F27",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F28",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F29",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F30",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F31",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F32",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F33",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F34",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F35",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F36",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F37",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-FINDING-F38",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-GATE-D-BRAND",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-GATE-D-CANARY",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-GATE-D-DIARY",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R01",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R02",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R03",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R04",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R05",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R06",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R07",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R08",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R09",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R10",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R11",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R12",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R13",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R14",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R15",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R16",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R17",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R18",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R19",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R20",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R21",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R22",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R23",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R24",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R25",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R26",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R27",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R28",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R29",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R30",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R31",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R32",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R33",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R34",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R35",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R36",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R37",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R38",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R39",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OS133-REQ-R40",
-      "action": "KEEP_GAP",
-      "reason": "The scoped OneShell requirement or finding remains an explicit candidate obligation, not a change to the canonical global plan.",
-      "evidence": "N6 proposal and exact canonical roadmap blob at PR177; native verification pending."
+      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
+      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
     }
   ],
   "source_decisions": [],
@@ -2547,275 +621,102 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "8efe5c387617f9e43c2c1cc6a53f57b53890b442",
-    "previous_packet": "2ffbb2daef0fb3b5408213932cae39b5cf172d2d",
+    "base_head": "beb5f905bbc62a40c801dc416db457a3637d866a",
+    "previous_packet": "19d9f24c6e0ffda6f926c71625212de99c0be727",
     "changes": [
       {
-        "path": ".github/workflows/ci.yml",
-        "before": "100644 blob d4a1c1f7e0136ba520794ddd250dd2f4ee877b65",
-        "after": "100644 blob f16ef7801d3ed1ed5bf65e4bc778a9169a41c6e7"
-      },
-      {
-        "path": ".github/workflows/session-handoff.yml",
-        "before": "100644 blob ba2b50571866b98ac0447aa2105e196d68f16e7d",
-        "after": "100644 blob 1072028f18350c68e4940719cc6bc5eff422e43e"
-      },
-      {
-        "path": "README.md",
-        "before": "100644 blob b9fa25609d54d14ca435972b4de5ecd39628c5a8",
-        "after": "100644 blob d54fc1c98fa16dbf7d55124f524118e30b172450"
-      },
-      {
-        "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob da4fe236e9aeb58db1e7f2402969c7b23660e99b",
-        "after": "100644 blob 05045f7b0d856e504b5d5d98d5dc8025af6af557"
-      },
-      {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 6e3439d1a51bbcb2a34a0f106c9a40538901f87a",
-        "after": "100644 blob 2a3ff0d11f4c4d582aa78c4eef5feea687062a9b"
-      },
-      {
-        "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 65a3e27a81fb99e2cce51b8b83e07102d365e91d",
-        "after": "100644 blob 7696b15869786535075194c17dc6e87d03a670cc"
-      },
-      {
-        "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
-        "before": "100644 blob 175550dc7e722262972c5a15b75bfbbd3c79ea02",
-        "after": "100644 blob c6a8d91e8e4b28c80183c45e9b7d7805ca117ad4"
+        "before": "100644 blob 2a3ff0d11f4c4d582aa78c4eef5feea687062a9b",
+        "after": "100644 blob fa1e8de090a595a920d2cf3cf040debab124af81"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob f142ea0b4aa77c2f4eac0f9e792c867352b843f2",
-        "after": "100644 blob 0d6fae5e16705eb557215b86ebc34acf8270ed18"
+        "before": "100644 blob 0d6fae5e16705eb557215b86ebc34acf8270ed18",
+        "after": "100644 blob 5d03a07d94efe02c535bdb84b110c79e4c48bd26"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob b9a2e0cb2a7ed53e341fb8b9cb2dc6da6d1f7ee0",
-        "after": "100644 blob d52d8059445b05a305b326faedceea3edb8660d7"
+        "before": "100644 blob d52d8059445b05a305b326faedceea3edb8660d7",
+        "after": "100644 blob 30693c6244167390901db564f0295eec083e3330"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob 0e9b219339b0a52eef287d69fe2ca79888d17df7",
-        "after": "100644 blob 25b2352658ba86548edad5ed4d57c5b3709542e6"
+        "before": "100644 blob 25b2352658ba86548edad5ed4d57c5b3709542e6",
+        "after": "100644 blob bf5c64f37e2d6fc009335edc55ccd83adee40502"
       },
       {
         "path": "scripts/build-session-handoff.mjs",
-        "before": "100644 blob b80e8c2353d3b3b3fe6815d1848fa5fdc10b8d35",
-        "after": "100644 blob f71d633378350555fc8727c0928356ddeddf6a4c"
-      },
-      {
-        "path": "scripts/host-brand-plan.py",
-        "before": "100644 blob 4414936ebbf5571097e13e8fbb6eec87945ac5a4",
-        "after": "100644 blob 3177cbc081c7c50bbe7e8a70e602c44e095bf539"
-      },
-      {
-        "path": "scripts/host-diary-attachment.mjs",
-        "before": "100644 blob 1a3c93323b00c8fcd787fe15de8f0a8b4e5c62ac",
-        "after": "100644 blob 2f71efe0d18c384ffe87708904aa35655279ca8c"
+        "before": "100644 blob f71d633378350555fc8727c0928356ddeddf6a4c",
+        "after": "100644 blob e63e562af52c407300702bdb0bfafbd0edd73797"
       },
       {
         "path": "scripts/oneshell-consumer.py",
-        "before": null,
-        "after": "100644 blob 6eb85d14488d4ff29aab103e8763de35f40e64eb"
+        "before": "100644 blob 6eb85d14488d4ff29aab103e8763de35f40e64eb",
+        "after": "100644 blob 1af4f15ad666fddd588054ff1c5c970b45c4aba9"
       },
       {
         "path": "scripts/oneshell-field-projection.py",
-        "before": "100644 blob fdbeb4e2b667bd5a0d33e578c2682bd74557165b",
-        "after": "100644 blob be7644a0e8d2072b0e22c435376f5d1e324aafc5"
+        "before": "100644 blob be7644a0e8d2072b0e22c435376f5d1e324aafc5",
+        "after": "100644 blob b1d8a9dd05e10c5244419887545fdfb9d3ce99b1"
       },
       {
-        "path": "scripts/oneshell-last-mile.py",
-        "before": null,
-        "after": "100644 blob e19a6421217bba517668a91f16a9f0cd74005d5d"
+        "path": "test/handoff-link-live-contract.test.mjs",
+        "before": "100644 blob 785636e7ed48a7f8afa47e39aea28e5b28f553d7",
+        "after": "100644 blob c12fd92772f760a3d5f743c58bb9f5a584a6ed29"
       },
       {
-        "path": "scripts/session-host-carrier.py",
-        "before": "100644 blob 703e66cc4f10aa809a8fcdb42e1dad3626f045bf",
-        "after": "100644 blob fcd864edd587d125cda1f652a819ac4d6ac92d04"
-      },
-      {
-        "path": "scripts/verify-session-handoff.py",
-        "before": "100644 blob 2eb93c71622c7cdd7654594e60293eddaabefa35",
-        "after": "100644 blob d17af52ce59fd2dbfb5099365228dac6a7410d46"
-      },
-      {
-        "path": "test/canary-automatic-turn-falsify.py",
-        "before": "100644 blob c09468a0be899ba0e036e0abb6be4205d7e7fcc7",
-        "after": "100644 blob d1360858af0b37caaf92b7366aa84d930597ec62"
-      },
-      {
-        "path": "test/canary-carrier-launch-test.py",
-        "before": "100644 blob 3f2a093421f2c2bc83a90a9b257e59363c6f0737",
-        "after": "100644 blob cb741711d147e8df89a3fa3f2f11595f598184d2"
-      },
-      {
-        "path": "test/canary-focus-binding-test.py",
-        "before": "100644 blob 924c76fbaa630ec0a912d1b5f94df9f6a4810215",
-        "after": "100644 blob 5a702ab6261d9bffd569b531bed63dba316a2ca4"
-      },
-      {
-        "path": "test/canary-launch-preflight-test.py",
-        "before": "100644 blob c0008e2a4612a2386e08d0385201984f02158260",
-        "after": "100644 blob 94c253a77649dc1c68073c6081e8ebb4c142ad7e"
-      },
-      {
-        "path": "test/canary-state-preparation-test.py",
-        "before": "100644 blob 73a9fe14df27cfc7c98e7c8feb81b875ad95429f",
-        "after": "100644 blob d6578f3c945edc522b2a674bea840de4ead51636"
-      },
-      {
-        "path": "test/canary-ux-host-test.py",
-        "before": "100644 blob dd128dc107e9bdfdfe5d8222859c09d4578ec61f",
-        "after": "100644 blob 3c1570b343c5b6c00538474b318f8d007c9f55c2"
-      },
-      {
-        "path": "test/host-brand-surface.test.mjs",
-        "before": "100644 blob 9a43fa9325a73fa565b57ea309566327e9078187",
-        "after": "100644 blob da266e8fb628140dfa4b7e47697600fbb7ad0783"
-      },
-      {
-        "path": "test/oneshell-133-distribution-test.py",
-        "before": null,
-        "after": "100644 blob ccae6c38eb3c1656418c9553ba47478fc7ecd28f"
-      },
-      {
-        "path": "test/oneshell-field3-test.py",
-        "before": "100644 blob c3de6fe16e396096aebe18da1ec2e1361f5679ae",
-        "after": "100644 blob 71a1504ac2cf7a0e72ad653ed27cd10310a685f2"
-      },
-      {
-        "path": "test/oneshell-reconvergence-test.py",
-        "before": "100644 blob 6536bce1b9b791378bd77c9358bcea85a56a0ac9",
-        "after": "100644 blob 2a483e89d715ac6c4ee9493ab53fc6eebd3d0e71"
-      },
-      {
-        "path": "test/oneshell-v3-test.py",
-        "before": "100644 blob d994607defa41bcebeacd41343f51cd970d8b860",
-        "after": "100644 blob 4d4bf2465d519a82471c6f61745ed9f7f9de90fc"
+        "path": "test/oneshell-field-projection-test.py",
+        "before": "100644 blob 513d6a9af0c0e8443ff0b55df7475f706d0c27a3",
+        "after": "100644 blob 1951a5e6a0f7cf9b7c3345ccc987c0ec41942eeb"
       },
       {
         "path": "test/oneshell-v31-n2-test.py",
-        "before": "100644 blob 2c9dc5fd20282f028386f05882f34e061f2aa8a5",
-        "after": "100644 blob b4d4366d5805c6463860a564c47a649105ee0375"
+        "before": "100644 blob b4d4366d5805c6463860a564c47a649105ee0375",
+        "after": "100644 blob 6917d588f91c843fa3459d0a48c567e9da27ddfc"
       },
       {
-        "path": "test/pr3-contract.test.mjs",
-        "before": "100644 blob 984e97e1c994ade95c8413454ac8027369b5456e",
-        "after": "100644 blob 16f5f5d88f4d4b1783d03eb9f8927d9796bf4121"
+        "path": "test/session-chat-readiness.test.mjs",
+        "before": "100644 blob 3fe1e934cd932b37ba739715870494da823b6ec4",
+        "after": "100644 blob 74439628798169584d0733a1c93492a68b60ad5d"
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "before": "100644 blob 6e3b640c95e5e36e2e695e104ec11d1ec58d8ee4",
+        "after": "100644 blob 3a767983c2e15a972f035763409b64fe61265e2c"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
-    "decision": "KEEP",
-    "intent": "Transplant N6 OneShell candidate with deterministic presentation, evidence-bound branding, governed diary/Focus readiness and profile 3 distribution.",
-    "before_assessment": "PR177 base with 4/4 observed successful workflows; forensic N0 audit found FIELD and presentation/authorization gaps. N6 local qualification frozen.",
-    "after_assessment": "Exact 12 source postimages match N6 and native integration patches are transplanted; original Core and PNG blobs unchanged. The source successor and documentation pins are reconciled by GitHub object readback. Native full CI, generated census, independent delivery and authentic operator permissions remain open. Handoff trigger extended to the OneShell branch family because the previous name filter excluded this candidate. Main artifact selection remains pinned to main; all package verification stays voting. Native handoff run 51138803522 passed build, received package and OneShell 1.0.133 boundary, then failed the grouped CANARY UX regressions. Source inspection reproduced a unique missing physical mutation anchor after the diary pending guard split. Rebind the existing lesion to remove only the focus-publication conjunct, retaining independent diary-pending guard and all original mutation assertions. Exact native rerun required; grouped failure not yet closed. Exact HEAD 1b4de905 received-package suite succeeded including CANARY UX. Surface Unification and Memory Ranking both failed the measured-anatomy oracle because the earlier historical tree omits three new tracked paths. Measure authentic ancestor tree fd3269ce6e211138525d23bbeaf8a24afdfd9d65, including all 589 paths and exact K1/base/field byte sums; preserve historical ancestry and mutation oracles. Final /3 owner precedence and prompt/guide aligned; native received-reference test now demands two actual fresh same-pin owner turns, matched diary, byte-exact A, no cached A and rejection of wrong turn. New candidate native replay and census pending. Adoption counterexample: N6 local image embedding depended on RAW eligibility although canonical bytes were already verified. Separate explicit offline local-reference scope, bind actual carrier pin/field/helper readbacks and expose one read-only socket reference. Local fixture 55/55 checks, 8/8 physical lesions killed, 1 neutral preserved, 4/4 browser cases; source and test postimages exact. Preserve all old RAW paths and user/operator grant separation. Prompt, sole owner, installation and diary guides now prioritize actual runtime operation and pre-choice readiness. Native target composition, real private diary delivery and independent selected CANARY remain non-compensatory AND. No new Core authority or release. Native predecessor b891271 had 19/21 workflow successes; two Product Integrity suites failed. Native diagnostics identify semantic documentation governance and invalid PR3 prompt mutation baseline. Independently reproduced stale compression candidate_readme_blob, missing no-observed-runner/RAW/same-HEAD clauses and stale exact workflow trigger assertion. Restore semantic pins and historical clauses; extend exact trigger oracle to include the new branch family without removing previous families. Native rerun required. Exact successor 6852b08 completed 19/21 workflow runs; both Product Integrity suites failed the same H0 source oracle (browser access NOT_ATTESTED). Handoff, canonical roadmap and census succeeded. Cross-check inherited H0 and R0 documentary oracles against the actual prompt and baseline: restore browser-access, first-input, first orientation, Host-first, blob-identity and independent R0 authoring clauses; retain live /3 reference and permission boundaries within 7996 bytes. No runtime, asset, or oracle modification. Exact native rerun required. Native successor 560860c passed the previous census gate; both integrity runs then reported the missing accessible reading-path clause. Restore accessibility explicitly within 7998 UTF-8 bytes, preserve the frame instruction and bind the active source successor. Native census regeneration and full suite pending. Native integrity on 273711b reached the R4.5 bridge. The isolated fixture lacks the carrier's initialized diary_command; explicitly model the idle state and add pending-control suppression and recovery assertions, leaving the carrier, original positive/negative oracles and Core unchanged. Exact native replay pending. Both native integrity runs on b6f81dd reached H4.3/H4.4 after the R4.5 fixture correction. Restore the exact active-render clause inadvertently abbreviated earlier; recover bytes solely from the non-operational title suffix, preserving accessible disclosure, all other instructions and 7997 UTF-8 bytes. Source scan of 43 selected consumers found no lost matched literal or regex in the final candidate; not native replay. Exact census and suite replay pending.",
-    "next_action": "Run native checks on the exact candidate, resolve failing oracles at their root, reconcile generated census and qualify external witnesses without merge.",
-    "rollback": "Revert the semantic branch commits, restore previous profile and generated receipts; retain historical owner/diary/nonce ledgers and never redispatch uncertain effects.",
+    "decision": "REPLAN",
+    "intent": "Install the existing OneShell presentation as a minimum, evidence-bound product property; preserve all independent gates, main-only lineage and the original Core.",
+    "before_assessment": "PR178 main with four observed successful workflows; repeated field deficiencies and C3 accepted 24/28 malformed H0 plan lesions. Branch protection is not observed as active.",
+    "after_assessment": "Eleven exact GOLD-C4 source blobs created and bound; local replay preserved 36 paired cases, 28/28 H0 lesions rejected and three physical C4 mutants discriminated. No new native candidate run observed, document contraction remains partial, no external grant or delivery proof. M02 requires administrative review not authorized here.",
+    "next_action": "Use one candidate PR with inherited voting workflows, reconcile exact census and resolve native failures without weakening the oracles.",
+    "rollback": "Revert this candidate delta and regenerate its source successor, census and roadmap. Never restart a live runtime or replay uncertain cognitive effects.",
     "falsifiers": [
       {
-        "hypothesis": "Every phase rejects contradictory FIELD envelopes and retains adverse context",
-        "counterexample": "Forged READY status, digest or stale A and omitted diary pending control",
-        "oracle": "N6 N1 replay and test/oneshell-v31-n2-test.py",
+        "hypothesis": "Every operational H0 link has complete and coherent observed main provenance",
+        "counterexample": "Same SHA on candidate branch, missing digest or expiry, rehashed plan with foreign scope accepted by predecessor",
+        "oracle": "test/handoff-link-live-contract.test.mjs and test/oneshell-field-projection-test.py",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Gold C4 preserves the exact admissible semantic recipe",
+        "counterexample": "Altered original A, missing identity, omitted proof, forged H0 atom or replay",
+        "oracle": "Local GOLD-C4 36-case replay and 28 lesion campaign; native tests pending",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Deterministic local presentation retains original semantic fields and assets",
-        "counterexample": "Fabricated A, substituted NEXT, wrong role, invisible canonical image or false native witness",
-        "oracle": "N6 N2/N3 local browser and physical campaigns",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Diary and Focus cannot infer operator authority from human consent",
-        "counterexample": "Missing grant, stale signed fixture, invalid receipt, replay and veto",
-        "oracle": "N6 N4 isolated diary/Focus and admission fixture",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Profile 3 binds all nine Host extension components without silent downgrade",
-        "counterexample": "Missing consumer or last-mile helper, mismatched lock or unsupported profile",
-        "oracle": "N6 N5 local distribution and test/oneshell-133-distribution-test.py",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Native target proof cannot be inferred from local replay or standalone images",
-        "counterexample": "Missing installed client frame capture, private delivery or actual signed selected Core turn",
-        "oracle": "Independent client and operator witness",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Complete native candidate tests and census must match exact Git objects",
-        "counterexample": "Any historical test or generated source inventory mismatch blocks acceptance",
-        "oracle": "Product Integrity Verification, Conversation Handoff Package and native roadmap verification",
+        "hypothesis": "All inherited source and behavior oracles pass on exact candidate",
+        "counterexample": "Any missing fixture, changed historical pin or mismatched generated census",
+        "oracle": "Product Integrity Verification and Conversation Handoff Package",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "OneShell maintenance branches exercise the exact received handoff",
-        "counterexample": "Branch excluded by push filter; no Conversation Handoff Package run for candidate",
-        "oracle": ".github/workflows/session-handoff.yml trigger and exact-SHA workflow readback",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Inherited CANARY automatic turn physical campaign remains executable after diary guard split",
-        "counterexample": "skip_diary_publication_gate anchor count zero on exact candidate; other 20 anchors unique",
-        "oracle": "test/canary-automatic-turn-falsify.py (anchor comparison; native campaign pending)",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Anatomy measurement covers every tracked path and exact distribution boundaries",
-        "counterexample": "Two native workflows failed measured-anatomy after three new tracked paths; old snapshot no longer covers HEAD path set",
-        "oracle": "test/repository-simplification-contract.test.mjs; runs 51140081748 and 51140081542",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Locked /3 reference consumes two actual consecutive fresh owner turns without stale replay",
-        "counterexample": "Cached A or mismatched turn owner must not be re-authored; diary disposition and pin must match",
-        "oracle": "test/oneshell-133-distribution-test.py; exact received package",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "OneShell local reference must not depend on network or RAW permission when the locked canonical PNG bytes and explicit local permission exist",
-        "counterexample": "Old consumer omitted PNGs without RAW selection; mixed scope, metadata drift, denied scope, wrong pin or cached A must not pass",
-        "oracle": "test/oneshell-133-distribution-test.py, 55 local checks, physical fixture mutations, 4 offline browser cases; exact received successor CI pending",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Historical source and workflow oracles remain executable across OneShell adoption",
-        "counterexample": "Native predecessor 51143110985 and 51143087640: stale README compression pin and PR3 prompt baseline; additional static clauses missing and trigger regex stale",
-        "oracle": "test/documentation-reticulum.test.mjs, test/pr3-contract.test.mjs, test/host-brand-surface.test.mjs, test/oneshell-presentation-owner.test.mjs; exact rerun pending",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "A positive local reference, native package CI or user request cannot create real operator or native delivery authority",
-        "counterexample": "Unprovisioned CANARY, missing diary grant or absent native inline witness",
-        "oracle": "Independent operator and client acceptance witness",
+        "hypothesis": "Anti-regression tests are coercively enforced before integration and native presentation is adopted",
+        "counterexample": "Unprotected main, external target unavailable, grant not observed",
+        "oracle": "Independent repository administration and native client witnesses",
         "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Prompt compression preserves inherited H0 and R0 obligations",
-        "counterexample": "Native runs 51147579130 and 51147562624 report missing browser access NOT_ATTESTED; related H0/R0 anchor comparison finds omitted clauses",
-        "oracle": "test/handoff-link-live-contract.test.mjs; test/oneshell-r0-project-source.test.mjs; native replay required",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Welcome technical depth remains accessible within the Project byte budget",
-        "counterexample": "Both native integrity runs on 560860c reported the missing accessible disclosure clause",
-        "oracle": "Welcome source and identity contract; inherited physical lesions; native candidate census",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "R4.5 synthetic bridge fixture models the settled managed carrier",
-        "counterexample": "Native R4.5 phase bridge fails at field_plan; source fixture omits initialized diary_command",
-        "oracle": "test/host-brand-surface.test.mjs original assertions plus diary pending and recovery",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Prompt compression preserves both Welcome accessibility and H4.3/H4.4 active-render clauses",
-        "counterexample": "Both native integrity runs on b6f81dd report missing actively render one contiguous graphical frame",
-        "oracle": "H4.3/H4.4 Project Host layout; Welcome source and identity contract; source transition and census",
-        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -2825,143 +726,119 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep original Core and existing profile owners; extend only the Host extension, not a new cognitive writer or grant source.",
-      "risk": "Native consumer and authentic permission witnesses remain absent; inherited native oracle compatibility and generated census must be checked.",
-      "survivors": "All K0–K5 AND, F05/F06 and historical SCC transitions retained; exact original Core and canonical assets unchanged.",
-      "stop_or_replan_reason": "KEEP canonical ENGINEERING; local tests and source readback do not prove global closure.",
+      "alternative": "Keep original runtime and reuse existing carrier, FIELD and consumer; avoid rewrite and unqualified historical removal.",
+      "risk": "Full native checkout, census, independent field adoption and branch protection are not yet qualified.",
+      "survivors": "All K0-K5, F05/F06, H1-H6 and original Core and asset bytes preserved; all 60 findings, M01, M02 and 48 UX requirements remain open where not qualified.",
+      "stop_or_replan_reason": "REPLAN within ENGINEERING on reproduced H0 counterexamples; no external acceptance or grant.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
-          "decision": "REQUALIFIED",
-          "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
+          "decision": "UNKNOWN",
+          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
+          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending.",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
-            "README.md",
-            "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
-            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/canary-human-veto.test.mjs"
+            "test/oneshell-field-projection-test.py",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/canary-ux-host-test.py",
+            "test/diary-single-consent.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UPDATED",
-          "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
+          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
+          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending.",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
-            "README.md",
-            "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
-            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/canary-human-veto.test.mjs"
+            "test/oneshell-field-projection-test.py",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/canary-ux-host-test.py",
+            "test/diary-single-consent.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UPDATED",
-          "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
+          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
+          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending.",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
-            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/canary-human-veto.test.mjs"
+            "test/oneshell-field-projection-test.py",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/canary-ux-host-test.py",
+            "test/diary-single-consent.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UPDATED",
-          "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
+          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
+          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending.",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
-            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/canary-human-veto.test.mjs"
+            "test/oneshell-field-projection-test.py",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/canary-ux-host-test.py",
+            "test/diary-single-consent.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UPDATED",
-          "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
+          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
+          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending.",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
-            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/canary-human-veto.test.mjs"
+            "test/oneshell-field-projection-test.py",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/canary-ux-host-test.py",
+            "test/diary-single-consent.test.mjs"
           ]
         },
         "DIARY": {
-          "decision": "UPDATED",
-          "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
+          "decision": "UNKNOWN",
+          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
+          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending.",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
-            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-v31-adoption-test.py",
-            "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/canary-human-veto.test.mjs"
+            "test/oneshell-field-projection-test.py",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/canary-ux-host-test.py",
+            "test/diary-single-consent.test.mjs"
           ]
         }
       }

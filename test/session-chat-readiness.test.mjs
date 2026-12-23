@@ -83,11 +83,11 @@ test('K4E FIVE 02: OneShell canonical logo bytes, exactly six unchanged regions'
 });
 test('K4E FIVE 03: only exact-HEAD unexpired authenticated ZIP link, never forged public access',()=>{
  const head='a'.repeat(40),repo='Luke883i/iKant-EDU';
- const run={id:45882400136,name:'Conversation Handoff Package',path:'.github/workflows/session-handoff.yml',repository:{full_name:repo},head_sha:head,
+ const run={id:45882400136,name:'Conversation Handoff Package',path:'.github/workflows/session-handoff.yml',repository:{full_name:repo},head_sha:head,head_branch:'main',
    status:'completed',conclusion:'success'};
  const artifact={id:400001,name:'ikant-session-'+head,expired:false,
   expires_at:'2026-12-11T00:00:00Z',digest:'sha256:'+'e'.repeat(64),
-  workflow_run:{id:run.id,head_sha:head}};
+  workflow_run:{id:run.id,head_sha:head,head_branch:'main'}};
  const base={run,artifact,pinnedHead:head,asOf:'2026-11-26T20:20:00Z'};
  const a=verifiedArtifactLink(base);
  assert.equal(a.access,'GITHUB_LOGIN_REQUIRED');

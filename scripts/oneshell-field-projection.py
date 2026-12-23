@@ -170,11 +170,12 @@ def empty_frame(phase, observation, *, expected_head, expected_blob, expected_sh
                 and HEX64.fullmatch(metadata.get('sha256','')) and metadata.get('expired') is False and expiry_ok \
                 and metadata.get('repository')=='Luke883i/iKant-EDU' and metadata.get('workflow')=='Conversation Handoff Package' \
                 and metadata.get('workflow_path')=='.github/workflows/session-handoff.yml' and metadata.get('conclusion')=='success' \
+                and metadata.get('run_head_branch')=='main' and metadata.get('artifact_head_branch')=='main' \
                 and metadata.get('status')=='completed' and metadata.get('name')=='ikant-session-'+expected_head:
             name='ikant-session-'+expected_head+'.zip'
             url=f"https://github.com/Luke883i/iKant-EDU/actions/runs/{metadata['run_id']}/artifacts/{metadata['artifact_id']}"
             need(metadata.get('url',url)==url,'CONTRARY_ARTIFACT_LINK')
-            result['link']={'title':name,'url':url};result['domains']['HOST']['handoff']={k:metadata[k] for k in ('head','run_id','artifact_id','sha256','expires_at') if k in metadata}
+            result['link']={'title':name,'url':url};result['domains']['HOST']['handoff']={k:metadata[k] for k in ('head','run_id','artifact_id','sha256','expires_at','run_head_branch','artifact_head_branch') if k in metadata}
             result['next']='Scarica e allega lo ZIP verificato, senza estrarlo.'
             result['edge'].append('Metadati verificati dal chiamante; byte e accesso browser non attestati.')
         else:result['edge'].append('DIRECT_LINK_NOT_ATTESTED');result['next']='Recuperare i metadati autorizzati.'
@@ -315,6 +316,7 @@ def semantic_plan(frame, matrix, capability='native_readonly'):
          and frame['domains']['DIARY'].get('delivery','NOT_ATTESTED')=='NOT_ATTESTED','SEMANTIC_NATIVE_INVALID')
     if frame.get('link'):
         h=frame['domains']['HOST'].get('handoff',{});link=frame['link'];head=h.get('head')
+        need(h.get('run_head_branch')=='main' and h.get('artifact_head_branch')=='main','SEMANTIC_HANDOFF_BRANCH_INVALID')
         need(typed_value(head,'git') and typed_value(h.get('run_id'),'positive') and typed_value(h.get('artifact_id'),'positive')
              and link=={'title':'ikant-session-'+head+'.zip','url':f"https://github.com/Luke883i/iKant-EDU/actions/runs/{h['run_id']}/artifacts/{h['artifact_id']}"},'SEMANTIC_LINK_INVALID')
     scope={'source_head':frame['domains']['HOST'].get('source_head'),'phase':phase,'turn':receipt.get('turn'),'seq':receipt.get('seq')}
@@ -503,6 +505,25 @@ def brand_obligation(expected):
     atoms=plan['atoms']; heads=[a['value'] for a in atoms if a['id']=='HOST.source_head']
     need(len(heads)==1 and typed_value(heads[0],'git'), 'BRAND_HEAD_INVALID')
     phase=plan['phase']; answer=plan['A']; need(type(answer) is str and phase in ('H0_INITIAL','H0_REFRESH','H1_BLOCKED','H2_CONSENT','READY','HOST_ONLY','NO_NEW_A','ADMITTED','UNRESOLVED') and bool(answer)==(phase in ('ADMITTED','UNRESOLVED')),'BRAND_A_INVALID')
+    if plan.get('link') is not None:
+        for branch in ('run_head_branch','artifact_head_branch'):
+            need([a['value'] for a in atoms if a['id']=='HOST.handoff.'+branch]==['main'],'BRAND_HANDOFF_BRANCH_INVALID')
+        # A rehashed plan must not shed or misattribute required handoff evidence.
+        expected_scope={'source_head':heads[0],'phase':phase,'turn':None,'seq':None}
+        evidence={'HOST.source_head':'git','HOST.handoff.head':'git',
+                  'HOST.handoff.run_id':'positive','HOST.handoff.artifact_id':'positive',
+                  'HOST.handoff.sha256':'sha256','HOST.handoff.expires_at':'datetime',
+                  'HOST.handoff.run_head_branch':'token','HOST.handoff.artifact_head_branch':'token'}
+        facts={}
+        for path,kind in evidence.items():
+            rows=[a for a in atoms if a['id']==path]
+            need(len(rows)==1 and rows[0].get('domain')=='HOST'
+                 and rows[0].get('provenance')=='LOCAL_HOST_OBSERVATION'
+                 and rows[0].get('scope')==expected_scope and rows[0].get('kind')==kind
+                 and typed_value(rows[0].get('value'),kind),'BRAND_HANDOFF_EVIDENCE_INVALID')
+            facts[path]=rows[0]['value']
+        need(facts['HOST.handoff.head']==heads[0] and phase in ('H0_INITIAL','H0_REFRESH'),
+             'BRAND_HANDOFF_EVIDENCE_INVALID')
     required=phase=='ADMITTED'
     if answer:
         answers=[a['value'] for a in atoms if a['id']=='CORE.receipt.answer_sha256']

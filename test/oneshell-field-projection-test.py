@@ -96,7 +96,7 @@ def make_fixtures(tmp):
         try:c.turn(Q,'withheld-2');raise AssertionError('unsafe second dispatch')
         except C.GuardError:pass
     finally:c.close()
-    FIX['h0_metadata']={'qualified':True,'head':HEAD,'run_id':1,'artifact_id':2,'sha256':'a'*64,'expired':False,'expires_at':'2030-01-01T00:00:00Z','repository':'Luke883i/iKant-EDU','workflow':'Conversation Handoff Package','workflow_path':'.github/workflows/session-handoff.yml','status':'completed','conclusion':'success','name':'ikant-session-'+HEAD}
+    FIX['h0_metadata']={'qualified':True,'run_head_branch':'main','artifact_head_branch':'main','head':HEAD,'run_id':1,'artifact_id':2,'sha256':'a'*64,'expired':False,'expires_at':'2030-01-01T00:00:00Z','repository':'Luke883i/iKant-EDU','workflow':'Conversation Handoff Package','workflow_path':'.github/workflows/session-handoff.yml','status':'completed','conclusion':'success','name':'ikant-session-'+HEAD}
 
 
 def project(m,key='second',*override):
@@ -153,7 +153,36 @@ def check(name,m):
     elif name=='no_new_a':assert m.empty_frame('NO_NEW_A','Readback senza nuova A.',**KW)['A']==''
     elif name=='safe_original':
         a=project(m);text=json.dumps(a['domains']);assert 'challenge' not in text and 'prompt_sha256' not in text and 'field-2' not in text and Q not in text and '/tmp/' not in text;assert 'answer_sha256' in a['domains']['CORE']['receipt']
-    elif name=='h0_valid':assert h0(m,FIX['h0_metadata'])['link']['url'].endswith('/1/artifacts/2')
+    elif name=='h0_valid':
+        assert h0(m,FIX['h0_metadata'])['link']['url'].endswith('/1/artifacts/2')
+        for branch in ('run_head_branch','artifact_head_branch'):
+            for invalid in ('feat/candidate',None,['main']):
+                assert 'link' not in h0(m,{**FIX['h0_metadata'],branch:invalid})
+            missing=dict(FIX['h0_metadata']);del missing[branch];assert 'link' not in h0(m,missing)
+        original=m.field3_frame(h0(m,FIX['h0_metadata']));matrix=m.load_matrix(ROOT);compiled=m.field3_projection(original,matrix)
+        for branch in ('run_head_branch','artifact_head_branch'):
+            atom_id='HOST.handoff.'+branch
+            assert [a['value'] for a in compiled['plan']['atoms'] if a['id']==atom_id]==['main']
+            broken=copy.deepcopy(original);del broken['domains']['HOST']['handoff'][branch]
+            rejects(lambda:m.semantic_plan(broken,matrix))
+            broken=copy.deepcopy(compiled);broken['plan']['atoms']=[a for a in broken['plan']['atoms'] if a['id']!=atom_id]
+            broken['plan']['atom_inventory_sha256']=m.canonical_hash(broken['plan']['atoms']);broken['plan_sha256']=m.canonical_hash(broken['plan'])
+            rejects(lambda:m.brand_obligation(broken))
+        for phase in ('H0_INITIAL','H0_REFRESH'):
+            positive=m.field3_projection(m.field3_frame(h0(m,FIX['h0_metadata'],phase)),matrix)
+            for leaf in ('sha256','expires_at'):
+                for lesion in ('absent','bad_value','scope','provenance','domain','kind','duplicate'):
+                    broken=copy.deepcopy(positive);atoms=broken['plan']['atoms']
+                    i=next(i for i,a in enumerate(atoms) if a['id']=='HOST.handoff.'+leaf)
+                    if lesion=='absent':atoms.pop(i)
+                    elif lesion=='bad_value':atoms[i]['value']='bad'
+                    elif lesion=='scope':atoms[i]['scope']['source_head']='f'*40
+                    elif lesion=='provenance':atoms[i]['provenance']='CORE_RUNTIME'
+                    elif lesion=='domain':atoms[i]['domain']='CORE'
+                    elif lesion=='kind':atoms[i]['kind']='text'
+                    elif lesion=='duplicate':atoms.append(copy.deepcopy(atoms[i]))
+                    broken['plan']['atom_inventory_sha256']=m.canonical_hash(atoms);broken['plan_sha256']=m.canonical_hash(broken['plan'])
+                    rejects(lambda:m.brand_obligation(broken))
     elif name=='h0_expiry':
         z={**FIX['h0_metadata'],'expires_at':'2020-01-01T00:00:00Z'};assert 'link' not in h0(m,z)
     elif name=='h0_mismatch':
@@ -257,6 +286,8 @@ MUTANTS=[
  ('R3_ACTION_RECORD','r3_action_record',"and a == DIARY_ACTIONS.get(a['intent']) for a in actions)","and a['intent'] in DIARY_ACTIONS for a in actions)"),
  ('R3_ASSET_RECORD','r3_asset_record',"validate_assets(frame.get('assets'))","pass"),
  ('R3_ASSET_SIZE','r3_asset_size',"and descriptor['display_px'] == size","and True"),
+ ('HANDOFF_SCOPE','h0_valid',"and rows[0].get('scope')==expected_scope and rows[0].get('kind')==kind","and rows[0].get('kind')==kind"),
+ ('HANDOFF_VALUE','h0_valid',"and typed_value(rows[0].get('value'),kind),'BRAND_HANDOFF_EVIDENCE_INVALID')",",'BRAND_HANDOFF_EVIDENCE_INVALID')"),
 
 ]
 

@@ -197,10 +197,10 @@ test('HANDOFF ownership: no added writer or cognitive owner can be shipped silen
 test('HANDOFF link: authenticated run/artifact IDs derive only a login-required URL',()=>{
  const head='b'.repeat(40);
  const run={id:40012,name:'Conversation Handoff Package',path:'.github/workflows/session-handoff.yml',repository:{full_name:'Luke883i/iKant-EDU'},
-  head_sha:head,status:'completed',conclusion:'success'};
+  head_sha:head,head_branch:'main',status:'completed',conclusion:'success'};
  const artifact={id:90014,name:'ikant-session-'+head,expired:false,
   digest:'sha256:'+'a'.repeat(64),expires_at:'2099-01-02T00:00:00Z',
-  workflow_run:{id:run.id,head_sha:head}};
+  workflow_run:{id:run.id,head_sha:head,head_branch:'main'}};
  const args={run,artifact,pinnedHead:head,asOf:'2026-11-24T00:00:00Z'};
  const ok=verifiedArtifactLink(args);
  assert.equal(ok.artifact_url,'https://github.com/Luke883i/iKant-EDU/actions/runs/40012/artifacts/90014');
