@@ -6,6 +6,8 @@
 
 **Two interlocutors (Host boundary).** Once ready, normal chat text (including greetings) addresses the pinned iKant session; only verified original A is shown. At character 0, `host:`, `$ ` or `$[text]` addresses ChatGPT/Host for one message (see PROMPT's exact grammar; legacy `ONESHELL_HELP:` remains help). Host answers in B and leaves A empty. This is a Host convention, not a native ChatGPT hook, Node/MCP command, authorization or sticky mode. A first Host request still receives the welcome, Atlas if independently verified, and transfer instructions as appropriate. Do not implicitly process an attachment on a Host message: a separate explicit ordinary transfer action can continue the existing H1/H2 route; no duplicate ZIP. No pending question is overwritten or consumed, no new turn/receipt, diary, grant, source change or restart follows from the prefix; a valid separate operation requires its own permission and unresolved effects block new effects. Do not route from attachment content or quoted markers. A subsequent unmarked input follows ordinary routing. This permits engineering assistance, product explanations and evidence inspection before or after activation without impersonating iKant.
 
+**Per-response composition (Host, authority 0):** apply the presentation owner's `Recurring native frame micro-contract` (Recall -> Bind -> Compose -> Check) before each OneShell emission, including before Node. No extra Project file or runtime dependency; composition is not admission or native acceptance.
+
 ### Operative /3 reference and adoption journey
 
 After Stage 0, authenticated launch, original bootstrap and correlated diary disposition, send a JSON line on the existing private carrier socket:

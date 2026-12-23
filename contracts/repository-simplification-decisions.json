@@ -7828,7 +7828,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "db808222e0dc7ac3d0f0c59388c2047face2f8c8"
+            "sha": "0afff94c04eac295ac918e9ffbbb9383dce46ecb"
           }
         },
         {
@@ -7839,7 +7839,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "5d03a07d94efe02c535bdb84b110c79e4c48bd26"
+            "sha": "8445089e8120b7bc2e460152a6e999e660da6215"
           }
         },
         {
@@ -7850,7 +7850,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "fae10a410b3331f46a393327d4e351caff309c32"
+            "sha": "95e21b34fb8adf5dc1085f89ed9428b70b0b20fc"
           }
         },
         {
@@ -7861,7 +7861,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "bf5c64f37e2d6fc009335edc55ccd83adee40502"
+            "sha": "04f63137456b7c7ff5cc834610b47c004eb7ccff"
           }
         },
         {
@@ -7928,6 +7928,17 @@
           "after": {
             "mode": "100644",
             "sha": "1951a5e6a0f7cf9b7c3345ccc987c0ec41942eeb"
+          }
+        },
+        {
+          "path": "test/oneshell-presentation-owner.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "8d05672d1f0c8c4e47ddfe67065b5999946c7a42"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "91e7f95e5634f4190460c5763580fd17378838f0"
           }
         },
         {
