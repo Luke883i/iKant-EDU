@@ -284,3 +284,43 @@ test('R3 Host avatar: neutral terminal identity, distinct attribution and physic
   console.log('HOST_AVATAR_SOURCE_LESIONS='+required.length+'/'+required.length+'; NEUTRAL=1; RESTORED=1');
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('MIC-01 recurring native composition: one owner, all phases, safe fallback and physical source lesions',()=>{
+ const paths=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md'];
+ const original=paths.map(r);
+ const rules=[
+  [0,'Each reply: Actively render one contiguous graphical frame.'],
+  [0,'Display ESITO | A | B | PROVA | EDGE | NEXT'],
+  [0,'Markdown fallback: same order; no proof gate.'],
+  [1,'Recurring native frame micro-contract (each reply, before emission)'],
+  [1,'Recall -> Bind -> Compose -> Check.'],
+  [1,'Every OneShell response (H0/H1/H2, READY, turn, Host/help, control, recovery)'],
+  [1,'not memory or stale A'],
+  [1,'under observed delivery rights'],
+  [1,'A exact or empty, material EDGE and first gate visible, six bound NEXT'],
+  [1,'repair composition only, never dispatch/retry/restart, change pin, consent, grant or diary'],
+  [1,'faithful ordered fallback and explicit gaps'],
+  [1,'Distinguish composition attempted from independently witnessed client visibility'],
+  [2,"apply the presentation owner's `Recurring native frame micro-contract`"],
+  [2,'before each OneShell emission, including before Node'],
+  [2,'composition is not admission or native acceptance']
+ ];
+ const check=values=>{
+  assert.ok(Buffer.byteLength(values[0],'utf8')<8000);
+  for(const [i,t] of rules)assert.ok(values[i].includes(t),paths[i]+': '+t);
+  for(const [i,v] of values.entries())assert.equal(v.split('### Recurring native frame micro-contract').length-1,Number(i===1));
+ };
+ check(original);
+ const dir=mkdtempSync(join(tmpdir(),'ikant-mic01-')),target=join(dir,'source.md');
+ try{
+  for(const [i,t] of rules){
+   assert.equal(original[i].split(t).length,2,t);
+   const v=original.slice();writeFileSync(target,original[i].replace(t,'[removed obligation]'));
+   v[i]=readFileSync(target,'utf8');assert.throws(()=>check(v),assert.AssertionError,t);
+  }
+  const neutral=original.slice();writeFileSync(target,original[1]+'\n<!-- neutral editorial note -->\n');neutral[1]=readFileSync(target,'utf8');check(neutral);
+  for(const [i,v] of original.entries()){writeFileSync(target,v);assert.equal(readFileSync(target,'utf8'),original[i]);}
+  check(original);
+  console.log('MIC01_SOURCE_LESIONS='+rules.length+'/'+rules.length+'; NEUTRAL=1; RESTORED=1; NATIVE_CHAT_NOT_ATTESTED');
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

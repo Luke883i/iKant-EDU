@@ -169,6 +169,7 @@ export function verifiedArtifactLink({run,artifact,pinnedHead,asOf=new Date().to
    run.repository?.full_name!==REPOSITORY||
    run.name!=='Conversation Handoff Package'||run.path!=='.github/workflows/session-handoff.yml'||
    run.head_sha!==pinnedHead||run.status!=='completed'||run.conclusion!=='success'||
+   run.head_branch!=='main'||artifact.workflow_run?.head_branch!=='main'||
    artifact.name!=='ikant-session-'+pinnedHead||
    artifact.workflow_run?.id!==run.id||
    artifact.workflow_run?.head_sha!==pinnedHead||

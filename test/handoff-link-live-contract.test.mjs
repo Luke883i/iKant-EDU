@@ -11,8 +11,8 @@ const prompt=read('project/PROMPT.md');
 const guide=read('project/INSTALL_SESSION_CHAT.md');
 const workflow=read('.github/workflows/session-handoff.yml');
 const HEAD='a'.repeat(40),REPO='Luke883i/iKant-EDU';
-const run={id:45882400136,name:'Conversation Handoff Package',path:'.github/workflows/session-handoff.yml',repository:{full_name:REPO},head_sha:HEAD,status:'completed',conclusion:'success'};
-const artifact={id:400001,name:`ikant-session-${HEAD}`,expired:false,expires_at:'2026-12-11T00:00:00Z',digest:'sha256:'+'e'.repeat(64),workflow_run:{id:run.id,head_sha:HEAD}};
+const run={id:45882400136,name:'Conversation Handoff Package',path:'.github/workflows/session-handoff.yml',repository:{full_name:REPO},head_sha:HEAD,head_branch:'main',status:'completed',conclusion:'success'};
+const artifact={id:400001,name:`ikant-session-${HEAD}`,expired:false,expires_at:'2026-12-11T00:00:00Z',digest:'sha256:'+'e'.repeat(64),workflow_run:{id:run.id,head_sha:HEAD,head_branch:'main'}};
 const opts={run,artifact,pinnedHead:HEAD,asOf:'2026-11-26T20:20:00Z'};
 
 function requiredContract(p,g,w){
@@ -72,6 +72,12 @@ test('H0 valid artifact metadata yields only an authenticated login-gated link',
 test('H0 stale, forged, missing, or drifted GitHub artifact metadata fails closed',()=>{
  const bad=[
   {...opts,pinnedHead:'b'.repeat(40)},
+  {...opts,run:{...run,head_branch:'feat/candidate'}},
+  {...opts,run:{...run,head_branch:undefined}},
+  {...opts,artifact:{...artifact,workflow_run:{...artifact.workflow_run,head_branch:'feat/candidate'}}},
+  {...opts,artifact:{...artifact,workflow_run:{...artifact.workflow_run,head_branch:undefined}}},
+  {...opts,run:{...run,head_branch:['main']}},
+  {...opts,artifact:{...artifact,workflow_run:{...artifact.workflow_run,head_branch:['main']}}},
   {...opts,run:{...run,conclusion:'failure'}},
   {...opts,run:{...run,name:'Other workflow'}},
   {...opts,run:{...run,path:'.github/workflows/other.yml'}},
@@ -202,8 +208,9 @@ function candidate(p,head,asOf){
  const r=p?.run??{},a=p?.artifact??{};
  // A known disqualifier is a proof of ineligibility; absence is not.
  const contradicted=(x,y)=>x!==undefined&&x!==null&&x!==y;
- if(contradicted(r.repository?.full_name,'Luke883i/iKant-EDU')||contradicted(r.name,'Conversation Handoff Package')||contradicted(r.path,'.github/workflows/session-handoff.yml')||contradicted(r.head_sha,head)||contradicted(r.status,'completed')||contradicted(r.conclusion,'success')||contradicted(a.name,'ikant-session-'+head)||a.expired===true||(Number.isFinite(parseHandoffUtc(a.expires_at))&&parseHandoffUtc(a.expires_at)<=parseHandoffUtc(asOf)))return 'DISQUALIFIED';
- const missing=p.incomplete||!Number.isSafeInteger(r.id)||r.id<=0||!Number.isSafeInteger(a.id)||a.id<=0||r.repository?.full_name===undefined||!r.name||!r.path||!r.head_sha||!r.status||!r.conclusion||!a.name||a.workflow_run?.id!==r.id||a.workflow_run?.head_sha!==head||a.expired!==false||!Number.isFinite(parseHandoffUtc(a.expires_at))||(typeof a.digest!=='string'||!/^sha256:[a-f0-9]{64}$/.test(a.digest));
+ if(r.head_branch!=null&&a.workflow_run?.head_branch!=null&&r.head_branch!==a.workflow_run.head_branch)return 'INCOMPLETE';
+ if(contradicted(r.head_branch,'main')||contradicted(a.workflow_run?.head_branch,'main')||contradicted(r.repository?.full_name,'Luke883i/iKant-EDU')||contradicted(r.name,'Conversation Handoff Package')||contradicted(r.path,'.github/workflows/session-handoff.yml')||contradicted(r.head_sha,head)||contradicted(r.status,'completed')||contradicted(r.conclusion,'success')||contradicted(a.name,'ikant-session-'+head)||a.expired===true||(Number.isFinite(parseHandoffUtc(a.expires_at))&&parseHandoffUtc(a.expires_at)<=parseHandoffUtc(asOf)))return 'DISQUALIFIED';
+ const missing=p.incomplete||r.head_branch!=='main'||a.workflow_run?.head_branch!=='main'||!Number.isSafeInteger(r.id)||r.id<=0||!Number.isSafeInteger(a.id)||a.id<=0||r.repository?.full_name===undefined||!r.name||!r.path||!r.head_sha||!r.status||!r.conclusion||!a.name||a.workflow_run?.id!==r.id||a.workflow_run?.head_sha!==head||a.expired!==false||!Number.isFinite(parseHandoffUtc(a.expires_at))||(typeof a.digest!=='string'||!/^sha256:[a-f0-9]{64}$/.test(a.digest));
  return missing?'INCOMPLETE':'ELIGIBLE';
 }
 function select({primary,alternate,complete,alternateComplete=complete,head,headAfter,asOf,asOfPublish}){
@@ -213,8 +220,8 @@ function select({primary,alternate,complete,alternateComplete=complete,head,head
  if(!Number.isFinite(parseHandoffUtc(now))||typeof head!=='string'||!/^[a-f0-9]{40}$/.test(head))return unknown;
  // Same identity cannot carry contradictory authenticated facts. Ignore absent
  // optional browser URLs, not a supplied contradiction. Validate before filtering.
- const runFields=p=>[p.run?.head_sha,p.run?.name,p.run?.path,p.run?.repository?.full_name,p.run?.status,p.run?.conclusion,p.run?.created_at];
- const artifactFields=p=>[p.run?.id,p.artifact?.workflow_run?.id,p.artifact?.workflow_run?.head_sha,p.artifact?.name,p.artifact?.digest,p.artifact?.expired,p.artifact?.expires_at,p.artifact?.created_at,p.browserUrl];
+ const runFields=p=>[p.run?.head_sha,p.run?.head_branch,p.run?.name,p.run?.path,p.run?.repository?.full_name,p.run?.status,p.run?.conclusion,p.run?.created_at];
+ const artifactFields=p=>[p.run?.id,p.artifact?.workflow_run?.id,p.artifact?.workflow_run?.head_sha,p.artifact?.workflow_run?.head_branch,p.artifact?.name,p.artifact?.digest,p.artifact?.expired,p.artifact?.expires_at,p.artifact?.created_at,p.browserUrl];
  const known=v=>v!==undefined&&v!==null;
  const safeId=v=>Number.isSafeInteger(v)&&v>0;
  function compatible(rows,identity,fields){const seen=new Map();for(const p of rows){const id=identity(p);if(!safeId(id))continue;const values=fields(p),prior=seen.get(id);if(prior&&values.some((v,i)=>known(v)&&known(prior[i])&&v!==prior[i]))return false;seen.set(id,values.map((v,i)=>known(v)?v:prior?.[i]));}return true;}
@@ -267,6 +274,12 @@ const cases=[
  ['P06 no new core from selection',{},'VERIFIED',f.expected],
  ['F07 malformed row',{primary:[null]},'DIRECT_LINK_NOT_ATTESTED',null],
  ['F08 malformed collection',{primary:{rows:[pair]}},'DIRECT_LINK_NOT_ATTESTED',null],
+ ['M01 same SHA on candidate branch',{primary:[{run:{...pair.run,head_branch:'feat/candidate'},artifact:{...pair.artifact,workflow_run:{...pair.artifact.workflow_run,head_branch:'feat/candidate'}}}]},'HANDOFF_UNAVAILABLE',null],
+ ['M01 missing run branch',{primary:[{...pair,run:{...pair.run,head_branch:undefined}}]},'DIRECT_LINK_NOT_ATTESTED',null],
+ ['M01 missing artifact branch',{primary:[{...pair,artifact:{...pair.artifact,workflow_run:{...pair.artifact.workflow_run,head_branch:undefined}}}]},'DIRECT_LINK_NOT_ATTESTED',null],
+ ['M01 contradictory branch in pair',{primary:[{...pair,artifact:{...pair.artifact,workflow_run:{...pair.artifact.workflow_run,head_branch:'feat/candidate'}}}]},'DIRECT_LINK_NOT_ATTESTED',null],
+ ['M01 contradictory branch across routes',{alternate:[{...pair,run:{...pair.run,head_branch:'feat/candidate'}}]},'DIRECT_LINK_NOT_ATTESTED',null],
+ ['M01 contradictory artifact branch across routes',{alternate:[{...pair,artifact:{...pair.artifact,workflow_run:{...pair.artifact.workflow_run,head_branch:'feat/candidate'}}}]},'DIRECT_LINK_NOT_ATTESTED',null],
  ['P07 exact duplicates need no ranking if only one identity',{primary:[noRank,structuredClone(noRank)]},'VERIFIED',f.expected],
  ['P08 a single distinct identity needs no ranking',{primary:[noRank],alternate:[noRank]},'VERIFIED',f.expected]
 ];
