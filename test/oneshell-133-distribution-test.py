@@ -1,11 +1,37 @@
 #!/usr/bin/env python3
 """Received OneShell /3 reference journey; no native UI, real grants or network."""
-import argparse,base64,hashlib,importlib.util,json,os,pathlib,socket,subprocess,sys,tempfile,threading,time
+import argparse,base64,copy,hashlib,importlib.util,json,os,pathlib,socket,subprocess,sys,tempfile,threading,time
 from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 
 def load(p):
  s=importlib.util.spec_from_file_location('os133_'+p.stem,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+
+def anchored_reference(page,images):
+ """Actual HTML ancestry/order, independent of declared placement values. No pixel claim."""
+ class Tree(HTMLParser):
+  def __init__(self):
+   super().__init__(convert_charrefs=True);self.root=['root',{},[]];self.stack=[self.root]
+  def handle_starttag(self,tag,attrs):
+   node=[tag,dict(attrs),[]];self.stack[-1][2].append(node)
+   if tag not in ('area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'):self.stack.append(node)
+  def handle_endtag(self,tag):
+   assert self.stack[-1][0]==tag,tag;self.stack.pop()
+ def walk(n):
+  yield n
+  for x in n[2]:yield from walk(x)
+ f=Tree();f.feed(page);f.close();assert f.stack==[f.root]
+ nodes=list(walk(f.root));articles=[n for n in nodes if n[0]=='article'];assert len(articles)==1
+ article=articles[0];header=article[2][0];assert header[0]=='header' and header[1].get('data-anchor')=='R0_HEADER'
+ assert article[2][1][1].get('data-region')=='ESITO'
+ a=[n for n in article[2] if n[1].get('data-region')=='A'];assert len(a)==1
+ voice=a[0][2][0];assert voice[0]=='h2' and voice[1].get('id')=='h-A' and voice[1].get('data-anchor')=='R2_A_IDENTITY'
+ assert [n[1]['data-anchor'] for n in nodes if 'data-anchor' in n[1]]==['R0_HEADER','R2_A_IDENTITY']
+ for role,parent,label,px in (('logo',header,'h1','34'),('voice',voice,'span','46')):
+  first,second=parent[2][:2];assert second[0]==label
+  if role in images:assert first[0]=='img' and first[1].get('data-role')==role and first[1].get('width')==px and first[1].get('height')==px
+  else:assert first[0]=='span' and first[1].get('data-missing-role')==role
+ return True
 
 def compact_reference(page,view,images):
  """Independent structural oracle for local HTML, not native ChatGPT visibility."""
@@ -30,7 +56,7 @@ def compact_reference(page,view,images):
    if self.capture and self.capture[0]==tag:self.capture=None
   def handle_data(self,data):
    if self.capture:self.originals[self.capture[1]]+=data
- f=Frame();f.feed(page);f.close()
+ f=Frame();f.feed(page);f.close();assert anchored_reference(page,images)
  assert f.articles==1 and f.regions==['ESITO','A','B','PROVA','EDGE','NEXT']
  assert f.details==5 and f.maxdepth==1 and f.depth==0 and f.decorated==0 and not f.interactive
  assert f.proposals==[(p['id'],'false','true',p['id']==view['NEXT']['gate']) for p in view['NEXT']['proposals']]
@@ -88,8 +114,25 @@ def run(archive,head,digest,verifier):
    ck('offline_reference_deterministic',offline==reference('offline-ready') and child.projection_status()==before)
    ck('offline_canonical_no_raw',offline['consumer']['html'].count('data:image/png;base64,')==2 and all(r['local']['selection']=='LOCAL_IMAGE_SELECTED' and r['uri_candidate'] is None for r in offline['roles']) and all(r['uri'] is None and r['local_embedded'] is True for r in offline['consumer']['recipe']['roles']))
    ck('compact_ready_reference',compact_reference(offline['consumer']['html'],offline['consumer']['recipe']['view'],['logo','voice']))
+   manifest=offline['manifestation'];body=manifest['manifest']
+   ck('olmk_exact_manifest',m.manifestation(offline)==manifest and body['version']=='1.0.134' and body['binding']==offline['binding'] and body['native_visibility']=='NOT_ATTESTED' and body['effect']=='NONE')
+   ck('olmk_exact_anchors',[(x['role'],x['anchor'],x['px']) for x in body['roles']]==[('logo','R0_HEADER',34),('voice','R2_A_IDENTITY',46)])
+   for tag,mutate in (
+    ('manifest_removed',lambda p:p.pop('manifestation')),
+    ('manifest_anchor',lambda p:p['manifestation']['manifest']['roles'][0].update(anchor='R2_A_IDENTITY')),
+    ('manifest_authority',lambda p:p['manifestation']['manifest'].update(authority=1)),
+    ('manifest_digest',lambda p:p['manifestation'].update(sha256='0'*64)),
+    ('html_changed',lambda p:p['consumer'].update(html=p['consumer']['html']+'<!-- unbound -->'))):
+    bad=copy.deepcopy(offline);mutate(bad)
+    try:m.validate_packet(bad)
+    except ValueError:ck('olmk_reject_'+tag,True)
+    else:raise AssertionError('OLMK carrier lesion survived '+tag)
+    m.validate_packet(offline);ck('olmk_restore_'+tag,True)
+   ck('olmk_control_read_only',child.projection_status()==before)
    page=offline['consumer']['html'];expected=offline['consumer']['recipe']['view']
    for tag,old,new in (
+    ('logo_anchor','data-anchor="R0_HEADER"','data-anchor="R2_A_IDENTITY"'),
+    ('voice_anchor','data-anchor="R2_A_IDENTITY"','data-anchor="R0_HEADER"'),
     ('region','data-region="A"','data-region="B"'),
     ('original','id="a-original">','id="a-original">forged '),
     ('nested','</details>','<details><summary>nested</summary></details></details>'),
@@ -139,6 +182,7 @@ def run(archive,head,digest,verifier):
     before=child.projection_status();actual=reference(request_id,observed)
     ck('socket_original_A_'+str(i),actual['consumer']['recipe']['view']['A']==original and actual['consumer']['html'].count('data:image/png;base64,')==2)
     ck('compact_fresh_reference_'+str(i),compact_reference(actual['consumer']['html'],actual['consumer']['recipe']['view'],['logo','voice']))
+    ck('olmk_fresh_owner_'+str(i),actual['manifestation']['manifest']['a_sha256']==receipt['answer_sha256'] and m.manifestation(actual)==actual['manifestation'])
     ck('socket_cached_empty_'+str(i),reference(request_id)['consumer']['recipe']['view']['A']=='')
     ck('socket_wrong_owner_'+str(i),reference(request_id,{**observed,'turn':i+1})['status']=='BLOCKED_OR_UNCERTAIN')
     ck('socket_uncertain_no_new_A_or_assets_'+str(i),reference(request_id,observed,uncertain=True)['consumer']['recipe']['view']['A']=='' and all(r['local']['selection']!='LOCAL_IMAGE_SELECTED' for r in reference(request_id,observed,uncertain=True)['roles']))

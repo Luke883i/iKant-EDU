@@ -1,76 +1,70 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "beb5f905bbc62a40c801dc416db457a3637d866a",
+  "base_head": "f4489eb0495d19dfa7fc9abd12ac759c551bd42a",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Normalized GOLD-C4 1/N through 6/N engineering proposal, with explicit uncovered canonical gates; exact main readback. Native --prepare and --verify pending.",
+  "origin": "Normalized OLMK 1.0.134 local MVP and hardened carrier proposal; independent Git main readback. Native preparation and exact successor qualification separate.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / OneShell Gold-C4",
-  "next_action": "Execute the existing native CI on the exact candidate and reconcile census, source pins and consumer findings before independent review.",
+  "selected": "ENGINEERING / E2:H2-H6 / OLMK 1.0.134",
+  "next_action": "Qualify exact candidate on the native Git runner and retain all inherited external obligations before review.",
   "session": {
     "global": [],
     "reticulum": [
       {
-        "id": "GOLD_MAIN_ONLY",
-        "status": "PASS_SCOPED",
-        "positive": "Current main pin, observed run/artifact branch, coherent H0 typed proof; candidate artifacts laboratory-only",
-        "negative": "Missing or contradictory branch, digest, scope or identity must deny transfer"
+        "id": "OLMK_P",
+        "title": "Main provenance, exact locks, candidate laboratory only",
+        "status": "PASS_SCOPED_BASE"
       },
       {
-        "id": "GOLD_C1",
-        "title": "One active constitution and qualified contraction",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "GOLD_C2",
-        "title": "Exact runtime and original receipts",
-        "status": "PASS_SCOPED_REPLAY"
-      },
-      {
-        "id": "GOLD_C3",
-        "title": "Independent diary, Focus and persistence choices",
-        "status": "EXTERNAL_OPEN"
-      },
-      {
-        "id": "GOLD_C4",
-        "title": "Voice-first six regions and compact disclosure",
+        "id": "OLMK_F",
+        "title": "FIELD and fresh owner, no stale A or effects",
         "status": "PASS_SCOPED_LOCAL"
       },
       {
-        "id": "GOLD_C5",
-        "title": "Original branding and native adoption",
+        "id": "OLMK_C",
+        "title": "Existing consumer, six regions and canonical placements",
+        "status": "PASS_SCOPED_LOCAL"
+      },
+      {
+        "id": "OLMK_T",
+        "title": "Manifest and fail-closed carrier validation",
+        "status": "PASS_SCOPED_LOCAL"
+      },
+      {
+        "id": "OLMK_O",
+        "title": "Independent browser and native actual target",
         "status": "BLOCKED_EXTERNAL"
       },
       {
-        "id": "GOLD_ANTI_REGRESSION",
-        "title": "Preserve all inherited and additional oracles, enforce voting checks",
-        "status": "M02_NOT_ATTESTED"
+        "id": "OLMK_R",
+        "title": "Read-only reconciliation and explicit stop",
+        "status": "PARTIAL"
       }
     ],
     "local": [
       {
-        "id": "GOLD_INTEGRATION",
+        "id": "OLMK_NATIVE",
+        "title": "Native exact candidate and inherited voting oracles",
         "needs": [],
-        "status": "CANDIDATE",
-        "title": "Single reversible PR with exact successor pins and qualified waste contraction"
+        "status": "NOT_RUN"
       },
       {
-        "id": "GOLD_NATIVE_CI",
+        "id": "OLMK_MAIN",
+        "title": "Owner reviewed main merge, official artifact, installed Project",
         "needs": [
-          "GOLD_INTEGRATION"
+          "OLMK_NATIVE"
         ],
-        "status": "NOT_RUN",
-        "title": "Exact source native CI and census; fix root causes, not oracles"
+        "status": "BLOCKED_EXTERNAL"
       },
       {
-        "id": "GOLD_ADOPTION",
+        "id": "OLMK_FIELD",
+        "title": "Independent recurring native positions and actual adapter enforcement",
         "needs": [
-          "GOLD_NATIVE_CI"
+          "OLMK_MAIN"
         ],
-        "status": "BLOCKED_EXTERNAL",
-        "title": "Independent post-merge main handoff and native client acceptance; no merge authorized"
+        "status": "BLOCKED_EXTERNAL"
       }
     ]
   },
@@ -117,39 +111,35 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_ANTI_REGRESSION",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_C1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_C2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_C3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_C4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_C5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_MAIN_ONLY",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
         "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_C",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_F",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_O",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_P",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_R",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_T",
         "fields": []
       },
       {
@@ -169,15 +159,15 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:GOLD_ADOPTION",
+        "id": "SESSION_ONLY:LOCAL:OLMK_FIELD",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:GOLD_INTEGRATION",
+        "id": "SESSION_ONLY:LOCAL:OLMK_MAIN",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:GOLD_NATIVE_CI",
+        "id": "SESSION_ONLY:LOCAL:OLMK_NATIVE",
         "fields": []
       },
       {
@@ -231,39 +221,35 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_ANTI_REGRESSION",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_C1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_C2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_C3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_C4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_C5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:GOLD_MAIN_ONLY",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
         "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_C",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_F",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_O",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_P",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_R",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:OLMK_T",
         "fields": []
       },
       {
@@ -283,15 +269,15 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:GOLD_ADOPTION",
+        "id": "SESSION_ONLY:LOCAL:OLMK_FIELD",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:GOLD_INTEGRATION",
+        "id": "SESSION_ONLY:LOCAL:OLMK_MAIN",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:GOLD_NATIVE_CI",
+        "id": "SESSION_ONLY:LOCAL:OLMK_NATIVE",
         "fields": []
       },
       {
@@ -309,170 +295,164 @@
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:AUDIT4",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:GOLD_ANTI_REGRESSION",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:GOLD_C1",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:GOLD_C2",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:GOLD_C3",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:GOLD_C4",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:GOLD_C5",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:GOLD_MAIN_ONLY",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
     },
     {
       "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:GOLD_ADOPTION",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:GOLD_INTEGRATION",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:GOLD_NATIVE_CI",
-      "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
     },
     {
       "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Preserve both the canonical obligations and the bounded session proposal; no unsupported closure or scope shrink.",
-      "evidence": "GOLD-C4 local evidence and authentic main object readback; native and external qualification remain separate."
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:AUDIT4",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:OLMK_FIELD",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:OLMK_MAIN",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:OLMK_NATIVE",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:OLMK_C",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:OLMK_F",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:OLMK_O",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:OLMK_P",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:OLMK_R",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:OLMK_T",
+      "action": "KEEP_GAP",
+      "reason": "Preserve canonical obligations and distinguish bounded OLMK session proposal; no unsupported closure or scope shrink.",
+      "evidence": "Exact main source readback and local candidate replay; native CI and independent target adoption remain separate."
     }
   ],
   "source_decisions": [],
@@ -621,151 +601,98 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "beb5f905bbc62a40c801dc416db457a3637d866a",
-    "previous_packet": "19d9f24c6e0ffda6f926c71625212de99c0be727",
+    "base_head": "f4489eb0495d19dfa7fc9abd12ac759c551bd42a",
+    "previous_packet": "6115e2b61ab53b361bfe0454cebccf953969123e",
     "changes": [
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 05045f7b0d856e504b5d5d98d5dc8025af6af557",
-        "after": "100644 blob 0afff94c04eac295ac918e9ffbbb9383dce46ecb"
+        "before": "100644 blob 0afff94c04eac295ac918e9ffbbb9383dce46ecb",
+        "after": "100644 blob 1c19e87cebee56bfb0a450b7fd4524418f0d2a16"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 2a3ff0d11f4c4d582aa78c4eef5feea687062a9b",
-        "after": "100644 blob 531b82ec109ce9911ffdf776cc8eceecc1773188"
+        "before": "100644 blob 531b82ec109ce9911ffdf776cc8eceecc1773188",
+        "after": "100644 blob 73d7e68a1f0669b5a1fc794c00fd35e866d1ddb0"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 0d6fae5e16705eb557215b86ebc34acf8270ed18",
-        "after": "100644 blob 8445089e8120b7bc2e460152a6e999e660da6215"
+        "before": "100644 blob 8445089e8120b7bc2e460152a6e999e660da6215",
+        "after": "100644 blob a53a58a675f7f72c80c8dff0570a8b9e106d9ad4"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob d52d8059445b05a305b326faedceea3edb8660d7",
-        "after": "100644 blob 95e21b34fb8adf5dc1085f89ed9428b70b0b20fc"
+        "before": "100644 blob 95e21b34fb8adf5dc1085f89ed9428b70b0b20fc",
+        "after": "100644 blob c1e687a553c48b1b04e7436247655cb790d2f390"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob 25b2352658ba86548edad5ed4d57c5b3709542e6",
-        "after": "100644 blob 04f63137456b7c7ff5cc834610b47c004eb7ccff"
-      },
-      {
-        "path": "scripts/build-session-handoff.mjs",
-        "before": "100644 blob f71d633378350555fc8727c0928356ddeddf6a4c",
-        "after": "100644 blob e63e562af52c407300702bdb0bfafbd0edd73797"
+        "before": "100644 blob 04f63137456b7c7ff5cc834610b47c004eb7ccff",
+        "after": "100644 blob a1f7f90c84a663b3348f027dfed8968665ab63b1"
       },
       {
         "path": "scripts/oneshell-consumer.py",
-        "before": "100644 blob 6eb85d14488d4ff29aab103e8763de35f40e64eb",
-        "after": "100644 blob 1af4f15ad666fddd588054ff1c5c970b45c4aba9"
+        "before": "100644 blob 1af4f15ad666fddd588054ff1c5c970b45c4aba9",
+        "after": "100644 blob 55337acbabbe02efbaeef12713953d522716d8ed"
       },
       {
-        "path": "scripts/oneshell-field-projection.py",
-        "before": "100644 blob be7644a0e8d2072b0e22c435376f5d1e324aafc5",
-        "after": "100644 blob b1d8a9dd05e10c5244419887545fdfb9d3ce99b1"
+        "path": "scripts/oneshell-last-mile.py",
+        "before": "100644 blob e19a6421217bba517668a91f16a9f0cd74005d5d",
+        "after": "100644 blob 3ea479d684141490c2f290992ef3ebb2b6d9e871"
       },
       {
-        "path": "test/handoff-link-live-contract.test.mjs",
-        "before": "100644 blob 785636e7ed48a7f8afa47e39aea28e5b28f553d7",
-        "after": "100644 blob c12fd92772f760a3d5f743c58bb9f5a584a6ed29"
+        "path": "scripts/session-host-carrier.py",
+        "before": "100644 blob fcd864edd587d125cda1f652a819ac4d6ac92d04",
+        "after": "100644 blob 24c9fd308360d2b9b8105c442964db1a70b12929"
       },
       {
         "path": "test/oneshell-133-distribution-test.py",
-        "before": "100644 blob ccae6c38eb3c1656418c9553ba47478fc7ecd28f",
-        "after": "100644 blob a430509ad80f3f3dee1f2f82b6549f4f6d3e73cd"
-      },
-      {
-        "path": "test/oneshell-field-projection-test.py",
-        "before": "100644 blob 513d6a9af0c0e8443ff0b55df7475f706d0c27a3",
-        "after": "100644 blob 1951a5e6a0f7cf9b7c3345ccc987c0ec41942eeb"
-      },
-      {
-        "path": "test/oneshell-field-projection.test.mjs",
-        "before": "100644 blob fe8d7f68697a1b50d822c308e0fdfa2ecabcb208",
-        "after": "100644 blob fb5e12d02da7e0f487e854aeff7637cfb0b1759f"
-      },
-      {
-        "path": "test/oneshell-presentation-owner.test.mjs",
-        "before": "100644 blob 8d05672d1f0c8c4e47ddfe67065b5999946c7a42",
-        "after": "100644 blob 91e7f95e5634f4190460c5763580fd17378838f0"
-      },
-      {
-        "path": "test/oneshell-v31-n2-test.py",
-        "before": "100644 blob b4d4366d5805c6463860a564c47a649105ee0375",
-        "after": "100644 blob 6917d588f91c843fa3459d0a48c567e9da27ddfc"
-      },
-      {
-        "path": "test/session-chat-readiness.test.mjs",
-        "before": "100644 blob 3fe1e934cd932b37ba739715870494da823b6ec4",
-        "after": "100644 blob 74439628798169584d0733a1c93492a68b60ad5d"
-      },
-      {
-        "path": "test/session-handoff.test.mjs",
-        "before": "100644 blob 6e3b640c95e5e36e2e695e104ec11d1ec58d8ee4",
-        "after": "100644 blob 3a767983c2e15a972f035763409b64fe61265e2c"
+        "before": "100644 blob a430509ad80f3f3dee1f2f82b6549f4f6d3e73cd",
+        "after": "100644 blob 397226d2bf741027b5181046d3a79cb9b2db6bf0"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Install the existing OneShell presentation as a minimum, evidence-bound product property; preserve all independent gates, main-only lineage and the original Core.",
-    "before_assessment": "PR178 main with four observed successful workflows; repeated field deficiencies and C3 accepted 24/28 malformed H0 plan lesions. Branch protection is not observed as active.",
-    "after_assessment": "Eleven exact GOLD-C4 source blobs created and bound; local replay preserved 36 paired cases, 28/28 H0 lesions rejected and three physical C4 mutants discriminated. No new native candidate run observed, document contraction remains partial, no external grant or delivery proof. M02 requires administrative review not authorized here. Native roadmap jobs 51323109669 and 51323100722 on initial candidate passed with 28/28 declared gaps and no missing explicit references. Initial handoff build and received suite succeeded. Static check of ten inherited tests revealed lost no-seventh-slot and subject-consent wording; restore the actual obligations in the active owner. A new independent local HTML parser passed all 36 C4 replay inputs and freezes five nonnested disclosures, one frame, six intents, exact permitted originals and canonical sizes. Integrate it into the existing received-package oracle with eight negative HTML lesions and a neutral control; native execution on this successor pending. On c31c5143, 19/21 workflow runs succeeded, including handoff and Scientific Validation. Both Product Integrity runs exposed stale documentation bindings for PROMPT, Presentation and Install guide after the generated census was reconciled. The 3 bindings were repinned from the exact candidate tree, preserving all semantic claims, reverse coverage and authority limits; native census regeneration and all tests remain necessary. On bac86fe8, 19/21 workflow runs passed; both Product Integrity runs exposed a regenerated census drift following documentation binding changes. Native expected census was identical in the two runs. MIC-01 now transplants the exact three proposed owner blobs and an additive source oracle into the existing test. One user-reported in-chat frame confirmed logo, avatar, compact composition and working disclosure; this is not independently measured geometry, repeatability or causality. Local source/abstract qualification repeated: 15 source lesions rejected, 512 positive configurations, 4544 negative configurations rejected. New native census and full exact candidate CI remain pending. On a6a17961 the native census witness matched the committed receipt. Product Integrity push run 51342851847 reported FIELD/1 wrapper mismatch 38 !== 36: the Python physical mutation inventory includes the original 36 plus HANDOFF_SCOPE and HANDOFF_VALUE, but its Node receipt assertion still expected 36. Correct the receiver to require the exact ordered inventory of all 38 identifiers and retain all KILLED, 50 controls/restorations, neutral equivalence and external limits. This is coverage reconciliation, not a weaker oracle. Native execution of the successor and regenerated census remain required.",
-    "next_action": "Use one candidate PR with inherited voting workflows, reconcile exact census and resolve native failures without weakening the oracles.",
-    "rollback": "Revert this candidate delta and regenerate its source successor, census and roadmap. Never restart a live runtime or replay uncertain cognitive effects.",
+    "intent": "Reduce presentation discretion with the existing OneShell consumer and enforce exact manifestation binding; preserve main-only source and external acceptance.",
+    "before_assessment": "PR179 main and four successful post-merge runs observed; local display and canonical asset channel are feasible, actual recurring native placements are not independently attested.",
+    "after_assessment": "Six MVP postimages verified; hardened manifest exact local replay: 13 positive cases, 22 DOM plus 5 physical source plus 5 carrier packet lesions rejected and restored, one isolated original turn, no live state mutation. Existing native received test extended. Full exact candidate native preparation, census and CI not yet run; no native adapter or external grant claimed. Native initial candidate 13/21 workflow successes, eight failures, including DOC R01 and measured anatomy path-set mismatch. Diagnostic 51396387618 on the intermediate register repair passed 85 received checks and document tests. Retain the complete acceptance record by absorbing it into the existing presentation owner, without a new Markdown path; preserve the pinned anatomy and register oracles. Reconcile exact final native census before adoption.",
+    "next_action": "Execute native preparation and inherited voting checks on exact candidate, then qualify actual main handoff and independent client witness only after reviewed merge.",
+    "rollback": "Revert this exact candidate delta and regenerate the existing governance records; never replay a live cognitive effect or change consent to repair presentation.",
     "falsifiers": [
       {
-        "hypothesis": "Every operational H0 link has complete and coherent observed main provenance",
-        "counterexample": "Same SHA on candidate branch, missing digest or expiry, rehashed plan with foreign scope accepted by predecessor",
-        "oracle": "test/handoff-link-live-contract.test.mjs and test/oneshell-field-projection-test.py",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Gold C4 preserves the exact admissible semantic recipe",
-        "counterexample": "Altered original A, missing identity, omitted proof, forged H0 atom or replay",
-        "oracle": "Local GOLD-C4 36-case replay and 28 lesion campaign; native tests pending",
+        "hypothesis": "Manifestation cannot contradict the carrier packet",
+        "counterexample": "Missing manifest, changed anchor, altered authority, changed digest or changed HTML",
+        "oracle": "Local replay of m.validate_packet and native test/oneshell-133-distribution-test.py",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "All inherited source and behavior oracles pass on exact candidate",
-        "counterexample": "Any missing fixture, changed historical pin or mismatched generated census",
-        "oracle": "Product Integrity Verification and Conversation Handoff Package",
+        "hypothesis": "Existing prompt and declared positions suffice for recurring native placement",
+        "counterexample": "Repeated user-observed missing identities despite verified PNGs; separate diagnostic display succeeded",
+        "oracle": "Independent native same-frame client capture, not local browser evidence",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Original local frame and identity placements survive physical mutation",
+        "counterexample": "Moved headers, wrong roles, altered original A, hidden images, forged evidence",
+        "oracle": "Local isolated Chromium and source mutation replay",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Full exact successor and historical voting tests pass",
+        "counterexample": "Any stale binding, missing historical oracle or changed archive identity",
+        "oracle": "Existing Product Integrity Verification and Conversation Handoff Package",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Anti-regression tests are coercively enforced before integration and native presentation is adopted",
-        "counterexample": "Unprotected main, external target unavailable, grant not observed",
-        "oracle": "Independent repository administration and native client witnesses",
+        "hypothesis": "Actual native software controlled manifestation is recurrent",
+        "counterexample": "Omitted or relocated logo/avatar, absent adapter or unverified client readback",
+        "oracle": "Independent target observation across three sessions",
         "status": "BLOCKED_EXTERNAL"
       },
       {
-        "hypothesis": "OneShell compact local composition and authorized originals remain stable",
-        "counterexample": "Extra region, nested disclosures, decorated card, dispatchable proposal, changed asset geometry, lost proof or executable script",
-        "oracle": "test/oneshell-133-distribution-test.py; independent parser passed 36 local fixtures; native lesion replay pending",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Every active documentation binding matches the reviewed candidate source bytes",
-        "counterexample": "Three stale owner pins detected by DOC semantic governance on c31c5143",
-        "oracle": "test/documentation-reticulum.test.mjs; complete binding/tree readback and native CI",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Every response recalls and checks the same native composition contract without cognitive side effects",
-        "counterexample": "Omitted per-response trigger, missing recall or fallback, unbound evidence or treating UI as authority",
-        "oracle": "test/oneshell-presentation-owner.test.mjs MIC-01 source lesions; independent client witnesses still required",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Generated census is stable against the actual candidate source and governance tree",
-        "counterexample": "ARCH DoD I0 detected census drift on bac86fe8 after documentation binding correction",
-        "oracle": "scripts/architecture-census.mjs and Product Integrity Verification",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Every inherited and new FIELD physical mutation is represented in the native receipt oracle",
-        "counterexample": "Actual receipt count 38 versus stale Node assertion 36 in run 51342851847",
-        "oracle": "test/oneshell-field-projection.test.mjs exact ordered identifiers and KILLED predicate",
+        "hypothesis": "The new evidence note can be a separate tracked path without disturbing the inherited measured anatomy",
+        "counterexample": "DOC R01 and ANATOMY_TRACKED_PATHS fail on initial candidate; historical tree path set must remain exact",
+        "oracle": "test/documentation-reticulum.test.mjs and test/repository-simplification-contract.test.mjs",
         "status": "REFUTED"
       }
     ],
@@ -776,120 +703,108 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep original runtime and reuse existing carrier, FIELD and consumer; avoid rewrite and unqualified historical removal.",
-      "risk": "Full native checkout, census, independent field adoption and branch protection are not yet qualified.",
-      "survivors": "All K0-K5, F05/F06, H1-H6 and original Core and asset bytes preserved; all 60 findings, M01, M02 and 48 UX requirements remain open where not qualified.",
-      "stop_or_replan_reason": "REPLAN within ENGINEERING on reproduced H0 counterexamples; no external acceptance or grant.",
+      "alternative": "Reuse existing last-mile and consumer rather than new renderer or prompt-only iteration.",
+      "risk": "Native exact CI, independent client positions, installed Project and repository administration remain unqualified.",
+      "survivors": "All K0-K5, F05/F06, H1-H6, MIC-01, original Core and asset bytes preserved; all 32 audit issues retained with scoped dispositions.",
+      "stop_or_replan_reason": "Replan on actual recurrent branding omission; do not promote local placement to native acceptance.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
-          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending. DOC semantic governance failed on c31c5143; three delivered owner pins reconciled against the exact tree. Native successor qualification pending. MIC-01 changes only the existing Host owner contract, with recurring composition before emission; no new authority or runtime effects. Native CI and user acceptance remain separate.",
+          "reason": "Coupled setup owners changed; source and local candidate proof do not establish all native behavior.",
+          "consumer_evidence": "Exact main preimages and local OLMK replay; native received carrier and independent target witnesses remain necessary.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs"
+            "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/canary-ux-host-test.py",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-handoff.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         },
         "HANDOFF": {
-          "decision": "UPDATED",
-          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
-          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending. DOC semantic governance failed on c31c5143; three delivered owner pins reconciled against the exact tree. Native successor qualification pending. MIC-01 changes only the existing Host owner contract, with recurring composition before emission; no new authority or runtime effects. Native CI and user acceptance remain separate.",
+          "decision": "UNKNOWN",
+          "reason": "Coupled setup owners changed; source and local candidate proof do not establish all native behavior.",
+          "consumer_evidence": "Exact main preimages and local OLMK replay; native received carrier and independent target witnesses remain necessary.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs"
+            "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/canary-ux-host-test.py",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-handoff.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UPDATED",
-          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
-          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending. MIC-01 changes only the existing Host owner contract, with recurring composition before emission; no new authority or runtime effects. Native CI and user acceptance remain separate.",
+          "reason": "Coupled setup owners changed; source and local candidate proof do not establish all native behavior.",
+          "consumer_evidence": "Exact main preimages and local OLMK replay; native received carrier and independent target witnesses remain necessary.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs"
+            "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/canary-ux-host-test.py",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-handoff.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UPDATED",
-          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
-          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending. MIC-01 changes only the existing Host owner contract, with recurring composition before emission; no new authority or runtime effects. Native CI and user acceptance remain separate.",
+          "reason": "Coupled setup owners changed; source and local candidate proof do not establish all native behavior.",
+          "consumer_evidence": "Exact main preimages and local OLMK replay; native received carrier and independent target witnesses remain necessary.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs"
+            "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/canary-ux-host-test.py",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-handoff.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UPDATED",
-          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
-          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending. MIC-01 changes only the existing Host owner contract, with recurring composition before emission; no new authority or runtime effects. Native CI and user acceptance remain separate.",
+          "reason": "Coupled setup owners changed; source and local candidate proof do not establish all native behavior.",
+          "consumer_evidence": "Exact main preimages and local OLMK replay; native received carrier and independent target witnesses remain necessary.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs"
+            "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/canary-ux-host-test.py",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-handoff.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
-          "reason": "Coupled setup and handoff contract changed; source identity verified, complete native behavior not yet executed.",
-          "consumer_evidence": "Exact eleven GOLD-C4 blobs confirmed against main preimages; local replay only, native CI and external witnesses pending. MIC-01 changes only the existing Host owner contract, with recurring composition before emission; no new authority or runtime effects. Native CI and user acceptance remain separate.",
+          "reason": "Coupled setup owners changed; source and local candidate proof do not establish all native behavior.",
+          "consumer_evidence": "Exact main preimages and local OLMK replay; native received carrier and independent target witnesses remain necessary.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/build-session-handoff.mjs"
+            "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-133-distribution-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/canary-ux-host-test.py",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-handoff.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         }
