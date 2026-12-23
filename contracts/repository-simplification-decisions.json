@@ -7821,6 +7821,17 @@
       "external_release": "BLOCKED_EXTERNAL",
       "files": [
         {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "05045f7b0d856e504b5d5d98d5dc8025af6af557"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "db808222e0dc7ac3d0f0c59388c2047face2f8c8"
+          }
+        },
+        {
           "path": "project/INSTALL_SESSION_CHAT.md",
           "before": {
             "mode": "100644",
