@@ -851,7 +851,7 @@ class Carrier:
             brand=load_helper('host-brand-plan.py');assets=brand.v3_handoff_assets(self.field_source,head=self.head,trusted_head=self.head)
             last=load_helper('oneshell-last-mile.py');field=self.field_plan()
             require(field.get('status')=='LOCAL_PLAN_COMPILED','REFERENCE_FIELD_NOT_QUALIFIED')
-            packet=last.prepare(field,expected_plan_sha256=field['plan_sha256'],head=self.head,trusted_head=self.head,frame_id=frame_id,assets=assets['assets'],metadata=assets['metadata'],rights={r:local_preview_authorized for r in ('logo','voice')},surface='verified-local-reference',configuration='1.0.133',local_reference_only=True,local_preview_authorized=local_preview_authorized,owner_observation=owner_observation,pending_original=pending_original,uncertain_effect=uncertain_effect)
+            packet=last.prepare(field,expected_plan_sha256=field['plan_sha256'],head=self.head,trusted_head=self.head,frame_id=frame_id,assets=assets['assets'],metadata=assets['metadata'],rights={r:local_preview_authorized for r in ('logo','voice')},surface='verified-local-reference',configuration='1.0.134',local_reference_only=True,local_preview_authorized=local_preview_authorized,owner_observation=owner_observation,pending_original=pending_original,uncertain_effect=uncertain_effect)
             last.validate_packet(packet)
             return packet
 

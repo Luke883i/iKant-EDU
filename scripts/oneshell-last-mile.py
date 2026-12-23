@@ -39,7 +39,10 @@ def prepare(field, *, local_preview_authorized=False, editorial=None, target_sco
   native={'acquisition':'TARGET_BYTES_NOT_OBSERVED','integrity':'TARGET_BYTES_NOT_OBSERVED','rights':'CALLER_TARGET_RIGHT_OBSERVED' if target and target_scope['rights'].get(role) is True else 'TARGET_RIGHT_NOT_OBSERVED','selection':target_row['reason'] if target_row else 'TARGET_SCOPE_NOT_OBSERVED','emission':'NOT_OBSERVED','capture':'NOT_OBSERVED','receipt':'NOT_OBSERVED','contrast':'NOT_OBSERVED','visibility':'NOT_ATTESTED'}
   loc={**common,'selection':local,'emission':'SOURCE_PREPARED_ONLY' if local=='LOCAL_IMAGE_SELECTED' else 'OMITTED','capture':'NOT_OBSERVED','receipt':'NOT_OBSERVED','contrast':'NOT_OBSERVED','visibility':'NOT_OBSERVED'}
   rows.append({'role':role,'asset_sha256':digest,'asset_blob':blob,'size':size,'metadata_exact':exact,'placement':row['placement'],'display_px':row['display_px'],'uri_candidate':target_row['uri'] if target_row else None,'local':loc,'native':native})
- return {'schema':'ikant-oneshell-last-mile/1','binding':binding,'consumer':out,'target_recipe':target,'target_recipe_sha256':canon(target) if target else None,'roles':rows,'native_visibility':'NOT_ATTESTED','authority':0,'new_turn':False,'native_adapter':'NOT_OBSERVED','effect':'NONE'}
+ packet={'schema':'ikant-oneshell-last-mile/1','binding':binding,'consumer':out,'target_recipe':target,'target_recipe_sha256':canon(target) if target else None,'roles':rows,'native_visibility':'NOT_ATTESTED','authority':0,'new_turn':False,'native_adapter':'NOT_OBSERVED','effect':'NONE'}
+ packet['manifestation']=manifestation(packet)
+ validate_packet(packet)
+ return packet
 
 class Images(HTMLParser):
  def __init__(self):super().__init__(convert_charrefs=True);self.images=[]
@@ -77,13 +80,14 @@ def pixel_readback(png,px,canonical):
    scores.append(2*len(expected&z)/(len(expected)+len(z)) if expected or z else 0)
  return {'sha256':sha(png),'geometry':geometry,'dark_pixels':len(observed),'total_pixels':actual.width*actual.height,'canonical_ink_similarity':max(scores)}
 
-def validate_packet(packet):
+def _validate_base_packet(packet):
  """Reject contradictory nested attestations before the local observer runs.
  A packet is still a caller observation, not an authenticated external receipt.
  """
  if packet['schema']!='ikant-oneshell-last-mile/1' or type(packet['authority']) is not int or packet['authority']!=0 or packet['native_visibility']!='NOT_ATTESTED' or packet['new_turn'] is not False or packet['effect']!='NONE' or packet['native_adapter']!='NOT_OBSERVED':raise ValueError('PACKET_INVALID')
  recipe=packet['consumer']['recipe'];binding=packet['binding'];target=packet['target_recipe'];p=load('host-brand-plan')
  if canon(recipe)!=binding['recipe_sha256']:raise ValueError('RECIPE_MISMATCH')
+ if sha(packet['consumer']['html'].encode())!=binding['html_sha256']:raise ValueError('HTML_MISMATCH')
  if any(binding[k]!=recipe[k] for k in ('head','frame_id','surface','configuration')) or packet['consumer']['html_sha256']!=binding['html_sha256']:raise ValueError('PACKET_BINDING_INVALID')
  if target is not None:
   if canon(target)!=packet['target_recipe_sha256'] or target['surface']==recipe['surface'] or target['view']!=recipe['view'] or target['head']!=recipe['head']:raise ValueError('TARGET_RECIPE_MISMATCH')
@@ -101,6 +105,11 @@ def validate_packet(packet):
   embedded=r.get('local_embedded') is True
   if embedded and (recipe['surface']!='verified-local-reference' or r['uri'] is not None or r['reason']!='LOCAL_CANONICAL_REFERENCE_CANDIDATE' or not row['metadata_exact']):raise ValueError('LOCAL_REFERENCE_SCOPE_INVALID')
   if local['selection']=='LOCAL_IMAGE_SELECTED' and (not (r['uri'] or embedded) or local['integrity']!='CANONICAL_BYTES_VERIFIED' or local['rights']!='CALLER_RIGHT_OBSERVED'):raise ValueError('LOCAL_SELECTION_MISMATCH')
+
+def validate_packet(packet):
+ """The carrier accepts only a complete, internally consistent manifestation."""
+ if packet.get('manifestation')!=manifestation(packet):raise ValueError('OLMK_MANIFEST_MISMATCH')
+
 
 def audit_local(packet, *, source, observation, theme, width):
  """Compare actual source and separate DOM/pixel observations. Local scope only.
@@ -123,3 +132,41 @@ def audit_local(packet, *, source, observation, theme, width):
   row['local'].update(emission='LOCAL_SOURCE_SUBMITTED',capture='MATCHED_SOURCE_AND_DOM',receipt='CANONICAL_DATA_URI_AND_DECODE_OBSERVED',contrast='LOCAL_DARK_INK_ON_WHITE_OBSERVED',visibility='LOCAL_BROWSER_PIXELS_OBSERVED');row['local_pixels']=pix
  # Native never inherits local success; omitted roles never acquire a visibility result.
  return {'schema':'ikant-oneshell-last-mile-audit/1','binding':deepcopy(observation['binding']),'roles':rows,'local_status':'LOCAL_BROWSER_PASS_SCOPED' if len(selected)==2 else 'LOCAL_EXPECTED_OMISSIONS_PASS_SCOPED','native_visibility':'NOT_ATTESTED','authority':0,'new_turn':False,'effect':'NONE'}
+
+
+# OLMK / 1.0.134 candidate: same consumer, no new cognitive or state owner.
+PLACEMENTS={'logo':('R0_HEADER',34),'voice':('R2_A_IDENTITY',46)}
+
+def manifestation(packet):
+ """Derived immutable instruction envelope. Not a grant or native adapter."""
+ _validate_base_packet(packet)
+ recipe=packet['consumer']['recipe']; view=recipe['view']
+ if tuple(view['order'])!=('ESITO','A','B','PROVA','EDGE','NEXT'):raise ValueError('OLMK_ORDER')
+ roles=[]
+ for r in packet['roles']:
+  anchor,px=PLACEMENTS[r['role']]
+  if (r['placement'],r['display_px'])!=(anchor,px):raise ValueError('OLMK_PLACEMENT')
+  roles.append({'role':r['role'],'anchor':anchor,'px':px,'blob':r['asset_blob'],'sha256':r['asset_sha256'],'local_selected':r['local']['selection']=='LOCAL_IMAGE_SELECTED','target_uri':r['uri_candidate']})
+ body={'schema':'ikant-olmk-manifest/1','version':'1.0.134','binding':deepcopy(packet['binding']),'roles':roles,'order':list(view['order']),'a_sha256':sha(view['A'].encode()),'next_ids':[p['id'] for p in view['NEXT']['proposals']],'gate':view['NEXT']['gate'],'native_visibility':'NOT_ATTESTED','authority':0,'effect':'NONE'}
+ return {'manifest':body,'sha256':canon(body)}
+
+def audit_placement(packet, observation):
+ """Check independent DOM geometry/content. Does not attest observer identity.
+ Existing audit_local remains responsible for byte/pixel correlation.
+ """
+ envelope=manifestation(packet)
+ if packet.get('manifestation')!=envelope:raise ValueError('OLMK_MANIFEST_MISMATCH')
+ m=envelope['manifest']; view=packet['consumer']['recipe']['view']
+ if observation['manifest_sha256']!=manifestation(packet)['sha256']:raise ValueError('OLMK_OBSERVATION_BINDING')
+ if not observation['anchor_structure'] or observation['articles']!=1 or observation['order']!=m['order'] or observation['a']!=view['A'] or observation['next_ids']!=m['next_ids'] or observation['gate']!=m['gate']:raise ValueError('OLMK_FRAME')
+ if observation['status']!=view['ESITO'] or observation['host']!=view['B']['host'] or observation['next_observed']!=(view['NEXT']['observed'] or ''):raise ValueError('OLMK_SUMMARY')
+ if observation['originals']!={k:(view[k]['machine_original'] or '') for k in ('B','PROVA','EDGE')} or observation['next_original']!=(view['NEXT']['original'] or ''):raise ValueError('OLMK_ORIGINALS')
+ if observation['proof_atoms']!=view['PROVA']['atoms'] or observation['material_edge']!=view['EDGE']['material']:raise ValueError('OLMK_EVIDENCE')
+ if not observation['next_safe'] or observation['overflow'] or observation['duplicate_anchors'] or observation['operational_links']!=([view['PROVA']['link']['url']] if view['PROVA']['link'] and view['NEXT']['link_disposition']=='QUALIFIED_TRANSFER' and view['NEXT']['operational_links_max']==1 else []):raise ValueError('OLMK_SUPPORT')
+ expected=[r for r in m['roles'] if r['local_selected']]
+ if [r['role'] for r in observation['images']]!=[r['role'] for r in expected]:raise ValueError('OLMK_ROLES')
+ if observation['missing']!=[r['role'] for r in m['roles'] if not r['local_selected']]:raise ValueError('OLMK_MISSING')
+ for r,o in zip(expected,observation['images']):
+  if o['anchor']!=r['anchor'] or not o['direct'] or not o['first'] or not o['visible'] or not o['before_label'] or not o['aligned'] or not o['inside'] or o['geometry']!=[r['px'],r['px']]:raise ValueError('OLMK_POSITION')
+  if sha(png_bytes(o['src']))!=r['sha256']:raise ValueError('OLMK_BYTES')
+ return {'status':'LOCAL_PLACEMENT_PASS_SCOPED','manifest_sha256':manifestation(packet)['sha256'],'native_visibility':'NOT_ATTESTED','authority':0,'effect':'NONE'}

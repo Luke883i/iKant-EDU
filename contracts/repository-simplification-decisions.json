@@ -7986,6 +7986,111 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "f4489eb0495d19dfa7fc9abd12ac759c551bd42a",
+      "source_base_tree": "60faebb1afe5be1d48070a5cfade1ca3d7ffe70c",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "0afff94c04eac295ac918e9ffbbb9383dce46ecb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "48bae920d6fc965216acf4cd71a6356cda70c8d4"
+          }
+        },
+        {
+          "path": "docs/ONESHELL_134_MVP.md",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "7b2cb57cd40d3d61fb41146a48abbabf7e2a5397"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "8445089e8120b7bc2e460152a6e999e660da6215"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a53a58a675f7f72c80c8dff0570a8b9e106d9ad4"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "95e21b34fb8adf5dc1085f89ed9428b70b0b20fc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "94a0cc2567d85e8232d3eea827fa2015b8848d70"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "04f63137456b7c7ff5cc834610b47c004eb7ccff"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a1f7f90c84a663b3348f027dfed8968665ab63b1"
+          }
+        },
+        {
+          "path": "scripts/oneshell-consumer.py",
+          "before": {
+            "mode": "100644",
+            "sha": "1af4f15ad666fddd588054ff1c5c970b45c4aba9"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "55337acbabbe02efbaeef12713953d522716d8ed"
+          }
+        },
+        {
+          "path": "scripts/oneshell-last-mile.py",
+          "before": {
+            "mode": "100644",
+            "sha": "e19a6421217bba517668a91f16a9f0cd74005d5d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3ea479d684141490c2f290992ef3ebb2b6d9e871"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "fcd864edd587d125cda1f652a819ac4d6ac92d04"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "24c9fd308360d2b9b8105c442964db1a70b12929"
+          }
+        },
+        {
+          "path": "test/oneshell-133-distribution-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "a430509ad80f3f3dee1f2f82b6549f4f6d3e73cd"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "397226d2bf741027b5181046d3a79cb9b2db6bf0"
+          }
+        }
+      ]
     }
   ]
 }
