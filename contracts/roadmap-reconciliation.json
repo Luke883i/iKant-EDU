@@ -787,12 +787,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 1c19e87cebee56bfb0a450b7fd4524418f0d2a16",
-        "after": "100644 blob bdab332bc5d76f5431e95c0469bef912591cde53"
+        "after": "100644 blob 04282e84b5b1f5a4c182081e7fb09721d67ba648"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 73d7e68a1f0669b5a1fc794c00fd35e866d1ddb0",
-        "after": "100644 blob 58cf869c5337daa89dc0a9db5f8a6ae8dce2181c"
+        "after": "100644 blob ad54f2efe4c11e49e4b41deec73f32cce7c2725a"
       },
       {
         "path": "docs/DOCUMENTATION_REGISTER.md",
@@ -827,7 +827,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob a1f7f90c84a663b3348f027dfed8968665ab63b1",
-        "after": "100644 blob b1b44549ed04a4ba3909d3523a48de3a86e5d8b3"
+        "after": "100644 blob 1869772149570bc605d73dba662d2c73bae5e03c"
       },
       {
         "path": "scripts/host-brand-plan.py",
