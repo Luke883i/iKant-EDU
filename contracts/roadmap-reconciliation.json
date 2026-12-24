@@ -784,42 +784,42 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 4167996bb82f924d20037e56c4b8a49db18869ed",
-        "after": "100644 blob 6d081f16fbcdedff84b18466f4fd3cc88812e2ad"
+        "after": "100644 blob 82cbfa89663bb2c3f2c2e4e191bb103ecf5dfb13"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 98ebb589cadb121372a4ab45652215ddeacbc4a4",
-        "after": "100644 blob bef039f254f8b11878c51e178c3f0c7cbb0c9e81"
+        "after": "100644 blob e16733951203ff3fe7209ecf35ee9b9b6548c61f"
       },
       {
         "path": "docs/IKCP_CONTRACT_PIN.md",
         "before": "100644 blob 8cbc3cca577c5b6951e4f749bb8f8e61e8b355f0",
-        "after": "100644 blob 973bfe196a75f148292bf5a1abf61513c8f5343e"
+        "after": "100644 blob 579c4ef6c6c267d32ee816c4b4cdd60519c1ad15"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
         "before": "100644 blob 9fd976a0ae07e24ebe888839a91d58151aa3f388",
-        "after": "100644 blob b83a93aff05f707e13bedb1a02f339b06b806b60"
+        "after": "100644 blob be48c98ad03e711b12a46842c4c81b58cd3018a9"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob 4bf389491748da90aa052b7a2f878b60b1c3d5d7",
-        "after": "100644 blob 9b4ef7c3830af9f5ba59b9f211046edae7180a3c"
+        "after": "100644 blob 5bfab52e80c5e525d97b07449653ab1fb281e5f6"
       },
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 7901ab578318b8c96bb9344729cd3d5bd32dd575",
-        "after": "100644 blob 8d2fbf03433ae4efad8adb6e52ad67fc2c38cdd3"
+        "after": "100644 blob d81e7e99fd5c02e019430b9f4cc7f179da638727"
       },
       {
         "path": "scripts/host-brand-plan.py",
         "before": "100644 blob ee160a1a8550bc73c5457a6e54b2da86b4d7d3e2",
-        "after": "100644 blob cff3a6ea3558439e45c0254a8864c71f65c0b87a"
+        "after": "100644 blob 2d9b27947935dc4a563ad7c9e8f298b695f9f653"
       },
       {
         "path": "scripts/session-host-carrier.py",
         "before": "100644 blob 288d659401f6ba199790b631bbf244a2cd8ed18d",
-        "after": "100644 blob 82b818d9de23c297942c4d9a5b293dea3204af15"
+        "after": "100644 blob ddd37dd2dcb1daada15395108a8cd6ea333ea110"
       },
       {
         "path": "test/oneshell-133-distribution-test.py",
@@ -829,7 +829,7 @@
       {
         "path": "test/oneshell-lara-adaptive-test.py",
         "before": null,
-        "after": "100644 blob 169c680bdb4b4233f95f5e59da484b70286884cc"
+        "after": "100644 blob 338483b03a519dc7cda246e8bed0172a98f5e710"
       },
       {
         "path": "test/oneshell-lara-test.py",
@@ -839,7 +839,7 @@
       {
         "path": "test/oneshell-lara.test.mjs",
         "before": null,
-        "after": "100644 blob 7c63db91a42f4d5144e4fba99a6b65c31b039cb4"
+        "after": "100644 blob de6f367629dbedaa5e8dd8b78494bbb231108dc5"
       }
     ],
     "before_next": "ENGINEERING",
@@ -847,7 +847,7 @@
     "decision": "KEEP",
     "intent": "Install LARA/2 with three independently eligible routes and recurrent bounded prepublication correction; preserve exact original A, PNGs, historical oracles and no cognitive authority.",
     "before_assessment": "MNA and iKCP preserve eligible RAW anchors but cannot recover alternative transport when scope is missing or refuted. LARA/1 limited repair to one RAW recomputation.",
-    "after_assessment": "Exact ten pre-PR blobs and reader bindings transferred to Git; pre-PR records 131072 finite cases, 69 named controls and 16 new physical lesions, synthetic native adapters. Exact candidate native CI and actual client remain unobserved. Native R0 source counterexample identified during review: the exact original pre-PR omitted the required render-it-beside and before-ESITO clauses. Restored in 7996-byte prompt; native check still pending.",
+    "after_assessment": "Exact ten pre-PR blobs and reader bindings transferred to Git; pre-PR records 131072 finite cases, 69 named controls and 16 new physical lesions, synthetic native adapters. Exact candidate native CI and actual client remain unobserved. Native R0 source counterexample identified during review: the exact original pre-PR omitted the required render-it-beside and before-ESITO clauses. Restored in 7996-byte prompt; native check still pending. AXON incremental transplant: eight exact candidate postimages; isolated laboratory records 131072 temporal cases, zero mismatches, 27 physical lesions rejected including inherited, 96 runtime controls, 3 Node wrappers. Corrected F01 reservation per carrier frame for cooperating adapters, F02 evidence renewal, F03 partial capture. Native CI of this successor not yet run; independent Project client still open.",
     "next_action": "Acquire the native candidate census from the existing read-only proposal job, commit the generated receipt, reconcile all voting oracles and exact received package. Actual native manifestation remains external.",
     "rollback": "Reviewed inverse source successor and native regeneration of receipts; do not replay, restart or modify the live cognitive session.",
     "falsifiers": [
@@ -874,6 +874,12 @@
         "counterexample": "Exact pre-PR lacks render it beside and the comma-delimited before ESITO, even without Node clause; restored in source without changing the historical oracle.",
         "oracle": "test/oneshell-r0-project-source.test.mjs source requirements, static readback; native execution pending",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "One instance-local publisher guard prevents duplicate publication for the same frame; evidence refresh and partial capture need no distinct transition.",
+        "counterexample": "F01 two publishers for one frame; F02 new digest on identical route; F03 conforming single selected asset capture. AXON corrects in controlled isolated carrier and planner; uninstrumented native path remains outside enforcement.",
+        "oracle": "test/oneshell-lara-adaptive-test.py; pre-PR temporal 131072 and isolated runtime controls",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

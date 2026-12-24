@@ -24,3 +24,16 @@ test('LARA/2 adaptive multichannel selection and controlled egress', () => {
   assert.ok(result.controls.includes('second independent alternative'));
   assert.ok(result.controls.includes('second publication denied'));
 });
+
+ test('AXON/1 temporal transitions and cross-layer source alignment', () => {
+  const run = spawnSync('python3', [fileURLToPath(new URL('./oneshell-lara-adaptive-test.py', import.meta.url)), '--axon-only'], { encoding: 'utf8', timeout: 120000 });
+  assert.equal(run.status, 0, run.stderr || String(run.error));
+  const result = JSON.parse(run.stdout);
+  assert.equal(result.temporal.cases, 131072);
+  assert.equal(result.temporal.unique_tuples, 131072);
+  assert.equal(result.temporal.mismatches, 0);
+  assert.equal(result.temporal.accepted + result.temporal.rejected, 131072);
+  assert.equal(result.temporal.recheck_matched, result.temporal.accepted);
+  assert.equal(result.source.mutants, 13);
+  assert.equal(result.native_visibility, 'NOT_ATTESTED');
+});

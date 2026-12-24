@@ -1018,6 +1018,11 @@ def adaptive_candidates(recipe,scope,assets,metadata,*,blocked=False,refuted=())
                 if allowed(e['adapter']):result[role].append(row(method,e['adapter'],handle=e['handle'],evidence=e['evidence_sha256']))
     return result
 
+def adaptive_route_identity(transport):
+    # The plan retains the selection-time evidence digest. A new valid
+    # observation of the same route is not a new identity or a grant.
+    return tuple(transport[k] for k in ('method','adapter','uri','handle','sha256'))
+
 def adaptive_adoption(recipe, candidates, previous=None, *, refuted=(), used=()):
     """Strict progress: retain an eligible peer; switch/drop only a route
     explicitly refuted before egress. Never reuse a method in this frame.
@@ -1026,10 +1031,11 @@ def adaptive_adoption(recipe, candidates, previous=None, *, refuted=(), used=())
     anchors=[];fences=set(refuted);used=set(used)
     for i,role in enumerate(ADAPTIVE_ROLES):
         choices=candidates[role];old=previous['anchors'][i]['transport'] if previous else None
-        if old is not None and old not in choices:
+        retained=old is not None and any(adaptive_route_identity(old)==adaptive_route_identity(t) for t in choices)
+        if old is not None and not retained:
             if (role,old['adapter']) not in fences and ('all',old['adapter']) not in fences:raise ValueError('ADAPTIVE_RETAINED_ROUTE_LOST')
         available=[t for t in choices if (role,t['method']) not in used]
-        selected=old if old is not None and old in choices else (available[0] if available else None)
+        selected=old if retained else (available[0] if available else None)
         anchors.append({'role':role,'anchor':('R0_HEADER','R2_A_IDENTITY')[i],'display_px':(34,46)[i],'transport':selected,'markdown':f"![{('OneShell','iKant')[i]}]({selected['uri']})" if selected and selected['method']=='pinned_public_url' else None})
     body={'schema':'ikant-lara-adoption/2','base_recipe_sha256':_bridge_hash(recipe),'anchors':anchors,'order':list(_RAW_SLOTS),'frame_count':1}
     return dict(body,plan_sha256=_bridge_hash(body))
@@ -1046,12 +1052,14 @@ def adaptive_gain(old,new,refuted=()):
 def adaptive_used(adoption):
     return {(a['role'],a['transport']['method']) for a in adoption['anchors'] if a['transport'] is not None}
 
-def adaptive_publisher(recipe, adoption, *, expected_plan_sha256, assets, publish):
+def adaptive_publisher(recipe, adoption, *, expected_plan_sha256, assets, reserve, publish):
     """Controlled egress only. The caller must own the actual adapter boundary
-    and recheck scope via carrier adopt. The callback receives exact input and
-    immutable canonical bytes, never a post-hoc receipt. No second publish.
+    and reserve once against the live carrier pending frame after adoption.
+    A factory instance is not a frame-wide lock. The trusted adapter must
+    wire reserve to the actual same-pin carrier; this is not a native hook.
+    The callback receives exact input and immutable canonical original bytes.
     """
-    if not callable(publish) or adoption.get('plan_sha256')!=expected_plan_sha256 or _bridge_hash({k:v for k,v in adoption.items() if k!='plan_sha256'})!=expected_plan_sha256 or adoption.get('base_recipe_sha256')!=_bridge_hash(recipe):raise ValueError('ADAPTIVE_BINDING_INVALID')
+    if not callable(reserve) or not callable(publish) or adoption.get('plan_sha256')!=expected_plan_sha256 or _bridge_hash({k:v for k,v in adoption.items() if k!='plan_sha256'})!=expected_plan_sha256 or adoption.get('base_recipe_sha256')!=_bridge_hash(recipe):raise ValueError('ADAPTIVE_BINDING_INVALID')
     if recipe.get('configuration')!=ADAPTIVE_PROFILE or recipe.get('schema')!='ikant-oneshell-frame/3.1' or type(recipe.get('authority')) is not int or recipe['authority']!=0 or recipe.get('new_turn') is not False or recipe.get('native_visibility')!='NOT_ATTESTED' or recipe['view'].get('order')!=list(_RAW_SLOTS) or recipe['layout'].get('order')!=list(_RAW_SLOTS) or type(recipe['view'].get('frame_count')) is not int or recipe['view']['frame_count']!=1 or type(recipe['layout'].get('frame_count')) is not int or recipe['layout']['frame_count']!=1:raise ValueError('ADAPTIVE_BINDING_INVALID')
     if recipe['view']['identity']['new_image_attempt_eligible'] is not True:raise ValueError('ADAPTIVE_RECONCILE_FIRST')
     if adoption.get('schema')!='ikant-lara-adoption/2' or adoption.get('order')!=list(_RAW_SLOTS) or type(adoption.get('frame_count')) is not int or adoption.get('frame_count')!=1 or [a['role'] for a in adoption['anchors']]!=list(ADAPTIVE_ROLES):raise ValueError('ADAPTIVE_BINDING_INVALID')
@@ -1080,6 +1088,14 @@ def adaptive_publisher(recipe, adoption, *, expected_plan_sha256, assets, publis
             return 'ADAPTIVE_DRAFT_MISMATCH'
         retired=True
         if not originals:return 'ADAPTIVE_DEGRADED_REQUIRED'
+        # Reserve before effects; refusal, lost response or exception never
+        # permits a callback. The carrier serializes reservations across factories.
+        try:receipt=reserve(expected_plan_sha256)
+        except Exception:return 'ADAPTIVE_RESERVATION_UNCERTAIN'
+        if type(receipt) is not dict or any(receipt.get(k)!=v for k,v in {
+            'status':'ADAPTIVE_PUBLICATION_RESERVED','frame_id':recipe['frame_id'],
+            'recipe_sha256':adoption['base_recipe_sha256'],'plan_sha256':expected_plan_sha256}.items()):
+            return 'ADAPTIVE_RESERVATION_REFUSED'
         try:return 'ADAPTIVE_CALL_RETURNED_NO_CAPTURE' if publish(draft,tuple(originals)) is True else 'ADAPTIVE_CALL_UNCERTAIN'
         except Exception:return 'ADAPTIVE_CALL_UNCERTAIN'
     return submit
@@ -1089,8 +1105,11 @@ def adaptive_capture(recipe,adoption,capture):
     binding={k:recipe[k] for k in ('head','frame_id','surface','configuration')}
     binding.update(recipe_sha256=_bridge_hash(recipe),plan_sha256=adoption['plan_sha256'])
     if type(capture) is not dict or set(capture)!={'binding','channel','frame_count','order','images','overflow'} or capture['binding']!=binding or capture['channel']!='NATIVE_CLIENT_CAPTURE' or type(capture['frame_count']) is not int or capture['frame_count']!=1 or capture['order']!=list(_RAW_SLOTS) or capture['overflow'] is not False:return 'ADAPTIVE_CAPTURE_SCOPE_MISMATCH'
-    if type(capture['images']) is not list or len(capture['images'])!=2 or any(a['transport'] is None for a in adoption['anchors']):return 'ADAPTIVE_CAPTURE_INCOMPLETE'
-    for a,o in zip(adoption['anchors'],capture['images']):
+    selected=[a for a in adoption['anchors'] if a['transport'] is not None]
+    if type(capture['images']) is not list or len(capture['images'])!=len(selected):return 'ADAPTIVE_CAPTURE_INCOMPLETE'
+    for a,o in zip(selected,capture['images']):
         expected={'role':a['role'],'anchor':a['anchor'],'transport':a['transport'],'natural':list(brand.SPECS[a['role']][4]),'geometry':[a['display_px']]*2,'loaded':True,'visible':True,'alt_fallback':False,'first':True,'inside':True}
         if type(o) is not dict or _bridge_hash(o)!=_bridge_hash(expected):return 'ADAPTIVE_CAPTURE_CONTENT_REFUTED'
-    return 'NATIVE_CAPTURE_CONTENT_MATCHED_OBSERVER_UNATTESTED'
+    return ('NATIVE_CAPTURE_CONTENT_MATCHED_OBSERVER_UNATTESTED' if len(selected)==2 else
+            'ADAPTIVE_PARTIAL_CAPTURE_MATCHED_OBSERVER_UNATTESTED' if selected else
+            'ADAPTIVE_NO_SELECTED_CAPTURE_OBSERVER_UNATTESTED')
