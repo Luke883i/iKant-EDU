@@ -12,16 +12,17 @@ permissions:
   contents: read
 jobs:
   build:
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     outputs:
       first_upload_issue: ${{ steps.verify_upload.outputs.first_issue }}
       artifact_id: ${{ steps.upload_handoff.outputs.artifact-id }}
       artifact_digest: ${{ steps.upload_handoff.outputs.artifact-digest }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: '.node-version'
       - name: HANDOFF graph, dynamic loaders and future-owner negatives
@@ -50,7 +51,7 @@ jobs:
           echo 'Pinned HEAD: ${{ github.sha }}' >> "$GITHUB_STEP_SUMMARY"
           sha256sum dist/payload/source-lock.json >> "$GITHUB_STEP_SUMMARY"
       - id: upload_handoff
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ikant-session-${{ github.sha }}
           path: dist/payload/**
@@ -77,10 +78,10 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: '.node-version'
       - name: Download exact artifact bytes and check independent metadata
@@ -94,7 +95,7 @@ jobs:
           set -euo pipefail
           [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/metadata.json"
-          digest="$(node --input-type=commonjs -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const ok=a.id===Number(process.env.ARTIFACT_ID)&&a.name==="ikant-session-"+process.env.GITHUB_SHA&&a.expired===false&&a.workflow_run?.id===Number(process.env.GITHUB_RUN_ID)&&a.workflow_run?.head_sha===process.env.GITHUB_SHA&&/^sha256:[a-f0-9]{64}$/.test(a.digest)&&a.digest.slice(7)===process.env.UPLOAD_DIGEST.replace(/^sha256:/,"");if(!ok)process.exit(1);console.log(a.digest.slice(7))' "$RUNNER_TEMP/metadata.json")"
+          digest="$(node --input-type=commonjs -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const ok=a.id===Number(process.env.ARTIFACT_ID)&&a.name==="ikant-session-"+process.env.GITHUB_SHA&&a.expired===false&&a.workflow_run?.id===Number(process.env.GITHUB_RUN_ID)&&a.workflow_run?.head_sha===process.env.GITHUB_SHA&&a.workflow_run?.head_branch===process.env.GITHUB_REF_NAME&&/^sha256:[a-f0-9]{64}$/.test(a.digest)&&a.digest.slice(7)===process.env.UPLOAD_DIGEST.replace(/^sha256:/,"");if(!ok)process.exit(1);console.log(a.digest.slice(7))' "$RUNNER_TEMP/metadata.json")"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/received.zip"
           printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
       - name: Received package exact Git bytes and native Node journey

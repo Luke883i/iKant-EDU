@@ -8,6 +8,7 @@ import {dirname,resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {gunzipSync} from 'node:zlib';
+import {buildFromGit} from './build-session-handoff.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const err=s=>{throw new Error('K1_VERIFY_'+s)};
@@ -39,7 +40,30 @@ function untar(buf){
  }
  err('TRUNCATED_TAR');
 }
-export function verifyRelease({directory=opt('out','dist'),expectedHead=opt('expected-head'),expectedTree=opt('expected-tree')}={}){
+function verifyComposition(actual,head,tree,sourcePaths,pkg,receivedFieldLock){
+ const read=path=>execFileSync('git',['show',head+':'+path],{cwd:root,maxBuffer:25_000_000});
+ const policy=JSON.parse(read('contracts/k1-global-dod.json')).composition_scope;
+ if(policy?.schema!=='ikant-e2e-boundaries/1'||policy.authority!==0||policy.release!=='NOT_AUTHORIZED'||policy.compliance!=='NOT_ATTESTED'||policy.scope!=='DECLARED_SOURCE_BOUNDARIES_NOT_INSTALLATION'||!policy.boundaries.every(b=>b.observed==='NOT_ATTESTED'))err('COMPOSITION_AUTHORITY');
+ const f=buildFromGit({directory:root,fieldHost:true});
+ if(f.head!==head||f.tree!==tree)err('COMPOSITION_FIELD_PIN');
+ const lockBytes=f.payload.get('source-lock.json');
+ const paths=[...f.payload.keys()].filter(p=>p!=='source-lock.json');
+ const shared=sourcePaths.filter(p=>paths.includes(p)).length;
+ const field={profile:f.lock.handoff_host.profile,source_lock_sha256:sha(lockBytes),source_files:paths.length,shared,k1_only:sourcePaths.length-shared,field_only:paths.length-shared};
+ const workflows=git(['ls-tree','-r','--name-only','-z',head,'--','.github/workflows']).split('\0').filter(Boolean);
+ const expectedPaths=[...new Set(workflows.concat(policy.materials,...policy.boundaries.map(b=>b.owners)))].sort().filter(p=>!sourcePaths.includes(p)&&!paths.includes(p));
+ const materials=expectedPaths.map(path=>({path,git_blob:git(['rev-parse',head+':'+path]),sha256:sha(read(path))}));
+ const refs=workflows.flatMap(path=>Array.from(read(path).toString('utf8').matchAll(/^\s*(?:-\s+)?uses:\s*([^\s#]+).*$/gm),m=>m[1]));
+ if(refs.some(ref=>!/^[^@]+@[a-f0-9]{40}$/.test(ref)))err('COMPOSITION_ACTION_UNPINNED');
+ const actions={scope:'LITERAL_WORKFLOW_USES_NOT_TRANSITIVE',refs:[...new Set(refs)].sort().map(ref=>({ref,occurrences:refs.filter(x=>x===ref).length}))};
+ const expected={schema:'ikant-k1-joined-composition/1',scope:'PINNED_SOURCE_DECLARATIONS_NOT_INSTALLED_SBOM',field,materials,actions,
+  toolchain:{node_declared:read('.node-version').toString('utf8').trim(),node_engine:pkg.engines.node,actual:'NOT_ATTESTED_BY_BUILDER'},
+  boundaries:policy.boundaries,external:policy.external,authority:0,release:'NOT_AUTHORIZED',compliance:'NOT_ATTESTED'};
+ if(!isDeepStrictEqual(actual,expected))err('COMPOSITION_EXACT_CLAIM');
+ // This is a byte join, not a substitute for FIELD archive verification or H0.
+ if(receivedFieldLock!==undefined&&receivedFieldLock!==null&&!lockBytes.equals(readFileSync(resolve(receivedFieldLock))))err('COMPOSITION_RECEIVED_FIELD_LOCK');
+}
+export function verifyRelease({directory=opt('out','dist'),expectedHead=opt('expected-head'),expectedTree=opt('expected-tree'),receivedFieldLock=opt('field-lock',null)}={}){
  if(!expectedHead||!expectedTree||!/^[a-f0-9]{40}$/.test(expectedHead)||!/^[a-f0-9]{40}$/.test(expectedTree))err('PIN_REQUIRED');
  if(git(['rev-parse','HEAD'])!==expectedHead||git(['rev-parse','HEAD^{tree}'])!==expectedTree)err('GIT_PIN_DRIFT');
  const dir=resolve(root,directory);
@@ -83,6 +107,7 @@ export function verifyRelease({directory=opt('out','dist'),expectedHead=opt('exp
  const expectedBom={bomFormat:'CycloneDX',specVersion:'1.6',version:1,metadata:{component:{type:'application','bom-ref':purl,name:pkg.name,version:pkg.version,purl}},components:[],dependencies:[{ref:purl,dependsOn:[]}]};
  if(!isDeepStrictEqual(bom,expectedBom))err('SBOM_EXACT_CLAIM');
  if(!isDeepStrictEqual(manifest.sbom,{path:'release/sbom.cdx.json',sha256:sha(sbomBytes)})||manifest.source.repository!=='Luke883i/iKant-EDU'||manifest.artifact_kind!=='DETERMINISTIC_TRACKED_SOURCE_RUNTIME_BUNDLE_NOT_DEPLOYED')err('MANIFEST_SCOPE_BINDING');
+ verifyComposition(manifest.composition,expectedHead,expectedTree,sourcePaths,pkg,receivedFieldLock);
  return {status:'PASS_SCOPED_LOCAL_DIGEST_NOT_SIGNATURE',head:expectedHead,tree:expectedTree,sha256:evidence.sha256,files:files.length,third_party_npm_components:0};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){

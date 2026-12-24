@@ -22,11 +22,11 @@ jobs:
       issue: ${{ steps.native.outputs.issue }}
       mutants: ${{ steps.mutants.outputs.summary }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
@@ -74,16 +74,16 @@ jobs:
         campaign: [proposition, retrieval, focus, revision, decision]
         start: [0, 2500, 5000, 7500]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Execute 250,000 actual semantic mutation cases
         run: node scripts/semantic-mutation-campaigns.mjs "${{ matrix.campaign }}" "${{ matrix.start }}" 2500 "$RUNNER_TEMP/${{ matrix.campaign }}-${{ matrix.start }}.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: scientific-shard-${{ matrix.campaign }}-${{ matrix.start }}
           path: ${{ runner.temp }}/${{ matrix.campaign }}-${{ matrix.start }}.json
@@ -101,14 +101,14 @@ jobs:
       revision: ${{ steps.verify.outputs.revision }}
       decision: ${{ steps.verify.outputs.decision }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: scientific-shard-*
           path: ${{ runner.temp }}/scientific-shards
@@ -127,7 +127,7 @@ jobs:
             console.log(id+'='+a+' risk='+['A','B','C'].map(k=>c.arms[k].unsupported_answer_proxy).join('/')+' miss='+['A','B','C'].map(k=>c.arms[k].nonanswer_on_answer_label).join('/'));
           }
           NODE
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: scientific-validation-report-${{ github.sha }}
           path: ${{ runner.temp }}/scientific-validation.json

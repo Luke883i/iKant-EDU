@@ -25,6 +25,7 @@
       "B_REPRO",
       "B_SBOM",
       "B_INTEGRITY",
+      "B_COMPOSITION",
       "B_SIGNATURE",
       "B_INDEPENDENT",
       "B_NEGATIVE",
@@ -105,6 +106,15 @@
       "status": "NOT_ATTESTED"
     },
     {
+      "id": "B_COMPOSITION",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/k1-build.mjs + scripts/k1-verify-build.mjs + scripts/build-session-handoff.mjs",
+      "positive": "Deterministic K1 manifest binds exact same-HEAD FIELD source-lock, distinct source profiles, declared workflow Action pins, material Git blobs and explicit runtime/service/data/authority boundaries. Recompute from Git; optional received lock comparison only after native FIELD verification. Preserve zero-NPM CycloneDX claim and original profile membership.",
+      "negative": "Omitted or substituted material, wrong FIELD lock or profile membership, altered Action pins or invented runtime/release/compliance claim reject even when all unsigned hashes reconcile. No local metadata substitutes for real signature or independent installation.",
+      "test": "K1b joined composition regression; K1b physical build mutants",
+      "status": "NOT_ATTESTED"
+    },
+    {
       "id": "B_SIGNATURE",
       "layer": "TARGET_RUNTIME",
       "owner": ".github/workflows/k1-provenance.yml",
@@ -117,8 +127,8 @@
       "id": "B_INDEPENDENT",
       "layer": "EXTERNAL",
       "owner": "GitHub CLI attestation verifier and independent human release reviewer",
-      "positive": "gh attestation verify checks repository identity and signed subject on exact commit; reviewer approves provenance scope",
-      "negative": "Wrong subject, wrong repository and missing Sigstore bundle reject, and CI does not forge human approval",
+      "positive": "gh attestation verify checks repository identity, signer workflow, signed subject, exact commit and actual source ref; main-derived classification requires refs/heads/main; reviewer approves provenance scope",
+      "negative": "Wrong subject, wrong repository, wrong source digest, wrong source ref and missing Sigstore bundle reject, and CI does not forge human approval",
       "test": "gh attestation verify + protected external approval",
       "status": "BLOCKED_EXTERNAL"
     },
@@ -155,5 +165,158 @@
     "No production deployment, OAuth issuer, new durable writer, new Gold or secret ever created by this scope"
   ],
   "note": "One machine-readable AND reticulum subordinate to the existing K1 canonical stage; unchanged K1 OPEN until the signed CI proof is verified and a separate independent reviewer accepts. A self receipt hash is never a human signature.",
-  "status": "NOT_ATTESTED_UNTIL_RUNNER_AND_EXTERNAL_CHECK"
+  "status": "NOT_ATTESTED_UNTIL_RUNNER_AND_EXTERNAL_CHECK",
+  "composition_scope": {
+    "schema": "ikant-e2e-boundaries/1",
+    "authority": 0,
+    "scope": "DECLARED_SOURCE_BOUNDARIES_NOT_INSTALLATION",
+    "materials": [
+      ".node-version",
+      "render.yaml",
+      "scripts/k1-build.mjs",
+      "scripts/k1-verify-build.mjs",
+      "scripts/build-session-handoff.mjs",
+      "scripts/verify-session-handoff.py",
+      "scripts/architecture-census.mjs",
+      "contracts/architecture-census-receipt.json",
+      "contracts/k1-global-dod.json",
+      "contracts/canonical-roadmap.json",
+      "test/ikcp.test.mjs",
+      "test/oneshell-native-manifestation-test.py",
+      "test/oneshell-native-manifestation.test.mjs",
+      "test/oneshell-133-distribution-test.py"
+    ],
+    "boundaries": [
+      {
+        "id": "node-sqlite",
+        "kind": "runtime",
+        "owners": [
+          "package.json",
+          "src/store.mjs",
+          "src/session-bootstrap.mjs"
+        ],
+        "observed": "NOT_ATTESTED"
+      },
+      {
+        "id": "python-os",
+        "kind": "runtime",
+        "owners": [
+          "scripts/verify-session-handoff.py",
+          "scripts/session-host-carrier.py"
+        ],
+        "observed": "NOT_ATTESTED"
+      },
+      {
+        "id": "git-tar-gzip",
+        "kind": "build-toolchain",
+        "owners": [
+          "scripts/k1-build.mjs",
+          "scripts/k1-verify-build.mjs"
+        ],
+        "observed": "NOT_ATTESTED"
+      },
+      {
+        "id": "github-sigstore",
+        "kind": "build-service",
+        "owners": [
+          ".github/workflows/k1-provenance.yml",
+          ".github/workflows/session-handoff.yml"
+        ],
+        "observed": "NOT_ATTESTED"
+      },
+      {
+        "id": "chatgpt-host",
+        "kind": "service",
+        "owners": [
+          "project/INSTALL_SESSION_CHAT.md",
+          "scripts/session-host-carrier.py",
+          "contracts/session-chat-a-owner-dod.json",
+          "scripts/oneshell-last-mile.py",
+          "scripts/host-brand-plan.py",
+          "scripts/ikcp.mjs",
+          "docs/IKCP_CONTRACT_PIN.md",
+          "docs/ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md"
+        ],
+        "observed": "NOT_ATTESTED"
+      },
+      {
+        "id": "openai-provider",
+        "kind": "service",
+        "owners": [
+          "src/openai-responses.mjs",
+          "src/session-chat.mjs"
+        ],
+        "observed": "NOT_ATTESTED"
+      },
+      {
+        "id": "render-mcp",
+        "kind": "service",
+        "owners": [
+          "render.yaml",
+          "src/render-ingress.mjs",
+          "src/m2-loopback.mjs",
+          "contracts/k3-render-deployment-readiness-dod.json",
+          "contracts/k4-dual-surface-dod.json"
+        ],
+        "observed": "NOT_ATTESTED"
+      },
+      {
+        "id": "identity-consent",
+        "kind": "authority",
+        "owners": [
+          "src/m2-identity.mjs",
+          "src/m2-workos-identity.mjs",
+          "src/focus-trust-policy.mjs",
+          "src/decision-control-admission.mjs",
+          "contracts/m2-security-protocol.json",
+          "contracts/governance-reticular-dod.json"
+        ],
+        "observed": "NOT_ATTESTED"
+      },
+      {
+        "id": "state-recovery",
+        "kind": "data",
+        "owners": [
+          "src/store.mjs",
+          "src/cognitive-backlog.mjs",
+          "contracts/k2-lineage-dod.json",
+          "contracts/session-transaction-recovery.json",
+          "contracts/sovereignty-engineering-reticulum.json"
+        ],
+        "observed": "NOT_ATTESTED"
+      },
+      {
+        "id": "turn-diary",
+        "kind": "data",
+        "owners": [
+          "src/core.mjs",
+          "src/session-chat.mjs",
+          "scripts/host-diary-attachment.mjs",
+          "contracts/k2-handoff-closure-dod.json"
+        ],
+        "observed": "NOT_ATTESTED"
+      },
+      {
+        "id": "release-review",
+        "kind": "authority",
+        "owners": [
+          "contracts/canonical-roadmap.json",
+          "contracts/product-delivery.json",
+          "contracts/k1-global-dod.json"
+        ],
+        "observed": "NOT_ATTESTED"
+      }
+    ],
+    "external": [
+      "actual-toolchain-and-transitive-dependencies",
+      "signed-subject-and-source-ref",
+      "approved-release-and-installation",
+      "service-versions-and-configurations",
+      "controller-processor-purpose-retention-transfers",
+      "issuer-consent-custody-and-independent-review",
+      "independent-native-client-observation-and-delivery-rights"
+    ],
+    "release": "NOT_AUTHORIZED",
+    "compliance": "NOT_ATTESTED"
+  }
 }
