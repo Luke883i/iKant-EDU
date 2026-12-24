@@ -306,5 +306,11 @@ let results=[];try{
 }finally{rmSync(temp,{recursive:true,force:true});}
 const counts=Object.fromEntries([...new Set(results.map(x=>x.outcome))].map(k=>[k,results.filter(r=>r.outcome===k).length]));
 const output={schema:'ikant-local-physical-mutation/1',available:mutations.length,expected:results.length,counts,mutants:results};
-console.log(JSON.stringify(output,null,2));
+const report=JSON.stringify(output,null,2);
+console.log(report);
 if(counts.SURVIVED || Object.keys(counts).some(k=>k!=='KILLED'))process.exitCode=1;
+// AEB/1: retain the original report from this invocation, without another vote.
+if(process.env.IKANT_AEB_CAPTURE==='1' && process.env.RUNNER_TEMP){
+  try{writeFileSync(join(process.env.RUNNER_TEMP,'ikant-falsify.log'),report+'\n',{flag:'wx',mode:0o600});}
+  catch{/* Unavailable observation is never a mutation outcome. */}
+}

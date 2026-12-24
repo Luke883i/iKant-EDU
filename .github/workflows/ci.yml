@@ -121,10 +121,17 @@ jobs:
           NODE
       # The target-owned npm test script executes every test/*.test.mjs once.
       # Keep the source-only independent V4 gate and the physical mutation suite.
+      - name: AEB prepare source-owned partial registry (non-voting)
+        run: |
+          python3 -I -B scripts/aoa-retain.py prepare --root "$RUNNER_TEMP" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" || true
       - name: Full target-native test suite
         run: |
           set -o pipefail
           npm test 2>&1 | tee "$RUNNER_TEMP/ikant-native-test.log"
+          codes=("${PIPESTATUS[@]}")
+          (set -C; printf '%s %s\n' "${codes[0]}" "${codes[1]}" > "$RUNNER_TEMP/ikant-native-exit") || true
+          exit "$((codes[1] != 0 ? codes[1] : codes[0]))"
+        shell: bash {0}
       # Keep the failing test result intact. Expose bounded, actionable TAP details
       # in the GitHub Actions job summary when API log downloads are unavailable.
       # CPU-heavy physical source mutations run sequentially after native tests.
@@ -221,23 +228,49 @@ jobs:
           if-no-files-found: error
       - name: V6 physical mutator syntax guard
         run: node --check test/falsify.mjs
-      - run: npm run falsify
+      - name: Original physical mutation campaign
+        env:
+          IKANT_AEB_CAPTURE: '1'
+        run: |
+          npm run falsify
+          code=$?
+          (set -C; printf '%s 0\n' "$code" > "$RUNNER_TEMP/ikant-falsify-exit") || true
+          exit "$code"
+        shell: bash {0}
       - name: Physical mutant failure diagnostics (non-voting)
         id: falsify_diag
         if: failure()
         shell: bash
         run: |
-          node test/falsify.mjs > "$RUNNER_TEMP/ikant-falsify.log" 2>&1 || true
           if test -f "$RUNNER_TEMP/ikant-falsify.log"; then
             issue="$(node --input-type=commonjs -e '
               const fs=require("fs"),s=fs.readFileSync(process.argv[1],"utf8");
-              const at=s.lastIndexOf("ikant-local-physical-mutation/1");
-              const p=at<0?-1:s.lastIndexOf("{",at);
-              try{const j=JSON.parse(s.slice(p));const a=j.mutants.find(x=>x.outcome!=="KILLED");console.log(a?a.id+":"+a.outcome:"UNKNOWN_PHYSICAL_FAILURE");}
+              try{const j=JSON.parse(s);const a=j.mutants.find(x=>x.outcome!=="KILLED");console.log(a?a.id+":"+a.outcome:"UNKNOWN_PHYSICAL_FAILURE");}
               catch{console.log("UNREADABLE_PHYSICAL_FALSIFY_REPORT");}
             ' "$RUNNER_TEMP/ikant-falsify.log" | tr -cd '[:print:]' | cut -c 1-145)"
             printf 'first_falsify_issue=%s\n' "$issue" >> "$GITHUB_OUTPUT"
           fi
+      - name: AEB retain original native observations (non-voting)
+        id: aeb_capture
+        if: always()
+        shell: bash
+        run: |
+          if python3 -I -B scripts/aoa-retain.py finish --root "$RUNNER_TEMP" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT"; then
+            printf 'ready=1\n' >> "$GITHUB_OUTPUT" || true
+          else
+            echo 'AEB unavailable; no native vote or replay claim.'
+          fi
+      - name: AEB export retained bytes (explicit main-only opt-in, non-voting)
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.IKANT_AEB_EXPORT == '1' && steps.aeb_capture.outputs.ready == '1' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: aeb-capture-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/aeb-capture/
+            ${{ runner.temp }}/aeb-pins.json
+          if-no-files-found: error
+          retention-days: 7
       - name: V3 cognitive backlog source-physical falsifiers
         run: python3 scripts/cognitive-backlog-mutants.py
       - name: V4 diary post-turn authorization and delivery physical falsifiers

@@ -49,6 +49,20 @@ function mutateHistory(workflow,id){
  assert.notEqual(after,before,'History mutation did not change owner: '+id);
  return workflow.replace(before,after);
 }
+// Only the explicitly fenced AEB artifact upload is non-voting. The
+// native test and physical mutation invocations remain independently voting.
+function votingSource(source){
+ const marker='      - name: AEB export retained bytes (explicit main-only opt-in, non-voting)\n';
+ if(!source.includes(marker))return source;
+ const start=source.indexOf(marker),end=source.indexOf('\n      - name:',start+marker.length);
+ assert.ok(end>start&&source.indexOf(marker,start+1)===-1,'AEB export owner');
+ const block=source.slice(start,end);
+ assert.match(block,/if: \$\{\{ always\(\) && github\.event_name == 'push' && github\.ref == 'refs\/heads\/main' && vars\.IKANT_AEB_EXPORT == '1' && steps\.aeb_capture\.outputs\.ready == '1' \}\}/);
+ assert.equal((block.match(/continue-on-error:\s*true/g)??[]).length,1);
+ assert.match(block,/uses: actions\/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02/);
+ assert.doesNotMatch(block,/\n\s+run:/);
+ return source.slice(0,start)+source.slice(end);
+}
 function verifyNativeCiCoverage(workflow,historical){
  // Historical V5H protected the *execution* of npm test, not one YAML spelling.
  // Both forms execute precisely the same target-owned glob and fail closed.
@@ -56,11 +70,18 @@ function verifyNativeCiCoverage(workflow,historical){
  const captured=/Full target-native test suite\n\s+run: \|\n\s+set -o pipefail\n\s+npm test 2>&1 \| tee "\$RUNNER_TEMP\/ikant-native-test\.log"(?:\n|$)/.test(workflow);
  assert.equal(Number(direct)+Number(captured),1,'Native suite must execute once without masking failure');
  assert.equal((workflow.match(/^\s*(?:run: )?npm test(?: 2>&1 \| tee "\$RUNNER_TEMP\/ikant-native-test\.log")?\s*$/gm)??[]).length,1);
- assert.doesNotMatch(workflow,/continue-on-error:\s*true|npm test[^\n]*\|\|\s*true/);
+ assert.doesNotMatch(votingSource(workflow),/continue-on-error:\s*true|npm test[^\n]*\|\|\s*true/);
+ if(workflow.includes('AEB prepare source-owned')||workflow.includes('ikant-native-exit')||workflow.includes('codes=("${PIPESTATUS[@]}")')){
+  assert.match(workflow,/npm test 2>&1 \| tee "\$RUNNER_TEMP\/ikant-native-test\.log"\n\s+codes=\("\$\{PIPESTATUS\[@\]\}"\)\n[^\n]+ikant-native-exit[^\n]*\n\s+exit "\$\(\(codes\[1\] != 0 \? codes\[1\] : codes\[0\]\)\)"\n\s+shell: bash \{0\}/);
+ }
  verifyFullHistory(workflow,'test');
  if(/^  roadmap-alignment:$/m.test(workflow))verifyFullHistory(workflow,'roadmap-alignment');
  assert.match(workflow,/node --test checks\/v4-independent-cognitive\.test\.mjs/);
- assert.match(workflow,/run: npm run falsify/);
+ const physicalDirect=/run: npm run falsify(?:\n|$)/.test(workflow);
+ const physicalCaptured=/run: \|\n\s+npm run falsify\n\s+code=\$\?\n[^\n]+ikant-falsify-exit[^\n]*\n\s+exit "\$code"\n\s+shell: bash \{0\}/.test(workflow);
+ assert.equal(Number(physicalDirect)+Number(physicalCaptured),1,'Physical campaign must retain its original vote');
+ assert.equal((workflow.match(/^\s*(?:run: )?npm run falsify\s*$/gm)??[]).length,1);
+ assert.doesNotMatch(workflow,/node test\/falsify\.mjs\s*>.*ikant-falsify\.log/);
  assert.match(workflow,/run: npm run atlas:check/);
  // VSC30 has been frozen to its original Git source. Current-core reruns
  // cannot claim equivalence to historically reviewed response bytes.
@@ -129,6 +150,12 @@ test('V5H CI negative: logging must not mask failure; historical VSC30 pin canno
   ...(/^  roadmap-alignment:$/m.test(workflow)?[[mutateHistory(workflow,'roadmap-alignment'),historical]]:[]),
   [workflow.replace('node scripts/v5-review-30-historical.mjs','node scripts/v5-review-30.mjs'),historical],
   [workflow.replace('npm run falsify','npm run fake-green'),historical],
+  ...(workflow.includes('AEB prepare source-owned')?[
+   [workflow.replace('exit "$((codes[1] != 0 ? codes[1] : codes[0]))"','exit 0'),historical],
+   [workflow.replace('exit "$code"','exit 0'),historical],
+   [workflow.replace("vars.IKANT_AEB_EXPORT == '1'","vars.IKANT_AEB_EXPORT != '1'"),historical],
+   [workflow.replace('      - name: Full target-native test suite','      - name: Full target-native test suite\n        continue-on-error: true'),historical]
+  ]:[]),
   [workflow,historical.replace("const CORE='e714db3b09798772302f113786b321b7f2ca05cb'","const CORE='0000000000000000000000000000000000000000'")],
   [workflow,historical.replace("const FACULTIES='053ae91ff40a344292fa84f72ff174b7ccf40da6'","const FACULTIES='0000000000000000000000000000000000000000'")],
   [workflow,historical.replace("writeFileSync(join(wt,'src/faculties.mjs'),facultiesBytes)","void facultiesBytes")],
@@ -155,4 +182,15 @@ test('V5 docs: one canonical dossier, short legacy redirects, full machine evide
  assert.ok(readme.includes('docs/V5_CORA_SCIENTIFIC_HARDENING.md'));
  const docIndex=readFileSync(new URL('../docs/INDEX.md',import.meta.url),'utf8');
  assert.ok(docIndex.includes('checks/v5-reviewed-30.json'));
+});
+
+test('AEB exact source registry, exclusive capture and 10000 adverse contexts', {timeout:30000},()=>{
+ const r=spawnSync('python3',['-I','-B',new URL('./aoa-retain-test.py',import.meta.url).pathname,new URL('../scripts/aoa-retain.py',import.meta.url).pathname],{encoding:'utf8',timeout:25000});
+ assert.equal(r.status,0,r.error?.message??r.stderr);
+ const result=JSON.parse(r.stdout);
+ assert.equal(result.adverse_transactions_rejected,10000);
+ assert.equal(result.native_capture_controls,4);
+ assert.equal(result.pipeline_controls,12);
+ assert.equal(result.raw_only_large_capture,1);
+ assert.equal(result.authority,0);
 });
