@@ -1249,7 +1249,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob ad54f2efe4c11e49e4b41deec73f32cce7c2725a",
-        "after": "100644 blob bc253b438b1aee12b1f1bcd80dd0952c66d9267e"
+        "after": "100644 blob 821864fe1499c1164d22109367294854f426d793"
       },
       {
         "path": "docs/K1_ASSURANCE.md",
@@ -1300,6 +1300,11 @@
         "path": "scripts/k1-verify-build.mjs",
         "before": "100644 blob aeab0b981dafa056743f828dad5c5dee54ac72fc",
         "after": "100644 blob 3e6fdb5a6ac8e93085c3a6547a670efc216d5d7c"
+      },
+      {
+        "path": "scripts/k3-release-mutants.mjs",
+        "before": "100644 blob 86c79220ef5af9d82324d872f2f76baec9a2de06",
+        "after": "100644 blob 47920b4a01becf5e6674be77ac665fa6b8916051"
       },
       {
         "path": "scripts/mcp-devex-proxy.mjs",
@@ -1373,7 +1378,7 @@
     "decision": "KEEP",
     "intent": "From Source to Trust: qualify bounded source BOM, standard schema, received K1/FIELD join and vulnerability lifecycle without replacing existing authority.",
     "before_assessment": "P4ter preparation retained scoped local proof and identified missing metadata, standard schema, hosted join and bounded vulnerability management.",
-    "after_assessment": "Hosted P5 K1 schema, signing and K1/FIELD receipt join passed at prior candidate; eight CI failures refuted complete qualification. Exact source successor diagnostics, adaptive Render pin, recurrent checkpoint migration and documentation pins reconciled. Local scoped lifecycle and migration pass; new hosted HEAD, census and all native oracles remain open.",
+    "after_assessment": "On 2f79edd exact hosted HEAD, 19/21 workflow runs passed including full native test suite, signed K1 and actual received K1/FIELD join. Both Product Integrity runs failed at K3 release physical falsifiers; later gates skipped. Reproduced missing .node-version in isolated synthetic Git fixture on P4bis-derived laboratory; material inventory independently shows .node-version and render.yaml are the only missing K1 direct materials. Adding both restored 7/7 native K3 tests locally. No guard, mutation or expected test count removed. New hosted exact-head qualification required.",
     "next_action": "Qualify exact candidate on native hosted CI; verify actual signature, received K1/FIELD, official CycloneDX schema, full historical suite and independent review. No release or deployment.",
     "rollback": "Discard only this local candidate branch and restore official BASE; retain P0-P3 evidence and do not alter live state or consent.",
     "falsifiers": [
@@ -1400,6 +1405,12 @@
         "counterexample": "Old or altered Render bytes, changed adapter or forged historical checkpoint must be rejected; exact predecessor state migration suspends previous grants.",
         "oracle": "test/adaptive-local-adoption.test.mjs; test/adaptive-recurrent-learning.test.mjs; test/repository-simplification-contract.test.mjs",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "K3 isolated synthetic Git fixture contains all directly required K1 composition materials while preserving physical mutation sensitivity.",
+        "counterexample": "Omitting tracked .node-version or render.yaml breaks the positive preimage; all original eleven physical lesions must still fail their named native TAP oracle.",
+        "oracle": "node scripts/k3-release-mutants.mjs; node --test test/k3-release-candidate.test.mjs",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -1410,7 +1421,7 @@
       "selected_obligation": "E5",
       "next_obligation": "E2:H2-H6",
       "alternative": "Reuse existing K1, H0, FIELD and source ledger; reject a second builder or global archival without consumer proof.",
-      "risk": "Hosted exact successor CI and census, real runtime transitive coverage, rights, operational authority and external review remain open; previous candidate failures remain evidence.",
+      "risk": "Exact successor CI including previously skipped physical suites, transitive/runtime/service inventory, legal rights and independent operational review remain open; no release authority.",
       "survivors": "All inherited K0-K5, H1-H6, F05/F06 and external AND remain; no new runtime module or oracle deletion.",
       "stop_or_replan_reason": "Keep canonical priority unchanged; qualification evidence supports no new external witness or gate advancement.",
       "affected_acceptance": "OPEN",

@@ -8630,6 +8630,17 @@
           }
         },
         {
+          "path": "scripts/k3-release-mutants.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "86c79220ef5af9d82324d872f2f76baec9a2de06"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "47920b4a01becf5e6674be77ac665fa6b8916051"
+          }
+        },
+        {
           "path": "scripts/mcp-devex-proxy.mjs",
           "before": {
             "mode": "100644",
