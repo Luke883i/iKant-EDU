@@ -26,6 +26,7 @@
       "B_SBOM",
       "B_INTEGRITY",
       "B_COMPOSITION",
+      "B_STANDARD_LIFECYCLE",
       "B_SIGNATURE",
       "B_INDEPENDENT",
       "B_NEGATIVE",
@@ -115,6 +116,15 @@
       "status": "NOT_ATTESTED"
     },
     {
+      "id": "B_STANDARD_LIFECYCLE",
+      "layer": "TARGET_RUNTIME",
+      "owner": "K1 build and verification workflows; repository maintainer role",
+      "positive": "Exact source BOM metadata, official pinned CycloneDX schema validator positive and negative, bounded npm audit and received signed K1/FIELD join; preserve explicit unknown runtime and legal facts.",
+      "negative": "Rehashed forged author, inventory digest or generator rejected; invalid schema, wrong source ref or missing received lock cannot pass. No vulnerability-free, release or legal conformity claim.",
+      "test": "test/k1-build.test.mjs; scripts/k1-build-mutants.mjs; .github/workflows/k1-provenance.yml; .github/workflows/session-handoff.yml; docs/K1_ASSURANCE.md",
+      "status": "NOT_ATTESTED"
+    },
+    {
       "id": "B_SIGNATURE",
       "layer": "TARGET_RUNTIME",
       "owner": ".github/workflows/k1-provenance.yml",
@@ -184,7 +194,12 @@
       "test/ikcp.test.mjs",
       "test/oneshell-native-manifestation-test.py",
       "test/oneshell-native-manifestation.test.mjs",
-      "test/oneshell-133-distribution-test.py"
+      "test/oneshell-133-distribution-test.py",
+      "docs/K1_ASSURANCE.md",
+      "scripts/k1-contract-check.mjs",
+      "test/k1-build.test.mjs",
+      "scripts/k1-omission-falsifier.mjs",
+      "scripts/k1-build-mutants.mjs"
     ],
     "boundaries": [
       {

@@ -97,6 +97,12 @@ test('K1b signing authority is distinct from local builder and impossible to sel
  for(const x of [readOnly,verification])assert.doesNotMatch(x,/^\s+(?:id-token|attestations): write\s*$/m,'K1_READ_ONLY_AUTHORITY_DRIFT');
  for(const text of ['attestations: write','id-token: write','gh attestation verify','--source-digest "$GITHUB_SHA"','--signer-workflow'])assert.ok(signing.includes(text));
  assert.ok(verification.includes('gh attestation verify'));
+ assert.match(readOnly,/bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746/);
+ assert.match(readOnly,/validate --input-file .* --input-version v1_6 --fail-on-errors/);
+ assert.match(readOnly,/npm audit --omit=dev --audit-level=high --json/);
+ const handoff=readFileSync(new URL('../.github/workflows/session-handoff.yml',import.meta.url),'utf8');
+ for(const required of ['--field-lock="$RUNNER_TEMP/joined-field/source-lock.json"','--source-ref "$GITHUB_REF"','--source-digest "$GITHUB_SHA"','k1-received.zip','attestations: read'])assert.ok(handoff.includes(required),'JOIN_REQUIRED:'+required);
+ assert.doesNotMatch(handoff,/^\s+(?:id-token|attestations): write\s*$/m);
 });
 
 
@@ -132,6 +138,10 @@ test('K1b semantic regression: coherent unsigned metadata is not authority',{tim
    ['type',({b})=>b.metadata.component.type='library',/SBOM_EXACT_CLAIM/],
    ['nested',({b})=>b.metadata.component.components=[{type:'library',name:'fixture',version:'1.0.0'}],/SBOM_EXACT_CLAIM/],
    ['license',({b})=>b.metadata.component.licenses=[{license:{id:'MIT'}}],/SBOM_EXACT_CLAIM/],
+   ['inventory-hash',({b})=>b.metadata.component.properties.find(p=>p.name==='ikant:source:inventory:sha256').value='0'.repeat(64),/SBOM_EXACT_CLAIM/],
+   ['generator',({b})=>b.metadata.tools.components[0].version='0'.repeat(40),/SBOM_EXACT_CLAIM/],
+   ['fake-author',({b})=>b.metadata.properties.find(p=>p.name==='ikant:author').value='VERIFIED',/SBOM_EXACT_CLAIM/],
+   ['fake-time',({b})=>b.metadata.timestamp='2000-01-01T00:00:00Z',/SBOM_EXACT_CLAIM/],
    ['pointer',({m})=>m.sbom.path='other.json',/MANIFEST_SCOPE_BINDING/],
    ['digest',({m})=>m.sbom.sha256='0'.repeat(64),/MANIFEST_SCOPE_BINDING/],
    ['deployment',({m})=>m.artifact_kind='DEPLOYED',/MANIFEST_SCOPE_BINDING/],

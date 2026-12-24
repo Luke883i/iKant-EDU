@@ -35,6 +35,30 @@ jobs:
             printf 'first_k1_failure=%s\n' "$first" >> "$GITHUB_OUTPUT"
             printf 'first_k1_detail=%s\n' "$detail" >> "$GITHUB_OUTPUT"
           fi
+      - name: Validate source SBOM against official CycloneDX schema and reject invalid fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          validator="$RUNNER_TEMP/cyclonedx"
+          curl --fail --silent --show-error --location --retry 3 https://github.com/CycloneDX/cyclonedx-cli/releases/download/v0.33.1/cyclonedx-linux-x64 -o "$validator"
+          printf '%s  %s\n' bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746 "$validator" | sha256sum -c -
+          chmod 700 "$validator"
+          node scripts/k1-build.mjs --out="$RUNNER_TEMP/k1-schema" --expected-head="$GITHUB_SHA" --expected-tree="$(git rev-parse 'HEAD^{tree}')"
+          "$validator" --version
+          "$validator" validate --input-file "$RUNNER_TEMP/k1-schema/ikant-edu-sbom.cdx.json" --input-version v1_6 --fail-on-errors
+          node -e 'const fs=require("fs"),b=JSON.parse(fs.readFileSync(process.argv[1]));b.metadata.component.type="invalid-type";fs.writeFileSync(process.argv[2],JSON.stringify(b))' "$RUNNER_TEMP/k1-schema/ikant-edu-sbom.cdx.json" "$RUNNER_TEMP/invalid.cdx.json"
+          if "$validator" validate --input-file "$RUNNER_TEMP/invalid.cdx.json" --input-version v1_6 --fail-on-errors; then exit 1; fi
+          printf 'Schema validated for %s at %s\n' "$GITHUB_SHA" "$(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Bounded npm vulnerability check (not runtime or service coverage)
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'Scope: npm dependency graph only; Node/SQLite/Python/Actions/OS/services UNKNOWN pending owner assessment.\n' >> "$GITHUB_STEP_SUMMARY"
+          npm --version
+          date -u +%FT%TZ
+          npm audit --omit=dev --audit-level=high --json > "$RUNNER_TEMP/k1-npm-audit.json"
+          cat "$RUNNER_TEMP/k1-npm-audit.json"
+          node -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1]));if(a.error||!a.metadata?.vulnerabilities)process.exit(1)' "$RUNNER_TEMP/k1-npm-audit.json"
       - name: K1 receipt physical mutants
         run: node scripts/k1-receipt-mutants.mjs
       - name: K1 build verifier physical mutants

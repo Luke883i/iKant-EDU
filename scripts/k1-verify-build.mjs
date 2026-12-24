@@ -104,7 +104,21 @@ export function verifyRelease({directory=opt('out','dist'),expectedHead=opt('exp
  const zeroNpm=()=>rootLock?.name===pkg.name&&rootLock?.version===pkg.version&&emptyDeclarations(pkg)&&emptyDeclarations(rootLock)&&emptyDeclarations(lock)&&Object.keys(lock.packages).length===1;
  if(!zeroNpm()||lock.lockfileVersion!==3||lock.name!==pkg.name||lock.version!==pkg.version||Object.keys(lock.packages??{}).some(k=>k!=='')||
     bom.metadata?.component?.purl!==purl||bom.metadata?.component?.['bom-ref']!==purl||bom.dependencies[0].ref!==purl)err('SBOM_LOCK_MISMATCH');
- const expectedBom={bomFormat:'CycloneDX',specVersion:'1.6',version:1,metadata:{component:{type:'application','bom-ref':purl,name:pkg.name,version:pkg.version,purl}},components:[],dependencies:[{ref:purl,dependsOn:[]}]};
+ const builderBlob=git(['rev-parse',expectedHead+':scripts/k1-build.mjs']);
+ const inventory=files.map(({path})=>{const b=entries.get(path);return {path,sha256:sha(b),size:b.length}});
+ const expectedBom={$schema:'https://cyclonedx.org/schema/bom-1.6.schema.json',bomFormat:'CycloneDX',specVersion:'1.6',version:1,
+  metadata:{lifecycles:[{phase:'build'}],tools:{components:[{type:'application',name:'ikant K1 source BOM builder',version:builderBlob}]},
+   component:{type:'application','bom-ref':purl,name:pkg.name,version:pkg.version,purl,
+    properties:[{name:'ikant:source:commit',value:expectedHead},{name:'ikant:source:tree',value:expectedTree},
+     {name:'ikant:source:inventory:sha256',value:sha(Buffer.from(JSON.stringify(inventory,null,2)+'\n'))},
+     {name:'ikant:source:inventory:hash-scope',value:'ORDERED_MANIFEST_FILES_JSON_UTF8_LF_NOT_ARCHIVE'},
+     {name:'ikant:license',value:'UNKNOWN'},{name:'ikant:legal-producer',value:'UNKNOWN'}]},
+   properties:[{name:'ikant:scope',value:'TRACKED_SOURCE_NPM_ONLY_NOT_INSTALLED_SBOM'},
+    {name:'ikant:producer-repository',value:'Luke883i/iKant-EDU'},
+    {name:'ikant:author',value:'NOT_ATTESTED'},{name:'ikant:signature',value:'VERIFY_SIGNED_ARCHIVE_AND_EXTRACTED_BOM'},
+    {name:'ikant:generation-timestamp',value:'EXTERNAL_RUN_RECEIPT_REQUIRED'},
+    {name:'ikant:revision',value:expectedHead}]},
+  components:[],dependencies:[{ref:purl,dependsOn:[]}]};
  if(!isDeepStrictEqual(bom,expectedBom))err('SBOM_EXACT_CLAIM');
  if(!isDeepStrictEqual(manifest.sbom,{path:'release/sbom.cdx.json',sha256:sha(sbomBytes)})||manifest.source.repository!=='Luke883i/iKant-EDU'||manifest.artifact_kind!=='DETERMINISTIC_TRACKED_SOURCE_RUNTIME_BUNDLE_NOT_DEPLOYED')err('MANIFEST_SCOPE_BINDING');
  verifyComposition(manifest.composition,expectedHead,expectedTree,sourcePaths,pkg,receivedFieldLock);

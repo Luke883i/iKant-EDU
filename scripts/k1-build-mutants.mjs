@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {resolve,dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync,execFileSync} from 'node:child_process';
-import {forgeOmittedTrackedSource,forgeCompositionClaim} from './k1-omission-falsifier.mjs';
+import {forgeOmittedTrackedSource,forgeCompositionClaim,forgeSbomClaim} from './k1-omission-falsifier.mjs';
 import {buildFromGit} from './build-session-handoff.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const source=readFileSync(join(root,'scripts/k1-verify-build.mjs'),'utf8');
@@ -50,7 +50,7 @@ try{
 
  // Physical verifier mutation: removal of complete-Git-tree guard must admit a
  // re-packed but incomplete source archive whose unsigned hashes all reconcile.
- const saved=new Map(['ikant-edu-runtime.tar.gz','ikant-edu-release-manifest.json','ikant-edu-build-evidence.json'].map(name=>[name,readFileSync(artifact(name))]));
+ const saved=new Map(['ikant-edu-runtime.tar.gz','ikant-edu-release-manifest.json','ikant-edu-build-evidence.json','ikant-edu-sbom.cdx.json'].map(name=>[name,readFileSync(artifact(name))]));
  const restore=()=>{for(const [name,bytes] of saved)writeFileSync(artifact(name),bytes);};
  const omissionName='source_inventory_guard_off';
  const omissionAnchor="if(sourcePaths.length!==files.length||sourcePaths.some((path,index)=>path!==files[index].path))err('SOURCE_INVENTORY_MISMATCH');";
@@ -79,6 +79,7 @@ try{
  // New composition claims are inside the same signed subject; recompute all
  // unsigned digests, then demonstrate the independent semantic check matters.
  for(const [name,anchor,prepare,diagnostic] of [
+  ['sbom_exact_claim_guard_off',"if(!isDeepStrictEqual(bom,expectedBom))err('SBOM_EXACT_CLAIM');",()=>{forgeSbomClaim(dir);return [];},'SBOM_EXACT_CLAIM'],
   ['composition_guard_off',"if(!isDeepStrictEqual(actual,expected))err('COMPOSITION_EXACT_CLAIM');",()=>{forgeCompositionClaim(dir);return [];},'COMPOSITION_EXACT_CLAIM'],
   ['received_field_lock_guard_off',"if(receivedFieldLock!==undefined&&receivedFieldLock!==null&&!lockBytes.equals(readFileSync(resolve(receivedFieldLock))))err('COMPOSITION_RECEIVED_FIELD_LOCK');",()=>{
    const path=join(dir,'received-lock.json'),bytes=buildFromGit({directory:root,fieldHost:true}).payload.get('source-lock.json');writeFileSync(path,Buffer.concat([bytes,Buffer.from(' ')]));return ['--field-lock='+path];},'COMPOSITION_RECEIVED_FIELD_LOCK']
@@ -99,7 +100,7 @@ try{
  finally{try{unlinkSync(neutral);}catch{}}
  if(verify('scripts/k1-verify-build.mjs').status!==0)throw Error('K1B_RESTORATION_REFUTED');
 }finally{rmSync(dir,{recursive:true,force:true});}
-const expected=[...lesions.map(x=>x[0]),'source_inventory_guard_off','composition_guard_off','received_field_lock_guard_off'];
+const expected=[...lesions.map(x=>x[0]),'source_inventory_guard_off','sbom_exact_claim_guard_off','composition_guard_off','received_field_lock_guard_off'];
 const killed=results.filter(x=>x.status==='KILLED').length;
 const allKilled=results.length===expected.length &&
  results.every((x,i)=>x.name===expected[i]&&x.status==='KILLED');

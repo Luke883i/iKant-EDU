@@ -80,10 +80,21 @@ export function buildRelease({outputDir=arg('out','dist'),expectedHead=arg('expe
      Object.keys(lock.packages??{}).some(x=>x!=='')||
      Object.keys(pkg.dependencies??{}).length||Object.keys(pkg.optionalDependencies??{}).length)
     fail('LOCK_POLICY_DRIFT');
-  const bom={bomFormat:'CycloneDX',specVersion:'1.6',version:1,
-   metadata:{component:{type:'application','bom-ref':'pkg:npm/'+pkg.name+'@'+pkg.version,
-     name:pkg.name,version:pkg.version,purl:'pkg:npm/'+pkg.name+'@'+pkg.version}},
-   components:[],dependencies:[{ref:'pkg:npm/'+pkg.name+'@'+pkg.version,dependsOn:[]}]};
+  const purl='pkg:npm/'+pkg.name+'@'+pkg.version;
+  const builderBlob=git(['rev-parse',head+':scripts/k1-build.mjs']).toString('utf8').trim();
+  const bom={$schema:'https://cyclonedx.org/schema/bom-1.6.schema.json',bomFormat:'CycloneDX',specVersion:'1.6',version:1,
+   metadata:{lifecycles:[{phase:'build'}],tools:{components:[{type:'application',name:'ikant K1 source BOM builder',version:builderBlob}]},
+    component:{type:'application','bom-ref':purl,name:pkg.name,version:pkg.version,purl,
+     properties:[{name:'ikant:source:commit',value:head},{name:'ikant:source:tree',value:tree},
+      {name:'ikant:source:inventory:sha256',value:sha(Buffer.from(stringify(sourceInventory)))},
+      {name:'ikant:source:inventory:hash-scope',value:'ORDERED_MANIFEST_FILES_JSON_UTF8_LF_NOT_ARCHIVE'},
+      {name:'ikant:license',value:'UNKNOWN'},{name:'ikant:legal-producer',value:'UNKNOWN'}]},
+    properties:[{name:'ikant:scope',value:'TRACKED_SOURCE_NPM_ONLY_NOT_INSTALLED_SBOM'},
+     {name:'ikant:producer-repository',value:'Luke883i/iKant-EDU'},
+     {name:'ikant:author',value:'NOT_ATTESTED'},{name:'ikant:signature',value:'VERIFY_SIGNED_ARCHIVE_AND_EXTRACTED_BOM'},
+     {name:'ikant:generation-timestamp',value:'EXTERNAL_RUN_RECEIPT_REQUIRED'},
+     {name:'ikant:revision',value:head}]},
+   components:[],dependencies:[{ref:purl,dependsOn:[]}]};
   const sbomBytes=Buffer.from(stringify(bom));
   mkdirSync(join(stage,'release'),{recursive:true});
   writeFileSync(join(stage,'release/sbom.cdx.json'),sbomBytes,{mode:0o644});

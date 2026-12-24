@@ -19,7 +19,11 @@ function repack(directory,change){
   execFileSync('tar',['-xf',rawTar,'-C',stage],{maxBuffer:48_000_000});
   const manifestPath=join(stage,'release/manifest.json');
   const manifest=JSON.parse(readFileSync(manifestPath,'utf8'));
-  const detail=change(manifest,stage);
+  const bomPath=join(stage,'release/sbom.cdx.json'),bom=JSON.parse(readFileSync(bomPath,'utf8'));
+  const detail=change(manifest,stage,bom);
+  bom.metadata.component.properties.find(p=>p.name==='ikant:source:inventory:sha256').value=sha(Buffer.from(stringify(manifest.files)));
+  const bomBytes=Buffer.from(stringify(bom));manifest.sbom.sha256=sha(bomBytes);
+  writeFileSync(bomPath,bomBytes);writeFileSync(join(directory,'ikant-edu-sbom.cdx.json'),bomBytes);
   const manifestBytes=Buffer.from(stringify(manifest));
   writeFileSync(manifestPath,manifestBytes);
   writeFileSync(join(directory,'ikant-edu-release-manifest.json'),manifestBytes);
@@ -32,6 +36,7 @@ function repack(directory,change){
   const evidence=JSON.parse(readFileSync(evidencePath,'utf8'));
   evidence.sha256=sha(forged);
   evidence.manifest_sha256=sha(manifestBytes);
+  evidence.sbom_sha256=sha(bomBytes);
   writeFileSync(evidencePath,stringify(evidence));
   return {...detail,archive_sha256:sha(forged)};
  }finally{rmSync(scratch,{recursive:true,force:true});}
@@ -47,5 +52,11 @@ export function forgeCompositionClaim(directory){
  return repack(directory,manifest=>{
   if(manifest.composition?.authority!==0)throw new Error('K1_COMPOSITION_PREIMAGE_MISSING');
   manifest.composition.authority=1;manifest.composition.release='AUTHORIZED';return {forged:'authority-and-release'};
+ });
+}
+
+export function forgeSbomClaim(directory){
+ return repack(directory,(_manifest,_stage,bom)=>{
+  bom.metadata.properties.find(p=>p.name==='ikant:author').value='VERIFIED';return {forged:'author'};
  });
 }
