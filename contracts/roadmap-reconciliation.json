@@ -848,12 +848,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 04282e84b5b1f5a4c182081e7fb09721d67ba648",
-        "after": "100644 blob 2971eff174c8a9ec1ac14f95e25c4cf434ee66c7"
+        "after": "100644 blob 3800074a9a1f28bfebab65dcf10a4e03d8edb45f"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob ad54f2efe4c11e49e4b41deec73f32cce7c2725a",
-        "after": "100644 blob a4b578d380957db69e98b79873615c58a5b599c6"
+        "after": "100644 blob a01570b326d173fc845daab97597a77821905844"
       },
       {
         "path": "docs/IKCP_CONTRACT_PIN.md",
@@ -873,7 +873,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 1869772149570bc605d73dba662d2c73bae5e03c",
-        "after": "100644 blob d202a613c9edc03c9a7402912e9223b988e01160"
+        "after": "100644 blob 551ed659b6c5967e448910c1f2f19ca98a98adc7"
       },
       {
         "path": "scripts/host-brand-plan.py",
@@ -921,7 +921,7 @@
     "decision": "REPLAN",
     "intent": "Reuse qualified RAW assets and existing iKCP carrier; bind mandatory anchors and bounded per-frame reconvergence without another renderer or cognitive authority.",
     "before_assessment": "Prior user-observed recurrent omission and the carrier's persistent transport fence refute a general native manifestation guarantee.",
-    "after_assessment": "Exact eleven offline N2 postimages transplanted; checkout-only synthetic fixture correction replayed 36 assertions and six physical lesions. Reader and source successors reconciled from authentic Git objects. Native complete CI and census regeneration are not yet observed.",
+    "after_assessment": "Exact eleven offline N2 postimages transplanted; checkout-only synthetic fixture correction replayed 36 assertions and six physical lesions. Reader and source successors reconciled from authentic Git objects. Native predecessor checks exposed a stale census and the removed PR3/R0 prompt anchors; restore the original tested clauses within the byte ceiling. Exact successor native CI and census remain open.",
     "next_action": "Regenerate exact native census, run inherited voting and received-package oracles, and retain independent native capture and owner review as open AND gates.",
     "rollback": "Revert exact source delta and regenerate existing governance and source receipts; no live restart, replay or consent change.",
     "falsifiers": [
