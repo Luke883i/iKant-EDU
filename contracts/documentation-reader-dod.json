@@ -547,19 +547,19 @@
       }
     ],
     "bindings": {
-      "README.md": "53e6b6fac21be43aa221e2721f046cf81b57628f",
+      "README.md": "ea8ee5d7de4cbf0a5185bf286694299d940b5a64",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "764e385df16fa97a012168e1fdc97557b9aea2c9",
-      "docs/MCP_FIRST_DEVELOPER.md": "13f777b36225b8cf486cbf28e7bb7a64e81331f4",
+      "docs/MCP_FIRST_DEVELOPER.md": "dbe974360fa0d674d4414c784fae68c7efd9d05e",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
       "contracts/adaptive-strategy-reassessment.json": "984799fdde1192180180d3b3f145eee6960f8cb2",
       "contracts/cognitive-foundations-qualification.json": "c0fabb7b217b4ef7cb63ffbbe321e7a6a9d29816",
       "docs/DIARIO_EPISTEMIC_SUPERIORITY.md": "b41fd4e57a876776ada1550bbbf25501a6f0dd2c",
-      "docs/DOCUMENTATION_REGISTER.md": "aa7d8f5596cb10cd91d7235bd906a1589725d275",
+      "docs/DOCUMENTATION_REGISTER.md": "2a2c5c643d28d4ec1052ae6d614e76986cf986da",
       "docs/FOCUS_SHADOW_ASSURANCE.md": "f4f5f5907f2234b40817ef90d535f4278f381904",
-      "docs/INDEX.md": "2455bb16022484b9d34f39d4f665d3c63bc8abba",
+      "docs/INDEX.md": "20fb73ec45b58773a8f7cc5cfa6f474cbff801ec",
       "docs/S2APLUS_COMPETITIVE_EVALUATION.md": "0d927979fea734e9bd3ca4dd4856429478464946",
       "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "53e6b6fac21be43aa221e2721f046cf81b57628f",
+      "candidate_readme_blob": "ea8ee5d7de4cbf0a5185bf286694299d940b5a64",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"

@@ -26,9 +26,9 @@
 
 Snapshot tree `7ac438ebbe454555141c86b0bd346b590976bbbd` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 7ac438ebbe454555141c86b0bd346b590976bbbd`.
 
-**Software:** 21 modules, 247.827 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
+**Software:** 21 modules, 247.827 kB core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
 
-[Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) and [register](docs/DOCUMENTATION_REGISTER.md). Historical assurance requires archive and authentic Git. [Earlier anatomy](https://github.com/Luke883i/iKant-EDU/blob/569d44b2e2c5def3ecdf134bb3b72f4bcda33e0d/README.md): reported, NOT_ATTESTED.
+[Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) · [register](docs/DOCUMENTATION_REGISTER.md) · [Assurance quick-start](docs/MCP_FIRST_DEVELOPER.md#assurance-quick-start) · [Living SBOM/CSBOMA](docs/K1_ASSURANCE.md). Historical assurance requires archive and authentic Git. [Earlier anatomy](https://github.com/Luke883i/iKant-EDU/blob/569d44b2e2c5def3ecdf134bb3b72f4bcda33e0d/README.md): reported, NOT_ATTESTED.
 
 ## Two black boxes, one bounded advance
 
@@ -87,7 +87,7 @@ Send one JSON line; repeat its request ID to test replay:
 
 MCP stdio: `npm run mcp`. ChatGPT: [authorized Project handoff](project/INSTALL_SESSION_CHAT.md), [ChatGPT Project instructions](project/PROMPT.md); source-led welcome, expandable engineering details, optional image Project Source, verified storyboard. [Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. [MCP integration](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) needs separate client/deployment evidence. Fallback without provider is narrow.
 
-Maintenance requires the full Git checkout: `npm test` and `npm run falsify`.
+Full Git checkout required: `npm test` and `npm run falsify`.
 
 Current: `npm run test:current`; history: `npm run test:history`. Neither replaces full CI. [CI inventory and minimum local checks](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) and [developer/change guide](docs/MCP_FIRST_DEVELOPER.md): verification, build, rollback.
 
@@ -126,6 +126,6 @@ Memory alone is not learning. **Attribute** (`addEvidence`), **commit** a foreca
 <details>
 <summary>Specialist references and historical verification</summary>
 
-[Research obligations](archive/research/README.md#reopening-rules) · [MCP FIRST DEVELOPER](docs/MCP_FIRST_DEVELOPER.md#verification-by-purpose) · [M1 TURN PARITY](docs/M1_TURN_PARITY.md) · [SELF LENS FOCUS EXPERIMENT](docs/SELF_LENS_FOCUS_EXPERIMENT.md) · [FOCUS SHADOW ASSURANCE](docs/FOCUS_SHADOW_ASSURANCE.md) · [S2APLUS COMPETITIVE EVALUATION](docs/S2APLUS_COMPETITIVE_EVALUATION.md) · [COGNITIVE RESPONSIBILITIES](docs/COGNITIVE_RESPONSIBILITIES.md#scientific-posture) · [ROADMAP](docs/ROADMAP.md) · [V6 SAME LLM COORDINATION](docs/V6_SAME_LLM_COORDINATION.md) · [K3 POST44 RENDER PILOT](docs/K3_POST44_RENDER_PILOT.md) · [canonical roadmap.json](contracts/canonical-roadmap.json) · [K1 ASSURANCE](docs/K1_ASSURANCE.md) · [AUDIT4 ABSORPTION](docs/AUDIT4_ABSORPTION.md) · [DEVELOPMENT TRAJECTORY](docs/DEVELOPMENT_TRAJECTORY.md) · [DOCUMENTATION REGISTER](docs/DOCUMENTATION_REGISTER.md) · [core.mjs](src/core.mjs) · [REFERENCE GOLD ATLAS](docs/REFERENCE_GOLD_ATLAS.md) · [SELF MODEL ASSURANCE](docs/SELF_MODEL_ASSURANCE.md) · [LOCAL GOVERNANCE TRUST BOUNDARY](docs/LOCAL_GOVERNANCE_TRUST_BOUNDARY.md) · [SOVEREIGNTY ENGINEERING PROTOCOL](docs/SOVEREIGNTY_ENGINEERING_PROTOCOL.md) · [MCP R10 RELEASE GATE](docs/MCP_R10_RELEASE_GATE.md) · [tests](test/) · [V5 CORA SCIENTIFIC HARDENING](docs/V5_CORA_SCIENTIFIC_HARDENING.md) · [DIARIO EPISTEMIC SUPERIORITY](docs/DIARIO_EPISTEMIC_SUPERIORITY.md)
+[Research obligations](archive/research/README.md#reopening-rules) · [MCP FIRST DEVELOPER](docs/MCP_FIRST_DEVELOPER.md#verification-by-purpose) · [M1 TURN PARITY](docs/M1_TURN_PARITY.md) · [SELF LENS FOCUS EXPERIMENT](docs/SELF_LENS_FOCUS_EXPERIMENT.md) · [FOCUS SHADOW ASSURANCE](docs/FOCUS_SHADOW_ASSURANCE.md) · [S2APLUS COMPETITIVE EVALUATION](docs/S2APLUS_COMPETITIVE_EVALUATION.md) · [COGNITIVE RESPONSIBILITIES](docs/COGNITIVE_RESPONSIBILITIES.md#scientific-posture) · [ROADMAP](docs/ROADMAP.md) · [V6 SAME LLM COORDINATION](docs/V6_SAME_LLM_COORDINATION.md) · [K3 POST44 RENDER PILOT](docs/K3_POST44_RENDER_PILOT.md) · [canonical roadmap.json](contracts/canonical-roadmap.json) · [AUDIT4 ABSORPTION](docs/AUDIT4_ABSORPTION.md) · [DEVELOPMENT TRAJECTORY](docs/DEVELOPMENT_TRAJECTORY.md) · [DOCUMENTATION REGISTER](docs/DOCUMENTATION_REGISTER.md) · [core.mjs](src/core.mjs) · [REFERENCE GOLD ATLAS](docs/REFERENCE_GOLD_ATLAS.md) · [SELF MODEL ASSURANCE](docs/SELF_MODEL_ASSURANCE.md) · [LOCAL GOVERNANCE TRUST BOUNDARY](docs/LOCAL_GOVERNANCE_TRUST_BOUNDARY.md) · [SOVEREIGNTY ENGINEERING PROTOCOL](docs/SOVEREIGNTY_ENGINEERING_PROTOCOL.md) · [MCP R10 RELEASE GATE](docs/MCP_R10_RELEASE_GATE.md) · [tests](test/) · [V5 CORA SCIENTIFIC HARDENING](docs/V5_CORA_SCIENTIFIC_HARDENING.md) · [DIARIO EPISTEMIC SUPERIORITY](docs/DIARIO_EPISTEMIC_SUPERIORITY.md)
 
 </details>

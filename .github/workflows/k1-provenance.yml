@@ -1,8 +1,13 @@
 name: Build Integrity and Provenance
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 3 * * *'
 
 jobs:
   k1-reproducibility-and-denials:
+    if: github.event_name != 'schedule'
     name: K1 exact-tree deterministic build and tamper oracles
     runs-on: ubuntu-latest
     permissions:
@@ -69,6 +74,14 @@ jobs:
         run: node scripts/k1-receipt-mutants.mjs
       - name: K1 build verifier physical mutants
         run: node scripts/k1-build-mutants.mjs
+
+      - name: Living SBOM drift diagnostic (no candidate admission)
+        if: failure()
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/k1-verify-build.mjs --living-sbom --head="$GITHUB_SHA" --tree="$(git rev-parse 'HEAD^{tree}')" --out="$RUNNER_TEMP/living-drift-$GITHUB_RUN_ATTEMPT"
 
   k1-oidc-signed-provenance:
     # An untrusted pull_request must never get the OIDC attestation authority.
@@ -207,3 +220,72 @@ jobs:
     steps:
       - run: |
           echo "Diagnostic only."
+
+  living-sbom-monitor:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && github.repository == 'Luke883i/iKant-EDU'
+    name: Living SBOM scheduled read-only observation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: '.node-version'
+      - name: Regenerate and independently verify exact source SBOM
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/living-sbom"
+          node scripts/k1-verify-build.mjs --living-sbom --head="$GITHUB_SHA" --tree="$(git rev-parse 'HEAD^{tree}')" --out="$RUNNER_TEMP/living-sbom/local"
+      - name: Observe current push evidence and retain original signed pair
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/living-sbom"
+          node scripts/k1-verify-build.mjs --evidence-index --head="$GITHUB_SHA" --monitor --capture="$RUNNER_TEMP/living-sbom/capture" | tee "$RUNNER_TEMP/living-sbom/monitor.json"
+      - name: Compare regenerated SBOM to the received signed source generation
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/living-sbom"
+          for name in ikant-edu-sbom.cdx.json ikant-edu-release-manifest.json; do
+            unzip -p "$d/capture/evidence/K1.zip" "$name" | cmp - "$d/local/generation/$name"
+          done
+      - name: Recheck bounded npm vulnerability advisories
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/living-sbom"
+          d="$RUNNER_TEMP/living-sbom"
+          rc=0
+          npm audit --omit=dev --audit-level=high --json > "$d/npm-audit.json" || rc=$?
+          node --input-type=module -e 'import fs from "node:fs";import {createHash} from "node:crypto";const [file,out,rc]=process.argv.slice(1),bytes=fs.readFileSync(file);let counts=null;try{const a=JSON.parse(bytes);const keys=["info","low","moderate","high","critical","total"];if(!a.error&&keys.every(k=>Number.isSafeInteger(a.metadata?.vulnerabilities?.[k])&&a.metadata.vulnerabilities[k]>=0)){counts=Object.fromEntries(keys.map(k=>[k,a.metadata.vulnerabilities[k]]))}}catch{}const ok=Number(rc)===0&&counts!==null&&counts.high===0&&counts.critical===0;fs.writeFileSync(out,JSON.stringify({schema:"ikant-npm-audit-observation/1",source:process.env.GITHUB_SHA,observed_at:new Date().toISOString(),scope:"NPM_GRAPH_ONLY",advisory_source:"NPM_AUDIT_CONFIGURED_REGISTRY_NOT_INDEPENDENTLY_ATTESTED",exit:Number(rc),status:ok?"PASS_SCOPED":"ALERT_OR_UNKNOWN",counts,raw_sha256:createHash("sha256").update(bytes).digest("hex"),raw_export:"NOT_EXPORTED"},null,2)+"\n");if(!ok)process.exit(1)' "$d/npm-audit.json" "$d/npm-audit-summary.json" "$rc"
+      - name: Alert on incomplete freshness, custody or advisory checks
+        if: failure()
+        run: |
+          echo '::error title=Living SBOM needs attention::Inspect the failed step and Living SBOM receipts. No new release or complete installed inventory is asserted.'
+          echo 'Living SBOM: review failed observation, original evidence expiry, dependency policy or npm advisory result. Operator acknowledgement remains external.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain bounded source and custody evidence (not a release)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: living-sbom-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/living-sbom/local/receipt.json
+            ${{ runner.temp }}/living-sbom/monitor.json
+            ${{ runner.temp }}/living-sbom/npm-audit-summary.json
+            ${{ runner.temp }}/living-sbom/capture/evidence/
+          if-no-files-found: error
+          retention-days: 30

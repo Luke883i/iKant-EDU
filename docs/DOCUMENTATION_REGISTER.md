@@ -17,7 +17,7 @@
 
 - [docs/REFERENCE_GOLD_ATLAS.md](REFERENCE_GOLD_ATLAS.md) — GENERATED reference for 17 Gold responsibilities.
 - [docs/AUDIT4_ABSORPTION.md](AUDIT4_ABSORPTION.md) — GENERATED historical absorption register, subordinate evidence.
-- [docs/K1_ASSURANCE.md](K1_ASSURANCE.md) — public receipt and signed-build source/runtime evidence and blockers.
+- [docs/K1_ASSURANCE.md](K1_ASSURANCE.md) — public receipt, CycloneDX source BOM, signed K1/FIELD provenance, continuous evidence replay/custody and blockers.
 - [docs/SELF_LENS_FOCUS_EXPERIMENT.md](SELF_LENS_FOCUS_EXPERIMENT.md) — ACTIVE read-only functional self-view, same-state focus benchmark, seven physical mutations, scientific and external gates.
 - [docs/FOCUS_SHADOW_ASSURANCE.md](FOCUS_SHADOW_ASSURANCE.md) — experimental signed focus-ticket shadow evaluation, 100000 synthetic cases, 20 physical mutations, external authorization and semantic acceptance boundaries.
 - [docs/S2APLUS_COMPETITIVE_EVALUATION.md](S2APLUS_COMPETITIVE_EVALUATION.md) — subordinate competitive A/B+/C post-PR61 experiment, million synthetic trials, 22 physical mutations, lab-only durable replay and independent-evidence blockers.
@@ -69,7 +69,7 @@
 
 - [docs/M1_TURN_PARITY.md](M1_TURN_PARITY.md) — core answer/state/receipt parity for common text mode.
 - [docs/M2_SECURITY_PROTOCOL.md](M2_SECURITY_PROTOCOL.md) — modern minimal local MCP protocol and threat boundary.
-- [docs/MCP_FIRST_DEVELOPER.md](MCP_FIRST_DEVELOPER.md) — developer quick-start and target-owned test/owner map.
+- [docs/MCP_FIRST_DEVELOPER.md](MCP_FIRST_DEVELOPER.md) — developer quick-start, assurance npm commands, evidence navigation and target-owned test/owner map.
 - [docs/WORKOS_MCP_AGENT_SETUP.md](WORKOS_MCP_AGENT_SETUP.md) — project-only Codex connection to the official WorkOS management MCP, separate browser OAuth consent.
 - [docs/MCP_RELEASE_READINESS.md](MCP_RELEASE_READINESS.md) — HISTORICAL R10 inventory, not present deployment readiness.
 - [docs/MCP_R10_RELEASE_GATE.md](MCP_R10_RELEASE_GATE.md) — HISTORICAL reticular release audit and blockers.
