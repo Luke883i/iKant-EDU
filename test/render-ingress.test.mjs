@@ -11,7 +11,7 @@ const ORIGIN='https://chatgpt.com',KID='authorized-key';
 const keys=generateKeyPairSync('ed25519');
 const pub=Buffer.from(keys.publicKey.export({type:'spki',format:'pem'})).toString('base64');
 const base={PORT:'0',RENDER_EXTERNAL_HOSTNAME:HOST,
- RENDER_GIT_COMMIT:HEAD,IKANT_RENDER_EXPECTED_HEAD:HEAD,
+ RENDER_GIT_REPO_SLUG:'Luke883i/iKant-EDU',RENDER_GIT_BRANCH:'main',IS_PULL_REQUEST:'false',RENDER_GIT_COMMIT:HEAD,IKANT_RENDER_EXPECTED_HEAD:HEAD,
  IKANT_RENDER_MCP_MODE:'gated',IKANT_RENDER_OPERATOR_ACK:'EXTERNAL_REVIEW_REQUIRED_AND_ACCEPTED_BY_OPERATOR',
  IKANT_RENDER_TOKEN_ISSUER:ISSUER,IKANT_RENDER_TOKEN_AUDIENCE:AUDIENCE,
  IKANT_RENDER_TOKEN_KEY_ID:KID,IKANT_RENDER_TOKEN_PUBLIC_KEY_B64:pub,
@@ -87,6 +87,12 @@ test('Render denies invalid mode, bogus operator admission, wrong SHA, and missi
  ];
  for(const cfg of invalid)assert.throws(()=>validateRenderIngressConfig(cfg),/RENDER_INGRESS_/);
  assert.throws(()=>validateRenderIngressConfig({PORT:'-1'}),/RENDER_INGRESS_PORT_INVALID/);
+});
+test('Render source channel rejects candidate, foreign repository and preview even with identical SHA',()=>{
+ assert.equal(validateRenderIngressConfig(base).source,'PINNED_RENDER_COMMIT_NOT_SIGNED_ATTESTATION');
+ for(const [key,value] of [['RENDER_GIT_BRANCH','feat/candidate'],['RENDER_GIT_BRANCH',undefined],['RENDER_GIT_REPO_SLUG','other/iKant-EDU'],['RENDER_GIT_REPO_SLUG',undefined],['IS_PULL_REQUEST','true'],['IS_PULL_REQUEST',undefined],['IS_PULL_REQUEST',false]])
+  assert.throws(()=>validateRenderIngressConfig({...base,[key]:value}),/RENDER_INGRESS_SOURCE_CHANNEL_REQUIRED/,key+':'+value);
+ assert.equal(validateRenderIngressConfig({}).mode,'sealed');
 });
 test('Render gated entry forwards one tool to *local* M2 and denies wrong host, origin, JWT and private tools',async()=>{
  const f=await ready(base);

@@ -12,16 +12,17 @@ permissions:
   contents: read
 jobs:
   build:
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     outputs:
       first_upload_issue: ${{ steps.verify_upload.outputs.first_issue }}
       artifact_id: ${{ steps.upload_handoff.outputs.artifact-id }}
       artifact_digest: ${{ steps.upload_handoff.outputs.artifact-digest }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: '.node-version'
       - name: HANDOFF graph, dynamic loaders and future-owner negatives
@@ -50,7 +51,7 @@ jobs:
           echo 'Pinned HEAD: ${{ github.sha }}' >> "$GITHUB_STEP_SUMMARY"
           sha256sum dist/payload/source-lock.json >> "$GITHUB_STEP_SUMMARY"
       - id: upload_handoff
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ikant-session-${{ github.sha }}
           path: dist/payload/**
@@ -76,11 +77,12 @@ jobs:
     permissions:
       contents: read
       actions: read
+      attestations: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: '.node-version'
       - name: Download exact artifact bytes and check independent metadata
@@ -94,13 +96,46 @@ jobs:
           set -euo pipefail
           [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/metadata.json"
-          digest="$(node --input-type=commonjs -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const ok=a.id===Number(process.env.ARTIFACT_ID)&&a.name==="ikant-session-"+process.env.GITHUB_SHA&&a.expired===false&&a.workflow_run?.id===Number(process.env.GITHUB_RUN_ID)&&a.workflow_run?.head_sha===process.env.GITHUB_SHA&&/^sha256:[a-f0-9]{64}$/.test(a.digest)&&a.digest.slice(7)===process.env.UPLOAD_DIGEST.replace(/^sha256:/,"");if(!ok)process.exit(1);console.log(a.digest.slice(7))' "$RUNNER_TEMP/metadata.json")"
+          digest="$(node --input-type=commonjs -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const ok=a.id===Number(process.env.ARTIFACT_ID)&&a.name==="ikant-session-"+process.env.GITHUB_SHA&&a.expired===false&&a.workflow_run?.id===Number(process.env.GITHUB_RUN_ID)&&a.workflow_run?.head_sha===process.env.GITHUB_SHA&&a.workflow_run?.head_branch===process.env.GITHUB_REF_NAME&&/^sha256:[a-f0-9]{64}$/.test(a.digest)&&a.digest.slice(7)===process.env.UPLOAD_DIGEST.replace(/^sha256:/,"");if(!ok)process.exit(1);console.log(a.digest.slice(7))' "$RUNNER_TEMP/metadata.json")"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/received.zip"
           printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
       - name: Received package exact Git bytes and native Node journey
         env:
           RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}
         run: node scripts/verify-delivered-session.mjs "$RUNNER_TEMP/received.zip" "$GITHUB_SHA" "$RECEIVED_DIGEST" --field-host
+      - name: Join actual received FIELD and signed K1 from the same source ref
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_id=""
+          artifact_id=""
+          for attempt in {1..30}; do
+            run_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/k1-provenance.yml/runs?event=push&head_sha=$GITHUB_SHA&per_page=100" | node -e 'const a=JSON.parse(require("fs").readFileSync(0)).workflow_runs.filter(r=>r.head_sha===process.env.GITHUB_SHA&&r.head_branch===process.env.GITHUB_REF_NAME&&r.event==="push"&&r.path===".github/workflows/k1-provenance.yml"&&r.repository?.full_name===process.env.GITHUB_REPOSITORY);a.sort((x,y)=>y.id-x.id);if(a.length)console.log(a[0].id)')"
+            if [[ "$run_id" =~ ^[0-9]+$ ]]; then
+              artifact_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" | node -e 'const a=JSON.parse(require("fs").readFileSync(0)).artifacts.filter(x=>x.name==="k1-source-runtime-bundle"&&x.expired===false);if(a.length===1)console.log(a[0].id)')"
+              [[ "$artifact_id" =~ ^[0-9]+$ ]] && break
+            fi
+            sleep 10
+          done
+          [[ "$artifact_id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" > "$RUNNER_TEMP/k1-meta.json"
+          k1_digest="$(node -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1]));if(a.id!==Number(process.argv[2])||a.workflow_run?.id!==Number(process.argv[3])||a.workflow_run?.head_sha!==process.env.GITHUB_SHA||a.workflow_run?.head_branch!==process.env.GITHUB_REF_NAME||a.name!=="k1-source-runtime-bundle"||a.expired!==false||!/^sha256:[a-f0-9]{64}$/.test(a.digest))process.exit(1);console.log(a.digest.slice(7))' "$RUNNER_TEMP/k1-meta.json" "$artifact_id" "$run_id")"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > "$RUNNER_TEMP/k1-received.zip"
+          printf '%s  %s\n' "$k1_digest" "$RUNNER_TEMP/k1-received.zip" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/k1-received"
+          expected="$(printf '%s\n' ikant-edu-runtime.tar.gz ikant-edu-sbom.cdx.json ikant-edu-release-manifest.json ikant-edu-build-evidence.json | sort)"
+          test "$(unzip -Z1 "$RUNNER_TEMP/k1-received.zip" | sort)" = "$expected"
+          for f in ikant-edu-runtime.tar.gz ikant-edu-sbom.cdx.json ikant-edu-release-manifest.json ikant-edu-build-evidence.json; do
+            unzip -p "$RUNNER_TEMP/k1-received.zip" "$f" > "$RUNNER_TEMP/k1-received/$f"
+          done
+          python3 -I -B scripts/verify-session-handoff.py "$RUNNER_TEMP/received.zip" "$GITHUB_SHA" "$RECEIVED_DIGEST" "$RUNNER_TEMP/joined-field"
+          node scripts/k1-verify-build.mjs --out="$RUNNER_TEMP/k1-received" --expected-head="$GITHUB_SHA" --expected-tree="$(git rev-parse 'HEAD^{tree}')" --field-lock="$RUNNER_TEMP/joined-field/source-lock.json"
+          gh attestation verify "$RUNNER_TEMP/k1-received/ikant-edu-runtime.tar.gz" --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --source-ref "$GITHUB_REF" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" --predicate-type 'https://slsa.dev/provenance/v1' --deny-self-hosted-runners
+          printf 'K1 run=%s artifact=%s sha256=%s; FIELD sha256=%s; same source=%s; NOT_RELEASED\n' "$run_id" "$artifact_id" "$k1_digest" "$RECEIVED_DIGEST" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
       - name: Received FIELD3 carrier and compiler oracles
         env:
           RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}

@@ -979,3 +979,6 @@ test('CANARY UX source migration preserves the actual predecessor checkpoint',()
 
 // Preserve the exact post-PR176 predecessor checkpoint without grants.
 test('CANARY human veto source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('2177320490098d66147352fb5058f9719739149b','ffd4df5e2970152e5bcab315cc5af68a2c5d818a379c0f6363b209e2b03a36f4','89bba4ba11155054f865a4ff78c704cc3712d096'));
+
+// The pre-provenance main remains a replayable predecessor; no automatic grant.
+test('Canonical provenance migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('505ee96841e37072a7c69d2c73ff48efdd3bcae9','c2d69900423fb0c5d04b037694281c7a41c9565dd1355c9b378527a49a56d985','e3e4f983a3f162b78e92b0716affca31c5cd5bca'));

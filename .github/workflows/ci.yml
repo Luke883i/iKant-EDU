@@ -13,12 +13,12 @@ jobs:
     outputs:
       receipt: ${{ steps.census.outputs.receipt }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: '.node-version'
       - name: Generate and verify census in the disposable checkout only
@@ -29,7 +29,7 @@ jobs:
           node scripts/architecture-census.mjs --check
           node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("receipt="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns,r.census_sha256,r.strategy_sha256].join("/"))' >> "$GITHUB_OUTPUT"
       - name: Upload proposed generated receipt (not approval)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: candidate-census-proposal-${{ github.event.pull_request.head.sha }}
           path: contracts/architecture-census-receipt.json
@@ -49,11 +49,11 @@ jobs:
     outputs:
       summary: ${{ steps.verify.outputs.summary }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: '.node-version'
       - name: Native comparator and physical counterexamples
@@ -73,7 +73,7 @@ jobs:
           node scripts/canonical-roadmap-check.mjs --check
           node --input-type=commonjs -e 'const r=require(process.argv[1]),i=require(process.argv[2]);console.log("summary="+[r.report.base_gaps.length,r.report.candidate_gaps.length,i.tracked,i.text,i.candidates.length,i.missing_explicit.length].join("/")+" "+r.next_local+" "+r.global_first_open)' "$RUNNER_TEMP/roadmap-alignment.json" "$RUNNER_TEMP/roadmap-references.json" >> "$GITHUB_OUTPUT"
       - name: Upload source-bound roadmap evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: roadmap-governance-${{ github.sha }}
           path: |
@@ -94,11 +94,11 @@ jobs:
       first_falsify_issue: ${{ steps.falsify_diag.outputs.first_falsify_issue }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           # VSC30 is frozen to an ancestor; immutable replay needs authentic history.
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: '.node-version'
       - run: npm ci --ignore-scripts
@@ -153,14 +153,14 @@ jobs:
         run: python3 scripts/s2aplus-falsify.py
       - name: Upload bounded S2A+ experiment evidence
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: s2aplus-competitive-million-${{ github.sha }}
           path: ${{ runner.temp }}/s2aplus-million-report.json
           retention-days: 7
       - name: Upload bounded focus-shadow benchmark evidence
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: focus-shadow-100k-structural-report
           path: ${{ runner.temp }}/focus-shadow-100k-report.json
@@ -205,7 +205,7 @@ jobs:
           node scripts/v5-review-30-historical.mjs --out=v5-reviewed-30-analysis.json
           node scripts/v6-contract-check.mjs > v6-contract-status.json
       - name: Upload reproducible V5 reports (not independent approvals)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: cora-v5-semantic-causal-diagnostics
           path: |
@@ -343,7 +343,7 @@ jobs:
           ARCH_CENSUS_OUTPUT_DIR: ${{ runner.temp }}/architecture-census
         run: node scripts/architecture-census.mjs --check
       - name: Publish complete source census and migration decisions (not independent approval)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: architecture-census-${{ github.sha }}
           path: ${{ runner.temp }}/architecture-census/*.json
@@ -387,8 +387,8 @@ jobs:
     outputs:
       first_sdk_error: ${{ steps.m2_sdk.outputs.first_sdk_error }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: '.node-version'
       - run: npm ci --ignore-scripts

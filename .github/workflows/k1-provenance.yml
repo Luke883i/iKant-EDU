@@ -35,6 +35,36 @@ jobs:
             printf 'first_k1_failure=%s\n' "$first" >> "$GITHUB_OUTPUT"
             printf 'first_k1_detail=%s\n' "$detail" >> "$GITHUB_OUTPUT"
           fi
+      - name: Validate source SBOM against official CycloneDX schema and reject invalid fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          validator="$RUNNER_TEMP/cyclonedx"
+          curl --fail --silent --show-error --location --retry 3 https://github.com/CycloneDX/cyclonedx-cli/releases/download/v0.33.1/cyclonedx-linux-x64 -o "$validator"
+          printf '%s  %s\n' bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746 "$validator" | sha256sum -c -
+          chmod 700 "$validator"
+          node scripts/k1-build.mjs --out="$RUNNER_TEMP/k1-schema" --expected-head="$GITHUB_SHA" --expected-tree="$(git rev-parse 'HEAD^{tree}')"
+          "$validator" --version
+          "$validator" validate --input-file "$RUNNER_TEMP/k1-schema/ikant-edu-sbom.cdx.json" --input-version v1_6 --fail-on-errors
+          node -e 'const fs=require("fs"),b=JSON.parse(fs.readFileSync(process.argv[1]));b.metadata.component.type="invalid-type";fs.writeFileSync(process.argv[2],JSON.stringify(b))' "$RUNNER_TEMP/k1-schema/ikant-edu-sbom.cdx.json" "$RUNNER_TEMP/invalid.cdx.json"
+          if "$validator" validate --input-file "$RUNNER_TEMP/invalid.cdx.json" --input-version v1_6 --fail-on-errors; then exit 1; fi
+          printf 'Schema validated for %s at %s\n' "$GITHUB_SHA" "$(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Bounded npm vulnerability check (not runtime or service coverage)
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'Scope: npm dependency graph only; Node/SQLite/Python/Actions/OS/services UNKNOWN pending owner assessment.\n' >> "$GITHUB_STEP_SUMMARY"
+          npm --version
+          date -u +%FT%TZ
+          node --version
+          node --input-type=module -e 'import {DatabaseSync} from "node:sqlite";const d=new DatabaseSync(":memory:");try{console.log("SQLite",d.prepare("select sqlite_version() as v").get().v)}finally{d.close()}'
+          python3 --version
+          git --version
+          uname -sm
+          sha256sum "$(command -v node)" "$(command -v python3)" "$(command -v git)"
+          npm audit --omit=dev --audit-level=high --json > "$RUNNER_TEMP/k1-npm-audit.json"
+          cat "$RUNNER_TEMP/k1-npm-audit.json"
+          node -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1]));if(a.error||!a.metadata?.vulnerabilities)process.exit(1)' "$RUNNER_TEMP/k1-npm-audit.json"
       - name: K1 receipt physical mutants
         run: node scripts/k1-receipt-mutants.mjs
       - name: K1 build verifier physical mutants
@@ -80,6 +110,7 @@ jobs:
           gh attestation verify dist/ikant-edu-runtime.tar.gz \
             --repo "$GITHUB_REPOSITORY" \
             --source-digest "$GITHUB_SHA" \
+            --source-ref "$GITHUB_REF" \
             --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" \
             --predicate-type 'https://slsa.dev/provenance/v1' \
             --deny-self-hosted-runners --format json > "$RUNNER_TEMP/k1-attestation-verified.json"
@@ -92,11 +123,16 @@ jobs:
           set -euo pipefail
           cp dist/ikant-edu-runtime.tar.gz "$RUNNER_TEMP/k1-tampered.tar.gz"
           printf 'FORGED' >> "$RUNNER_TEMP/k1-tampered.tar.gz"
-          if gh attestation verify "$RUNNER_TEMP/k1-tampered.tar.gz" --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" >/dev/null 2>&1; then
+          if gh attestation verify "$RUNNER_TEMP/k1-tampered.tar.gz" --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --source-ref "$GITHUB_REF" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" >/dev/null 2>&1; then
             echo 'K1_SIGSTORE_TAMPER_ADMITTED'; exit 1
           fi
-          if gh attestation verify dist/ikant-edu-runtime.tar.gz --repo "$GITHUB_REPOSITORY" --source-digest "$(printf '0%.0s' {1..40})" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" >/dev/null 2>&1; then
+          if gh attestation verify dist/ikant-edu-runtime.tar.gz --repo "$GITHUB_REPOSITORY" --source-digest "$(printf '0%.0s' {1..40})" --source-ref "$GITHUB_REF" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" >/dev/null 2>&1; then
             echo 'K1_FOREIGN_SOURCE_ADMITTED'; exit 1
+          fi
+          wrong_ref="refs/heads/ikant-k1-negative-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test "$wrong_ref" != "$GITHUB_REF"
+          if gh attestation verify dist/ikant-edu-runtime.tar.gz --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --source-ref "$wrong_ref" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" --predicate-type 'https://slsa.dev/provenance/v1' --deny-self-hosted-runners >/dev/null 2>&1; then
+            echo 'K1_WRONG_SOURCE_REF_ADMITTED'; exit 1
           fi
           echo 'K1_SIGNED_NEGATIVES_KILLED'
       - name: Publish independently verified candidate (not a release)
@@ -138,11 +174,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh attestation verify dist/received/ikant-edu-runtime.tar.gz --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" --predicate-type 'https://slsa.dev/provenance/v1' --deny-self-hosted-runners
+          gh attestation verify dist/received/ikant-edu-runtime.tar.gz --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --source-ref "$GITHUB_REF" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" --predicate-type 'https://slsa.dev/provenance/v1' --deny-self-hosted-runners
           cp dist/received/ikant-edu-runtime.tar.gz "$RUNNER_TEMP/altered.tar.gz"
           printf FORGED >> "$RUNNER_TEMP/altered.tar.gz"
-          if gh attestation verify "$RUNNER_TEMP/altered.tar.gz" --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" >/dev/null 2>&1; then exit 1; fi
-          if gh attestation verify dist/received/ikant-edu-runtime.tar.gz --repo "$GITHUB_REPOSITORY" --source-digest "$(printf '0%.0s' {1..40})" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" >/dev/null 2>&1; then exit 1; fi
+          if gh attestation verify "$RUNNER_TEMP/altered.tar.gz" --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --source-ref "$GITHUB_REF" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" >/dev/null 2>&1; then exit 1; fi
+          if gh attestation verify dist/received/ikant-edu-runtime.tar.gz --repo "$GITHUB_REPOSITORY" --source-digest "$(printf '0%.0s' {1..40})" --source-ref "$GITHUB_REF" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" >/dev/null 2>&1; then exit 1; fi
+          wrong_ref="refs/heads/ikant-k1-negative-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test "$wrong_ref" != "$GITHUB_REF"
+          if gh attestation verify dist/received/ikant-edu-runtime.tar.gz --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --source-ref "$wrong_ref" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" --predicate-type 'https://slsa.dev/provenance/v1' --deny-self-hosted-runners >/dev/null 2>&1; then
+            echo 'K1_WRONG_SOURCE_REF_ADMITTED'; exit 1
+          fi
+          if [[ "$GITHUB_REF" == 'refs/heads/main' ]]; then
+            echo 'MAIN_SOURCE_REF_VERIFIED_NOT_RELEASED'
+          else
+            echo 'CANDIDATE_SOURCE_REF_VERIFIED_NOT_RELEASED'
+          fi
           echo 'DISTRIBUTED_SIGNED_RUNTIME_VERIFIED_NOT_RELEASED'
   k1-failure-witness:
     needs: k1-reproducibility-and-denials

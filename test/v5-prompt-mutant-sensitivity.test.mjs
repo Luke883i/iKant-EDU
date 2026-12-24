@@ -39,7 +39,7 @@ function jobBody(workflow,id){
 }
 function verifyFullHistory(workflow,id){
  const job=jobBody(workflow,id);
- assert.equal((job.match(/^\s*-\s+uses: actions\/checkout@v4\s*$/gm)??[]).length,1,'Checkout owner: '+id);
+ assert.equal((job.match(/^\s*-\s+uses: actions\/checkout@11d5960a326750d5838078e36cf38b85af677262\s*$/gm)??[]).length,1,'Checkout owner: '+id);
  assert.equal((job.match(/^\s*fetch-depth:\s*0\s*$/gm)??[]).length,1,'Full Git history required: '+id);
  assert.equal((job.match(/^\s*fetch-depth:/gm)??[]).length,1,'Ambiguous Git history: '+id);
 }
@@ -75,7 +75,9 @@ function verifyNativeCiCoverage(workflow,historical){
  assert.match(historical,/writeFileSync\(join\(wt,'src\/faculties\.mjs'\),facultiesBytes\)/);
  assert.match(historical,/assert\.equal\(result\.source_blobs\.faculties,FACULTIES\)/);
  assert.match(workflow,/v5-reviewed-30-analysis\.json/);
- assert.match(workflow,/actions\/upload-artifact@v4/);
+ const uploadRefs=[...workflow.matchAll(/uses:\s*actions\/upload-artifact@([^\s]+)/g)].map(m=>m[1]);
+ assert.ok(uploadRefs.length>0,'Upload evidence owner missing');
+ assert.ok(uploadRefs.every(ref=>ref==='ea165f8d65b6e75b540449e92b4886f43607fa02'),'Upload evidence must use verified Action revision');
  for(const owner of ['e2e.test.mjs','pr3-contract.test.mjs','v5-v3-recovery.test.mjs',
   'v5-review-30.test.mjs','v5-causal-factorial.test.mjs','v5-crosswalk-audit.test.mjs']){
   assert.ok(owner.endsWith('.test.mjs')&&existsSync(new URL('../test/'+owner,import.meta.url)),
@@ -120,6 +122,10 @@ test('V5H CI negative: logging must not mask failure; historical VSC30 pin canno
   [workflow.replace('set -o pipefail','set +o pipefail'),historical],
   [workflow.replace('npm test 2>&1 | tee','npm test || true 2>&1 | tee'),historical],
   [mutateHistory(workflow,'test'),historical],
+  [workflow.replaceAll('actions/checkout@11d5960a326750d5838078e36cf38b85af677262','actions/checkout@v4'),historical],
+  [workflow.replaceAll('actions/checkout@11d5960a326750d5838078e36cf38b85af677262','actions/checkout@'+'0'.repeat(40)),historical],
+  [workflow.replaceAll('actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02','actions/upload-artifact@v4'),historical],
+  [workflow.replaceAll('actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02','actions/upload-artifact@'+'0'.repeat(40)),historical],
   ...(/^  roadmap-alignment:$/m.test(workflow)?[[mutateHistory(workflow,'roadmap-alignment'),historical]]:[]),
   [workflow.replace('node scripts/v5-review-30-historical.mjs','node scripts/v5-review-30.mjs'),historical],
   [workflow.replace('npm run falsify','npm run fake-green'),historical],
