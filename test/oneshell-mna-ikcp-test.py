@@ -1,7 +1,7 @@
 """Exercise actual carrier iKCP methods with synthetic projection and real planner.
 No socket, live child, user state or external permission; source checks use isolated candidate bytes.
 """
-import copy, hashlib, importlib.util, json, pathlib, sys, threading, types, tempfile, subprocess
+import copy, hashlib, importlib.util, json, pathlib, sys, threading, types, tempfile, subprocess, shutil
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def load(path):
     s=importlib.util.spec_from_file_location(path.stem,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
@@ -55,16 +55,28 @@ def run(root,carrier_path):
     send,call,ref,snap=fixture();r=ref('partial',dict(scope,rights={'logo':True,'voice':False}));check(r['adoption']['anchors'][0]['markdown'] and r['adoption']['anchors'][1]['markdown'] is None,'partial role');call('adopt',declaration=decl(r));call('report',report=report(r,'AUTHORED'),capture=None)
     send,call,ref,snap=fixture('1.0.134');r=ref('legacy');check('adoption' not in r,'legacy compatible');call('report',report=report(r,'UNAVAILABLE'),capture=None);check(send('status')['transport_blocked'] is True,'legacy original behavior')
     return n
-if __name__=='__main__':
-    path=ROOT/'scripts/session-host-carrier.py';n=run(ROOT,path);original=path.read_text();killed=[];survivors=[]
+def main(root):
+    path=root/'scripts/session-host-carrier.py';n=run(root,path);original=path.read_text();killed=[];survivors=[]
     mutations=[('skip-adopt','require(pending[\'adopted\'],\'MNA_ADOPTION_REQUIRED\')','require(True,\'MNA_ADOPTION_REQUIRED\')'),('skip-anchor','require(json.dumps(d[\'adoption\']','require(True or json.dumps(d[\'adoption\']'),('skip-freshness',"require(pending['snapshot_sha256']==digest", "require(True or pending['snapshot_sha256']==digest"),('poison-pre-adoption','and not pre_adoption_unavailable and (report','and (report'),('clear-fence',"if mna:receipt['adoption_status']", "if mna:state['transport_blocked']=False\n                if mna:receipt['adoption_status']"),('skip-single',"pending is not None and not pending['adopted']","pending is not None")]
     with tempfile.TemporaryDirectory() as td:
         for name,old,new in mutations:
             assert original.count(old)==1,name
             dst=pathlib.Path(td)/(name+'.py');dst.write_text(original.replace(old,new,1))
-            try:run(ROOT,dst)
+            try:run(root,dst)
             except AssertionError as e:killed.append({'id':name,'oracle':str(e)})
             else:survivors.append(name)
-        dst=pathlib.Path(td)/'neutral.py';dst.write_text(original+'\n# neutral\n');assert run(ROOT,dst)==n
-    assert path.read_text()==original;assert run(ROOT,path)==n;assert not survivors,survivors
+        dst=pathlib.Path(td)/'neutral.py';dst.write_text(original+'\n# neutral\n');assert run(root,dst)==n
+    assert path.read_text()==original;assert run(root,path)==n;assert not survivors,survivors
     print(json.dumps(dict(assertions=n,physical_carrier_killed=killed,survivors=survivors,neutral_survived=True,restored_assertions=n,scope='ACTUAL_CARRIER_METHOD_SYNTHETIC_PROJECTION_REAL_PLANNER',native_visibility='NOT_ATTESTED')))
+
+if __name__=='__main__':
+    # A full Git checkout has no generated source-lock.json. Isolate the method
+    # fixture rather than creating or trusting a runtime lock in the worktree.
+    with tempfile.TemporaryDirectory() as td:
+        root=pathlib.Path(td)
+        owner=load(ROOT/'scripts/session-host-carrier.py')
+        paths=owner.FIELD_HOST_FILES|{'assets/branding/ikant-oneshell.png','project/ONESHELL_PRESENTATION.md'}
+        for rel in paths:
+            dest=root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
+        (root/'source-lock.json').write_text('{"scope":"SYNTHETIC_METHOD_FIXTURE_NOT_BOOTSTRAP"}\n')
+        main(root)
