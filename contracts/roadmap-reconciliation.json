@@ -782,19 +782,29 @@
     "previous_packet": "a3ea023911f4fdaec466fa0fd22847fcd79a54a4",
     "changes": [
       {
+        "path": "README.md",
+        "before": "100644 blob 53e6b6fac21be43aa221e2721f046cf81b57628f",
+        "after": "100644 blob 2a638c57ae87bccc272b4a402f15958184ce4b08"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 4167996bb82f924d20037e56c4b8a49db18869ed",
-        "after": "100644 blob 82cbfa89663bb2c3f2c2e4e191bb103ecf5dfb13"
+        "after": "100644 blob 3466a5b5aec925f6293589a8c5d26964504d5572"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 98ebb589cadb121372a4ab45652215ddeacbc4a4",
-        "after": "100644 blob e16733951203ff3fe7209ecf35ee9b9b6548c61f"
+        "after": "100644 blob d9b82f043d4186ec12f2bca62992f6b11313c8af"
       },
       {
         "path": "docs/IKCP_CONTRACT_PIN.md",
         "before": "100644 blob 8cbc3cca577c5b6951e4f749bb8f8e61e8b355f0",
         "after": "100644 blob 579c4ef6c6c267d32ee816c4b4cdd60519c1ad15"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 13f777b36225b8cf486cbf28e7bb7a64e81331f4",
+        "after": "100644 blob 6fb85cb6dfdb3788bf6dab3362b69751c4d99fcc"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -847,7 +857,7 @@
     "decision": "KEEP",
     "intent": "Install LARA/2 with three independently eligible routes and recurrent bounded prepublication correction; preserve exact original A, PNGs, historical oracles and no cognitive authority.",
     "before_assessment": "MNA and iKCP preserve eligible RAW anchors but cannot recover alternative transport when scope is missing or refuted. LARA/1 limited repair to one RAW recomputation.",
-    "after_assessment": "Exact ten pre-PR blobs and reader bindings transferred to Git; pre-PR records 131072 finite cases, 69 named controls and 16 new physical lesions, synthetic native adapters. Exact candidate native CI and actual client remain unobserved. Native R0 source counterexample identified during review: the exact original pre-PR omitted the required render-it-beside and before-ESITO clauses. Restored in 7996-byte prompt; native check still pending. AXON incremental transplant: eight exact candidate postimages; isolated laboratory records 131072 temporal cases, zero mismatches, 27 physical lesions rejected including inherited, 96 runtime controls, 3 Node wrappers. Corrected F01 reservation per carrier frame for cooperating adapters, F02 evidence renewal, F03 partial capture. Native CI of this successor not yet run; independent Project client still open.",
+    "after_assessment": "Exact ten pre-PR blobs and reader bindings transferred to Git; pre-PR records 131072 finite cases, 69 named controls and 16 new physical lesions, synthetic native adapters. Exact candidate native CI and actual client remain unobserved. Native R0 source counterexample identified during review: the exact original pre-PR omitted the required render-it-beside and before-ESITO clauses. Restored in 7996-byte prompt; native check still pending. AXON incremental transplant: eight exact candidate postimages; isolated laboratory records 131072 temporal cases, zero mismatches, 27 physical lesions rejected including inherited, 96 runtime controls, 3 Node wrappers. Corrected F01 reservation per carrier frame for cooperating adapters, F02 evidence renewal, F03 partial capture. Native CI of this successor not yet run; independent Project client still open. Prior exact-HEAD CI diagnostic identifies stale measured anatomy and stale generated census; README and developer guide now derive from authentic ancestor tree 78a60b4696214b1aef7539822cf71531f5c98cb6 (607 tracked files, 7819.067 decimal kB; K1 39, legacy handoff 26, FIELD/3 35 tracked inputs); preserve all measurement and mutation oracles. Exact new census still required.",
     "next_action": "Acquire the native candidate census from the existing read-only proposal job, commit the generated receipt, reconcile all voting oracles and exact received package. Actual native manifestation remains external.",
     "rollback": "Reviewed inverse source successor and native regeneration of receipts; do not replay, restart or modify the live cognitive session.",
     "falsifiers": [
@@ -880,6 +890,12 @@
         "counterexample": "F01 two publishers for one frame; F02 new digest on identical route; F03 conforming single selected asset capture. AXON corrects in controlled isolated carrier and planner; uninstrumented native path remains outside enforcement.",
         "oracle": "test/oneshell-lara-adaptive-test.py; pre-PR temporal 131072 and isolated runtime controls",
         "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Historical anatomy snapshot still covers all candidate paths and distribution sizes.",
+        "counterexample": "Prior snapshot had 604 tracked files; LARA adds three tests. Native Surface/Composition/Ranking/Access/Qualification first failing oracle Engineering measured anatomy; exact Git tree has 607 files.",
+        "oracle": "test/repository-simplification-contract.test.mjs verifyMeasuredAnatomy; authentic candidate tree 78a60b4696214b1aef7539822cf71531f5c98cb6",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -898,10 +914,12 @@
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Shared delivered setup and reader pins change; exact candidate received package must requalify this surface.",
+          "reason": "Measured anatomy and shared delivered setup/reader sources change; exact candidate received package must requalify this surface.",
           "consumer_evidence": "Exact Git source and isolated pre-PR carrier observations only; native candidate voting CI not yet executed.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
@@ -915,10 +933,12 @@
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Shared delivered setup and reader pins change; exact candidate received package must requalify this surface.",
+          "reason": "Measured anatomy and shared delivered setup/reader sources change; exact candidate received package must requalify this surface.",
           "consumer_evidence": "Exact Git source and isolated pre-PR carrier observations only; native candidate voting CI not yet executed.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
