@@ -886,6 +886,9 @@ class Carrier:
             if action=='status' and set(obj)==common:
                 pending=state['pending']
                 extra={'adoption':pending['adoption'],'adopted':pending['adopted']} if pending and 'adoption' in pending else {}
+                if pending and 'lara_feedback' in pending:extra['lara_feedback']=pending['lara_feedback']
+                if 'adaptive_refuted' in state:extra['adaptive_refuted']=[list(x) for x in sorted(state['adaptive_refuted'])]
+                if pending and 'adaptive_gains' in pending:extra.update(adaptive_gains=pending['adaptive_gains'],adaptive_attempts=pending['adaptive_attempts'])
                 return out('OBSERVATION_ONLY',contract=state['contract'],pin=state['pin'],expected=pending['expected'] if pending else None,last=state['last'],transport_blocked=state['transport_blocked'],**extra)
             require(self.boot and snapshot['journal_readback']=='MATCHED_LOCAL_READBACK' and snapshot['child_alive'] and not any((self.pending,self.failed,self.closed,self.delivery_gap,self.reconciling,self.diary_command,self.focus_query,self.focus_pending)), 'IKCP_CONTINUITY_BLOCKED')
             # Reopen the same locked bytes before accepting any new negotiation.
@@ -909,32 +912,128 @@ class Carrier:
                 state['pin']=dict(p);return out('PIN_BOUND_SELF_DECLARED',pin=p)
             p=state['pin'];require(p is not None and obj.get('pinSha256')==p['pin_sha256'],'IKCP_PIN_REQUIRED')
             common=common|{'pinSha256'}
-            mna=c['configuration']=='1.0.135-mna'
+            lara=c['configuration']=='1.0.136-lara'
+            adaptive=c['configuration']=='1.0.136-lara2'
+            mna=adaptive or lara or c['configuration']=='1.0.135-mna'
+            def lara_owner():
+                path=self.field_source/'scripts/host-brand-plan.py';raw=path.read_bytes()
+                require(hashlib.sha256(raw).hexdigest()==pins['scripts/host-brand-plan.py'],'IKCP_COMPONENT_MISMATCH')
+                module=types.ModuleType('ikcp_lara_owner');module.__file__=str(path);exec(compile(raw,str(path),'exec'),module.__dict__)
+                return module
+            def adaptive_scope(scope):
+                module=lara_owner()
+                require(module.adaptive_scope_valid(scope),'ADAPTIVE_SCOPE_INVALID')
+                if scope['denial_observed']:state['transport_blocked']=True
+                fences=state.setdefault('adaptive_refuted',set())
+                try:fences.update(module.adaptive_refutations(c,scope))
+                except ValueError as e:raise GuardError(str(e)) from e
+                return module,fences
+            def adaptive_selection(recipe,scope,previous=None,used=()):
+                module,fences=adaptive_scope(scope)
+                data=module.v3_handoff_assets(self.field_source,head=self.head,trusted_head=self.head)
+                # Local carrier observes only the authenticated ZIP source; no inferred Project/Git access.
+                originals={role:module.adaptive_acquire(role,{'zip':(True,lambda role=role:data['assets'][role])})[1] for role in ('logo','voice')}
+                candidates=module.adaptive_candidates(recipe,scope,originals,data['metadata'],blocked=state['transport_blocked'],refuted=fences)
+                try:return module.adaptive_adoption(recipe,candidates,previous,refuted=fences,used=used)
+                except ValueError as e:raise GuardError(str(e)) from e
             if action=='reference' and set(obj)==common|{'frameId','ownerObservation','pendingOriginal','uncertainEffect','targetScope'}:
                 f=obj['frameId'];scope=obj['targetScope']
                 require(state['pending'] is None and type(f) is str and NAME.fullmatch(f) and f not in state['ids'] and len(state['ids'])<4096,'IKCP_FRAME_PENDING_OR_REUSED')
                 require(obj['uncertainEffect'] is False and type(obj['pendingOriginal']) is bool,'IKCP_RECONCILE_FIRST')
-                require(exact(scope,('rights','public_fetch_allowed','public_attempt_authorized')) and exact(scope['rights'],('logo','voice')) and all(type(x) is bool for x in (*scope['rights'].values(),scope['public_fetch_allowed'],scope['public_attempt_authorized'])),'IKCP_TARGET_SCOPE_INVALID')
-                target={'surface':c['surface'],'configuration':c['configuration'],**scope,**({'denied':['all']} if state['transport_blocked'] else {})}
+                if adaptive:
+                    adaptive_scope(scope)
+                elif lara:
+                    require(lara_owner().lara_scope_valid(scope),'IKCP_TARGET_SCOPE_INVALID')
+                    if scope['denial_observed']:state['transport_blocked']=True
+                else:
+                    require(exact(scope,('rights','public_fetch_allowed','public_attempt_authorized')) and exact(scope['rights'],('logo','voice')) and all(type(x) is bool for x in (*scope['rights'].values(),scope['public_fetch_allowed'],scope['public_attempt_authorized'])),'IKCP_TARGET_SCOPE_INVALID')
+                # Adaptive profile retains a transport-neutral original FIELD view;
+                # the typed adoption is the only selected transport plan.
+                target={'surface':c['surface'],'configuration':c['configuration'],**({'rights':{'logo':False,'voice':False},'public_fetch_allowed':False,'public_attempt_authorized':False} if adaptive else {k:v for k,v in scope.items() if k!='denial_observed'}),**({'denied':['all']} if state['transport_blocked'] else {})}
                 packet=self.oneshell_reference(pin,f,obj['ownerObservation'],pending_original=obj['pendingOriginal'],ikcp_target=target)
                 recipe=packet['target_recipe'];require(type(recipe) is dict,'IKCP_TARGET_RECIPE_REQUIRED')
                 expected={'pin_sha256':p['pin_sha256'],'challenge':uuid.uuid4().hex+uuid.uuid4().hex,'frame_id':f,'recipe_sha256':packet['target_recipe_sha256'],'uncertain':False}
+                adaptive_initial=adaptive_selection(recipe,scope) if adaptive else None
                 state['pending']={'expected':expected,'recipe':recipe,'snapshot_sha256':digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False))}
                 state['ids'].add(f)
                 extra={}
-                if mna:
+                if adaptive:
+                    adoption=adaptive_initial
+                    state['pending'].update(adoption=adoption,adopted=False,adaptive_gains=0,adaptive_attempts=0,adaptive_used=lara_owner().adaptive_used(adoption),adaptive_scope=scope)
+                    extra={'adoption':adoption,'adaptive_gains':0,'adaptive_attempts':0}
+                elif mna:
                     adoption={'schema':'ikant-mna-anchors/1','anchors':self.mna_anchors(recipe),
                               'order':recipe['layout']['order'],'frame_count':1}
                     state['pending'].update(adoption=adoption,adopted=False)
                     extra={'adoption':adoption}
+                if lara:
+                    module=lara_owner()
+                    feedback=module.lara_feedback(recipe,scope,blocked=state['transport_blocked'],adopted=False,used=False)
+                    state['pending'].update(lara_scope=scope,lara_used=False,lara_feedback=feedback,
+                        lara_owner_observation=obj['ownerObservation'],lara_pending_original=obj['pendingOriginal'])
+                    extra['lara_feedback']=feedback
                 return out('FRAME_CHALLENGE_ISSUED',expected=expected,reference=packet,implementation_assurance='SELF_DECLARED',**extra)
-            if action=='adopt' and mna and set(obj)==common|{'declaration'}:
+            if action=='repair_brand_scope' and adaptive and set(obj)==common|{'expected','targetScope'}:
+                pending=state['pending'];scope=obj['targetScope']
+                require(pending is not None and exact(obj['expected'],pending['expected']) and all(type(obj['expected'][k]) is type(v) and obj['expected'][k]==v for k,v in pending['expected'].items()),'ADAPTIVE_BINDING_MISMATCH')
+                require(pending['snapshot_sha256']==digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False)),'ADAPTIVE_STALE')
+                module,fences=adaptive_scope(scope)
+                require(all(scope['rights'][a['role']] for a in pending['adoption']['anchors'] if a['transport'] is not None),'ADAPTIVE_SCOPE_RECHECK_FAILED')
+                require(not state['transport_blocked'] and not pending['adopted'] and pending['adaptive_attempts']<12,'ADAPTIVE_REPAIR_FENCED')
+                # Every actual recomputation consumes the finite budget, even if it fails.
+                pending['adaptive_attempts']+=1
+                adoption=adaptive_selection(pending['recipe'],scope,pending['adoption'],pending['adaptive_used'])
+                require(module.adaptive_gain(pending['adoption'],adoption,fences),'ADAPTIVE_NO_STRICT_GAIN')
+                require(pending['snapshot_sha256']==digest(json.dumps(self.projection_status(),sort_keys=True,separators=(',',':'),allow_nan=False)),'ADAPTIVE_STALE')
+                expected=dict(pending['expected'],challenge=uuid.uuid4().hex+uuid.uuid4().hex)
+                pending.update(expected=expected,adoption=adoption,adaptive_gains=pending['adaptive_gains']+1,adaptive_scope=scope)
+                pending['adaptive_used'].update(module.adaptive_used(adoption))
+                return out('ADAPTIVE_PREPUBLICATION_REPAIRED',expected=expected,adoption=adoption,adaptive_gains=pending['adaptive_gains'],adaptive_attempts=pending['adaptive_attempts'],implementation_assurance='SELF_DECLARED')
+            if action=='repair_brand_scope' and lara and set(obj)==common|{'expected','targetScope'}:
+                pending=state['pending'];scope=obj['targetScope'];module=lara_owner()
+                require(pending is not None and exact(obj['expected'],pending['expected']) and all(type(obj['expected'][k]) is type(v) and obj['expected'][k]==v for k,v in pending['expected'].items()),'LARA_BINDING_MISMATCH')
+                require(pending['snapshot_sha256']==digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False)),'LARA_STALE')
+                require(module.lara_feedback(pending['recipe'],pending['lara_scope'],blocked=state['transport_blocked'],adopted=pending['adopted'],used=pending['lara_used'])['repair_eligible'],'LARA_REPAIR_FENCED')
+                require(module.lara_scope_valid(scope),'IKCP_TARGET_SCOPE_INVALID')
+                if scope['denial_observed']:
+                    state['transport_blocked']=True
+                    pending['lara_feedback']=module.lara_feedback(pending['recipe'],scope,blocked=True,adopted=False,used=pending['lara_used'])
+                    raise GuardError('LARA_DENIAL_OBSERVED')
+                require(module.lara_scope_progress(pending['lara_scope'],scope),'LARA_SCOPE_NO_PROGRESS')
+                # Consume the one read-only repair before recomputation, even on failure.
+                pending['lara_used']=True
+                pending['lara_feedback']=module.lara_feedback(pending['recipe'],pending['lara_scope'],blocked=False,adopted=False,used=True)
+                f=pending['expected']['frame_id']
+                target={'surface':c['surface'],'configuration':c['configuration'],**{k:v for k,v in scope.items() if k!='denial_observed'}}
+                packet=self.oneshell_reference(pin,f,pending['lara_owner_observation'],pending_original=pending['lara_pending_original'],ikcp_target=target)
+                recipe=packet['target_recipe']
+                require(module.lara_accept_repair(pending['recipe'],recipe),'LARA_NO_STRICT_ANCHOR_GAIN')
+                require(pending['snapshot_sha256']==digest(json.dumps(self.projection_status(),sort_keys=True,separators=(',',':'),allow_nan=False)),'LARA_STALE')
+                expected=dict(pending['expected'],challenge=uuid.uuid4().hex+uuid.uuid4().hex,recipe_sha256=packet['target_recipe_sha256'])
+                adoption={'schema':'ikant-mna-anchors/1','anchors':self.mna_anchors(recipe),'order':recipe['layout']['order'],'frame_count':1}
+                feedback=module.lara_feedback(recipe,scope,blocked=False,adopted=False,used=True)
+                pending.update(expected=expected,recipe=recipe,adoption=adoption,lara_scope=scope,lara_feedback=feedback)
+                return out('LARA_PREPUBLICATION_REPAIRED',expected=expected,reference=packet,adoption=adoption,lara_feedback=feedback,implementation_assurance='SELF_DECLARED')
+
+            if action=='adopt' and mna and set(obj)==common|{'declaration'}|({'targetScope'} if lara or adaptive else set()):
                 pending=state['pending'];d=obj['declaration']
                 require(pending is not None and not pending['adopted'],'MNA_ADOPTION_PENDING_OR_REUSED')
                 e=pending['expected']
                 require(exact(d,('pin_sha256','challenge','frame_id','recipe_sha256','adoption')) and all(d[k]==e[k] for k in ('pin_sha256','challenge','frame_id','recipe_sha256')),'MNA_ADOPTION_BINDING_MISMATCH')
                 require(pending['snapshot_sha256']==digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False)),'MNA_ADOPTION_STALE')
                 require(json.dumps(d['adoption'],sort_keys=True,separators=(',',':'),allow_nan=False)==json.dumps(pending['adoption'],sort_keys=True,separators=(',',':'),allow_nan=False),'MNA_ANCHOR_MISMATCH')
+                if adaptive:
+                    scope=obj['targetScope'];adaptive_scope(scope)
+                    require(not state['transport_blocked'],'ADAPTIVE_SCOPE_RECHECK_FAILED')
+                    require(adaptive_selection(pending['recipe'],scope,pending['adoption'],pending['adaptive_used'])==pending['adoption'],'ADAPTIVE_SCOPE_RECHECK_FAILED')
+                elif lara:
+                    module=lara_owner()
+                    require(module.lara_scope_valid(obj['targetScope']),'LARA_SCOPE_RECHECK_FAILED')
+                    if obj['targetScope']['denial_observed']:
+                        state['transport_blocked']=True
+                        pending['lara_feedback']=module.lara_feedback(pending['recipe'],obj['targetScope'],blocked=True,adopted=False,used=pending['lara_used'])
+                    require(obj['targetScope']==pending['lara_scope'] and not (state['transport_blocked'] and any(r['uri'] for r in pending['recipe']['roles'])),'LARA_SCOPE_RECHECK_FAILED')
+                    pending['lara_feedback']=module.lara_feedback(pending['recipe'],pending['lara_scope'],blocked=state['transport_blocked'],adopted=True,used=pending['lara_used'])
                 pending['adopted']=True
                 return out('MNA_ADOPTION_DECLARATION_MATCHED',frame_id=e['frame_id'],recipe_sha256=e['recipe_sha256'],implementation_assurance='SELF_DECLARED')
             if action=='report' and set(obj)==common|{'report','capture'}:
@@ -952,8 +1051,11 @@ class Carrier:
                 elif report['outcome']!='AUTHORED':
                     status='HOST_REPORTED_'+report['outcome']
                 else:
-                    status='HOST_REPORT_MATCHED_OBSERVER_UNATTESTED' if all(r['uri'] for r in pending['recipe']['roles']) else 'HOST_REPORTED_TRANSPORT_UNQUALIFIED'
-                    if capture is not None:
+                    selected=all(a['transport'] is not None for a in pending['adoption']['anchors']) if adaptive else all(r['uri'] for r in pending['recipe']['roles'])
+                    status='HOST_REPORT_MATCHED_OBSERVER_UNATTESTED' if selected else 'HOST_REPORTED_TRANSPORT_UNQUALIFIED'
+                    if adaptive and capture is not None:
+                        native=lara_owner().adaptive_capture(pending['recipe'],pending['adoption'],capture)
+                    elif capture is not None:
                         path=self.field_source/'scripts/host-brand-plan.py';raw=path.read_bytes()
                         require(hashlib.sha256(raw).hexdigest()==pins['scripts/host-brand-plan.py'],'IKCP_COMPONENT_MISMATCH')
                         module=types.ModuleType('ikcp_capture_owner');module.__file__=str(path);exec(compile(raw,str(path),'exec'),module.__dict__)

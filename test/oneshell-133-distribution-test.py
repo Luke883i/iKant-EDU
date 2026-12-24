@@ -245,9 +245,69 @@ def run(archive,head,digest,verifier):
     ck('socket_read_only_'+str(i),child.projection_status()==before)
 
   finally:child.close()
+  lara_received_checks(c,root,ext,head,w,lambda label,ok:ck("lara_"+label,ok))
+  load(ROOT/'test/oneshell-lara-adaptive-test.py').received_checks(c,root,ext,head,w,ck)
   env={k:val for k,val in os.environ.items() if k in ('PATH','HOME','LANG','TZ')};diagdir=w/'diagnostic';res=subprocess.run([sys.executable,'-I',str(root/'scripts/session-host-carrier.py'),'--directory',str(diagdir),'--archive',str(archive),'--expected-archive-sha256',digest,'--head',head,'--session','os133-diag','--operator-readiness-only','CANARY'],capture_output=True,text=True,env=env,timeout=30)
   ck('canary_unprovisioned_exit',res.returncode==2);report=json.loads(res.stdout);ck('no_cognitive_runtime',report['cognitive_runtime_started'] is False and not diagdir.exists() and report['authority']==0);ck('no_grant',report['focus']['reason']=='FOCUS_MODE_NOT_PROVISIONED')
  return {'schema':'oneshell-133-received-test/1','head':head,'archive_sha256':digest,'checks':checks,'scope':'RECEIVED_LOCAL_REFERENCE_ONLY','authority':0,'native_visibility':'NOT_ATTESTED','operator_grant':'NOT_OBSERVED'}
+
+def lara_received_checks(m,src,ext,head,root,check):
+ """Real isolated Node/received-source carrier; synthetic rights and no target publication.
+ One fresh test carrier; never mutate a live contract or a user session.
+ """
+ def sha(x):return hashlib.sha256(x).hexdigest()
+ def canon(x):return json.dumps(x,ensure_ascii=True,separators=(',',':'),allow_nan=False).encode()
+ def scope(i,denied=False):return {'rights':{'logo':bool(i&1),'voice':bool(i&2)},'public_fetch_allowed':bool(i&4),'public_attempt_authorized':bool(i&8),'denial_observed':denied}
+ c=m.Carrier(root/'isolated-carrier',src,head,'lara-n3-test',lock_path=src/'source-lock.json',env={'IKANT_DIARY_AUTO_ENABLED':'0'},field_extension=ext)
+ try:
+  boot=c.next(10);check('actual Node bootstrap',boot and boot['status']=='PASS_SCOPED');check('initial state has no turn',not c.pending and c.last_terminal is None)
+  c.diary('status');status=c.next(10);check('actual diary status',status and status.get('event')=='diary_status');check('actual H2 consent phase',c.field_plan()['plan']['phase']=='H2_CONSENT');c.opt_out();opt=c.next(10);check('actual diary opt-out',opt and opt.get('event')=='diary_opted_out');check('actual READY phase',c.field_plan()['plan']['phase']=='READY')
+  server=threading.Thread(target=m.serve_local,args=(c,),daemon=True);server.start()
+  port=c.directory/'port'
+  for _ in range(100):
+   if port.is_socket():break
+   time.sleep(.02)
+  check('same UID private socket',port.is_socket() and port.stat().st_mode & 0o777==0o600)
+  def wire(obj):
+   with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as conn:
+    conn.settimeout(15);conn.connect(str(port));conn.sendall(canon(obj)+b'\n')
+    with conn.makefile('rb') as f:return json.loads(f.readline())
+  snap=c.projection_status();check('journal matched',snap['journal_readback']=='MATCHED_LOCAL_READBACK');pin={k:snap[k] for k in ('source_head','session','epoch','child_pid','carrier_sha256','carrier_blob')}
+  def call(action,**kw):return c.ikcp({'op':'ikcp','action':action,'expectedPin':pin,**kw})
+  con=call('contract',surface='project-chatgpt',configuration='1.0.136-lara')['contract'];dg=sha(canon([con[k] for k in ('head','owner','session','surface','configuration','challenge','profile')]));pg=sha(canon([dg,'lab','OPAQUE']));call('bind',pin={'contract_sha256':dg,'adapter':'lab','implementation':'OPAQUE','pin_sha256':pg})
+  def op(action,**kw):return call(action,pinSha256=pg,**kw)
+  def ref(i,f,denied=False,obs=None):return op('reference',frameId=f,ownerObservation=obs,pendingOriginal=False,uncertainEffect=False,targetScope=scope(i,denied))
+  def repair(r,i,denied=False):return op('repair_brand_scope',expected=r['expected'],targetScope=scope(i,denied))
+  def adopt(r,i,denied=False):return op('adopt',declaration={**{k:v for k,v in r['expected'].items() if k!='uncertain'},'adoption':r['adoption']},targetScope=scope(i,denied))
+  def report(r,outcome):return op('report',report={**{k:v for k,v in r['expected'].items() if k!='uncertain'},'outcome':outcome},capture=None)
+  def reject(name,fn,code):
+   try:fn()
+   except m.GuardError as e:check(name,str(e)==code)
+   else:raise AssertionError(name)
+  a=ref(0,'first');reject('no progress rejected without effect',lambda:repair(a,0),'LARA_SCOPE_NO_PROGRESS');check('zero rights initially no anchors',not any(x['markdown'] for x in a['adoption']['anchors']));check('real feedback permits repair',a['lara_feedback']['repair_eligible']);b=repair(a,15);check('actual same-frame repair',b['status']=='LARA_PREPUBLICATION_REPAIRED');check('two canonical anchors',all(x['markdown'] for x in b['adoption']['anchors']));check('exact original view preserved',a['reference']['target_recipe']['view']==b['reference']['target_recipe']['view']);check('challenge rotates',a['expected']['challenge']!=b['expected']['challenge']);reject('old adoption blocked',lambda:adopt(a,0),'MNA_ADOPTION_BINDING_MISMATCH');reject('second repair blocked',lambda:repair(b,15),'LARA_REPAIR_FENCED');reject('withdrawn scope blocks adoption',lambda:adopt(b,14),'LARA_SCOPE_RECHECK_FAILED');check('actual adoption',adopt(b,15)['status']=='MNA_ADOPTION_DECLARATION_MATCHED');check('report not pixel proof',report(b,'AUTHORED')['native_visibility']=='NOT_ATTESTED')
+  a=ref(13,'second');check('partial eligibility',bool(a['adoption']['anchors'][0]['markdown']) and not a['adoption']['anchors'][1]['markdown']);b=repair(a,15);check('eligible peer unchanged',a['adoption']['anchors'][0]==b['adoption']['anchors'][0]);adopt(b,15);report(b,'AUTHORED')
+  a=ref(0,'partial-budget');b=repair(a,13);check('first strict gain can be partial',bool(b['adoption']['anchors'][0]['markdown']) and not b['adoption']['anchors'][1]['markdown']);reject('partial strict gain consumes budget',lambda:repair(b,15),'LARA_REPAIR_FENCED');adopt(b,13);check('partial report is not full transport',report(b,'AUTHORED')['status']=='HOST_REPORTED_TRANSPORT_UNQUALIFIED');
+  a=ref(0,'source-drift');locked=src/'scripts/host-brand-plan.py';old=locked.read_bytes();
+  try:
+   locked.write_bytes(old+b'\n# lab drift\n');reject('locked helper drift blocks repair',lambda:repair(a,15),'IKCP_COMPONENT_MISMATCH')
+  finally:locked.write_bytes(old)
+  b=repair(a,15);adopt(b,15);report(b,'AUTHORED');check('byte-exact restored helper',locked.read_bytes()==old)
+  check('visual operations leave initial journal unchanged',c.projection_status()==snap)
+  # An isolated, deliberately synthetic question, never a user turn.
+  check('wire turn accepted',wire({'op':'turn','text':'Quali sono i limiti di una ricevuta locale?','requestId':'lara-lab-1','expectedPin':pin})['status']=='DISPATCH_ATTEMPTED')
+  event=c.next(15)
+  if event.get('schema')==m.ENVELOPE:
+   check('wire completion accepted',wire({'op':'complete','answer':'Risposta di laboratorio: una ricevuta locale non prova una verifica indipendente.'})['status']=='COMPLETION_ATTEMPTED');event=c.next(15)
+  receipt=event['owner_receipt'];original=event['oneshell']['slots']['A'];check('real isolated owner admitted',event['status']=='PASS_SCOPED' and event['new_turn'] and receipt['turn']==1 and bool(original));check('owner and visual A exact',original==event['visual']['slots']['A'] and sha(original.encode())==receipt['answer_sha256']);diary=c.next(15);check('real correlated diary disposition',diary['request_id']=='lara-lab-1' and diary['reason']=='DIARY_EXPLICIT_OPT_OUT')
+  obs={'head':event['source_git_head'],'new_turn':event['new_turn'],**{k:receipt[k] for k in ('turn','seq','answer_sha256','request_sha256','state_sha256')}}
+  snap=c.projection_status();a=ref(0,'admitted',obs=obs);check('real fresh A before repair',a['reference']['target_recipe']['view']['A']==original)
+  b=wire({'op':'ikcp','action':'repair_brand_scope','expectedPin':pin,'pinSha256':pg,'expected':a['expected'],'targetScope':scope(15)});check('wire repair on admitted A',b['status']=='LARA_PREPUBLICATION_REPAIRED' and b['reference']['target_recipe']['view']['A']==original);check('wire rejects stale adoption',wire({'op':'ikcp','action':'adopt','expectedPin':pin,'pinSha256':pg,'declaration':{**{k:v for k,v in a['expected'].items() if k!='uncertain'},'adoption':a['adoption']},'targetScope':scope(0)})=={'status':'BLOCKED_OR_UNCERTAIN','automatic_retry':False});adopt(b,15);report(b,'AUTHORED');check('journal and original A preserved after wire repair',c.projection_status()==snap)
+  cached=ref(15,'cached');check('cached A remains empty',cached['reference']['target_recipe']['view']['A']=='');report(cached,'UNAVAILABLE')
+  a=ref(0,'third');check('fresh scope not sticky',a['lara_feedback']['repair_eligible']);reject('explicit denial on repair',lambda:repair(a,15,True),'LARA_DENIAL_OBSERVED');check('denial fenced',call('status')['transport_blocked']);report(a,'UNAVAILABLE');b=ref(15,'fourth');check('denial survives new frame',not any(x['markdown'] for x in b['adoption']['anchors']));report(b,'UNAVAILABLE');check('exactly one isolated cognitive event and no replay',c.last_terminal['turn']==1 and not c.pending and len(c.used_ids)==1);check('journal unchanged by visual operations',c.projection_status()==snap)
+ finally:
+  c.close()
+  if 'server' in locals():server.join(2)
+
 
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--archive',type=pathlib.Path,required=True);p.add_argument('--head',required=True);p.add_argument('--digest',required=True);p.add_argument('--out',type=pathlib.Path,required=True);p.add_argument('--verifier',type=pathlib.Path,default=ROOT/'scripts/verify-session-handoff.py');a=p.parse_args();r=run(a.archive.resolve(),a.head,a.digest,a.verifier.resolve());a.out.write_text(json.dumps(r,indent=2)+'\n');print('OneShell 1.0.133 received reference checks:',len(r['checks']))
