@@ -848,12 +848,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 04282e84b5b1f5a4c182081e7fb09721d67ba648",
-        "after": "100644 blob 35e17fb909b60252fe6e5f2862771b55c2a53b4a"
+        "after": "100644 blob 2971eff174c8a9ec1ac14f95e25c4cf434ee66c7"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob ad54f2efe4c11e49e4b41deec73f32cce7c2725a",
-        "after": "100644 blob fa6e341220f01343ade42620d30c90340f2875a5"
+        "after": "100644 blob a4b578d380957db69e98b79873615c58a5b599c6"
       },
       {
         "path": "docs/IKCP_CONTRACT_PIN.md",
@@ -873,7 +873,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 1869772149570bc605d73dba662d2c73bae5e03c",
-        "after": "100644 blob 8ff63a8204ebd1678724a060bc7466ca725608be"
+        "after": "100644 blob d202a613c9edc03c9a7402912e9223b988e01160"
       },
       {
         "path": "scripts/host-brand-plan.py",
