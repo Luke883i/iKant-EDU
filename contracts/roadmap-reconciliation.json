@@ -923,7 +923,6 @@
           "reason": "Exact LARA candidate alters this owner; inherited native oracle and independent target verification remain open.",
           "consumer_evidence": "Exact Git source and isolated pre-PR carrier observations only; native candidate voting CI not yet executed.",
           "changed_paths": [
-            "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
@@ -940,7 +939,6 @@
           "reason": "Exact LARA candidate alters this owner; inherited native oracle and independent target verification remain open.",
           "consumer_evidence": "Exact Git source and isolated pre-PR carrier observations only; native candidate voting CI not yet executed.",
           "changed_paths": [
-            "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
@@ -957,7 +955,6 @@
           "reason": "Exact LARA candidate alters this owner; inherited native oracle and independent target verification remain open.",
           "consumer_evidence": "Exact Git source and isolated pre-PR carrier observations only; native candidate voting CI not yet executed.",
           "changed_paths": [
-            "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
@@ -974,7 +971,6 @@
           "reason": "Shared delivered setup and reader pins change; exact candidate received package must requalify this surface.",
           "consumer_evidence": "Exact Git source and isolated pre-PR carrier observations only; native candidate voting CI not yet executed.",
           "changed_paths": [
-            "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
