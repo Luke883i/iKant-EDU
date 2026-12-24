@@ -49,20 +49,6 @@ function mutateHistory(workflow,id){
  assert.notEqual(after,before,'History mutation did not change owner: '+id);
  return workflow.replace(before,after);
 }
-// Only the explicitly fenced AEB artifact upload is non-voting. The
-// native test and physical mutation invocations remain independently voting.
-function votingSource(source){
- const marker='      - name: AEB export retained bytes (explicit main-only opt-in, non-voting)\n';
- if(!source.includes(marker))return source;
- const start=source.indexOf(marker),end=source.indexOf('\n      - name:',start+marker.length);
- assert.ok(end>start&&source.indexOf(marker,start+1)===-1,'AEB export owner');
- const block=source.slice(start,end);
- assert.match(block,/if: \$\{\{ always\(\) && github\.event_name == 'push' && github\.ref == 'refs\/heads\/main' && vars\.IKANT_AEB_EXPORT == '1' && steps\.aeb_capture\.outputs\.ready == '1' \}\}/);
- assert.equal((block.match(/continue-on-error:\s*true/g)??[]).length,1);
- assert.match(block,/uses: actions\/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02/);
- assert.doesNotMatch(block,/\n\s+run:/);
- return source.slice(0,start)+source.slice(end);
-}
 function verifyNativeCiCoverage(workflow,historical){
  // Historical V5H protected the *execution* of npm test, not one YAML spelling.
  // Both forms execute precisely the same target-owned glob and fail closed.
@@ -70,8 +56,9 @@ function verifyNativeCiCoverage(workflow,historical){
  const captured=/Full target-native test suite\n\s+run: \|\n\s+set -o pipefail\n\s+npm test 2>&1 \| tee "\$RUNNER_TEMP\/ikant-native-test\.log"(?:\n|$)/.test(workflow);
  assert.equal(Number(direct)+Number(captured),1,'Native suite must execute once without masking failure');
  assert.equal((workflow.match(/^\s*(?:run: )?npm test(?: 2>&1 \| tee "\$RUNNER_TEMP\/ikant-native-test\.log")?\s*$/gm)??[]).length,1);
- assert.doesNotMatch(votingSource(workflow),/continue-on-error:\s*true|npm test[^\n]*\|\|\s*true/);
+ assert.doesNotMatch(workflow,/continue-on-error:\s*true|npm test[^\n]*\|\|\s*true/);
  if(workflow.includes('AEB prepare source-owned')||workflow.includes('ikant-native-exit')||workflow.includes('codes=("${PIPESTATUS[@]}")')){
+  assert.match(workflow,/name: AEB export retained bytes \(explicit main-only opt-in\)\n\s+if: \$\{\{ always\(\) && github\.event_name == 'push' && github\.ref == 'refs\/heads\/main' && vars\.IKANT_AEB_EXPORT == '1' && steps\.aeb_capture\.outputs\.ready == '1' \}\}\n\s+uses: actions\/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02/);
   assert.match(workflow,/npm test 2>&1 \| tee "\$RUNNER_TEMP\/ikant-native-test\.log"\n\s+codes=\("\$\{PIPESTATUS\[@\]\}"\)\n[^\n]+ikant-native-exit[^\n]*\n\s+exit "\$\(\(codes\[1\] != 0 \? codes\[1\] : codes\[0\]\)\)"\n\s+shell: bash \{0\}/);
  }
  verifyFullHistory(workflow,'test');

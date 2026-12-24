@@ -260,9 +260,8 @@ jobs:
           else
             echo 'AEB unavailable; no native vote or replay claim.'
           fi
-      - name: AEB export retained bytes (explicit main-only opt-in, non-voting)
+      - name: AEB export retained bytes (explicit main-only opt-in)
         if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.IKANT_AEB_EXPORT == '1' && steps.aeb_capture.outputs.ready == '1' }}
-        continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: aeb-capture-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
