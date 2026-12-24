@@ -9,11 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Native longitudinal answers, scoped memory and provider boundaries
@@ -27,11 +27,11 @@ jobs:
     outputs:
       summary: ${{ steps.run.outputs.summary }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Matched abstraction, epistemology and memory campaign
@@ -50,7 +50,7 @@ jobs:
           for(const [p,sha] of [['src/core.mjs',c.candidate_core_blob],[c.campaign.script,c.campaign.blob],[c.campaign.native_test.path,c.campaign.native_test.blob]])assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),sha);
           fs.appendFileSync(process.env.GITHUB_OUTPUT,'summary='+['A','E','M'].map(k=>[k,r.domains[k].candidate_correct,r.domains[k].baseline_correct,r.domains[k].wins,r.domains[k].losses].join('/')).join('-')+'/'+r.digest+'\n');
           NODE
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: knowledge-triangle-native-campaign
@@ -63,11 +63,11 @@ jobs:
     outputs:
       summary: ${{ steps.run.outputs.summary }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Mutate native owners with independent expected outputs
@@ -76,7 +76,7 @@ jobs:
           node scripts/knowledge-triangle-campaign.mjs --falsify > "$RUNNER_TEMP/knowledge-triangle-mutations.json"
           cat "$RUNNER_TEMP/knowledge-triangle-mutations.json"
           node --input-type=commonjs -e 'const r=require(process.argv[1]);require("node:assert/strict").equal(r.killed,23);require("node:assert/strict").equal(r.restored,true);console.log("summary="+r.killed+"/"+r.total)' "$RUNNER_TEMP/knowledge-triangle-mutations.json" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: knowledge-triangle-physical-evidence
@@ -88,11 +88,11 @@ jobs:
     outputs:
       summary: ${{ steps.census.outputs.summary }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Generate and verify receipt in runner workspace only
@@ -102,7 +102,7 @@ jobs:
           node scripts/architecture-census.mjs --check
           cat contracts/architecture-census-receipt.json
           node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("summary="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns,r.census_sha256,r.strategy_sha256].join("/"))' >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: knowledge-triangle-architecture-receipt
           path: contracts/architecture-census-receipt.json
@@ -133,11 +133,11 @@ jobs:
       summary: ${{ steps.factorial.outputs.summary }}
       lesions: ${{ steps.assurance.outputs.summary }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Native CRI obligation and diagnostic counterexamples
@@ -157,7 +157,7 @@ jobs:
           node scripts/recurrent-integral-completion.mjs --factorial "$RUNNER_TEMP/cri-factorial.json" > "$RUNNER_TEMP/cri-completion.json"
           cat "$RUNNER_TEMP/cri-completion.json"
           node --input-type=commonjs -e 'const r=require(process.argv[1]);console.log("summary="+[r.factorial_turns,r.longitudinal_turns,r.local_correct.join("-"),r.critical_false_derivation.join("-"),r.interactions.interaction_AEM.sum,r.report_digest].join("/"))' "$RUNNER_TEMP/cri-completion.json" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: cri-native-causal-and-assurance-evidence

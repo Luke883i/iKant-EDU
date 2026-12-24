@@ -11,7 +11,7 @@ const key=generateKeyPairSync('rsa',{modulusLength:2048});
 const jwk={...key.publicKey.export({format:'jwk'}),kid:KID,alg:'RS256',use:'sig'};
 const fetcher=async()=>new Response(JSON.stringify({keys:[jwk]}),{status:200});
 const env={PORT:'0',RENDER_EXTERNAL_HOSTNAME:HOST,
- RENDER_GIT_COMMIT:'a'.repeat(40),IKANT_RENDER_EXPECTED_HEAD:'a'.repeat(40),
+ RENDER_GIT_REPO_SLUG:'Luke883i/iKant-EDU',RENDER_GIT_BRANCH:'main',IS_PULL_REQUEST:'false',RENDER_GIT_COMMIT:'a'.repeat(40),IKANT_RENDER_EXPECTED_HEAD:'a'.repeat(40),
  IKANT_RENDER_MCP_MODE:'gated',IKANT_RENDER_OPERATOR_ACK:'EXTERNAL_REVIEW_REQUIRED_AND_ACCEPTED_BY_OPERATOR',
  IKANT_RENDER_AUTH_PROVIDER:'workos',IKANT_RENDER_WORKOS_CLIENT_ID:CLIENT,
  IKANT_RENDER_TOKEN_ISSUER:ISSUER,IKANT_RENDER_TOKEN_AUDIENCE:AUD,

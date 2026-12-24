@@ -32,7 +32,8 @@ const mutants=[
 const survivors=runNativePhysicalMutants({root,mutations:mutants,
  oracleTest:'test/k3-release-candidate.test.mjs',
  folders:['src','scripts','test','contracts','docs','project','assets','.github','checks'],
- files:['README.md','ontology.json','package.json','package-lock.json'],
+ // K1 joined composition also verifies these tracked build materials.
+ files:['README.md','ontology.json','package.json','package-lock.json','.node-version','render.yaml'],
  tempPrefix:'ikant-k3-release-mutant-',expectedTests:7,gitFixture:true,
  timeoutMs:40000,maxBuffer:3000000});
 const result={schema:'ikant-k3-release-physical-mutations/1',total:mutants.length,

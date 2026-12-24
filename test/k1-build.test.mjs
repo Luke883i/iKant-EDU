@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,cpSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,cpSync,rmSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {buildRelease} from '../scripts/k1-build.mjs';
+import {buildFromGit} from '../scripts/build-session-handoff.mjs';
 import {verifyRelease} from '../scripts/k1-verify-build.mjs';
 import {forgeOmittedTrackedSource} from '../scripts/k1-omission-falsifier.mjs';
 const sha=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -96,6 +97,12 @@ test('K1b signing authority is distinct from local builder and impossible to sel
  for(const x of [readOnly,verification])assert.doesNotMatch(x,/^\s+(?:id-token|attestations): write\s*$/m,'K1_READ_ONLY_AUTHORITY_DRIFT');
  for(const text of ['attestations: write','id-token: write','gh attestation verify','--source-digest "$GITHUB_SHA"','--signer-workflow'])assert.ok(signing.includes(text));
  assert.ok(verification.includes('gh attestation verify'));
+ assert.match(readOnly,/bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746/);
+ assert.match(readOnly,/validate --input-file .* --input-version v1_6 --fail-on-errors/);
+ assert.match(readOnly,/npm audit --omit=dev --audit-level=high --json/);
+ const handoff=readFileSync(new URL('../.github/workflows/session-handoff.yml',import.meta.url),'utf8');
+ for(const required of ['--field-lock="$RUNNER_TEMP/joined-field/source-lock.json"','--source-ref "$GITHUB_REF"','--source-digest "$GITHUB_SHA"','k1-received.zip','attestations: read'])assert.ok(handoff.includes(required),'JOIN_REQUIRED:'+required);
+ assert.doesNotMatch(handoff,/^\s+(?:id-token|attestations): write\s*$/m);
 });
 
 
@@ -131,6 +138,10 @@ test('K1b semantic regression: coherent unsigned metadata is not authority',{tim
    ['type',({b})=>b.metadata.component.type='library',/SBOM_EXACT_CLAIM/],
    ['nested',({b})=>b.metadata.component.components=[{type:'library',name:'fixture',version:'1.0.0'}],/SBOM_EXACT_CLAIM/],
    ['license',({b})=>b.metadata.component.licenses=[{license:{id:'MIT'}}],/SBOM_EXACT_CLAIM/],
+   ['inventory-hash',({b})=>b.metadata.component.properties.find(p=>p.name==='ikant:source:inventory:sha256').value='0'.repeat(64),/SBOM_EXACT_CLAIM/],
+   ['generator',({b})=>b.metadata.tools.components[0].version='0'.repeat(40),/SBOM_EXACT_CLAIM/],
+   ['fake-author',({b})=>b.metadata.properties.find(p=>p.name==='ikant:author').value='VERIFIED',/SBOM_EXACT_CLAIM/],
+   ['fake-time',({b})=>b.metadata.timestamp='2000-01-01T00:00:00Z',/SBOM_EXACT_CLAIM/],
    ['pointer',({m})=>m.sbom.path='other.json',/MANIFEST_SCOPE_BINDING/],
    ['digest',({m})=>m.sbom.sha256='0'.repeat(64),/MANIFEST_SCOPE_BINDING/],
    ['deployment',({m})=>m.artifact_kind='DEPLOYED',/MANIFEST_SCOPE_BINDING/],
@@ -161,5 +172,55 @@ test('K1b zero-NPM declaration regression: reject drift in pinned Git inputs',{t
    const dir=join(scratch,label);cpSync(base,dir,{recursive:true});rehashFixture(dir,({m,e,stage})=>{writeFileSync(join(stage,path),raw);Object.assign(m.files.find(x=>x.path===path),{sha256:k1Hash(raw),size:raw.length});Object.assign(m.source,{head,tree});Object.assign(e.source,{head,tree});});
    const verified=cli('k1-verify-build.mjs',['--out='+dir,...pins()]);assert.equal(verified.status,1,label);assert.match(verified.stderr,/K1_VERIFY_SBOM_LOCK_MISMATCH/,label);
   }
+ }finally{rmSync(scratch,{recursive:true,force:true});}
+});
+
+// Ref identity is enforced by gh on the signed certificate, not a local label.
+// This native source oracle does not pretend to replay Sigstore.
+test('K1 source-channel and supply-chain guard: pinned actions and actual ref on every signed check',()=>{
+ const dir=new URL('../.github/workflows/',import.meta.url);
+ const y=readFileSync(new URL('k1-provenance.yml',dir),'utf8');
+ const logical=y.replace(/\\\n\s*/g,' ');
+ const calls=logical.split('\n').filter(l=>l.includes('gh attestation verify '));
+ assert.equal(calls.length,8,'K1_REF_VERIFY_CALL_COUNT');
+ assert.equal(calls.filter(l=>l.includes('--source-ref "$GITHUB_REF"')).length,6,'K1_EXPECTED_REF_LOSS');
+ const wrong=calls.filter(l=>l.includes('--source-ref "$wrong_ref"'));
+ assert.equal(wrong.length,2,'K1_WRONG_REF_ORACLE_LOSS');
+ for(const l of wrong){assert.ok(l.includes('--source-digest "$GITHUB_SHA"')&&l.includes('if gh attestation verify')&&l.includes('then'),'K1_WRONG_REF_NOT_SAME_SUBJECT');}
+ assert.equal(y.split('echo \'K1_WRONG_SOURCE_REF_ADMITTED\'; exit 1').length,3,'K1_WRONG_REF_NOT_DENIED');
+ assert.match(y,/if \[\[ "\$GITHUB_REF" == 'refs\/heads\/main' \]\]; then\s+echo 'MAIN_SOURCE_REF_VERIFIED_NOT_RELEASED'\s+else\s+echo 'CANDIDATE_SOURCE_REF_VERIFIED_NOT_RELEASED'/,'K1_CHANNEL_FALSE_PROMOTION');
+ for(const name of readdirSync(dir).filter(n=>/\.ya?ml$/.test(n))){
+  const src=readFileSync(new URL(name,dir),'utf8');
+  for(const [,u] of src.matchAll(/^\s*(?:-\s+)?uses:\s*([^\s#]+).*$/gm)){
+   if(u.startsWith('./'))continue;
+   assert.match(u,/^[^@]+@[a-f0-9]{40}$/,'MUTABLE_ACTION:'+name+':'+u);
+  }
+ }
+});
+
+// Independent cross-profile witness and counterexamples: same unsigned hashes are not enough.
+test('K1b joined composition regression: exact source profiles, build materials and no authority',{timeout:90000},()=>{
+ const scratch=mkdtempSync(join(tmpdir(),'k1-composition-'));
+ try{
+  const head=sha(),gitTree=tree(),base=join(scratch,'base');buildRelease({outputDir:base,expectedHead:head,expectedTree:gitTree});
+  const m=JSON.parse(readFileSync(join(base,'ikant-edu-release-manifest.json'))),c=m.composition;
+  const f=buildFromGit({fieldHost:true}),lock=join(scratch,'source-lock.json');writeFileSync(lock,f.payload.get('source-lock.json'));
+  const fieldPaths=[...f.payload.keys()].filter(p=>p!=='source-lock.json');
+  assert.equal(c.field.source_lock_sha256,k1Hash(readFileSync(lock)));
+  assert.equal(c.field.profile,'FIELD3_HOST_EXTENSION/3');assert.equal(c.field.source_files,fieldPaths.length);
+  assert.equal(c.field.shared,fieldPaths.filter(p=>m.files.some(x=>x.path===p)).length);
+  assert.equal(c.field.k1_only+c.field.shared,m.files.length);assert.equal(c.field.field_only+c.field.shared,fieldPaths.length);
+  const workflows=execFileSync('git',['ls-tree','-r','--name-only',head,'--','.github/workflows'],{encoding:'utf8'}).trim().split('\n');
+  for(const path of [...workflows,'.node-version','render.yaml','contracts/architecture-census-receipt.json','contracts/k1-global-dod.json','contracts/canonical-roadmap.json','scripts/k1-build.mjs','scripts/k1-verify-build.mjs','scripts/build-session-handoff.mjs','scripts/architecture-census.mjs','contracts/m2-security-protocol.json','contracts/product-delivery.json','scripts/ikcp.mjs','docs/IKCP_CONTRACT_PIN.md','docs/ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md','test/ikcp.test.mjs','test/oneshell-native-manifestation-test.py','test/oneshell-native-manifestation.test.mjs','test/oneshell-133-distribution-test.py'])assert.ok(c.materials.some(x=>x.path===path),'COMPOSITION_MATERIAL_MISSING:'+path);
+  for(const row of c.materials){assert.equal(row.git_blob,execFileSync('git',['rev-parse',head+':'+row.path],{encoding:'utf8'}).trim());assert.equal(row.sha256,k1Hash(execFileSync('git',['show',head+':'+row.path])));}
+  const refs=workflows.flatMap(p=>readFileSync(p,'utf8').split('\n').map(l=>l.trim()).filter(l=>l.startsWith('- uses:')||l.startsWith('uses:')).map(l=>l.split('uses:')[1].trim().split(/\s/)[0]));
+  assert.equal(c.actions.refs.reduce((n,x)=>n+x.occurrences,0),refs.length);for(const ref of new Set(refs))assert.equal(c.actions.refs.find(x=>x.ref===ref)?.occurrences,refs.filter(x=>x===ref).length);
+  assert.deepEqual(c.boundaries.map(x=>x.id),['node-sqlite','python-os','git-tar-gzip','github-sigstore','chatgpt-host','openai-provider','render-mcp','identity-consent','state-recovery','turn-diary','release-review']);
+  assert.ok(c.boundaries.every(x=>x.observed==='NOT_ATTESTED'));assert.equal(c.external.length,7);assert.ok(c.external.includes('independent-native-client-observation-and-delivery-rights'));assert.ok(c.boundaries.find(x=>x.id==='chatgpt-host').owners.includes('scripts/host-brand-plan.py'));assert.equal(c.authority,0);assert.equal(c.release,'NOT_AUTHORIZED');assert.equal(c.compliance,'NOT_ATTESTED');assert.equal(c.toolchain.actual,'NOT_ATTESTED_BY_BUILDER');
+  assert.ok(verifyRelease({directory:base,expectedHead:head,expectedTree:gitTree,receivedFieldLock:lock}));
+  writeFileSync(lock,Buffer.concat([readFileSync(lock),Buffer.from(' ')]));assert.throws(()=>verifyRelease({directory:base,expectedHead:head,expectedTree:gitTree,receivedFieldLock:lock}),/COMPOSITION_RECEIVED_FIELD_LOCK/);
+  writeFileSync(lock,f.payload.get('source-lock.json'));assert.ok(verifyRelease({directory:base,expectedHead:head,expectedTree:gitTree,receivedFieldLock:lock}));
+  const cases=[['omission',x=>delete x.composition],['field',x=>x.composition.field.source_lock_sha256='0'.repeat(64)],['partition',x=>x.composition.field.shared++],['material',x=>x.composition.materials.pop()],['material-digest',x=>x.composition.materials[0].sha256='0'.repeat(64)],['action',x=>x.composition.actions.refs[0].ref='actions/checkout@v4'],['toolchain',x=>x.composition.toolchain.actual='VERIFIED'],['service',x=>x.composition.boundaries.splice(5,1)],['external',x=>x.composition.external.pop()],['authority',x=>x.composition.authority=1],['release',x=>x.composition.release='AUTHORIZED'],['compliance',x=>x.composition.compliance='CERTIFIED']];
+  for(const [name,change] of cases){const dir=join(scratch,name);cpSync(base,dir,{recursive:true});rehashFixture(dir,({m})=>change(m));assert.throws(()=>verifyRelease({directory:dir,expectedHead:head,expectedTree:gitTree}),/COMPOSITION_EXACT_CLAIM/,name);}
  }finally{rmSync(scratch,{recursive:true,force:true});}
 });

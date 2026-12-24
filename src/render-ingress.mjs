@@ -36,6 +36,9 @@ export function validateRenderIngressConfig(env=process.env){
  const sourceHead=env.RENDER_GIT_COMMIT;
  if(!SHA.test(expectedHead??'')||!SHA.test(sourceHead??'')||expectedHead!==sourceHead)
   throw ERR('SOURCE_PIN_REQUIRED');
+ // Render-provided deployment metadata is a channel check, not signed provenance.
+ if(env.RENDER_GIT_REPO_SLUG!=='Luke883i/iKant-EDU'||env.RENDER_GIT_BRANCH!=='main'||env.IS_PULL_REQUEST!=='false')
+  throw ERR('SOURCE_CHANNEL_REQUIRED');
  const publicHostname=env.RENDER_EXTERNAL_HOSTNAME;
  if(typeof publicHostname!=='string'||!HOST.test(publicHostname)||publicHostname.includes('..')||publicHostname!==publicHostname.toLowerCase())
   throw ERR('PUBLIC_HOST_REQUIRED');

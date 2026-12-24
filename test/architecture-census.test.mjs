@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,rmSync} from 'node:fs';
 import {join,dirname} from 'node:path';
+import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {buildArchitectureCensus,buildMigrationStrategy,snapshot,checkSnapshots,receipt,trackedFiles,ROOT,CENSUS_PATH,STRATEGY_PATH} from '../scripts/architecture-census.mjs';
 
@@ -115,5 +116,55 @@ test('ARCH CI business workflow names: Actions names match stable functions',()=
  for(const [path,name] of Object.entries(expected)){
   const yaml=readFileSync(join(ROOT,'.github/workflows',path),'utf8');
   assert.equal(/^name: (.+)$/m.exec(yaml)?.[1],name,'WORKFLOW_NAME:'+path);
+ }
+});
+
+// Current-tree census acquisition is deliberately distinct from historical replay.
+const shallowCensusJobs=Object.freeze({
+  'ci.yml':'candidate-census-proposal',
+  'cognitive-relevance.yml':'census',
+  'cognitive-utility.yml':'census',
+  'compositional-epistemic.yml':'census',
+  'dialogue-composition-adoption.yml':'census',
+  'functional-access.yml':'census',
+  'knowledge-triangle.yml':'census',
+  'memory-ranking.yml':'census',
+  'proposition-composition.yml':'census',
+  'recurrent-integral.yml':'census',
+  'surface-unification.yml':'census',
+});
+function ciJob(text,id){
+ const lines=text.split('\n'),starts=lines.flatMap((line,i)=>line==='  '+id+':'?[i]:[]);
+ assert.equal(starts.length,1,'CENSUS_JOB_OWNER:'+id);
+ let end=starts[0]+1;while(end<lines.length&&!/^  [A-Za-z0-9_-]+:\s*$/.test(lines[end]))end++;
+ return lines.slice(starts[0]+1,end).join('\n');
+}
+function censusOnlyJob(text,id){
+ const body=ciJob(text,id);
+ assert.equal((body.match(/^\s*fetch-depth:\s*1\s*$/gm)??[]).length,1,'CENSUS_DEPTH:'+id);
+ assert.equal((body.match(/^\s*fetch-depth:/gm)??[]).length,1,'CENSUS_DEPTH_AMBIGUOUS:'+id);
+ assert.match(body,/node scripts\/architecture-census\.mjs --write/,'CENSUS_ORACLE:'+id);
+ assert.doesNotMatch(body,/\bgit\s+(?:log|show|merge-base|fetch|rev-list|worktree)\b/,'CENSUS_HISTORY_DEPENDENCY:'+id);
+ if(id==='candidate-census-proposal')assert.match(body,/ref: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/,'CENSUS_CANDIDATE_PIN');
+}
+test('ARCH CI separates current-tree census checkout from historical assurance',()=>{
+ for(const [name,id] of Object.entries(shallowCensusJobs)){
+  const text=readFileSync(join(ROOT,'.github/workflows',name),'utf8');censusOnlyJob(text,id);
+  const body=ciJob(text,id);
+  assert.throws(()=>censusOnlyJob(text.replace(body,body.replace('fetch-depth: 1','fetch-depth: 0')),id),/CENSUS_DEPTH/);
+  assert.throws(()=>censusOnlyJob(text.replace(body,body.replace('architecture-census.mjs --write','architecture-census.mjs --summary')),id),/CENSUS_ORACLE/);
+ }
+ const ci=readFileSync(join(ROOT,'.github/workflows/ci.yml'),'utf8');
+ for(const id of ['test','roadmap-alignment'])assert.match(ciJob(ci,id),/^\s*fetch-depth:\s*0\s*$/m,'HISTORICAL_DEPTH:'+id);
+});
+test('ARCH archived mechanical proxy preserves exact research body and legacy CLI',()=>{
+ const old='scripts/mcp-devex-proxy.mjs',arch='archive/legacy/research/mcp-devex-proxy.mjs';
+ const cli=readFileSync(join(ROOT,old),'utf8');
+ assert.equal(cli,"// Historical CLI compatibility; explicit on-demand invocation only.\nimport '../archive/legacy/research/mcp-devex-proxy.mjs';\n");
+ const body=readFileSync(join(ROOT,arch),'utf8');
+ const original=Buffer.from(body.replaceAll("from '../../../src/","from '../src/").replace("new URL('../../../'+p,import.meta.url)","new URL('../'+p,import.meta.url)"));
+ assert.equal(createHash('sha1').update('blob '+original.length+'\0').update(original).digest('hex'),'600843846d964e5e99296fe9b501fc847332dba3','RESEARCH_BODY_DRIFT');
+ for(const path of trackedFiles().filter(p=>p.startsWith('.github/workflows/')||p.startsWith('src/')||p==='package.json')){
+  assert.ok(!readFileSync(join(ROOT,path),'utf8').includes('mcp-devex-proxy.mjs'),'AUTOMATIC_RESEARCH_CONSUMER:'+path);
  }
 });

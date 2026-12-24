@@ -8250,6 +8250,540 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "505ee96841e37072a7c69d2c73ff48efdd3bcae9",
+      "source_base_tree": "84e6a253424f9e2e7084dfae521a1b2e3749a7cd",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": ".github/workflows/central-cognition.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "d53103d58ef0ee3bf0b3685099ae2585533dc60b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c16e69e8b5ba4807600081a81dec511e584c93ca"
+          }
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "f16ef7801d3ed1ed5bf65e4bc778a9169a41c6e7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6f2ca0407fafdb9569094cdf0e5704745e75ee9f"
+          }
+        },
+        {
+          "path": ".github/workflows/cognitive-relevance.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "110e55b29bef9008510df42d1e86fc1fa285d645"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d219ba73ef82d2b94384d29459db6055ddd4477f"
+          }
+        },
+        {
+          "path": ".github/workflows/cognitive-utility.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "2531328c98d96d0a183c5ad5b17aa07bcb63c92b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f300e2720a3166d66f57b9c3a250520f72a2e0f9"
+          }
+        },
+        {
+          "path": ".github/workflows/compositional-epistemic.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "1aa12c6082fc96c573ff5cd3f95ad6d3d3c625a5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7e4846406f871a841dbbd8769747eb21c2e81b95"
+          }
+        },
+        {
+          "path": ".github/workflows/dialogue-composition-adoption.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "191f869a49a19a7a3065ed2a931dccb8c5a2ed40"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fe448a5ba7a606ed72cd2be29201a6bff1a45037"
+          }
+        },
+        {
+          "path": ".github/workflows/dialogue-knowledge.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "0d1f53de304eeca20b17a8b7141f86ab47d025fe"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d4f18fd03a3c85fbb02f0640a4f1e20915658933"
+          }
+        },
+        {
+          "path": ".github/workflows/functional-access.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "3980e621f8b36c883d46152823b302c7fdf313d5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "227957b9e109d4ae7268856fdddc78487d0d6ab0"
+          }
+        },
+        {
+          "path": ".github/workflows/k1-provenance.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "d2d00837b0dd8a6bd112cf14a77b400d73dc8cc3"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d0a4d81317218e455d27680089af441370cc452e"
+          }
+        },
+        {
+          "path": ".github/workflows/k3-s0-operator-probe.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "4f55ed87e1ea55f247bcfd4ca44ff80112cfeb23"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8b13f4fd9b329f24ad07843288bdf5c4c7d7c4ab"
+          }
+        },
+        {
+          "path": ".github/workflows/knowledge-triangle.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "8c860284691497f63e7a850df3003c7b108dd5a9"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3bfb3f21bd7973cabed1d88c8a3cc65b834cbc9e"
+          }
+        },
+        {
+          "path": ".github/workflows/memory-ranking.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "b1a8a84e56c94c062515ac575f966dd19ffa3bf8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "45387a24f56a830f8d1547292af57a44eb551255"
+          }
+        },
+        {
+          "path": ".github/workflows/product-delivery.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "a0b34b7d9255b47072102bb243910c21ef1137b2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5e897445ce710e5759b656c4c28804e83125f572"
+          }
+        },
+        {
+          "path": ".github/workflows/proposition-composition.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "2355049d8be8d6c230d55f4156cfddd3237ce5fe"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "38c4b52e3d2a2b8365043c02189b9342e195615a"
+          }
+        },
+        {
+          "path": ".github/workflows/recurrent-integral.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "5436730d8739a05f9a162d2a522ebbe171bf8290"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b009886db48002e1ac9392f578413449a9bdc759"
+          }
+        },
+        {
+          "path": ".github/workflows/response-assurance-mutations.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "f6bd2a1f580d32c63063bc2179054f38108db2b1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7d0de4a437718540ebbc4d53a2e9b4e634f51483"
+          }
+        },
+        {
+          "path": ".github/workflows/scientific-validation.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "33a3a2ffe999c5745d982a0df3adc088214fd2ea"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0f3c3491d623758dbb617cb9ff1f99ccbcb88e58"
+          }
+        },
+        {
+          "path": ".github/workflows/session-handoff.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "1072028f18350c68e4940719cc6bc5eff422e43e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8ad6923f78b805fd7ec5d7da60c07f617bd88927"
+          }
+        },
+        {
+          "path": ".github/workflows/surface-unification.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "41771a23cddef507c510d70f2481da79c2eef88a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6fed0b542afe3a9140a88873f683d607bced7e14"
+          }
+        },
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "32c866ba55be57b4789bc92ca8f0f7c01f2c31d4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0793f92b656b0b2bbb4a94e2be99bcc4ed8efaf5"
+          }
+        },
+        {
+          "path": "archive/legacy/research/mcp-devex-proxy.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "0f5b8e0ee190b3a34bc4830bbb59e040f9785ec4"
+          }
+        },
+        {
+          "path": "archive/research/README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "efbf1a3d70217170ccb34a323df619f132908f29"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b2b936d4544f18e35bfdc5a35f1a6567f8455c29"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "04282e84b5b1f5a4c182081e7fb09721d67ba648"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8fb53ce58687be6a67530079dc7728080b333fb3"
+          }
+        },
+        {
+          "path": "contracts/k1-global-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "64f597909c5a63708b365dadac076c0a4712f60a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2b17f4acbacc1f8a157886f11ef27f64c87c0916"
+          }
+        },
+        {
+          "path": "docs/K1_ASSURANCE.md",
+          "before": {
+            "mode": "100644",
+            "sha": "c2b59c9c97bfbdef48aef5445ce6539d407ae630"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "86d4c9b1a57055789289583ef042e5a6d660bcc0"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "32fc99468142c36af3cda8d6d7322ffb301b05ca"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "14781bf26332e7513257d970ec90ba7987705502"
+          }
+        },
+        {
+          "path": "docs/MCP_RENDER_GATES.md",
+          "before": {
+            "mode": "100644",
+            "sha": "b691d73ec167a5de36915880d8e6d2724a0663c5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "03347e2a35e7e77c811d8bae562ba888a20a71f2"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "e3e4f983a3f162b78e92b0716affca31c5cd5bca"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a2eb145d2aef2b85612ba52bc10b852c28be6d13"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "1fc9e76d29afb67fac999f54aaa64978c3dc7f06"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f1852b2397db85997ae617856f5841e0656ce50e"
+          }
+        },
+        {
+          "path": "scripts/k1-build-mutants.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "58d78861abe0ce7679b4cc66caabace8581d0066"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8a2c60439815e58dd7fa478f23e52e0060a3fd0b"
+          }
+        },
+        {
+          "path": "scripts/k1-build.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5f53a7b7c3d2af429bff9444f5a6673e43a249a5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1bd3280d9e1a8bb7ce208b0cf597375e85ffae71"
+          }
+        },
+        {
+          "path": "scripts/k1-contract-check.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5c84eb45e5a4ee2ce358e70cc21d2a31372978ae"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ea640cceed7f8bffefb4048e2f0d13afb9b02589"
+          }
+        },
+        {
+          "path": "scripts/k1-omission-falsifier.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "489c47eeedfff6117db3a529222fb577ed3f9e13"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "346f7fbde06ff4ff42380c641d2d4247264929e6"
+          }
+        },
+        {
+          "path": "scripts/k1-verify-build.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "aeab0b981dafa056743f828dad5c5dee54ac72fc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3e6fdb5a6ac8e93085c3a6547a670efc216d5d7c"
+          }
+        },
+        {
+          "path": "scripts/k3-release-mutants.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "86c79220ef5af9d82324d872f2f76baec9a2de06"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "47920b4a01becf5e6674be77ac665fa6b8916051"
+          }
+        },
+        {
+          "path": "scripts/mcp-devex-proxy.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "600843846d964e5e99296fe9b501fc847332dba3"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b60cef69922d46ceeacab25a53f56b218a89a2c3"
+          }
+        },
+        {
+          "path": "src/render-ingress.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "ba1fc45e11028f20e096645100ec36edc1389924"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7bb16ab7769620875115b48d5d27b4efce420ebf"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "6587be72d36513d31e27c146948662dd9b7c90d3"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d31f4d543799f02d07cae9d018d9f6cc8d85d092"
+          }
+        },
+        {
+          "path": "test/architecture-census.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "d8c4b8ce0155bdb744139a470f28845ac9424af4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "967c0bb1613642de652a9d4a8e4c815de7bbb1c6"
+          }
+        },
+        {
+          "path": "test/handoff-link-live-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "c12fd92772f760a3d5f743c58bb9f5a584a6ed29"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "27ee43a31c6ece6c5937e2b4d252101e6ef5d16f"
+          }
+        },
+        {
+          "path": "test/k1-build.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "cfd23f6c6c80a272c80eb6f13b06bd435e203377"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "69987ea5aa040b92c13f985420828e5b2a79e4b5"
+          }
+        },
+        {
+          "path": "test/product-delivery.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "18bc947fdff100ef30e38dc6edbb8544ed066983"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bb103a42e9800c0bec6127f420fac4d04b9d51b3"
+          }
+        },
+        {
+          "path": "test/rci-canary-rotation.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "728641fae01d68849c8a8c2f8c99fb81845d74b8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "86aa250f422618c5d3afa4cba0676d5ea513479e"
+          }
+        },
+        {
+          "path": "test/render-ingress.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "802e2de09deea39d72620a5b68ec304de838dba1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c79f0bad2d630bfef8b56eb668b660d414004ace"
+          }
+        },
+        {
+          "path": "test/render-oauth-resource.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "77db1066792c3d4bdd62988a3f1f86a9beb62bf8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6b7b4eec43977d1a675cbd7e1871ba0dde8b43a0"
+          }
+        },
+        {
+          "path": "test/render-workos-ingress.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "4cde804ed1312f00e156524db05e72dfd6a11e3f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ea67472a9f044698c5bfdc6edb01b815fd9c0c02"
+          }
+        },
+        {
+          "path": "test/repository-simplification-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "01557c9063064ba60e387e1f61908ac7c1ca4742"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fce5d8ecf79f9a1c8dab498e081e7ae77eaa5436"
+          }
+        },
+        {
+          "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "58a130cfc042871b7c7eaa525edc6af9c0fb1068"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "39c96e1df355644b5ed03f6af53bb1e129932adf"
+          }
+        }
+      ]
     }
   ]
 }

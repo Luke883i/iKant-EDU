@@ -624,3 +624,21 @@ test('Welcome reading physical reference lesions preserve source provenance and 
  const lesions=[['s.livePin??s.main','s.main'],["s.initial?[source(","true?[source("],["s.liveWitness&&!!s.livePin","!!targetHead"],["'ASSURANCE',s.coraWitness","'TARGET',true"],["valid(head)?'/tree/'+head:''","'/tree/'+head"],["s.accessible?'DISCLOSURE':'INLINE'","'DISCLOSURE'"],["'sources','status','product'","'status','product'"],["'repository','limits','channels'","'repository','channels'"],["s.zipVerified?[s.zip]:[]","[s.zip]"],["s.initial&&s.atlasVerified?s.atlas:null","s.atlas"],["s.accepted?s.originalA:''","'Host answer'"],["dispatch:false,grant:false","dispatch:true,grant:true"]];
  try{assert.equal(run(body).status,0);for(const [a,b] of lesions){assert.equal(implementation.split(a).length,2,a);const result=run(implementation.replace(a,b)+expectations);assert.equal(result.status,1,a+': '+result.stderr);assert.match(result.stderr,/AssertionError/,a);}assert.equal(run(body+'\n// neutral').status,0);assert.equal(run(body).status,0);console.log(JSON.stringify({scope:'PHYSICAL_WELCOME_MODEL_NOT_HOST',killed:lesions.length,neutral:1}));}finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+// Same run and bytes may be a valid candidate without being a valid H0 source.
+test('FIELD delivery metadata binds the actual branch; tags cannot produce handoff packages',()=>{
+ assert.match(workflow,/^  build:\n    if: github\.ref_type == 'branch'$/m,'HANDOFF_NONBRANCH_CHANNEL');
+ const m=/digest="\$\(node --input-type=commonjs -e '([^']+)'/.exec(workflow);
+ assert.ok(m,'HANDOFF_RECEIVER_EXPRESSION_MISSING');
+ const d=mkdtempSync(join(tmpdir(),'field-channel-')),file=join(d,'metadata.json');
+ try{
+  const actual={...artifact,workflow_run:{...artifact.workflow_run}};
+  const env={PATH:process.env.PATH,GITHUB_SHA:HEAD,GITHUB_RUN_ID:String(run.id),GITHUB_REF_NAME:'main',ARTIFACT_ID:String(artifact.id),UPLOAD_DIGEST:artifact.digest};
+  const verify=(a,e=env)=>{writeFileSync(file,JSON.stringify(a));return spawnSync(process.execPath,['--input-type=commonjs','-e',m[1],file],{env:e,encoding:'utf8'});};
+  const ok=verify(actual);assert.equal(ok.status,0,ok.stderr);assert.equal(ok.stdout.trim(),artifact.digest.slice(7));
+  for(const branch of ['feat/candidate',undefined,['main']])assert.equal(verify({...actual,workflow_run:{...actual.workflow_run,head_branch:branch}}).status,1,'HANDOFF_BRANCH_DRIFT:'+branch);
+  const candidate={...actual,workflow_run:{...actual.workflow_run,head_branch:'feat/candidate'}};
+  assert.equal(verify(candidate,{...env,GITHUB_REF_NAME:'feat/candidate'}).status,0,'CANDIDATE_DISTRIBUTION_LOST');
+  assert.throws(()=>verifiedArtifactLink({...opts,run:{...run,head_branch:'feat/candidate'},artifact:candidate}),/ARTIFACT_METADATA_NOT_VERIFIED/);
+ }finally{rmSync(d,{recursive:true,force:true});}
+});

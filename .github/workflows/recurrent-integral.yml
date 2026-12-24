@@ -9,11 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Identify runner Python
@@ -45,7 +45,7 @@ jobs:
             assert.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),c.evidence[key]);
           }
           NODE
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: recurrent-integral-finite-evidence
@@ -60,11 +60,11 @@ jobs:
     outputs:
       summary: ${{ steps.replay.outputs.summary }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Current contract pins and source identity
@@ -90,7 +90,7 @@ jobs:
           lesions="$(grep -o '"scope":"NATIVE_PHYSICAL_RECURRENT_REFLECTION","total":[0-9]*,"killed":[0-9]*,"restored":true' "$RUNNER_TEMP/reflection.log" | head -1)"
           printf 'summary=%s %s %s %s\n' "$counts" "$lesions" "${issue:-NONE}" "$detail" >> "$GITHUB_OUTPUT"
           exit "$rc"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: recurrent-reflection-native-evidence
@@ -108,11 +108,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Exact successor contract and inherited seed
@@ -217,7 +217,7 @@ jobs:
         run: |
           set -o pipefail
           node --test test/counterfactual-epistemic-revision-seed.test.mjs test/counterfactual-epistemic-revision.test.mjs | tee "$RUNNER_TEMP/revision.log"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         if: github.head_ref == 'feat/cognitive-utility-integration'
         with:
           node-version: '22.16.0'
@@ -236,13 +236,13 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/utility-archive" hash-object contracts/cognitive-strategy-revision-seed.json)" = "d9c22cafb12b23d5d809f92b950e568e8e1a8b7b"
           cd "$RUNNER_TEMP/utility-archive"
           python3 research/cognitive-utility/replay-qualification.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && github.head_ref == 'feat/cognitive-utility-integration'
         with:
           name: archived-cognitive-utility-evidence
           path: ${{ runner.temp }}/cognitive-utility-evidence
           retention-days: 7
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: counterfactual-revision-native-evidence
@@ -254,11 +254,11 @@ jobs:
     outputs:
       summary: ${{ steps.census.outputs.summary }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Generate and verify receipt in runner workspace only
@@ -268,7 +268,7 @@ jobs:
           node scripts/architecture-census.mjs --check
           cat contracts/architecture-census-receipt.json
           node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("summary="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns,r.census_sha256,r.strategy_sha256].join("/"))' >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: recurrent-integral-architecture-receipt
           path: contracts/architecture-census-receipt.json

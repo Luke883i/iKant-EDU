@@ -148,6 +148,9 @@ availability, limits and billing need a separate operator decision.
    Remove legacy `IKANT_RENDER_TOKEN_KEY_ID` and
    `IKANT_RENDER_TOKEN_PUBLIC_KEY_B64` before selecting WorkOS.
    `RENDER_GIT_COMMIT` and `RENDER_EXTERNAL_HOSTNAME` are set by Render.
+   Gated mode also requires Render-reported `RENDER_GIT_REPO_SLUG=Luke883i/iKant-EDU`,
+   `RENDER_GIT_BRANCH=main` and `IS_PULL_REQUEST=false`; absent or mismatching metadata is denied.
+   These fields are not signed attestations or independent deployment readback.
    Never send passwords, client secrets, bearer tokens or private keys in chat.
 
 **Authorization rule, not a scope shortcut:** WorkOS CIMD users typically
@@ -371,7 +374,7 @@ permission. K3 global remains `NOT_DEPLOYED`; K4.M remains `NOT_CONNECTED`.
    `IKANT_RENDER_TOKEN_PUBLIC_KEY_B64=<base64 PEM public key>`, and optionally
    `IKANT_RENDER_ALLOWED_ORIGIN=<approved HTTPS origin>`. Render supplies
    `RENDER_EXTERNAL_HOSTNAME`, `RENDER_GIT_COMMIT` and `PORT`; the entrypoint
-   verifies an **exact** SHA match before enabling gated mode. Use only
+   verifies an **exact** SHA match and the canonical repository, main branch and non-preview metadata before enabling gated mode. Use only
    **PUBLIC** verification keys here; never store a private signing key in this
    service. The acknowledgement value is
    `EXTERNAL_REVIEW_REQUIRED_AND_ACCEPTED_BY_OPERATOR`; it is an operator claim,

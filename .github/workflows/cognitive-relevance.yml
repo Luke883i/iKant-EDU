@@ -10,11 +10,11 @@ jobs:
     outputs:
       mutants: ${{ steps.mutants.outputs.summary }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Frozen native oracle
@@ -72,15 +72,15 @@ jobs:
         campaign: [decision, retrieval, revision]
         start: [0, 2500, 5000, 7500]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: node scripts/cognitive-relevance-measurement.mjs shard "${{ matrix.campaign }}" "${{ matrix.start }}" 2500 "$RUNNER_TEMP/${{ matrix.campaign }}-${{ matrix.start }}.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: relevance-${{ matrix.campaign }}-${{ matrix.start }}
           path: ${{ runner.temp }}/${{ matrix.campaign }}-${{ matrix.start }}.json
@@ -96,14 +96,14 @@ jobs:
       revision: ${{ steps.report.outputs.revision }}
       total: ${{ steps.report.outputs.total }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: relevance-*
           path: ${{ runner.temp }}/relevance-shards
@@ -120,7 +120,7 @@ jobs:
           console.log('memory='+[m.labeled,m.unresolved,m.baseline_exact,m.candidate_exact,m.baseline_first,m.candidate_first,m.baseline_extra,m.candidate_extra,m.baseline_missing,m.candidate_missing,m.candidate_unresolved].join('/'));
           console.log('revision='+[r.expected_applicable,r.baseline_consumed_correct,r.candidate_applicable_correct,r.applicable_no_effect,r.applicable_effect,r.actual_effect,r.false_applicable,r.missed_applicable].join('/'));
           NODE
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: relevance-report-${{ github.sha }}
           path: ${{ runner.temp }}/relevance-report.json
@@ -158,11 +158,11 @@ jobs:
       strategy: ${{ steps.receipt.outputs.strategy }}
       counts: ${{ steps.receipt.outputs.counts }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Generate census from actual checkout
