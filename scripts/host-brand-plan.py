@@ -785,3 +785,44 @@ def audit_v31_capture(field, *, capture=None, **scope):
     return {'status':status,'raw_coverage':f'{selected}/2',
             'matched':matched,'recipe_sha256':digest,'native_visibility':'NOT_ATTESTED',
             'authority':0,'new_turn':False}
+
+# Native manifestation boundary: a captured recipe is not a captured client.
+def audit_native_manifestation(recipe, capture=None):
+    """Compare a normalized target capture, not observer identity or real pixels.
+
+    Call only on the exact prepared v31 recipe; the caller must independently
+    acquire the client observation. No network, grants, retries or effects.
+    Even a matching capture does not attest native visibility or acceptance.
+    """
+    result={'status':'NATIVE_CAPTURE_NOT_OBSERVED','native_visibility':'NOT_ATTESTED',
+            'authority':0,'new_turn':False,'effect':'NONE','recovery':'NO_RETRY'}
+    if capture is None:return result
+    roles=recipe['roles']; head=recipe['head']
+    binding={k:recipe[k] for k in ('head','frame_id','surface','configuration')}
+    binding['recipe_sha256']=_bridge_hash(recipe)
+    if (type(capture) is not dict or set(capture)!={'binding','channel','frame_count','order','images','overflow'} or
+        capture['binding']!=binding or capture['channel']!='NATIVE_CLIENT_CAPTURE'):
+        return dict(result,status='NATIVE_CAPTURE_SCOPE_MISMATCH')
+    if (type(capture['frame_count']) is not int or capture['frame_count']!=1 or
+        capture['order']!=list(_RAW_SLOTS) or capture['overflow'] is not False):
+        return dict(result,status='NATIVE_FRAME_MISMATCH')
+    if [r['role'] for r in roles]!=['logo','voice'] or any(not r['uri'] for r in roles):
+        return dict(result,status='NATIVE_TRANSPORT_NOT_QUALIFIED')
+    images=capture['images']
+    if type(images) is not list or len(images)!=2 or any(type(i) is not dict for i in images):
+        return dict(result,status='NATIVE_ROLE_COUNT_MISMATCH')
+    for r,o in zip(roles,images):
+        role=r['role']; name,blob,digest,size,dim=brand.SPECS[role]
+        anchor,px={'logo':('R0_HEADER',34),'voice':('R2_A_IDENTITY',46)}[role]
+        uri=f'https://raw.githubusercontent.com/{brand.REPOSITORY}/{head}/assets/branding/{name}'
+        if r['uri']!=uri or (r['placement'],r['display_px'])!=(anchor,px):
+            return dict(result,status='NATIVE_TRANSPORT_NOT_QUALIFIED')
+        if set(o)!={'role','anchor','uri','sha256','natural','geometry','loaded','visible','alt_fallback','first','inside'} or (o['role'],o['anchor'],o['uri'])!=(role,anchor,uri):
+            return dict(result,status='NATIVE_ROLE_OR_TRANSPORT_MISMATCH')
+        if o['loaded'] is not True or o['visible'] is not True or o['alt_fallback'] is not False:
+            return dict(result,status='NATIVE_IMAGE_NOT_VISIBLE')
+        if o['sha256']!=digest or o['natural']!=list(dim):
+            return dict(result,status='NATIVE_IMAGE_BYTES_MISMATCH')
+        if o['geometry']!=[px,px] or o['first'] is not True or o['inside'] is not True:
+            return dict(result,status='NATIVE_PLACEMENT_MISMATCH')
+    return dict(result,status='NATIVE_CAPTURE_CONTENT_MATCHED_OBSERVER_UNATTESTED')

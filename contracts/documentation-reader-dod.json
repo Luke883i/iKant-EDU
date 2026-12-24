@@ -547,24 +547,24 @@
       }
     ],
     "bindings": {
-      "README.md": "d54fc1c98fa16dbf7d55124f524118e30b172450",
+      "README.md": "32c866ba55be57b4789bc92ca8f0f7c01f2c31d4",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "764e385df16fa97a012168e1fdc97557b9aea2c9",
-      "docs/MCP_FIRST_DEVELOPER.md": "7696b15869786535075194c17dc6e87d03a670cc",
+      "docs/MCP_FIRST_DEVELOPER.md": "32fc99468142c36af3cda8d6d7322ffb301b05ca",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
       "contracts/adaptive-strategy-reassessment.json": "984799fdde1192180180d3b3f145eee6960f8cb2",
       "contracts/cognitive-foundations-qualification.json": "c0fabb7b217b4ef7cb63ffbbe321e7a6a9d29816",
       "docs/DIARIO_EPISTEMIC_SUPERIORITY.md": "b41fd4e57a876776ada1550bbbf25501a6f0dd2c",
-      "docs/DOCUMENTATION_REGISTER.md": "d2c1617b6b191d17964c1b957a59cecc9061a3db",
+      "docs/DOCUMENTATION_REGISTER.md": "aa7d8f5596cb10cd91d7235bd906a1589725d275",
       "docs/FOCUS_SHADOW_ASSURANCE.md": "f4f5f5907f2234b40817ef90d535f4278f381904",
       "docs/INDEX.md": "2455bb16022484b9d34f39d4f665d3c63bc8abba",
       "docs/S2APLUS_COMPETITIVE_EVALUATION.md": "0d927979fea734e9bd3ca4dd4856429478464946",
       "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
       "ontology.json": "bce115479b4762f36de641eba686718f3a350756",
-      "project/PROMPT.md": "a1f7f90c84a663b3348f027dfed8968665ab63b1",
+      "project/PROMPT.md": "1869772149570bc605d73dba662d2c73bae5e03c",
       "scripts/adaptive-local-adoption.mjs": "e3e4f983a3f162b78e92b0716affca31c5cd5bca",
       "scripts/adaptive-recurrent-learning.mjs": "1fc9e76d29afb67fac999f54aaa64978c3dc7f06",
       "src/core.mjs": "3736c5ce76aaff71c0d7b7f7f1bc159f62f0f1c4",
@@ -578,8 +578,8 @@
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "c1e687a553c48b1b04e7436247655cb790d2f390",
-      "project/INSTALL_SESSION_CHAT.md": "a53a58a675f7f72c80c8dff0570a8b9e106d9ad4"
+      "project/ONESHELL_PRESENTATION.md": "9ba511f9387d0804f2d81ba451b073d1f0b77876",
+      "project/INSTALL_SESSION_CHAT.md": "d82b3ead531e71be7298d95ad0a335f3d9247a5e"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "d54fc1c98fa16dbf7d55124f524118e30b172450",
+      "candidate_readme_blob": "32c866ba55be57b4789bc92ca8f0f7c01f2c31d4",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"
