@@ -787,12 +787,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 1c19e87cebee56bfb0a450b7fd4524418f0d2a16",
-        "after": "100644 blob 374835225de4aa26d488a961259f0ae1e0fb1948"
+        "after": "100644 blob b799620fd1f8997dc0757e65b2e8554dd7d2314d"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 73d7e68a1f0669b5a1fc794c00fd35e866d1ddb0",
-        "after": "100644 blob 5b875f6617bb1ecf84b4f2aac46b09355601384d"
+        "after": "100644 blob 27583e20edfff1c7a57ca471684849422d9e5b69"
       },
       {
         "path": "docs/DOCUMENTATION_REGISTER.md",
@@ -822,7 +822,7 @@
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob c1e687a553c48b1b04e7436247655cb790d2f390",
-        "after": "100644 blob d832f5da86e0da991cb4e3425ee33d1caaf21896"
+        "after": "100644 blob 9ba511f9387d0804f2d81ba451b073d1f0b77876"
       },
       {
         "path": "project/PROMPT.md",
