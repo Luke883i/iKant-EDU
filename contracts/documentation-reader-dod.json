@@ -547,10 +547,10 @@
       }
     ],
     "bindings": {
-      "README.md": "2797b4ca6a5341ccf84a6e10d6b131a45a6deab6",
+      "README.md": "53e6b6fac21be43aa221e2721f046cf81b57628f",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "764e385df16fa97a012168e1fdc97557b9aea2c9",
-      "docs/MCP_FIRST_DEVELOPER.md": "6f3f444da2edcab60b4745db35c93e1df1f7ba1e",
+      "docs/MCP_FIRST_DEVELOPER.md": "13f777b36225b8cf486cbf28e7bb7a64e81331f4",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "2797b4ca6a5341ccf84a6e10d6b131a45a6deab6",
+      "candidate_readme_blob": "53e6b6fac21be43aa221e2721f046cf81b57628f",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"
@@ -661,7 +661,8 @@
       "Full proposition-level audit and semantic owner review outside eight selected claims",
       "General code comprehension and consumer closure across every owner",
       "PR102 candidate CI green; 5.E.3 successor native tests, build, inherited suite and fresh census remain pending.",
-      "Installed Host relay, independent readers and external acceptance"
+      "Installed Host relay, independent readers and external acceptance",
+      "AEB/1 development-only retention: partial Gold registry, full native TAP capacity and CORA PR126 consumer acceptance remain unqualified; no cognitive or external promotion."
     ],
     "proof_ceiling": "Blob pins catch unreviewed changes, not source truth or reviewed semantic equivalence. Coordinated arbitrary prose and repinning still require independent review.",
     "rollback": "Revert this documentation successor and its provenance transitions, restore prior roadmap and regenerate census; no product state or runtime rollback needed.",
