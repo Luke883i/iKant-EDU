@@ -1892,7 +1892,7 @@ test('Engineering source transition rejects altered declaration and physical dri
  withIsolatedEngineeringWorktree(root=>{
   for(const path of ['README.md','package.json','.github/workflows/k1-provenance.yml','src/store.mjs',archivedResearchPath('scripts/r11-stress.mjs'),...CLIENT_RELOCATIONS.values()]){
    const target=join(root,path),bytes=readFileSync(target);
-   try{writeFileSync(target,Buffer.concat([bytes,Buffer.from('\nUNAUTHORIZED_CURRENT_BYTES\n')]));assert.throws(()=>verifyEngineering(loadSourceManifest(root),root),e=>e.message.includes('ENGINEERING_WORKTREE:'+path)||e.message.includes('SCC_WORKTREE:'+path));}finally{writeFileSync(target,bytes);}
+   try{writeFileSync(target,Buffer.concat([bytes,Buffer.from('\nUNAUTHORIZED_CURRENT_BYTES\n')]));assert.throws(()=>verifyEngineering(loadSourceManifest(root),root),e=>e.message.includes((SCC3_SCOPE.includes(path)?'SCC3_WORKTREE:':SCC_SCOPE.includes(path)?'SCC_WORKTREE:':OS2_SCOPE.includes(path)?'OS2_WORKTREE:':successorRows(loadSourceManifest(root),root).has(path)?'SUCCESSOR_WORKTREE:':'ENGINEERING_WORKTREE:')+path));}finally{writeFileSync(target,bytes);}
   }
   assert.equal(verifyEngineering(loadSourceManifest(root),root).size,ENGINEERING_SCOPE.length);
  });

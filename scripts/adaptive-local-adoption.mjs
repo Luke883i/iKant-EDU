@@ -23,7 +23,7 @@ const pins={
  'src/oneshell.mjs':'77fd1d1c629cd8cd6a750603b594d0349f5bff8c',
  'src/openai-responses.mjs':'2ef7cbacbad993c0e6f8a7ce6c6ea380bef9f6ae',
  'src/paired-llm.mjs':'3988b9424ec367057731998538de0a6ca4f92ec2',
- 'src/render-ingress.mjs':'ba1fc45e11028f20e096645100ec36edc1389924',
+ 'src/render-ingress.mjs':'7bb16ab7769620875115b48d5d27b4efce420ebf',
  'src/server.mjs':'96157bc6a1830d4df979edba46a23006c05b7754',
  'src/session-bootstrap.mjs':'847ef338b1fc2978c7221c7ea78308141621a6b3',
  'src/session-chat.mjs':'e1cc6ac02266baf6f3e4ed8204ae4d6d99c085db',

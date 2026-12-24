@@ -49,3 +49,32 @@ GDPR arts 5, 24, 25, 30 and 32 (https://eur-lex.europa.eu/eli/reg/2016/679/oj) m
 K1 emits a deterministic source/npm CycloneDX 1.6 BOM. Its ordered manifest-files JSON digest identifies the source inventory, not the enclosing tar or an installed executable. Source commit/tree and builder blob identify the revision. The signed archive binds the exact embedded BOM; the hosted receiver must verify it, not trust a sidecar. Actual generation time and runner version belong to hosted evidence, not the deterministic BOM. License and legal producer are UNKNOWN; no license or human signature is inferred from repository visibility.
 
 The repository maintainer role owns triage pending an identified independent reviewer. Each release decision requires dated assessment of the exact source, direct Actions, runtime (Node/SQLite/Python/OS), tools and services; record advisory source/database, affected version or digest, applicability, severity, mitigation, owner, due date, retest and disposition. The bounded hosted npm audit is only the npm graph; a missing advisory response or unknown external version is not zero risk. No VEX not_affected without evidence. Report suspected vulnerabilities through an authorized private channel agreed with the maintainer; contact and support window are UNKNOWN until formally established. Do not publish secrets, private state or exploit details. Keep affected release decisions open until assessed; update via reviewed source successor, preserve rollback and evidence. GDPR/DORA/NIS2/CRA/AI Act applicability and legal conformity remain independent.
+
+
+### Interoperable minimum-elements review (2026)
+
+Reference: [joint 2026 SBOM minimum elements, Appendix A and practices](https://www.cyber.gov.au/publication/2026-minimum-elements-for-a-software-bill-of-materials-sbom). This is a bounded **source/npm** BOM, not a complete installed-system SBOM or a declaration that all minimum fields are substantively satisfied. The following crosswalk names the actual evidence or missing fact; UNKNOWN and NOT_ATTESTED are not passes.
+
+| Element | Evidence or open condition |
+| --- | --- |
+| Component dependency relationship | CycloneDX dependencies: npm lock graph only; direct workflow and service declarations in joined manifest; transitive runtime and supplier graph OPEN. |
+| Component hash algorithm | SHA-256 for source inventory and signed archive; executable component algorithm UNKNOWN where executable bytes are unavailable. |
+| Component hash value | Manifest file digests and signed archive digest; source-inventory digest is not an executable hash. Executable component digest UNKNOWN. |
+| Component identifiers | purl, package name/version, Git commit and tree. |
+| Component license | UNKNOWN until rights holder verifies terms; no implied open-source grant. |
+| Component name | package.json name. |
+| Component producer | Repository source identified; legal producing entity UNKNOWN. |
+| Component version | package version plus exact commit/tree; no installed-version inference. |
+| SBOM author | Responsible entity NOT_ATTESTED; generator is a separate identity. |
+| SBOM author signature | Verified archive signature binds embedded BOM; signature attributable to the legally identified SBOM author is NOT_ATTESTED. |
+| SBOM format name | CycloneDX JSON. |
+| SBOM format version | 1.6; official schema validation positive and negative required. |
+| SBOM generation context | build lifecycle, pinned source/npm, not installed software. |
+| SBOM timestamp | Hosted UTC observation and run identity; deterministic source BOM omits wall-clock time; exact data-update timestamp remains OPEN unless captured in a receipt. |
+| SBOM tool name | K1 source BOM builder. |
+| SBOM tool version | Exact generator Git blob. |
+| SBOM version | Format document version 1 plus commit identity; revision ordering and correction history tracked through Git, not a claimed monotonic BOM series. |
+
+Practices: regenerate on each qualified source/build change, verify the embedded BOM against the received sidecar and signed subject, preserve corrections and predecessor digests, record coverage gaps and withheld information separately, and distribute only through the authorized channel. Do not equate an npm advisory result with risk coverage of the application, CI, operating system, models or service providers. The [G7 AI SBOM supplemental guidance](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/416bd74) also warrants separate assessment: actual provider/model identity and version, data and model provenance/rights, deployment and configuration must be obtained from the relevant owners; no model weights, training-set inventory or independent provider assessment is claimed here.
+
+For review, identify the exact HEAD/tree and candidate or main source ref. Run the existing K1 native builder/verifier and official pinned CycloneDX validation; on the hosted workflow verify the signed archive and received FIELD join. Record run IDs, digests, UTC timestamps, toolchain, scope, advisory source and triage disposition. Any unknown needed for the actual release or applicable statutory duty remains an open AND gate. CRA Annex I Part II and Annex VII, GDPR, DORA, NIS2 and AI Act applicability, owner decisions and effective controls must be assessed separately; ISO 27001/25010 evidence is scoped, not certification. No new release or processing authority follows from this crosswalk.

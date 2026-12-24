@@ -1169,7 +1169,7 @@
       {
         "path": ".github/workflows/k1-provenance.yml",
         "before": "100644 blob d2d00837b0dd8a6bd112cf14a77b400d73dc8cc3",
-        "after": "100644 blob c57924627d863396a4b08999586277225ca6e45f"
+        "after": "100644 blob d0a4d81317218e455d27680089af441370cc452e"
       },
       {
         "path": ".github/workflows/k3-s0-operator-probe.yml",
@@ -1239,7 +1239,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 04282e84b5b1f5a4c182081e7fb09721d67ba648",
-        "after": "100644 blob 15ebe2626a32070b4daca79c038bb7913ee87ffd"
+        "after": "100644 blob 8fb53ce58687be6a67530079dc7728080b333fb3"
       },
       {
         "path": "contracts/k1-global-dod.json",
@@ -1249,12 +1249,12 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob ad54f2efe4c11e49e4b41deec73f32cce7c2725a",
-        "after": "100644 blob 42a2887a272e796c1c1e48533787e714e6927b6d"
+        "after": "100644 blob bc253b438b1aee12b1f1bcd80dd0952c66d9267e"
       },
       {
         "path": "docs/K1_ASSURANCE.md",
         "before": "100644 blob c2b59c9c97bfbdef48aef5445ce6539d407ae630",
-        "after": "100644 blob 14595cfceadc0cb29e7b4fdc5577870bc51f5aba"
+        "after": "100644 blob 86d4c9b1a57055789289583ef042e5a6d660bcc0"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -1265,6 +1265,16 @@
         "path": "docs/MCP_RENDER_GATES.md",
         "before": "100644 blob b691d73ec167a5de36915880d8e6d2724a0663c5",
         "after": "100644 blob 03347e2a35e7e77c811d8bae562ba888a20a71f2"
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob e3e4f983a3f162b78e92b0716affca31c5cd5bca",
+        "after": "100644 blob a2eb145d2aef2b85612ba52bc10b852c28be6d13"
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 1fc9e76d29afb67fac999f54aaa64978c3dc7f06",
+        "after": "100644 blob f1852b2397db85997ae617856f5841e0656ce50e"
       },
       {
         "path": "scripts/k1-build-mutants.mjs",
@@ -1300,6 +1310,11 @@
         "path": "src/render-ingress.mjs",
         "before": "100644 blob ba1fc45e11028f20e096645100ec36edc1389924",
         "after": "100644 blob 7bb16ab7769620875115b48d5d27b4efce420ebf"
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob 6587be72d36513d31e27c146948662dd9b7c90d3",
+        "after": "100644 blob d31f4d543799f02d07cae9d018d9f6cc8d85d092"
       },
       {
         "path": "test/architecture-census.test.mjs",
@@ -1342,6 +1357,11 @@
         "after": "100644 blob ea67472a9f044698c5bfdc6edb01b815fd9c0c02"
       },
       {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "before": "100644 blob 01557c9063064ba60e387e1f61908ac7c1ca4742",
+        "after": "100644 blob fce5d8ecf79f9a1c8dab498e081e7ae77eaa5436"
+      },
+      {
         "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
         "before": "100644 blob 58a130cfc042871b7c7eaa525edc6af9c0fb1068",
         "after": "100644 blob 39c96e1df355644b5ed03f6af53bb1e129932adf"
@@ -1353,7 +1373,7 @@
     "decision": "KEEP",
     "intent": "From Source to Trust: qualify bounded source BOM, standard schema, received K1/FIELD join and vulnerability lifecycle without replacing existing authority.",
     "before_assessment": "P4ter preparation retained scoped local proof and identified missing metadata, standard schema, hosted join and bounded vulnerability management.",
-    "after_assessment": "Candidate source implementation of explicit BOM scope and unknowns, pinned standard validation, signed received distribution join and lifecycle. Local build and verification passed on intermediate commit; native hosted qualification remains open.",
+    "after_assessment": "Hosted P5 K1 schema, signing and K1/FIELD receipt join passed at prior candidate; eight CI failures refuted complete qualification. Exact source successor diagnostics, adaptive Render pin, recurrent checkpoint migration and documentation pins reconciled. Local scoped lifecycle and migration pass; new hosted HEAD, census and all native oracles remain open.",
     "next_action": "Qualify exact candidate on native hosted CI; verify actual signature, received K1/FIELD, official CycloneDX schema, full historical suite and independent review. No release or deployment.",
     "rollback": "Discard only this local candidate branch and restore official BASE; retain P0-P3 evidence and do not alter live state or consent.",
     "falsifiers": [
@@ -1374,6 +1394,12 @@
         "counterexample": "Independent reviewer, issuer and operational evidence are absent.",
         "oracle": "Separate release, client observation and organizational decision",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Canonical Render admission preserves adaptive adoption and historical checkpoints without broadening source trust.",
+        "counterexample": "Old or altered Render bytes, changed adapter or forged historical checkpoint must be rejected; exact predecessor state migration suspends previous grants.",
+        "oracle": "test/adaptive-local-adoption.test.mjs; test/adaptive-recurrent-learning.test.mjs; test/repository-simplification-contract.test.mjs",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -1384,7 +1410,7 @@
       "selected_obligation": "E5",
       "next_obligation": "E2:H2-H6",
       "alternative": "Reuse existing K1, H0, FIELD and source ledger; reject a second builder or global archival without consumer proof.",
-      "risk": "Hosted CI, actual signature and schema, vulnerability coverage, pinned runtime and external rights/authority remain unqualified.",
+      "risk": "Hosted exact successor CI and census, real runtime transitive coverage, rights, operational authority and external review remain open; previous candidate failures remain evidence.",
       "survivors": "All inherited K0-K5, H1-H6, F05/F06 and external AND remain; no new runtime module or oracle deletion.",
       "stop_or_replan_reason": "Keep canonical priority unchanged; qualification evidence supports no new external witness or gate advancement.",
       "affected_acceptance": "OPEN",

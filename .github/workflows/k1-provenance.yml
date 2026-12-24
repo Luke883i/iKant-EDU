@@ -56,6 +56,12 @@ jobs:
           printf 'Scope: npm dependency graph only; Node/SQLite/Python/Actions/OS/services UNKNOWN pending owner assessment.\n' >> "$GITHUB_STEP_SUMMARY"
           npm --version
           date -u +%FT%TZ
+          node --version
+          node --input-type=module -e 'import {DatabaseSync} from "node:sqlite";const d=new DatabaseSync(":memory:");try{console.log("SQLite",d.prepare("select sqlite_version() as v").get().v)}finally{d.close()}'
+          python3 --version
+          git --version
+          uname -sm
+          sha256sum "$(command -v node)" "$(command -v python3)" "$(command -v git)"
           npm audit --omit=dev --audit-level=high --json > "$RUNNER_TEMP/k1-npm-audit.json"
           cat "$RUNNER_TEMP/k1-npm-audit.json"
           node -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1]));if(a.error||!a.metadata?.vulnerabilities)process.exit(1)' "$RUNNER_TEMP/k1-npm-audit.json"
