@@ -784,12 +784,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 4167996bb82f924d20037e56c4b8a49db18869ed",
-        "after": "100644 blob 35f0b77e3463f1ff684ea56069181b1bd6cafb5b"
+        "after": "100644 blob 6d081f16fbcdedff84b18466f4fd3cc88812e2ad"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 98ebb589cadb121372a4ab45652215ddeacbc4a4",
-        "after": "100644 blob 31bf319490fa765cffbf4b02d839d9b012f4fab0"
+        "after": "100644 blob bef039f254f8b11878c51e178c3f0c7cbb0c9e81"
       },
       {
         "path": "docs/IKCP_CONTRACT_PIN.md",
@@ -809,7 +809,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 7901ab578318b8c96bb9344729cd3d5bd32dd575",
-        "after": "100644 blob e4decb33d3e33e31d487aaf554caec3ef914c6b1"
+        "after": "100644 blob 8d2fbf03433ae4efad8adb6e52ad67fc2c38cdd3"
       },
       {
         "path": "scripts/host-brand-plan.py",
@@ -847,7 +847,7 @@
     "decision": "KEEP",
     "intent": "Install LARA/2 with three independently eligible routes and recurrent bounded prepublication correction; preserve exact original A, PNGs, historical oracles and no cognitive authority.",
     "before_assessment": "MNA and iKCP preserve eligible RAW anchors but cannot recover alternative transport when scope is missing or refuted. LARA/1 limited repair to one RAW recomputation.",
-    "after_assessment": "Exact ten pre-PR blobs and reader bindings transferred to Git; pre-PR records 131072 finite cases, 69 named controls and 16 new physical lesions, synthetic native adapters. Exact candidate native CI and actual client remain unobserved.",
+    "after_assessment": "Exact ten pre-PR blobs and reader bindings transferred to Git; pre-PR records 131072 finite cases, 69 named controls and 16 new physical lesions, synthetic native adapters. Exact candidate native CI and actual client remain unobserved. Native R0 source counterexample identified during review: the exact original pre-PR omitted the required render-it-beside and before-ESITO clauses. Restored in 7996-byte prompt; native check still pending.",
     "next_action": "Acquire the native candidate census from the existing read-only proposal job, commit the generated receipt, reconcile all voting oracles and exact received package. Actual native manifestation remains external.",
     "rollback": "Reviewed inverse source successor and native regeneration of receipts; do not replay, restart or modify the live cognitive session.",
     "falsifiers": [
@@ -868,6 +868,12 @@
         "counterexample": "Absent native adapter, independent actual capture or common client failure.",
         "oracle": "Independent target client observation and preregistered reliability sample",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "The new prompt preserves the inherited R0 no-run and placement wording.",
+        "counterexample": "Exact pre-PR lacks render it beside and the comma-delimited before ESITO, even without Node clause; restored in source without changing the historical oracle.",
+        "oracle": "test/oneshell-r0-project-source.test.mjs source requirements, static readback; native execution pending",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
