@@ -8784,6 +8784,162 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "af5e130fd0c7a5f1c62f790d166d1142ecf03178",
+      "source_base_tree": "f1835b176fff76b07e6ec6c6e31b2c2134d0e201",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "0793f92b656b0b2bbb4a94e2be99bcc4ed8efaf5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2797b4ca6a5341ccf84a6e10d6b131a45a6deab6"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "8fb53ce58687be6a67530079dc7728080b333fb3"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f0d2e5c7dde63e2192e52391b4db738688466887"
+          }
+        },
+        {
+          "path": "docs/IKCP_CONTRACT_PIN.md",
+          "before": {
+            "mode": "100644",
+            "sha": "6795f0ac602814097097577a3d1fe8ed0172926c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8cbc3cca577c5b6951e4f749bb8f8e61e8b355f0"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "14781bf26332e7513257d970ec90ba7987705502"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6f3f444da2edcab60b4745db35c93e1df1f7ba1e"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "d82b3ead531e71be7298d95ad0a335f3d9247a5e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9fd976a0ae07e24ebe888839a91d58151aa3f388"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "9ba511f9387d0804f2d81ba451b073d1f0b77876"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4bf389491748da90aa052b7a2f878b60b1c3d5d7"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "1869772149570bc605d73dba662d2c73bae5e03c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7901ab578318b8c96bb9344729cd3d5bd32dd575"
+          }
+        },
+        {
+          "path": "scripts/host-brand-plan.py",
+          "before": {
+            "mode": "100644",
+            "sha": "aecd5004089c1a944cb5eb2b86574c6bfe97dc0a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ee160a1a8550bc73c5457a6e54b2da86b4d7d3e2"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "d50f2a326eef3173e2f82eed2c57c6a9a46da27c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "288d659401f6ba199790b631bbf244a2cd8ed18d"
+          }
+        },
+        {
+          "path": "test/oneshell-mna-ikcp-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "6b5d0c2d6cc55d31071f30cfbabc4fe0949a9adc"
+          }
+        },
+        {
+          "path": "test/oneshell-mna-ikcp.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "93cc4de610cfe985a6b946d0bec0b4428eaed78b"
+          }
+        },
+        {
+          "path": "test/oneshell-mna-n2-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "c4f7e8322b6896595f47ad0f561a3514b86fec6d"
+          }
+        },
+        {
+          "path": "test/oneshell-mna-n2.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "4668ff10d066ee5c0d8508094cff91ab05281507"
+          }
+        },
+        {
+          "path": "test/oneshell-mna-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "b6f7ec6ff2ae68aef3fe435397cb008ae1dd7663"
+          }
+        },
+        {
+          "path": "test/oneshell-mna.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "7a871bb05351a99e98cf9a79c62b5ce796072b7e"
+          }
+        }
+      ]
     }
   ]
 }
