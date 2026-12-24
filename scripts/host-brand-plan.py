@@ -751,15 +751,20 @@ def prepare_v31_frame(field, *, expected_plan_sha256, head, trusted_head, frame_
             'authority':0,'new_turn':False,'native_visibility':'NOT_ATTESTED'}
 
 
-def author_v31_frame(field, *, emit, **scope):
+def author_v31_frame(field, *, emit, draft=None, **scope):
     """Consume the semantic and transport contract once. No retry on uncertainty.
 
     emit is the actual supported Host adapter; its return is not a pixel witness.
     The recipe is immutable in transit (canonical hash before callback).
+    Candidate configuration 1.0.135-mna requires the actual serialized draft;
+    legacy configurations keep their existing callback ABI.
     """
     if not callable(emit): raise ValueError('V31_AUTHOR_INVALID')
     from copy import deepcopy
     recipe=prepare_v31_frame(field,**scope); digest=_bridge_hash(recipe)
+    if recipe['configuration']=='1.0.135-mna':
+        return mna_publish_v31(recipe,expected_recipe_sha256=digest,draft=draft,publish=emit)
+    if draft is not None: raise ValueError('MNA_CONFIGURATION_REQUIRED')
     # An uncertain effect blocks new image attempts, not truthful reconciliation text.
     try: accepted=emit(deepcopy(recipe)) is True
     except Exception: accepted=False
@@ -785,6 +790,72 @@ def audit_v31_capture(field, *, capture=None, **scope):
     return {'status':status,'raw_coverage':f'{selected}/2',
             'matched':matched,'recipe_sha256':digest,'native_visibility':'NOT_ATTESTED',
             'authority':0,'new_turn':False}
+
+
+# MNA/1 candidate: a controlled publisher must consume the exact prepared
+# v31 source, not a second discretionary Host composition. This boundary is
+# optional for legacy callers; it does not install a ChatGPT publishing hook.
+def mna_publish_v31(recipe, *, expected_recipe_sha256, draft, publish):
+    """Guard the actual serialized adapter input before its one publication call.
+
+    recipe and digest must come from the original authenticated pending frame;
+    draft must be the actual adapter input, not a post-hoc recipe echo. The
+    supported publisher must consume these exact immutable bytes. A callback
+    acknowledgement is not proof of client rendering or independent evidence.
+    No grant, network, state change, cognitive dispatch or automatic retry.
+    A degraded textual response remains available outside this native gate.
+    """
+    result={'authority':0,'new_turn':False,'effect':'NONE',
+            'native_visibility':'NOT_ATTESTED','publication_called':False}
+    if type(recipe) is not dict or not callable(publish) or type(draft) is not bytes:
+        return dict(result,status='MNA_INPUT_INVALID')
+    try:
+        source=json.dumps(recipe,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')
+    except (ValueError,TypeError,UnicodeError):
+        return dict(result,status='MNA_INPUT_INVALID')
+    if brand.hashlib.sha256(source).hexdigest()!=expected_recipe_sha256:
+        return dict(result,status='MNA_RECIPE_BINDING_MISMATCH')
+    roles=recipe.get('roles'); view=recipe.get('view'); layout=recipe.get('layout')
+    if (recipe.get('schema')!='ikant-oneshell-frame/3.1' or
+        type(recipe.get('authority')) is not int or recipe['authority']!=0 or
+        recipe.get('new_turn') is not False or recipe.get('native_visibility')!='NOT_ATTESTED' or
+        type(view) is not dict or type(layout) is not dict or
+        type(view.get('identity')) is not dict or
+        type(view.get('frame_count')) is not int or view['frame_count']!=1 or
+        type(layout.get('frame_count')) is not int or layout['frame_count']!=1 or
+        view.get('order')!=list(_RAW_SLOTS) or layout.get('order')!=list(_RAW_SLOTS) or
+        type(roles) is not list or len(roles)!=2 or any(type(r) is not dict for r in roles) or
+        [r.get('role') for r in roles]!=['logo','voice'] or
+        not brand.valid_pin(recipe.get('head'),recipe.get('head'))):
+        return dict(result,status='MNA_RECIPE_INVALID')
+    if view.get('identity',{}).get('new_image_attempt_eligible') is not True:
+        return dict(result,status='MNA_RECONCILE_FIRST')
+    selected=0
+    for r,anchor,px in zip(roles,('R0_HEADER','R2_A_IDENTITY'),(34,46)):
+        uri=f'https://raw.githubusercontent.com/{brand.REPOSITORY}/{recipe["head"]}/assets/branding/{brand.SPECS[r["role"]][0]}'
+        if r.get('required') is not True or r.get('placement')!=anchor or r.get('display_px')!=px:
+            return dict(result,status='MNA_RECIPE_INVALID')
+        if r.get('uri') is None:
+            if not isinstance(r.get('reason'),str) or not r['reason'] or r['reason']=='RAW_PUBLIC_CANDIDATE':
+                return dict(result,status='MNA_RECIPE_INVALID')
+            continue
+        if r['uri']!=uri or r.get('reason')!='RAW_PUBLIC_CANDIDATE':
+            return dict(result,status='MNA_RECIPE_INVALID')
+        selected+=1
+    if draft!=source:
+        return dict(result,status='MNA_AUTHORING_MISMATCH')
+    # Never suppress one eligible role just because its peer is unavailable.
+    # With neither selected, use the existing truthful textual fallback.
+    if selected==0:
+        return dict(result,status='MNA_DEGRADED_REQUIRED')
+    # The exact validated bytes, not a mutable recipe or a new composition,
+    # cross the publication boundary. No fallback or second call here.
+    try: acknowledged=publish(draft) is True
+    except Exception: acknowledged=False
+    return dict(result,status=(('MNA_CALL_RETURNED_NO_CAPTURE' if selected==2 else 'MNA_DEGRADED_CALL_RETURNED_NO_CAPTURE') if acknowledged else 'MNA_CALL_UNCERTAIN'),
+                selected_roles=selected,publication_called=True,effect='DISPLAY_ONLY',disposition='NO_RETRY' if acknowledged else 'RECONCILE_NO_RETRY',
+                recipe_sha256=expected_recipe_sha256)
+
 
 # Native manifestation boundary: a captured recipe is not a captured client.
 def audit_native_manifestation(recipe, capture=None):

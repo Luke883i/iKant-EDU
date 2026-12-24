@@ -856,6 +856,13 @@ class Carrier:
             last.validate_packet(packet)
             return packet
 
+    @staticmethod
+    def mna_anchors(recipe):
+        """Project the issuer's two already selected original roles; no new renderer."""
+        return [{'role':r['role'],'anchor':r['placement'],'display_px':r['display_px'],
+                 'markdown':f"![{r['alt']}]({r['uri']})" if r['uri'] else None,
+                 'reason':r['reason']} for r in recipe['roles']]
+
     def ikcp(self, obj):
         """iKCP/0 live carrier negotiation; volatile evidence only, no cognitive effect."""
         with self.mu:
@@ -877,7 +884,9 @@ class Carrier:
                 self._ikcp_state={'contract':None,'pin':None,'pending':None,'last':None,'ids':set(),'transport_blocked':False}
             state=self._ikcp_state
             if action=='status' and set(obj)==common:
-                return out('OBSERVATION_ONLY',contract=state['contract'],pin=state['pin'],expected=state['pending']['expected'] if state['pending'] else None,last=state['last'],transport_blocked=state['transport_blocked'])
+                pending=state['pending']
+                extra={'adoption':pending['adoption'],'adopted':pending['adopted']} if pending and 'adoption' in pending else {}
+                return out('OBSERVATION_ONLY',contract=state['contract'],pin=state['pin'],expected=pending['expected'] if pending else None,last=state['last'],transport_blocked=state['transport_blocked'],**extra)
             require(self.boot and snapshot['journal_readback']=='MATCHED_LOCAL_READBACK' and snapshot['child_alive'] and not any((self.pending,self.failed,self.closed,self.delivery_gap,self.reconciling,self.diary_command,self.focus_query,self.focus_pending)), 'IKCP_CONTINUITY_BLOCKED')
             # Reopen the same locked bytes before accepting any new negotiation.
             pins=getattr(self.field_extension[0],'_reference_pins',None)
@@ -900,6 +909,7 @@ class Carrier:
                 state['pin']=dict(p);return out('PIN_BOUND_SELF_DECLARED',pin=p)
             p=state['pin'];require(p is not None and obj.get('pinSha256')==p['pin_sha256'],'IKCP_PIN_REQUIRED')
             common=common|{'pinSha256'}
+            mna=c['configuration']=='1.0.135-mna'
             if action=='reference' and set(obj)==common|{'frameId','ownerObservation','pendingOriginal','uncertainEffect','targetScope'}:
                 f=obj['frameId'];scope=obj['targetScope']
                 require(state['pending'] is None and type(f) is str and NAME.fullmatch(f) and f not in state['ids'] and len(state['ids'])<4096,'IKCP_FRAME_PENDING_OR_REUSED')
@@ -911,13 +921,30 @@ class Carrier:
                 expected={'pin_sha256':p['pin_sha256'],'challenge':uuid.uuid4().hex+uuid.uuid4().hex,'frame_id':f,'recipe_sha256':packet['target_recipe_sha256'],'uncertain':False}
                 state['pending']={'expected':expected,'recipe':recipe,'snapshot_sha256':digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False))}
                 state['ids'].add(f)
-                return out('FRAME_CHALLENGE_ISSUED',expected=expected,reference=packet,implementation_assurance='SELF_DECLARED')
+                extra={}
+                if mna:
+                    adoption={'schema':'ikant-mna-anchors/1','anchors':self.mna_anchors(recipe),
+                              'order':recipe['layout']['order'],'frame_count':1}
+                    state['pending'].update(adoption=adoption,adopted=False)
+                    extra={'adoption':adoption}
+                return out('FRAME_CHALLENGE_ISSUED',expected=expected,reference=packet,implementation_assurance='SELF_DECLARED',**extra)
+            if action=='adopt' and mna and set(obj)==common|{'declaration'}:
+                pending=state['pending'];d=obj['declaration']
+                require(pending is not None and not pending['adopted'],'MNA_ADOPTION_PENDING_OR_REUSED')
+                e=pending['expected']
+                require(exact(d,('pin_sha256','challenge','frame_id','recipe_sha256','adoption')) and all(d[k]==e[k] for k in ('pin_sha256','challenge','frame_id','recipe_sha256')),'MNA_ADOPTION_BINDING_MISMATCH')
+                require(pending['snapshot_sha256']==digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False)),'MNA_ADOPTION_STALE')
+                require(json.dumps(d['adoption'],sort_keys=True,separators=(',',':'),allow_nan=False)==json.dumps(pending['adoption'],sort_keys=True,separators=(',',':'),allow_nan=False),'MNA_ANCHOR_MISMATCH')
+                pending['adopted']=True
+                return out('MNA_ADOPTION_DECLARATION_MATCHED',frame_id=e['frame_id'],recipe_sha256=e['recipe_sha256'],implementation_assurance='SELF_DECLARED')
             if action=='report' and set(obj)==common|{'report','capture'}:
                 report=obj['report'];capture=obj['capture'];pending=state['pending']
                 require(pending is not None,'IKCP_NO_PENDING_FRAME')
                 e=pending['expected']
                 require(exact(report,('pin_sha256','challenge','frame_id','recipe_sha256','outcome')) and all(report[k]==e[k] for k in ('pin_sha256','challenge','frame_id','recipe_sha256')) and report['outcome'] in ('AUTHORED','ADVERSE','UNAVAILABLE'),'IKCP_REPORT_MISMATCH')
                 stale=pending['snapshot_sha256']!=digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False))
+                if mna and report['outcome']=='AUTHORED':
+                    require(pending['adopted'],'MNA_ADOPTION_REQUIRED')
                 # A stale or unavailable report can retire its own challenge, not certify a frame.
                 native='NATIVE_CAPTURE_NOT_OBSERVED'
                 if stale:
@@ -931,10 +958,15 @@ class Carrier:
                         require(hashlib.sha256(raw).hexdigest()==pins['scripts/host-brand-plan.py'],'IKCP_COMPONENT_MISMATCH')
                         module=types.ModuleType('ikcp_capture_owner');module.__file__=str(path);exec(compile(raw,str(path),'exec'),module.__dict__)
                         native=module.audit_native_manifestation(pending['recipe'],capture)['status']
-                if not stale and (report['outcome'] in ('ADVERSE','UNAVAILABLE') or native not in ('NATIVE_CAPTURE_NOT_OBSERVED','NATIVE_CAPTURE_CONTENT_MATCHED_OBSERVER_UNATTESTED')):
+                # A declared pre-adoption omission is not an observed renderer failure.
+                # Retire this frame; a later fresh frame re-evaluates scope, never a retry.
+                pre_adoption_unavailable=mna and report['outcome']=='UNAVAILABLE' and not pending['adopted'] and capture is None
+                if pre_adoption_unavailable and not stale:status='HOST_REPORTED_UNAVAILABLE_PRE_ADOPTION'
+                if not stale and not pre_adoption_unavailable and (report['outcome'] in ('ADVERSE','UNAVAILABLE') or native not in ('NATIVE_CAPTURE_NOT_OBSERVED','NATIVE_CAPTURE_CONTENT_MATCHED_OBSERVER_UNATTESTED')):
                     state['transport_blocked']=True
                     if report['outcome']=='AUTHORED':status='HOST_REPORT_MATCHED_CAPTURE_REFUTED'
                 receipt=out(status,frame_id=e['frame_id'],challenge=e['challenge'],pin_sha256=e['pin_sha256'],recipe_sha256=e['recipe_sha256'],capture_status=native,implementation_assurance='SELF_DECLARED')
+                if mna:receipt['adoption_status']='DECLARATION_MATCHED' if pending['adopted'] else 'NOT_DECLARED'
                 state['last']=receipt;state['pending']=None
                 return receipt
             raise GuardError('IKCP_OPERATION_INVALID')
