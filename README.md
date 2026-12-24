@@ -11,20 +11,20 @@
 | Open | Files | Size (kB) | Purpose |
 | --- | ---: | ---: | --- |
 | [`src/`](src/) | 21 | 603.253 | Core, state, access, presentation, comparators. |
-| [`contracts/`](contracts/) | 90 | 1341.862 | Rules, qualification, historical evidence. |
-| [`project/`](project/) | 5 | 310.411 | ChatGPT Project instructions and presentation. |
+| [`contracts/`](contracts/) | 90 | 1358.348 | Rules, qualification, historical evidence. |
+| [`project/`](project/) | 5 | 317.481 | ChatGPT Project instructions and presentation. |
 | [`assets/`](assets/) | 5 | 34.364 | Branding, export and [client inputs](assets/ikant-cognitive-gateway/). |
-| [`test/`](test/) | 211 | 2698.085 | Native tests and experimental fixtures. |
+| [`test/`](test/) | 217 | 2734.610 | Native tests and experimental fixtures. |
 | [`checks/`](checks/) | 8 | 131.333 | Specialist oracles and falsifiers. |
-| [`scripts/`](scripts/) | 154 | 1274.491 | Build, verify, maintain and recover. |
+| [`scripts/`](scripts/) | 154 | 1281.817 | Build, verify, maintain and recover. |
 | [`.github/`](.github/) | 19 | 151.190 | [CI workflows](.github/workflows/). |
-| [`docs/`](docs/) | 53 | 782.030 | Explanations, runbooks, evidence. |
+| [`docs/`](docs/) | 53 | 783.486 | Explanations, runbooks, evidence. |
 | [`archive/`](archive/) | 20 | 135.650 | Scientific memory and historical replay. |
 | [`.codex/`](.codex/) | 1 | 0.056 | Optional agent configuration. |
 | Root files | 8 | 69.786 | [Constitution](ontology.json), entry points, configuration. |
-| **Total** | **595** | **7532.511** | Complete tracked repository. |
+| **Total** | **601** | **7601.374** | Complete tracked repository. |
 
-Snapshot tree `2c1b456316445003b1387fab5c36051066cb4909` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 2c1b456316445003b1387fab5c36051066cb4909`.
+Snapshot tree `5e7301d724e93ac501a6fe8472e1969a63de3d6d` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 5e7301d724e93ac501a6fe8472e1969a63de3d6d`.
 
 **Software:** 21 modules, 247.827 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
 
