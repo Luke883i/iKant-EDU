@@ -3,12 +3,13 @@
 // Authenticated GitHub/Sigstore attestation MUST be verified separately.
 import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,mkdirSync,renameSync,existsSync,rmdirSync,statSync} from 'node:fs';
 import {dirname,resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {gunzipSync} from 'node:zlib';
 import {buildFromGit} from './build-session-handoff.mjs';
+import {buildRelease} from './k1-build.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const err=s=>{throw new Error('K1_VERIFY_'+s)};
@@ -124,6 +125,244 @@ export function verifyRelease({directory=opt('out','dist'),expectedHead=opt('exp
  verifyComposition(manifest.composition,expectedHead,expectedTree,sourcePaths,pkg,receivedFieldLock);
  return {status:'PASS_SCOPED_LOCAL_DIGEST_NOT_SIGNATURE',head:expectedHead,tree:expectedTree,sha256:evidence.sha256,files:files.length,third_party_npm_components:0};
 }
+
+// Living SBOM: the existing K1 builder and verifier remain the only source
+// composition authorities. A refreshed local generation is never a release.
+export function refreshLivingSbom({head,tree,destination,previous}={}){
+ const pinned=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
+ if(!pinned(head)||!pinned(tree)||typeof destination!=='string'||!destination||git(['rev-parse','HEAD'])!==head||git(['rev-parse','HEAD^{tree}'])!==tree||(git(['status','--porcelain','--untracked-files=no'])||git(['replace','-l'])))err('LIVING_CHECKOUT_PIN');
+ const dest=resolve(destination),prior=previous===undefined?null:resolve(previous);
+ // No replacement of old artifacts; every observation has its own directory.
+ mkdirSync(dest,{mode:0o700});
+ const stage=join(dest,'.pending'),receipt={schema:'ikant-living-sbom/1',source:{head,tree},observed_at:new Date().toISOString(),scope:'TRACKED_SOURCE_NPM_ONLY',prior:'NOT_SUPPLIED',alerts:[],generation:null,status:'UNKNOWN',authority:0,release:'NOT_AUTHORIZED',compliance:'NOT_ATTESTED',external_inventory:'UNKNOWN',vulnerability_coverage:'NOT_RUN'};
+ const alert=(code,action)=>receipt.alerts.push({code,action});
+ const finish=()=>{writeFileSync(join(dest,'receipt.json'),JSON.stringify(receipt,null,2)+'\n',{flag:'wx',mode:0o600});return receipt};
+ try{
+  if(prior!==null){
+   try{
+    const e=JSON.parse(readFileSync(join(prior,'ikant-edu-build-evidence.json'),'utf8'));
+    if(!pinned(e.source?.head)||!pinned(e.source?.tree))err('LIVING_PRIOR_IDENTITY');
+    if(e.source.head!==head||e.source.tree!==tree){receipt.prior='STALE_UNVERIFIED';alert('STALE_SOURCE','Verify a new generation against the current source; retain the predecessor separately.');}
+    else{verifyRelease({directory:prior,expectedHead:head,expectedTree:tree});receipt.prior='CURRENT_LOCAL_VERIFIED';}
+   }catch(e){receipt.prior='DRIFT_OR_MISSING';alert('PRIOR_INVALID','Inspect the previous archive, manifest, SBOM, source pin and digest; never present it as current.');const code=String(e.message);receipt.prior_diagnostic=/^K1_VERIFY_[A-Z0-9_]+$/.test(code)?code:'UNAVAILABLE_OR_INVALID';}
+  }
+  // Reuse the native builder, including its nonzero-dependency policy; no
+  // package installation, dependency acceptance, or source mutation here.
+  const generated=buildRelease({outputDir:stage,expectedHead:head,expectedTree:tree});
+  const verified=verifyRelease({directory:stage,expectedHead:head,expectedTree:tree});
+  if(verified.status!=='PASS_SCOPED_LOCAL_DIGEST_NOT_SIGNATURE'||verified.sha256!==generated.sha256)err('LIVING_VERIFICATION');
+  if(git(['rev-parse','HEAD'])!==head||git(['rev-parse','HEAD^{tree}'])!==tree||(git(['status','--porcelain','--untracked-files=no'])||git(['replace','-l'])))err('LIVING_CHECKOUT_PIN');
+  if(prior!==null){
+   // A difference against an old unverified manifest is diagnostic only.
+   try{
+    const path='ikant-edu-release-manifest.json',old=JSON.parse(readFileSync(join(prior,path))),fresh=JSON.parse(readFileSync(join(stage,path)));
+    const inventory=m=>new Map([...m.files,...m.composition.materials].map(x=>{if(typeof x.path!=='string'||!/^[a-zA-Z0-9_./-]{1,512}$/.test(x.path)||!pinnedDigest(x.sha256))err('LIVING_DIFF_INPUT');return [x.path,x.sha256]}));
+    const pinnedDigest=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+    const a=inventory(old),b=inventory(fresh);
+    receipt.differences={prior_trust:receipt.prior==='CURRENT_LOCAL_VERIFIED'?'LOCAL_NATIVE_VERIFIED':'UNVERIFIED_DIAGNOSTIC',added:[...b.keys()].filter(k=>!a.has(k)).sort(),removed:[...a.keys()].filter(k=>!b.has(k)).sort(),changed:[...b.keys()].filter(k=>a.has(k)&&a.get(k)!==b.get(k)).sort()};
+   }catch{receipt.differences={prior_trust:'UNKNOWN'};}
+  }
+  renameSync(stage,join(dest,'generation'));
+  receipt.generation={archive_sha256:generated.sha256,sbom_sha256:generated.sbom_sha256,manifest_sha256:generated.manifest_sha256,verification:verified.status};
+  receipt.status=receipt.alerts.length?'UPDATED_WITH_ALERT':'CURRENT_LOCAL';
+ }catch(e){
+  const msg=String(e.message);
+  if(msg==='K1_BUILD_LOCK_POLICY_DRIFT'){
+   receipt.status='REQUALIFICATION_REQUIRED';
+   // Only names of declared/locked npm components, never registry URLs,
+   // environment, credentials, or an unverified license/version assertion.
+   const pkg=JSON.parse(git(['show',head+':package.json'])),lock=JSON.parse(git(['show',head+':package-lock.json']));
+   const safe=x=>/^[a-zA-Z0-9_@./-]{1,256}$/.test(x);
+   receipt.dependency_candidates=[...new Set([...['dependencies','devDependencies','optionalDependencies','peerDependencies','bundledDependencies','bundleDependencies','workspaces'].flatMap(k=>Array.isArray(pkg[k])?pkg[k]:Object.keys(pkg[k]??{})),...Object.keys(lock.packages??{}).filter(Boolean)])].filter(x=>typeof x==='string'&&safe(x)).sort();
+   alert('LOCK_POLICY_DRIFT','Review the named dependencies, rights, vulnerability coverage and candidate inventory before admission.');
+   // Standard offline lock-only candidate, deliberately not the qualified K1 BOM.
+   const work=mkdtempSync(join(dest,'.npm-lock-'));
+   try{
+    for(const n of ['package.json','package-lock.json'])writeFileSync(join(work,n),execFileSync('git',['show',head+':'+n],{cwd:root,maxBuffer:8_000_000}),{mode:0o600});
+    for(const n of ['user.npmrc','global.npmrc'])writeFileSync(join(work,n),'',{mode:0o600});
+    const bytes=execFileSync('npm',['sbom','--offline','--ignore-scripts','--package-lock-only','--sbom-format','cyclonedx','--userconfig='+join(work,'user.npmrc'),'--globalconfig='+join(work,'global.npmrc'),'--cache='+join(work,'cache')],{cwd:work,env:{PATH:process.env.PATH,HOME:work,LC_ALL:'C'},timeout:30000,maxBuffer:8_000_000,stdio:['ignore','pipe','pipe']});
+    const candidate=JSON.parse(bytes);if(candidate.bomFormat!=='CycloneDX'||!Array.isArray(candidate.components)||!Array.isArray(candidate.dependencies))err('LIVING_CANDIDATE_FORMAT');
+    writeFileSync(join(dest,'unqualified-npm-sbom.cdx.json'),bytes,{flag:'wx',mode:0o600});
+    receipt.candidate={status:'UNQUALIFIED_LOCK_ONLY_NOT_ADMITTED',sha256:sha(bytes),specVersion:candidate.specVersion,components:candidate.components.length,schema_validation:'NOT_RUN',custody:'PRIVATE_LOCAL_ONLY'};
+   }catch{receipt.candidate={status:'GENERATOR_UNAVAILABLE_NOT_ADMITTED'};alert('CANDIDATE_GENERATOR_UNAVAILABLE','Repair the lock graph or qualify the generator; do not install dependencies automatically.');}
+   finally{rmSync(work,{recursive:true,force:true})}
+  }else{receipt.status='DRIFT_OR_UNKNOWN';receipt.diagnostic=/^K1_(?:BUILD|VERIFY)_[A-Z0-9_.-]+$/i.test(msg)&&msg.length<160?msg:'UNAVAILABLE_OR_INVALID';alert('NATIVE_BUILD_OR_VERIFY_FAILED','Inspect native K1 diagnostics and the exact Git checkout; no current generation is accepted.');}
+ }finally{rmSync(stage,{recursive:true,force:true})}
+ return finish();
+}
+function livingMain(args){
+ try{
+  if(args.some(a=>!/^--(?:head|tree|out|previous)=.+$/.test(a))||new Set(args.map(a=>a.split('=')[0])).size!==args.length)err('LIVING_ARGUMENTS');
+  const get=k=>args.find(a=>a.startsWith('--'+k+'='))?.slice(k.length+3);
+  const receipt=refreshLivingSbom({head:get('head'),tree:get('tree'),destination:get('out'),previous:get('previous')});
+  console.log(JSON.stringify(receipt,null,2));if(receipt.status!=='CURRENT_LOCAL')process.exitCode=2;
+ }catch(e){console.error('K1_LIVING_INVALID_OR_UNAVAILABLE');process.exitCode=1;}
+}
+
+// Read-only accountability projection of K1; not a second authority.
+const evidenceIndex=(()=>{
+const REPO='Luke883i/iKant-EDU', RID=1468990474, REF='refs/heads/main';
+const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const hex40=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
+const digest=x=>typeof x==='string'&&/^sha256:[a-f0-9]{64}$/.test(x);
+const id=x=>Number.isSafeInteger(x)&&x>0;
+const date=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x)&&Number.isFinite(Date.parse(x));
+const fail=s=>{throw Error('K1_INDEX_'+s)};
+const hash=b=>'sha256:'+createHash('sha256').update(b).digest('hex');
+const equal=(a,b)=>isDeepStrictEqual(a,b);
+const observationDate=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x));
+const policy=Object.freeze({
+ 'k1-provenance.yml':{
+  'K1 exact-tree deterministic build and tamper oracles':['K1 native receipt, build and negative tests','Validate source SBOM against official CycloneDX schema and reject invalid fixture','Bounded npm vulnerability check (not runtime or service coverage)','K1 receipt physical mutants','K1 build verifier physical mutants'],
+  'K1 GitHub OIDC signed artifact and independent Sigstore verifier':['Generate trusted Sigstore-backed SLSA v1 provenance','Verify actual signed artifact + signer workflow + source SHA','Tampered subject and foreign source digest MUST be refused'],
+  'Verify distributed signed runtime in separate runner':['Verify received archive, manifest and SBOM against exact Git tree','Verify received subject and trusted signer without signing authority']},
+ 'session-handoff.yml':{'Verify downloaded conversation package and execute local session':['Download exact artifact bytes and check independent metadata','Received package exact Git bytes and native Node journey','Join actual received FIELD and signed K1 from the same source ref','Received reconvergence, diary revocation and physical falsifiers']},
+ 'product-delivery.yml':{'delivery-oracles':['Product delivery native AND gate','Product delivery physical source falsification']},
+ 'ci.yml':{'test':['Full target-native test suite','Original physical mutation campaign','K3 release candidate physical source falsifiers','K1b physical release verifier falsifiers','Architecture complete source census, named objects and dependency DAG'], 'Roadmap alignment governance':['Native comparator and physical counterexamples','Verify committed roadmap reconciliation against actual PR base'],'M2 official SDK v2 interoperability':['M2 official SDK v2 client interoperability (synthetic token, loopback only)']}
+});
+const paths=Object.keys(policy).sort();
+const artifactName=(path,head)=>path==='k1-provenance.yml'?'k1-source-runtime-bundle':path==='session-handoff.yml'?'ikant-session-'+head:null;
+const apiPath=s=>'repos/'+REPO+'/'+s;
+const rows=(data,key)=>{if(!Array.isArray(data)||!data.length)fail('PAGINATION');const all=data.flatMap(p=>{if(!Array.isArray(p?.[key]))fail('PAGINATION');return p[key]});if(!Number.isSafeInteger(data[0].total_count)||data.some(p=>p.total_count!==data[0].total_count)||all.length!==data[0].total_count)fail('PAGINATION');return all};
+function unique(xs,key){if(new Set(xs.map(key)).size!==xs.length)fail('DUPLICATE');return xs}
+function pick(xs,name,key){const a=xs.filter(x=>x[key]===name);return a.length===1?a[0]:null}
+function apiRun(r,head){return id(r.id)&&id(r.workflow_id)&&id(r.run_attempt)&&r.head_sha===head&&r.head_branch==='main'&&r.event==='push'&&r.repository?.full_name===REPO&&r.repository?.id===RID&&r.head_repository?.full_name===REPO&&r.head_repository?.id===RID&&date(r.updated_at)}
+function success(x){return x?.status==='completed'&&x.conclusion==='success'}
+function jobProjection(j){return {id:j.id,name:j.name,status:j.status,conclusion:j.conclusion??null,steps:(j.steps??[]).map(s=>({name:s.name,status:s.status,conclusion:s.conclusion??null}))}}
+function artifactProjection(a,r,name,head,now){
+ if(!id(a.id)||a.name!==name||!digest(a.digest)||a.workflow_run?.id!==r.id||a.workflow_run?.repository_id!==RID||a.workflow_run?.head_repository_id!==RID||a.workflow_run?.head_branch!=='main'||a.workflow_run?.head_sha!==head||!date(a.expires_at)||typeof a.expired!=='boolean'||!id(a.size_in_bytes)||a.size_in_bytes>32_000_000)fail('ARTIFACT_IDENTITY');
+ return {id:a.id,name:a.name,digest:a.digest,expires_at:a.expires_at,size_in_bytes:a.size_in_bytes,available:a.expired===false&&Date.parse(a.expires_at)>now,run_id:r.id,attempt_binding:'NOT_ATTESTED_BY_ARTIFACT_METADATA',head};
+}
+const external=()=>({authority:0,release:'NOT_AUTHORIZED',compliance:'NOT_ATTESTED',independent_acceptance:'BLOCKED_EXTERNAL',open:['legal-applicability-and-roles','license-producer-and-sbom-author','installed-runtime-and-transitive-dependencies','actual-service-configurations-and-data-processing','vulnerability-triage-and-support','independent-review-and-client-observation','administrative-protection-and-release-authority']});
+// api is injectable ONLY for tests. The CLI has no offline path that promotes fixture data.
+function collect({head,api,now=Date.now()}){
+ if(!hex40(head)||!Number.isFinite(now))fail('PIN');
+ const ref=()=>api(apiPath('git/ref/heads/main'));
+ const first=ref();if(first.ref!==REF||first.object?.type!=='commit'||first.object.sha!==head)fail('MAIN_PIN');
+ const c=api(apiPath('git/commits/'+head));if(c.sha!==head||!hex40(c.tree?.sha))fail('TREE_PIN');
+ const query=apiPath('actions/runs?event=push&head_sha='+head+'&per_page=100');
+ const list=()=>unique(rows(api(query,true),'workflow_runs'),r=>r.id);
+ const rs=list();if(rs.some(r=>!apiRun(r,head)))fail('RUN_IDENTITY');
+ const relevant=rs.map(r=>({id:r.id,path:r.path,attempt:r.run_attempt,status:r.status,conclusion:r.conclusion??null,updated_at:r.updated_at})).sort((a,b)=>a.id-b.id);
+ const gaps=[],runs=[];
+ for(const path of paths){
+  const match=rs.filter(r=>r.path==='.github/workflows/'+path);
+  if(match.length!==1){gaps.push('RUN_CARDINALITY:'+path);continue}
+  const r=match[0];if(!success(r))gaps.push('RUN_NOT_SUCCESS:'+path);
+  const run=api(apiPath('actions/runs/'+r.id));if(!apiRun(run,head)||run.id!==r.id||run.path!==r.path||run.workflow_id!==r.workflow_id||run.run_attempt!==r.run_attempt||run.status!==r.status||run.conclusion!==r.conclusion||run.updated_at!==r.updated_at)fail('RUN_CHANGED');
+  const jobs=unique(rows(api(apiPath('actions/runs/'+r.id+'/attempts/'+r.run_attempt+'/jobs?per_page=100'),true),'jobs'),j=>j.id);
+  if(jobs.some(j=>!id(j.id)||j.head_sha!==head||j.run_id!==r.id||j.run_attempt!==r.run_attempt||typeof j.name!=='string'))fail('JOB_IDENTITY');
+  for(const [name,steps] of Object.entries(policy[path])){
+   const j=pick(jobs,name,'name');if(!success(j)){gaps.push('JOB_NOT_SUCCESS:'+path+':'+name);continue}
+   for(const name of steps){if(!success(pick(j.steps??[],name,'name')))gaps.push('STEP_NOT_SUCCESS:'+path+':'+name)}
+  }
+  // Extra failed jobs cannot be hidden behind a green aggregate.
+  if(jobs.some(j=>!success(j)&&!(j.status==='completed'&&j.conclusion==='skipped')))gaps.push('OTHER_JOB_NOT_SUCCESS:'+path);
+  const name=artifactName(path,head);let artifact=null;
+  if(name){const as=unique(rows(api(apiPath('actions/runs/'+r.id+'/artifacts?per_page=100'),true),'artifacts'),a=>a.id);const a=pick(as,name,'name');if(!a)gaps.push('ARTIFACT_CARDINALITY:'+path);else{artifact=artifactProjection(a,r,name,head,now);if(!artifact.available)gaps.push('ARTIFACT_UNAVAILABLE:'+path)}}
+  runs.push({path,workflow_id:r.workflow_id,id:r.id,attempt:r.run_attempt,status:r.status,conclusion:r.conclusion??null,updated_at:r.updated_at,jobs:jobs.map(jobProjection).sort((a,b)=>a.id-b.id),artifact});
+ }
+ if(rs.some(r=>!paths.some(p=>r.path==='.github/workflows/'+p)))gaps.push('UNQUALIFIED_PUSH_WORKFLOW');
+ const end=list().map(r=>({id:r.id,path:r.path,attempt:r.run_attempt,status:r.status,conclusion:r.conclusion??null,updated_at:r.updated_at})).sort((a,b)=>a.id-b.id);
+ if(!equal(end,relevant))fail('RUN_SET_MOVED');
+ const second=ref();if(second.ref!==REF||second.object?.type!=='commit'||second.object.sha!==head)fail('MAIN_MOVED');
+ return {schema:'ikant-k1-evidence-index/1',source:{repository:REPO,ref:REF,head,tree:c.tree.sha},observed_at:new Date(now).toISOString(),scope:'GITHUB_HOST_REPORTED_METADATA_NOT_INDEPENDENT_ACCEPTANCE',status:gaps.length?'INCOMPLETE':'PASS_SCOPED_HOST_READBACK',runs,gaps,artifact_bytes:'NOT_RUN',external:external()};
+}
+// Live replay, not an unsigned receipt trust oracle. Recomputed status, not claimed status.
+function verifyIndex(receipt,fresh){const {observed_at:a,...x}=receipt??{}, {observed_at:b,...y}=fresh;if(!observationDate(a)||!observationDate(b)||Date.parse(a)>Date.parse(b)||!equal(x,y))fail('REPLAY_MISMATCH');if(fresh.status!=='PASS_SCOPED_HOST_READBACK')fail('REPLAY_INCOMPLETE');return true}
+const gh=(args,options={})=>execFileSync('gh',args,{cwd:ROOT,maxBuffer:32_000_000,timeout:120_000,env:{...process.env,GH_HOST:'github.com'},...options});
+function liveApi(path,paginated=false){return JSON.parse(gh(['api','--hostname','github.com','--method','GET',path,...(paginated?['--paginate','--slurp']:[])],{encoding:'utf8'}))}
+const names=['ikant-edu-runtime.tar.gz','ikant-edu-sbom.cdx.json','ikant-edu-release-manifest.json','ikant-edu-build-evidence.json'];
+function checkArchive(bytes,expected){if(!digest(expected)||hash(bytes)!==expected)fail('ARCHIVE_DIGEST');return true}
+// Local byte pair verification remains distinct from GitHub or signature authority.
+function assertCheckout(head,tree){
+ const git=(...args)=>execFileSync('git',args,{cwd:ROOT,encoding:'utf8'}).trim();
+ if(!hex40(head)||!hex40(tree)||git('rev-parse','HEAD')!==head||git('rev-parse','HEAD^{tree}')!==tree||git('status','--porcelain','--untracked-files=no'))fail('CHECKOUT_PIN');
+}
+function verifyArchivePair({directory,head,tree,k1Digest,fieldDigest}){
+ assertCheckout(head,tree);
+ const d=resolve(directory),kd=join(d,'k1'),fd=join(d,'field');
+ for(const [name,expected] of [['K1.zip',k1Digest],['FIELD.zip',fieldDigest]]){
+  const file=join(d,name),info=statSync(file);if(!info.isFile()||info.size>32_000_000)fail('ARCHIVE_BOUNDS');checkArchive(readFileSync(file),expected);
+ }
+ mkdirSync(kd,{mode:0o700});
+ // Exact allowlist before extracting; never execute files received from an artifact.
+ const listed=execFileSync('unzip',['-Z1',join(d,'K1.zip')],{encoding:'utf8',maxBuffer:65536,timeout:10000}).trim().split('\n').sort();
+ if(!equal(listed,[...names].sort()))fail('K1_ZIP_SURFACE');
+ for(const n of names)writeFileSync(join(kd,n),execFileSync('unzip',['-p',join(d,'K1.zip'),n],{maxBuffer:32_000_000,timeout:10000}),{flag:'wx',mode:0o600});
+ const output=(cmd,args)=>execFileSync(cmd,args,{cwd:ROOT,encoding:'utf8',maxBuffer:2_000_000,timeout:120_000});
+ const nativeField=output('python3',['-I','-B','scripts/verify-session-handoff.py',join(d,'FIELD.zip'),head,fieldDigest.slice(7),fd]);
+ const nativeK1=output(process.execPath,['scripts/k1-verify-build.mjs','--out='+kd,'--expected-head='+head,'--expected-tree='+tree,'--field-lock='+join(fd,'source-lock.json')]);
+ return {scope:'LOCAL_NATIVE_PAIR_NOT_SIGNATURE',native_field_receipt:JSON.parse(nativeField),native_k1_receipt:JSON.parse(nativeK1)};
+}
+// Explicit capture: no implicit release. Reuse trusted target-native verification owners.
+function capture(receipt,destination){
+ if(receipt.status!=='PASS_SCOPED_HOST_READBACK')fail('CAPTURE_INCOMPLETE');
+ const {head,tree}=receipt.source;assertCheckout(head,tree);
+ const dest=resolve(destination);if(existsSync(dest))fail('DEST_EXISTS');
+ const d=mkdtempSync(join(dirname(dest),'.k1-evidence-'));
+ try{
+  const k=receipt.runs.find(x=>x.path==='k1-provenance.yml').artifact,f=receipt.runs.find(x=>x.path==='session-handoff.yml').artifact;
+  for(const [a,file] of [[k,'K1.zip'],[f,'FIELD.zip']]){const bytes=gh(['api','--hostname','github.com','--method','GET',apiPath('actions/artifacts/'+a.id+'/zip')]);if(bytes.length!==a.size_in_bytes)fail('ARCHIVE_SIZE');checkArchive(bytes,a.digest);writeFileSync(join(d,file),bytes,{flag:'wx',mode:0o600})}
+  const native=verifyArchivePair({directory:d,head,tree,k1Digest:k.digest,fieldDigest:f.digest});
+  const subject=join(d,'k1',names[0]),constraints=['--repo',REPO,'--source-digest',head,'--source-ref',REF,'--signer-workflow',REPO+'/.github/workflows/k1-provenance.yml','--predicate-type','https://slsa.dev/provenance/v1','--deny-self-hosted-runners'];
+  // Online verifies current repo identity. Retain the standard signed bundle and
+  // verify it separately, using the verifier's own trusted root (not one in the ZIP).
+  gh(['attestation','verify',subject,...constraints]);
+  gh(['attestation','download',subject,'--repo',REPO,'--predicate-type','https://slsa.dev/provenance/v1','--hostname','github.com'],{cwd:d});
+  const raw=join(d,hash(readFileSync(subject))+'.jsonl'),bundle=join(d,'attestation.jsonl');
+  if(!existsSync(raw)||!statSync(raw).isFile()||statSync(raw).size>32_000_000)fail('ATTESTATION_BUNDLE');
+  renameSync(raw,bundle);gh(['attestation','verify',subject,...constraints,'--bundle',bundle]);
+  // Re-observe after capture, no stale snapshot promotion. No raw provider or token-bearing logs.
+  verifyIndex(receipt,collect({head,api:liveApi}));
+  rmSync(join(d,'field'),{recursive:true,force:true});rmSync(join(d,'k1'),{recursive:true,force:true});
+  const readback={schema:'ikant-k1-capture/1',source:receipt.source,archive_digests:{K1:k.digest,FIELD:f.digest},native_field:'EXIT_0',native_k1:'EXIT_0',signature:'GH_ONLINE_AND_RETAINED_BUNDLE_EXIT_0',attestation_bundle_sha256:hash(readFileSync(bundle)),native,authority:0,compliance:'NOT_ATTESTED'};
+  writeFileSync(join(d,'index.json'),JSON.stringify(receipt,null,2)+'\n',{flag:'wx',mode:0o600});writeFileSync(join(d,'capture.json'),JSON.stringify(readback,null,2)+'\n',{flag:'wx',mode:0o600});
+  const sums=['K1.zip','FIELD.zip','index.json','capture.json','attestation.jsonl'].map(n=>hash(readFileSync(join(d,n))).slice(7)+'  '+n).join('\n')+'\n';
+  writeFileSync(join(d,'SHA256SUMS'),sums,{flag:'wx',mode:0o600});
+  // Atomic exclusive reservation; existing destination is never replaced.
+  mkdirSync(dest,{mode:0o700});
+  try{renameSync(d,join(dest,'evidence'))}catch(e){rmdirSync(dest);throw e}return readback;
+ }finally{rmSync(d,{recursive:true,force:true})}
+}
+// Periodic observations never sign a replacement or imply notification receipt.
+function monitorAlerts(receipt,now=Date.now()){
+ const alerts=[];
+ if(!Number.isFinite(now)||receipt?.schema!=='ikant-k1-evidence-index/1'||receipt.status!=='PASS_SCOPED_HOST_READBACK')alerts.push('CURRENT_PUSH_EVIDENCE_INCOMPLETE');
+ for(const path of ['k1-provenance.yml','session-handoff.yml']){
+  const a=receipt?.runs?.find(r=>r.path===path)?.artifact;
+  if(!a?.available||!Number.isFinite(Date.parse(a.expires_at))||Date.parse(a.expires_at)<=now)alerts.push('EVIDENCE_UNAVAILABLE:'+path);
+  else if(Date.parse(a.expires_at)-now<=7*86400000)alerts.push('EVIDENCE_EXPIRING_7D:'+path);
+ }
+ return alerts;
+}
+
+function main(args){
+ try{
+  if(args.some(a=>a!=='--monitor'&&!/^--(?:head|verify|capture)=.+$/.test(a))||new Set(args.map(a=>a.split('=')[0])).size!==args.length)fail('ARGUMENTS');
+  const get=k=>args.find(a=>a.startsWith('--'+k+'='))?.slice(k.length+3);
+  const head=get('head'),receipt=collect({head,api:liveApi});
+  if(get('verify'))verifyIndex(JSON.parse(readFileSync(get('verify'),'utf8')),receipt);
+  if(args.includes('--monitor')){
+   if(!get('capture')||get('verify'))fail('MONITOR_ARGUMENTS');
+   const alerts=monitorAlerts(receipt);let custody='NOT_CAPTURED';
+   if(receipt.status==='PASS_SCOPED_HOST_READBACK'){
+    try{capture(receipt,get('capture'));custody='CAPTURED_AND_VERIFIED';}catch{alerts.push('CUSTODY_FAILED');}
+   }
+   if(custody!=='CAPTURED_AND_VERIFIED'&&!alerts.includes('CUSTODY_FAILED'))alerts.push('CUSTODY_UNAVAILABLE');
+   console.log(JSON.stringify({schema:'ikant-living-sbom-monitor/1',source:receipt.source,observed_at:new Date().toISOString(),status:alerts.length?'ALERT':'PASS_SCOPED_HOST_CAPTURE',alerts,gaps:receipt.gaps,expiry:receipt.runs.filter(r=>r.artifact).map(r=>({path:r.path,expires_at:r.artifact.expires_at,available:r.artifact.available})),action:alerts.length?'Inspect named push gates and custody before expiry; rerun authorized native qualification, never sign a replacement here.':'Retain independently verified originals in authorized durable custody.',custody,external:external()},null,2));
+   if(alerts.length)process.exitCode=2;return;
+  }
+  if(get('capture'))capture(receipt,get('capture'));
+  console.log(JSON.stringify(receipt,null,2));if(receipt.status!=='PASS_SCOPED_HOST_READBACK')process.exitCode=2;
+ }catch(e){const code=/^K1_INDEX_[A-Z0-9_]+$/.test(String(e.message))?e.message:'K1_INDEX_EXTERNAL_OR_NATIVE_FAILURE';console.error(code);if(args.includes('--monitor'))console.log(JSON.stringify({schema:'ikant-living-sbom-monitor/1',status:'UNKNOWN',alerts:[code],custody:'NOT_CAPTURED',external:external()},null,2));process.exitCode=1;}
+}
+
+return {collect,verifyIndex,checkArchive,verifyArchivePair,monitorAlerts,main};
+})();
+export const {collect:collectEvidenceIndex,verifyIndex:verifyEvidenceIndex,checkArchive:checkEvidenceArchive,verifyArchivePair,monitorAlerts:livingMonitorAlerts}=evidenceIndex;
 if(process.argv[1]===fileURLToPath(import.meta.url)){
- try{console.log(JSON.stringify(verifyRelease()));}catch(e){console.error(String(e.message));process.exitCode=1;}
+ if(process.argv[2]==='--living-sbom')livingMain(process.argv.slice(3));
+ else if(process.argv[2]==='--evidence-index')evidenceIndex.main(process.argv.slice(3));
+ else try{console.log(JSON.stringify(verifyRelease()));}catch(e){console.error(String(e.message));process.exitCode=1;}
 }

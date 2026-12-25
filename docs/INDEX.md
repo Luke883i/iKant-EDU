@@ -23,7 +23,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 
 - [Assorbimento semantico AUDIT4, 42 DoD / 39 finding, sette riallocazioni](AUDIT4_ABSORPTION.md) — inventario storico e gap subordinati al [contratto canonico](../contracts/canonical-roadmap.json).
 
-- [K1 public receipt / deterministic archive / cryptographically verified build provenance](K1_ASSURANCE.md) — subordinate [12-leaf K1 contract](../contracts/k1-global-dod.json); no release authority.
+- [K1 public receipt / deterministic archive / cryptographically verified build provenance](K1_ASSURANCE.md) — [assurance quick-start](MCP_FIRST_DEVELOPER.md#assurance-quick-start), subordinate [14-leaf K1 contract](../contracts/k1-global-dod.json); no release authority.
 
 ## Tutorials — first successful local turn
 

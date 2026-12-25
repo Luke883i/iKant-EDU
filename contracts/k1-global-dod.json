@@ -119,8 +119,8 @@
       "id": "B_STANDARD_LIFECYCLE",
       "layer": "TARGET_RUNTIME",
       "owner": "K1 build and verification workflows; repository maintainer role",
-      "positive": "Exact source BOM metadata, official pinned CycloneDX schema validator positive and negative, bounded npm audit and received signed K1/FIELD join; preserve explicit unknown runtime and legal facts.",
-      "negative": "Rehashed forged author, inventory digest or generator rejected; invalid schema, wrong source ref or missing received lock cannot pass. No vulnerability-free, release or legal conformity claim.",
+      "positive": "Exact source BOM metadata, official pinned CycloneDX schema validator positive and negative, bounded npm audit and received signed K1/FIELD join; preserve explicit unknown runtime and legal facts. Living SBOM regenerates qualified source output, reports drift and performs bounded daily observations without signing or admission.",
+      "negative": "Rehashed forged author, inventory digest or generator rejected; invalid schema, wrong source ref or missing received lock cannot pass. No vulnerability-free, release or legal conformity claim. No stale generation, policy drift, expired custody, missing current push evidence or failed advisory observation may become a current trusted claim.",
       "test": "test/k1-build.test.mjs; scripts/k1-build-mutants.mjs; .github/workflows/k1-provenance.yml; .github/workflows/session-handoff.yml; docs/K1_ASSURANCE.md",
       "status": "NOT_ATTESTED"
     },
@@ -333,5 +333,66 @@
     ],
     "release": "NOT_AUTHORIZED",
     "compliance": "NOT_ATTESTED"
+  },
+  "living_sbom": {
+    "schema": "ikant-living-sbom-policy/1",
+    "owner": "B_STANDARD_LIFECYCLE",
+    "authority": 0,
+    "release": "NOT_AUTHORIZED",
+    "compliance": "NOT_ATTESTED",
+    "scope": "TRACKED_SOURCE_NPM_ONLY_NOT_INSTALLED_SBOM",
+    "cron_utc": "17 3 * * *",
+    "expiry_warning_days": 7,
+    "monitor_retention_days": 30,
+    "new_dependency_policy": "UNQUALIFIED_LOCK_ONLY_NOT_ADMITTED",
+    "obligations": [
+      {
+        "id": "SB01",
+        "status": "NOT_ATTESTED",
+        "oracle": "Exact current Git head/tree and new verified generation"
+      },
+      {
+        "id": "SB02",
+        "status": "NOT_ATTESTED",
+        "oracle": "Stale predecessor and altered archive or source detected"
+      },
+      {
+        "id": "SB03",
+        "status": "NOT_ATTESTED",
+        "oracle": "Native rebuild and independent verification; lock-only unqualified npm inventory on policy drift"
+      },
+      {
+        "id": "SB04",
+        "status": "NOT_ATTESTED",
+        "oracle": "Structured alert with reason and action; CI failure and annotation; human receipt external"
+      },
+      {
+        "id": "SB05",
+        "status": "NOT_ATTESTED",
+        "oracle": "Daily main-only read-only monitoring, advisory check and signed-pair comparison; hosted run required"
+      },
+      {
+        "id": "SB06",
+        "status": "NOT_ATTESTED",
+        "oracle": "Exclusive generation and original signed-pair custody; bounded retention; durable archive external"
+      },
+      {
+        "id": "SB07",
+        "status": "NOT_ATTESTED",
+        "oracle": "No current publication on native failure, policy drift or missing hosted proof; authority zero"
+      },
+      {
+        "id": "SB08",
+        "status": "NOT_ATTESTED",
+        "oracle": "Native K1 verification and exact signed push schema/step evidence; no bypass of inherited oracles"
+      }
+    ],
+    "external": [
+      "actual-installed-versions-and-transitive-dependencies",
+      "actual-service-configurations",
+      "advisory-source-and-vulnerability-triage",
+      "scheduler-execution-and-alert-acknowledgement",
+      "authorized-durable-custody-and-independent-review"
+    ]
   }
 }
