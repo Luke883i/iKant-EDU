@@ -573,10 +573,10 @@
       "test/cognitive-foundations.test.mjs": "076a0322d490fa8459542e4f20c0348c06ca3d94",
       "src/session-chat.mjs": "e1cc6ac02266baf6f3e4ed8204ae4d6d99c085db",
       "src/store.mjs": "cc9200aca0d52d5d2da7313ea60705352ded7972",
-      "test/e2e.test.mjs": "c2b294c83d43ef5040ccce6bb81b8dbb90e00c4e",
+      "test/e2e.test.mjs": "b64f47d1aed8395e9235fbb791133d94607179c4",
       "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
-      "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
+      "test/session-host-ingress.test.mjs": "3ccba7bdbe382d35c5c001d9a49393407e227bef",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
       "project/ONESHELL_PRESENTATION.md": "cc9a06e7fd8ccadfdb3c55c21994ade042a18e9a",
       "project/INSTALL_SESSION_CHAT.md": "aadd6dfb32888c16b4f0818a441b04aece8eb9b0"

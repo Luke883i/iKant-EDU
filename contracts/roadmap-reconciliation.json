@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING / E2:H2-H6 / IAP4 frozen F4",
-  "next_action": "Acquire exact candidate-native census, install its independently matching receipt and reconcile all voting diagnostics without changing F4 or weakening inherited invariants. No merge.",
+  "next_action": "Regenerate exact native census after restoring cumulative test appendices; install independently matched receipt and acquire all final native votes, resolving any residual failure without changing F4 or weakening gates. No merge.",
   "session": {
     "global": [],
     "reticulum": [],
@@ -459,12 +459,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 9d2f3a6ca96e79031c70ff06cd1d80399c00d512",
-        "after": "100644 blob bcc14d9da3106b56286cf03fa15e09a1d55e3151"
+        "after": "100644 blob aebaf45978533fe4f2f210e31d3701232f404eb0"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 69e8cd1989873b2612f1677162d2125659c2d749",
-        "after": "100644 blob 32971dae4b13ffafc10310081536c5656ce4b2dd"
+        "after": "100644 blob 3f30a3326319d9445a213aae1adf2e20c25b6c38"
       },
       {
         "path": "project/PROMPT.md",
@@ -504,7 +504,7 @@
       {
         "path": "test/oneshell-lara.test.mjs",
         "before": "100644 blob 536457b05fe237b03ec42b44a41aa3fa0e7a18ac",
-        "after": "100644 blob e4d6133cf8fb747daa644c74018b92b414b5eb4d"
+        "after": "100644 blob aeb8a876a5e4d3ad42f87da0f476df615d591a98"
       },
       {
         "path": "test/oneshell-mna-test.py",
@@ -553,8 +553,8 @@
     "decision": "KEEP",
     "intent": "Transplant frozen IAP4 F4 and reconcile its known lexical consumers against exact main; retain historical source obligations, authenticated guide, WHR/1 and all global gates.",
     "before_assessment": "Main 0c8f54de and exact tree 5286bc33; V0 7997 bytes. IAP4 archive manifest verified locally; F4 7672 bytes. Main CI is not candidate evidence.",
-    "after_assessment": "Exact F4 blob 628d5a71121e2bd70373a8df2bc1387a4244a1ff. Fifteen historical test consumers migrated with exact pre/postimage checks; active reader binding and append-only successor prepared from actual tree. Add scoped positional and authenticated guide tests; full native checks and census NOT_RUN. No runtime owner change.",
-    "next_action": "Acquire exact candidate-native census, install its independently matching receipt and reconcile all voting diagnostics without changing F4 or weakening inherited invariants. No merge.",
+    "after_assessment": "Exact F4 blob 628d5a71121e2bd70373a8df2bc1387a4244a1ff. Fifteen historical test consumers migrated with exact pre/postimage checks; active reader binding and append-only successor prepared from actual tree. Add scoped positional and authenticated guide tests; full native checks and census NOT_RUN. No runtime owner change. Native exact HEAD 358c6dd5: 19/21 workflow successes; Product Integrity push 51834845225 and PR 51834850331 fail first DOC semantic governance. Exact tree comparison isolates two stale active reverse bindings for test/e2e.test.mjs and test/session-host-ingress.test.mjs; update only these pins, retain all existing semantic and hash oracles. Native census generation and witness on 358c6dd5 succeeded and matched installed receipt. Restore complete frozen IAP3/IAP4 test appendices, Git blobs e9a96e76dd5aa0816382269df108d9c8e0cb558c and 284c34af248b4fe55a516c1ffe6336409ee570e0, replacing the provisional subset. Exact appendix tests on authenticated guide and frozen F4 locally pass 3/3 with 22+44+198 negative lesions, 4+33 explicit neutral controls. No prompt, guide, core, workflow or global gate change. Regenerate native census on successor.",
+    "next_action": "Regenerate exact native census after restoring cumulative test appendices; install independently matched receipt and acquire all final native votes, resolving any residual failure without changing F4 or weakening gates. No merge.",
     "rollback": "Reviewed inverse delta to exact V0 and historical consumer sources; regenerate native census and source provenance, never replay a live session.",
     "falsifiers": [
       {
@@ -580,6 +580,18 @@
         "counterexample": "No independent client observation, original A admission or external acceptance follows from documentation.",
         "oracle": "Independent native FIELD observation",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "The reader contract can repin the prompt alone after changing its selected test consumers.",
+        "counterexample": "Both native Product Integrity runs first fail DOC semantic governance; reverse binding comparisons identify two stale pins, while the actual F4 and the guide remain unchanged.",
+        "oracle": "test/documentation-reticulum.test.mjs SEMANTIC_BLOB_DRIFT, exact Git tree and active reverse bindings",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The complete cumulative IAP appendices reject loss of positional and authenticated guide obligations on frozen F4.",
+        "counterexample": "Physical deletion, duplicate, negation, relocation, wrong owner rule and altered eligibility; neutral controls must preserve valid source.",
+        "oracle": "Exact isolated appendices executed in Node 22.16.0 on frozen F4 and authenticated guide: 264 lesions and 37 explicit neutral controls.",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -599,7 +611,7 @@
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/PROMPT.md"
@@ -617,7 +629,7 @@
         "HANDOFF": {
           "decision": "UNKNOWN",
           "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/PROMPT.md"
@@ -635,7 +647,7 @@
         "PROMPT": {
           "decision": "UPDATED",
           "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
             "project/PROMPT.md"
           ],
@@ -652,7 +664,7 @@
         "ONESHELL": {
           "decision": "UNKNOWN",
           "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
             "project/PROMPT.md"
           ],
@@ -669,7 +681,7 @@
         "INSTALL_GUIDE": {
           "decision": "UNKNOWN",
           "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
             "project/PROMPT.md"
           ],
@@ -686,7 +698,7 @@
         "DIARY": {
           "decision": "UNKNOWN",
           "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
             "project/PROMPT.md"
           ],
