@@ -167,7 +167,7 @@ jobs:
       - run: echo "Read-only summary; no independent scientific attestation."
   qualification-oracles:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     outputs:
       summary: ${{ steps.native.outputs.summary }}
       mutants: ${{ steps.mutants.outputs.summary }}

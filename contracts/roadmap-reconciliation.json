@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "2832da6305cdfd515ea9014adeccac8a1d3132d8",
+  "base_head": "fe806861759bf317a7a23bf84a6bf7b592853359",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Public post-PR184 From Trust to Accountability / CSBOMA candidate: exact affected blobs, scoped laboratory observations and native CI pending; no private transcript or external approval.",
+  "origin": "Cumulative CSBOMA PR186 proposal and LARA/AXON PR185 main predecessor; exact source-based branch reconciliation, both session plans retained, no external promotion.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING E5/E6 supporting evidence, canonical E2 priority unchanged",
-  "next_action": "Run exact candidate native CI, reconcile census, verify scheduled read-only observation and independent evidence replay; retain all external obligations.",
+  "next_action": "Qualify exact cumulative candidate CI, reconcile newly generated census, preserve original push and received archive witnesses; actual scheduled main observation and independent review remain external.",
   "session": {
     "global": [
       {
@@ -24,6 +24,17 @@
         "status": "PARTIAL",
         "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
         "exit": "Exact main, run attempts, native verification, portable evidence, living SBOM and separate external decisions"
+      },
+      {
+        "id": "LARA_ACCEPTANCE",
+        "title": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+        "owner": "Existing owners and independent target observer",
+        "positive": "Exact source, native CI and qualified recurring dual anchors",
+        "negative": "Missing, displaced or refuted asset; stale source or uncertain effect",
+        "status": "OPEN",
+        "scope": "Non-compensatory acceptance",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
       }
     ],
     "reticulum": [
@@ -305,6 +316,116 @@
         "id": "SB08",
         "title": "Native verification and qualified schema evidence",
         "status": "PARTIAL"
+      },
+      {
+        "id": "LARA_L11",
+        "title": "Historical transport catalogue",
+        "owner": "project/ONESHELL_PRESENTATION.md",
+        "positive": "Exact original custody and eligible routes",
+        "negative": "Derived PNG or local preview counted as native",
+        "status": "PASS_SCOPED",
+        "scope": "Pre-PR laboratory",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
+      },
+      {
+        "id": "LARA_L12",
+        "title": "Adaptive transport selection",
+        "owner": "scripts/host-brand-plan.py",
+        "positive": "Independent route eligibility by role",
+        "negative": "Unknown adapter or rights asserted",
+        "status": "PASS_SCOPED",
+        "scope": "Synthetic adapter laboratory",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
+      },
+      {
+        "id": "LARA_L13",
+        "title": "Common failures",
+        "owner": "scripts/host-brand-plan.py",
+        "positive": "Global denial and uncertainty fence",
+        "negative": "Alternative bypasses common failure",
+        "status": "PASS_SCOPED",
+        "scope": "Finite model",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
+      },
+      {
+        "id": "LARA_L14",
+        "title": "Role-independent repair",
+        "owner": "scripts/session-host-carrier.py",
+        "positive": "Repair preserves eligible peer and exact A",
+        "negative": "Repair erases peer or changes A",
+        "status": "PASS_SCOPED",
+        "scope": "Isolated carrier",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
+      },
+      {
+        "id": "LARA_L15",
+        "title": "Bounded reiteration",
+        "owner": "scripts/session-host-carrier.py",
+        "positive": "Progress and finite prepublication corrections",
+        "negative": "Replay or exhausted route retried",
+        "status": "PASS_SCOPED",
+        "scope": "Isolated carrier",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
+      },
+      {
+        "id": "LARA_L16",
+        "title": "Longitudinal feedback",
+        "owner": "scripts/session-host-carrier.py",
+        "positive": "Scope-bound refutation retained",
+        "negative": "Stale or foreign refutation accepted",
+        "status": "PASS_SCOPED",
+        "scope": "Same-pin laboratory",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
+      },
+      {
+        "id": "LARA_L17",
+        "title": "Pre-Node",
+        "owner": "project/PROMPT.md",
+        "positive": "Recurring source scaffold and qualified anchors",
+        "negative": "Prompt treated as installed hook",
+        "status": "OPEN",
+        "scope": "Contract only",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
+      },
+      {
+        "id": "LARA_L18",
+        "title": "Causal comparison",
+        "owner": "test/oneshell-lara-adaptive-test.py",
+        "positive": "131072-case fixed-domain comparison",
+        "negative": "Alternative removal has no modeled effect",
+        "status": "PASS_SCOPED",
+        "scope": "Finite model",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
+      },
+      {
+        "id": "LARA_L19",
+        "title": "Contraction",
+        "owner": "scripts/host-brand-plan.py",
+        "positive": "No new runtime owner; preserve original controls",
+        "negative": "Unneeded alternative or broken inherited control",
+        "status": "PASS_SCOPED",
+        "scope": "Finite design domain",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
+      },
+      {
+        "id": "LARA_L20",
+        "title": "Native reliability",
+        "owner": "Independent observer",
+        "positive": "At least 99 percent scoped lower bound after preregistered independent episodes",
+        "negative": "Missing asset, common block or unverifiable observation",
+        "status": "BLOCKED_EXTERNAL",
+        "scope": "Actual native Project ChatGPT",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
       }
     ],
     "local": [
@@ -409,6 +530,43 @@
         "needs": [],
         "status": "PROPOSED",
         "rollback": "Discard candidate commits; preserve main and all state"
+      },
+      {
+        "id": "LARA_N4",
+        "title": "Exact PR transplant and native CI",
+        "owner": "Existing engineering and handoff owners",
+        "positive": "Ten exact source blobs, governance and all voting CI",
+        "negative": "Stale pins, failed oracle or census",
+        "status": "OPEN",
+        "scope": "Current main",
+        "needs": [],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
+      },
+      {
+        "id": "LARA_N5",
+        "title": "Native adapter and Project qualification",
+        "owner": "Independent Host and observer",
+        "positive": "Actual supported target adapter and same-frame original pixels",
+        "negative": "Synthetic or self-declared capture",
+        "status": "BLOCKED_EXTERNAL",
+        "scope": "Independent target",
+        "needs": [
+          "LARA_N4"
+        ],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
+      },
+      {
+        "id": "LARA_N6",
+        "title": "Longitudinal reliability",
+        "owner": "Independent observer",
+        "positive": "Preregistered stable population and lower confidence bound",
+        "negative": "Uncounted failures or dependent repeated frames",
+        "status": "BLOCKED_EXTERNAL",
+        "scope": "Actual product",
+        "needs": [
+          "LARA_N5"
+        ],
+        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
       }
     ]
   },
@@ -440,6 +598,10 @@
       },
       {
         "id": "REPO_ONLY:GLOBAL:K5",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:LARA_ACCEPTANCE",
         "fields": []
       },
       {
@@ -564,6 +726,46 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:IKCP_D7",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L11",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L12",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L13",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L14",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L15",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L16",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L17",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L18",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L19",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L20",
         "fields": []
       },
       {
@@ -708,6 +910,18 @@
       },
       {
         "id": "SESSION_ONLY:LOCAL:IKCP_NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:LARA_N4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:LARA_N5",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:LARA_N6",
         "fields": []
       },
       {
@@ -785,6 +999,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:LARA_ACCEPTANCE",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:GLOBAL:PROVENANCE_HYGIENE",
         "fields": []
       },
@@ -906,6 +1124,46 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:IKCP_D7",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L11",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L12",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L13",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L14",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L15",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L16",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L17",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L18",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L19",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LARA_L20",
         "fields": []
       },
       {
@@ -1050,6 +1308,18 @@
       },
       {
         "id": "SESSION_ONLY:LOCAL:IKCP_NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:LARA_N4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:LARA_N5",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:LARA_N6",
         "fields": []
       },
       {
@@ -1141,6 +1411,12 @@
       "action": "KEEP_GAP",
       "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
       "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:LARA_ACCEPTANCE",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
     },
     {
       "id": "SESSION_ONLY:GLOBAL:PROVENANCE_HYGIENE",
@@ -1327,6 +1603,66 @@
       "action": "KEEP_GAP",
       "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
       "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LARA_L11",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LARA_L12",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LARA_L13",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LARA_L14",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LARA_L15",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LARA_L16",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LARA_L17",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LARA_L18",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LARA_L19",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LARA_L20",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
@@ -1545,6 +1881,24 @@
       "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
     },
     {
+      "id": "SESSION_ONLY:LOCAL:LARA_N4",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:LARA_N5",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:LARA_N6",
+      "action": "KEEP_GAP",
+      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
+      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+    },
+    {
       "id": "SESSION_ONLY:LOCAL:OLMK_FIELD",
       "action": "KEEP_GAP",
       "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
@@ -1756,8 +2110,8 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "2832da6305cdfd515ea9014adeccac8a1d3132d8",
-    "previous_packet": "a3ea023911f4fdaec466fa0fd22847fcd79a54a4",
+    "base_head": "fe806861759bf317a7a23bf84a6bf7b592853359",
+    "previous_packet": "f8dda61ace90b7fb33f1d8b11b68970a2a3b13a4",
     "changes": [
       {
         "path": ".github/workflows/k1-provenance.yml",
@@ -1766,13 +2120,13 @@
       },
       {
         "path": "README.md",
-        "before": "100644 blob 53e6b6fac21be43aa221e2721f046cf81b57628f",
-        "after": "100644 blob 6e26083dea82923717afc483b2bd10e2874adf17"
+        "before": "100644 blob 2a638c57ae87bccc272b4a402f15958184ce4b08",
+        "after": "100644 blob 063a573549109c096b3693af3c23561ddfc4bfdf"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 4167996bb82f924d20037e56c4b8a49db18869ed",
-        "after": "100644 blob d5e91dc3ab52136269b36f54435cfeb0c01224ae"
+        "before": "100644 blob b7568f5a68c0dd0dd135da88f449ca81694b1667",
+        "after": "100644 blob 4a0854594b5ba760cbc64cf521ce2a570a7a3e8b"
       },
       {
         "path": "contracts/k1-global-dod.json",
@@ -1781,8 +2135,8 @@
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 98ebb589cadb121372a4ab45652215ddeacbc4a4",
-        "after": "100644 blob 3b2c4c68e07e032d8e6c4e57d6a8c60a5c604887"
+        "before": "100644 blob d7c4e1e8ce5c9a057916b90876638d2a32c66dea",
+        "after": "100644 blob 73b39a7c7d5dc7d0371766de19cdf70a2addc282"
       },
       {
         "path": "docs/DOCUMENTATION_REGISTER.md",
@@ -1801,8 +2155,8 @@
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 13f777b36225b8cf486cbf28e7bb7a64e81331f4",
-        "after": "100644 blob dbe974360fa0d674d4414c784fae68c7efd9d05e"
+        "before": "100644 blob 6fb85cb6dfdb3788bf6dab3362b69751c4d99fcc",
+        "after": "100644 blob adbaab0cedc52916c6811b2c9cf0c0f683c57599"
       },
       {
         "path": "package.json",
@@ -1811,13 +2165,18 @@
       },
       {
         "path": "scripts/cognitive-qualification-check.mjs",
-        "before": "100644 blob cd2569fcde0edb621ccecfc64dbc3fc66092e8bb",
-        "after": "100644 blob 9c4b5479ca3c5bc89192790a1381c4732ab1a8c6"
+        "before": "100644 blob 5faf55366b806d88229559bc031efb6e07db43e6",
+        "after": "100644 blob dc7229ceb46f4216bb580c06110adc7785f9692b"
       },
       {
         "path": "scripts/k1-verify-build.mjs",
         "before": "100644 blob 3e6fdb5a6ac8e93085c3a6547a670efc216d5d7c",
         "after": "100644 blob 1e0a16249f720197630a33a9295b5b8dea3535ea"
+      },
+      {
+        "path": "test/cognitive-qualification.test.mjs",
+        "before": "100644 blob 0c6db6153ceaec534c726fb0bd9ed6a3e821269b",
+        "after": "100644 blob 9079455fbcdc14255d4938bed50a0f49c4ac4250"
       },
       {
         "path": "test/k1-build.test.mjs",
@@ -1836,8 +2195,8 @@
     "decision": "KEEP",
     "intent": "Reuse existing K1 verifier, workflow, contract, dossier and native tests for CSBOMA continuous evidence and discoverable developer paths.",
     "before_assessment": "PR182 source assurance and PR184 AEB adapter are inherited; exact current main, periodic inventory and custody require further qualification.",
-    "after_assessment": "Initial candidate 7594e844: 12/20 hosted runs succeeded, K1 schema/signature and FIELD receipt join succeeded; five source successor consumer workflows failed the obsolete package pin oracle, two Product Integrity runs failed stale census, one qualification gate timed out. Scoped local authentic historical Git plus candidate package reproduces expected old/current SHA mismatch; exact repaired test passes including historical and forged current pins and physical drift restoration. Native qualification groups now isolate genealogy-heavy tests with unchanged per-process deadline and preserve all eight files. Exact hosted candidate CI and new census required; no release or operational acceptance. Exact initial PR186 HEAD 0b7fe8b2: 12/20 workflows succeeded, eight failed. Five diagnostic wrappers explicitly reported ANATOMY_CORE_BYTES; reciprocal source gate failed, and both Product Integrity runs reported identical stale census. The authentic README snapshot tree 7ac438ebbe454555141c86b0bd346b590976bbbd contains core 247827 bytes, 604 blobs, and 7714073 total bytes; the published anatomy table and five module groups and K1 source perimeter agree. Restore the exact inherited wording '247.827 kB cognitive core' in README, preserving numbers and original oracle. Repin reader bindings, compression and source trace. New exact native census remains required; no acceptance promotion.",
-    "next_action": "Run exact candidate native CI, reconcile census, verify scheduled read-only observation and independent evidence replay; retain all external obligations.",
+    "after_assessment": "Initial candidate 7594e844: 12/20 hosted runs succeeded, K1 schema/signature and FIELD receipt join succeeded; five source successor consumer workflows failed the obsolete package pin oracle, two Product Integrity runs failed stale census, one qualification gate timed out. Scoped local authentic historical Git plus candidate package reproduces expected old/current SHA mismatch; exact repaired test passes including historical and forged current pins and physical drift restoration. Native qualification groups now isolate genealogy-heavy tests with unchanged per-process deadline and preserve all eight files. Exact hosted candidate CI and new census required; no release or operational acceptance. Exact initial PR186 HEAD 0b7fe8b2: 12/20 workflows succeeded, eight failed. Five diagnostic wrappers explicitly reported ANATOMY_CORE_BYTES; reciprocal source gate failed, and both Product Integrity runs reported identical stale census. The authentic README snapshot tree 7ac438ebbe454555141c86b0bd346b590976bbbd contains core 247827 bytes, 604 blobs, and 7714073 total bytes; the published anatomy table and five module groups and K1 source perimeter agree. Restore the exact inherited wording '247.827 kB cognitive core' in README, preserving numbers and original oracle. Repin reader bindings, compression and source trace. New exact native census remains required; no acceptance promotion. PR185 merged at fe806861759bf317a7a23bf84a6bf7b592853359 while PR186 remained on 4a4d7f6e37630e1d25027d67a61670be7bff2716. Previous candidate 18/20 voting runs passed before census reconciliation. Integrate exact current-main LARA/AXON sources, preserve original PR186 ancestry and CSBOMA nonoverlap blobs; reconcile measured historical anatomy and developer navigation, and combine independent per-group budgets with explicit cancellation denial plus additive group test. Keep main's 45 exact source transitions, append cumulative successor from current main, preserve both session plans and gap dispositions. Native census and full exact cumulative CI pending; no acceptance promotion.",
+    "next_action": "Qualify exact cumulative candidate CI, reconcile newly generated census, preserve original push and received archive witnesses; actual scheduled main observation and independent review remain external.",
     "rollback": "Discard candidate commits, leave canonical source, release authority, runtime and state unchanged.",
     "falsifiers": [
       {
@@ -1881,6 +2240,66 @@
         "counterexample": "ANATOMY_CORE_BYTES on 0b7fe8b2: correct 247.827 kB figure but changed 'cognitive core' label",
         "oracle": "test/repository-simplification-contract.test.mjs verifyMeasuredAnatomy; authentic tree size readback",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Multiple routes can bypass denial or erase an eligible peer.",
+        "counterexample": "Finite role and route model, adverse scope and global denial controls; independent actual carrier prepublication repair.",
+        "oracle": "test/oneshell-lara-adaptive-test.py; pre-PR scoped 131072 cases and 16 physical mutants",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "All inherited native voting and received package controls pass at exact candidate.",
+        "counterexample": "Any failed native source binding, census, legacy oracle or received-package assertion.",
+        "oracle": "Product Integrity Verification and Conversation Handoff Package",
+        "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "A controlled publisher proves Project ChatGPT native delivery and permanent reliability.",
+        "counterexample": "Absent native adapter, independent actual capture or common client failure.",
+        "oracle": "Independent target client observation and preregistered reliability sample",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "The new prompt preserves the inherited R0 no-run and placement wording.",
+        "counterexample": "Exact pre-PR lacks render it beside and the comma-delimited before ESITO, even without Node clause; restored in source without changing the historical oracle.",
+        "oracle": "test/oneshell-r0-project-source.test.mjs source requirements, static readback; native execution pending",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "One instance-local publisher guard prevents duplicate publication for the same frame; evidence refresh and partial capture need no distinct transition.",
+        "counterexample": "F01 two publishers for one frame; F02 new digest on identical route; F03 conforming single selected asset capture. AXON corrects in controlled isolated carrier and planner; uninstrumented native path remains outside enforcement.",
+        "oracle": "test/oneshell-lara-adaptive-test.py; pre-PR temporal 131072 and isolated runtime controls",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Historical anatomy snapshot still covers all candidate paths and distribution sizes.",
+        "counterexample": "Prior snapshot had 604 tracked files; LARA adds three tests. Native Surface/Composition/Ranking/Access/Qualification first failing oracle Engineering measured anatomy; exact Git tree has 607 files.",
+        "oracle": "test/repository-simplification-contract.test.mjs verifyMeasuredAnatomy; authentic candidate tree 78a60b4696214b1aef7539822cf71531f5c98cb6",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "One 300-second deadline can safely cover all eight independent native groups under current source/history cost.",
+        "counterexample": "Run 51679116612 qualification ETIMEDOUT; peer run 51679116571 exact source successor step succeeded in 316 seconds. New helper test rejects omission, empty result, failing group and timeout in each position; four physical helper lesions killed in isolated local test.",
+        "oracle": "test/cognitive-qualification.test.mjs additive orchestration oracle; all existing native groups and physical falsifiers retained",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Updating the general documentation binding alone preserves README compression provenance.",
+        "counterexample": "Both native Product Integrity runs 51767685077 and 51767676638 fail DOC semantic governance; compression candidate pin differs from the current README binding, despite unchanged 1500-word ceiling and retained historical links.",
+        "oracle": "test/documentation-reticulum.test.mjs inspectSemanticDocumentation SEMANTIC_COMPRESSION; exact source predicate readback",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The inherited prefix-only MNA freshness mutation anchor remains unique after LARA/AXON.",
+        "counterexample": "Actual carrier blob ddd37dd2dcb1daada15395108a8cd6ea333ea110 contains six prefix matches, one exact MNA_ADOPTION_STALE guard. Native MNA N2 wrapper failed; original test requires exactly one match. Retarget only the same predicate.",
+        "oracle": "test/oneshell-mna-ikcp-test.py skip-freshness; assert original.count(old)==1 and same stale rejection",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Parallel candidate histories can be integrated without loss of either native voting contract",
+        "counterexample": "Seven overlapping objects; old PR186 aggregate group and main PR185 per-file budgets must retain explicit cancellation denial and all eight original groups",
+        "oracle": "test/cognitive-qualification.test.mjs; exact source successor and native CI",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -1900,7 +2319,7 @@
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "reason": "Document and package bytes are distributed inputs; consumers require exact candidate readback.",
-          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed.",
+          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed. Current-main LARA/AXON owner blobs are preserved; relative to current main only the declared CSBOMA paths are affected. Native cumulative readback remains pending.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
@@ -1916,7 +2335,7 @@
         "HANDOFF": {
           "decision": "UNKNOWN",
           "reason": "Document and package bytes are distributed inputs; consumers require exact candidate readback.",
-          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed.",
+          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed. Current-main LARA/AXON owner blobs are preserved; relative to current main only the declared CSBOMA paths are affected. Native cumulative readback remains pending.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
@@ -1932,7 +2351,7 @@
         "PROMPT": {
           "decision": "NO_IMPACT",
           "reason": "No changed path in declared direct/shared setup owner boundary; unknown dynamic consumers remain open.",
-          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed.",
+          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed. Current-main LARA/AXON owner blobs are preserved; relative to current main only the declared CSBOMA paths are affected. Native cumulative readback remains pending.",
           "changed_paths": [],
           "oracles": [
             "test/k1-build.test.mjs",
@@ -1943,7 +2362,7 @@
         "ONESHELL": {
           "decision": "NO_IMPACT",
           "reason": "No changed path in declared direct/shared setup owner boundary; unknown dynamic consumers remain open.",
-          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed.",
+          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed. Current-main LARA/AXON owner blobs are preserved; relative to current main only the declared CSBOMA paths are affected. Native cumulative readback remains pending.",
           "changed_paths": [],
           "oracles": [
             "test/k1-build.test.mjs",
@@ -1954,7 +2373,7 @@
         "INSTALL_GUIDE": {
           "decision": "NO_IMPACT",
           "reason": "No changed path in declared direct/shared setup owner boundary; unknown dynamic consumers remain open.",
-          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed.",
+          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed. Current-main LARA/AXON owner blobs are preserved; relative to current main only the declared CSBOMA paths are affected. Native cumulative readback remains pending.",
           "changed_paths": [],
           "oracles": [
             "test/k1-build.test.mjs",
@@ -1965,7 +2384,7 @@
         "DIARY": {
           "decision": "NO_IMPACT",
           "reason": "No changed path in declared direct/shared setup owner boundary; unknown dynamic consumers remain open.",
-          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed.",
+          "consumer_evidence": "Exact committed source delta and native knownImpact declaration; actual installation not observed. Current-main LARA/AXON owner blobs are preserved; relative to current main only the declared CSBOMA paths are affected. Native cumulative readback remains pending.",
           "changed_paths": [],
           "oracles": [
             "test/k1-build.test.mjs",
