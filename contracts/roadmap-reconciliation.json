@@ -2280,7 +2280,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 5270183355361a68e443e6ef77b7b253e66bf70b",
-        "after": "100644 blob 8fae8becca2ce8375426111cb276214bc32e8c64"
+        "after": "100644 blob 69e8cd1989873b2612f1677162d2125659c2d749"
       },
       {
         "path": "docs/IKCP_CONTRACT_PIN.md",
@@ -2313,6 +2313,16 @@
         "after": "100644 blob 07a604a097bc41797f80979e6f5b8bafc59b7132"
       },
       {
+        "path": "scripts/k4-dual-surface-check.mjs",
+        "before": "100644 blob b2cf50585f0182f4e5fa90f4a18a39bfdc9e6d35",
+        "after": "100644 blob acc0f0468416fb00eaf4c783ab2d5e074cbbebc7"
+      },
+      {
+        "path": "scripts/k4-dual-surface-mutants.mjs",
+        "before": "100644 blob 16f3cf05485a3dd05b196804518520b2c8a32b9a",
+        "after": "100644 blob b87f146aab4ef11c4e1dbc7fa102d1795a0146bd"
+      },
+      {
         "path": "scripts/session-host-carrier.py",
         "before": "100644 blob ddd37dd2dcb1daada15395108a8cd6ea333ea110",
         "after": "100644 blob 863ce36c3b324101722a61927bf1de5c9249dc16"
@@ -2326,6 +2336,16 @@
         "path": "test/e2e.test.mjs",
         "before": "100644 blob 235c5543b9eb4b1f61680829f0ff3a7b507e5c47",
         "after": "100644 blob c2b294c83d43ef5040ccce6bb81b8dbb90e00c4e"
+      },
+      {
+        "path": "test/handoff-link-live-contract.test.mjs",
+        "before": "100644 blob 27ee43a31c6ece6c5937e2b4d252101e6ef5d16f",
+        "after": "100644 blob c194c6280f8e73a6ca13619a113dd9e14c8a58f8"
+      },
+      {
+        "path": "test/k4-dual-surface.test.mjs",
+        "before": "100644 blob 7f1c30fd6965ad0ee87d56e07f1a956ec569c11a",
+        "after": "100644 blob 878a36866671fdd2952a0e4196a88935239de1ea"
       },
       {
         "path": "test/oneshell-lara-adaptive-test.py",
@@ -2344,7 +2364,7 @@
     "decision": "KEEP",
     "intent": "Install exact WHR/1 declarative WHAT–HOW–RESULT separation on merged PR185; preserve all historical profiles and oracles, original A and no cognitive authority. Make the existing per-frame logo/avatar obligation explicit as bounded PDCA; preserve profile semantics and no retry. Preserve merged CSBOMA continuous compliance and developer assurance in the new baseline. Requalify obsolete editorial constraints against operative invariants without weakening any authority, provenance or global reader gates.",
     "before_assessment": "Main advanced to e1ef1846 (PR186); old PR187 fa3d342c has 18/20 native success, both failures ARCH I0. Three native receipt paths agree on 607/193/5206/2766/83, census 589f7e52591d09ca518cfec50679d17b6acd54e5ad83e5f3cd042ecbaaa68c95, strategy b93c1a5cd9ff6c854930633de34f2a0e77f3426d6b2c08ff013b5f88d58ce7c2. This receipt is now obsolete for the synchronized tree.",
-    "after_assessment": "Exact eight WHR postimages from patch fd36b68f39c2ca9ce51b4868ed7bc71db781970882421b785d8541ba471494c1; prior pre-PR reports 1048576 model cases, 16384 new planner cases, 362144 inherited cases, 32 physical lesions and 129 isolated runtime controls. No candidate-native result yet. Authentic ancestor tree c7eebc2b7df6a74f21b198cfa68b71bbb590b97b measures 607 files/7877.833 kB, K1 39/1241.177, base handoff 26/1141.704, FIELD3 35/1513.395. README remains 1498 words and historical destinations retained. Source pins and compression provenance reconciled; regenerate candidate census. PDCA/1 recurrent Host obligation: exact isolated candidate replay of 262144 finite policy states, zero comparator mismatches, 3145728 mutant evaluations, 12 policy mutants with counterexamples, 12 physical text lesions rejected/restored, one neutral control. Retain all AXON/WHR source lesions (13+11); native-style local WHR, AXON and LARA/2 wrappers passed separately. Prompt 7999->7993 bytes; WHR section including heading 3522->3311 bytes; complete presentation 165226->165074 bytes. Earlier profile sections byte-identical. This is bounded source/model evidence, not LLM compliance or native pixels. No new runtime owner or changed planner/carrier. Current anatomy remains an explicitly pinned ancestor measurement with identical tracked-path inventory; no claim of live byte count. Regenerate native census on exact successor. Native e796e851 Handoff 51788816034 fails K2H source contract and full local cognitive cycle. Source readback proves K2H_PROMPT_DISPATCH_GAP: scripts/k2-handoff-contract-check.mjs requires literal K2 lane: use verified, removed by PDCA editorial compression. Restore original K2 clause and save four heading-spacing bytes, prompt 7998 bytes; all three K2 predicates now hold. No oracle changes, no WHR/PDCA algorithm changes; native exact requalification pending. Full job log inaccessible, do not claim sole cause. Native b8f20ed2 Handoff 51789498615 succeeds including downloaded ZIP runtime; Language response 51789505193 succeeds. Surface 51789505202 fails exact Surface bundle oracle 127; source requires /Capability routing/ missing from compressed prompt. Restore lexical route label; shorten only P0 and evidence headings, 7997-byte prompt, preserve K2 and PDCA. Three concordant native census paths for b8f20ed2: 607/193/5205/2766/83 f24ff17c9f1985c6aaa2443e1fdf6473bce27af0543f08eb2456e932bed7dc5b / 5f68e2f6800bb7487cae70db6d43e8b056cbd2b81f5966c474d6fcd639f7070e. Exact successor receipt must be regenerated, not reused. Main PR186 changes retained; exact eight WHR/PDCA source/test blobs unchanged. Authentic ancestor tree 3ee18796c7560c290ca797f2cd8787fc0489af30 measures 607 files/8012.652 kB, K1 39/1246.199, handoff 26/1146.726, FIELD3 35/1518.417. README 1498 words and all 71 unique main link destinations retained. Source successor #47 extends all 46 canonical transitions, both branch histories retained. Native candidate gates pending. Native 0d204b90 both Product Integrity runs 51796864405 / 51796871614 fail HARDEN PROJECT algorithm solely at first observed lexical heading check /Entry invariant \\(P0\\)/; actual P0/P0B body is intact. Migrate heading oracle to unique P0 section and five operative invariants; three neutral heading spellings and seven negative cases (five obligations removed, missing and duplicate section) checked against exact current prompt. Existing HARDEN assertions and physical mutant targets unchanged. README has two editorial budgets: historical compression 1500 and already voting reader-first 1800. Retain historical target and original blob/link provenance, use public_value_dod live 1800 owner without changing README. Add physical repinned boundary fixtures 1500/1799 neutral, 1800 rejected, and four new contract lesions including forged live budget. Native full regression pending. No runtime, prompt, presentation, CSBOMA, WHR or PDCA change. Regenerate census.",
+    "after_assessment": "Exact eight WHR postimages from patch fd36b68f39c2ca9ce51b4868ed7bc71db781970882421b785d8541ba471494c1; prior pre-PR reports 1048576 model cases, 16384 new planner cases, 362144 inherited cases, 32 physical lesions and 129 isolated runtime controls. No candidate-native result yet. Authentic ancestor tree c7eebc2b7df6a74f21b198cfa68b71bbb590b97b measures 607 files/7877.833 kB, K1 39/1241.177, base handoff 26/1141.704, FIELD3 35/1513.395. README remains 1498 words and historical destinations retained. Source pins and compression provenance reconciled; regenerate candidate census. PDCA/1 recurrent Host obligation: exact isolated candidate replay of 262144 finite policy states, zero comparator mismatches, 3145728 mutant evaluations, 12 policy mutants with counterexamples, 12 physical text lesions rejected/restored, one neutral control. Retain all AXON/WHR source lesions (13+11); native-style local WHR, AXON and LARA/2 wrappers passed separately. Prompt 7999->7993 bytes; WHR section including heading 3522->3311 bytes; complete presentation 165226->165074 bytes. Earlier profile sections byte-identical. This is bounded source/model evidence, not LLM compliance or native pixels. No new runtime owner or changed planner/carrier. Current anatomy remains an explicitly pinned ancestor measurement with identical tracked-path inventory; no claim of live byte count. Regenerate native census on exact successor. Native e796e851 Handoff 51788816034 fails K2H source contract and full local cognitive cycle. Source readback proves K2H_PROMPT_DISPATCH_GAP: scripts/k2-handoff-contract-check.mjs requires literal K2 lane: use verified, removed by PDCA editorial compression. Restore original K2 clause and save four heading-spacing bytes, prompt 7998 bytes; all three K2 predicates now hold. No oracle changes, no WHR/PDCA algorithm changes; native exact requalification pending. Full job log inaccessible, do not claim sole cause. Native b8f20ed2 Handoff 51789498615 succeeds including downloaded ZIP runtime; Language response 51789505193 succeeds. Surface 51789505202 fails exact Surface bundle oracle 127; source requires /Capability routing/ missing from compressed prompt. Restore lexical route label; shorten only P0 and evidence headings, 7997-byte prompt, preserve K2 and PDCA. Three concordant native census paths for b8f20ed2: 607/193/5205/2766/83 f24ff17c9f1985c6aaa2443e1fdf6473bce27af0543f08eb2456e932bed7dc5b / 5f68e2f6800bb7487cae70db6d43e8b056cbd2b81f5966c474d6fcd639f7070e. Exact successor receipt must be regenerated, not reused. Main PR186 changes retained; exact eight WHR/PDCA source/test blobs unchanged. Authentic ancestor tree 3ee18796c7560c290ca797f2cd8787fc0489af30 measures 607 files/8012.652 kB, K1 39/1246.199, handoff 26/1146.726, FIELD3 35/1518.417. README 1498 words and all 71 unique main link destinations retained. Source successor #47 extends all 46 canonical transitions, both branch histories retained. Native candidate gates pending. Native 0d204b90 both Product Integrity runs 51796864405 / 51796871614 fail HARDEN PROJECT algorithm solely at first observed lexical heading check /Entry invariant \\(P0\\)/; actual P0/P0B body is intact. Migrate heading oracle to unique P0 section and five operative invariants; three neutral heading spellings and seven negative cases (five obligations removed, missing and duplicate section) checked against exact current prompt. Existing HARDEN assertions and physical mutant targets unchanged. README has two editorial budgets: historical compression 1500 and already voting reader-first 1800. Retain historical target and original blob/link provenance, use public_value_dod live 1800 owner without changing README. Add physical repinned boundary fixtures 1500/1799 neutral, 1800 rejected, and four new contract lesions including forged live budget. Native full regression pending. No runtime, prompt, presentation, CSBOMA, WHR or PDCA change. Regenerate census. Native 6806feec completed 19/21; exact installed census independently confirmed. Both Product Integrity runs 51801896299 / 51801891275 identify Host channel source literal ready greetings are dialogue as first failing assertion. Actual prompt retains paired pre-ready startup and ready dialogue. Accept exactly the two reviewed full-clause spellings and reject five negative variants (phase inversion, startup substitution, missing clauses, duplicate). Targeted source consumer audit also proves K4 checker, D08 and physical mutant still require old English heading Two products, four noninterchangeable routes; compact title has same semantics. Shared existing K4 source checker accepts two reviewed headings only, requires unique scoped section and all six inherited source markers, rejects nine negative variants; physical mutant retargets exact recognized heading to same interchangeable-product lesion, all existing mutation cases retained. Finite source predicates evaluated on exact prompt: 4 positive and 14 negative variants, no native claim. No product, prompt, source-lock definition, README, WHR/PDCA, CSBOMA, CI or global acceptance changes. Native tests including previous README physical boundaries still require votes; regenerate census.",
     "next_action": "Acquire exact native census on synchronized WHR/PDCA plus CSBOMA tree, install generated receipt, qualify all inherited native oracles and exact received archive. No external acceptance or PR merge.",
     "rollback": "Reviewed inverse source successor and native regeneration; no live session replay or pin mutation.",
     "falsifiers": [
@@ -2509,6 +2529,18 @@
         "counterexample": "Existing public_value_dod and two root navigation oracles already vote at 1800; 1500 and 1799-word neutral editorial fixtures are admissible without losing any claim or link. Native physical repinned tests added; full native result not yet observed.",
         "oracle": "test/documentation-reticulum.test.mjs SEMANTIC_COMPRESSION and public reader budget; historical quantitative provenance remains",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The literal phrase ready greetings are dialogue is necessary for the Host channel contract.",
+        "counterexample": "Both native Product Integrity diagnostics on 6806feec identify that string; actual paired clause Pre-ready greetings: startup; ready: dialogue. retains both meanings. Two reviewed spellings accepted; five adverse variants rejected.",
+        "oracle": "test/handoff-link-live-contract.test.mjs Host channel source and retained actual one-core composition",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Only the historic English route heading can protect K4's two-product/four-route boundary.",
+        "counterexample": "Exact current compact title retains the same cardinality and noninterchangeability. Source audit finds three K4 consumers of obsolete heading; two reviewed equivalents pass and nine negative source variants fail. The physical overclaim mutation targets the unique recognized heading, not an absent old string.",
+        "oracle": "scripts/k4-dual-surface-check.mjs, scripts/k4-dual-surface-mutants.mjs, test/k4-dual-surface.test.mjs D08",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -2544,7 +2576,10 @@
             "test/oneshell-lara.test.mjs",
             "test/k1-build.test.mjs",
             "test/documentation-reticulum.test.mjs",
-            "test/e2e.test.mjs"
+            "test/e2e.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/k4-dual-surface.test.mjs",
+            "scripts/k4-dual-surface-mutants.mjs"
           ]
         },
         "HANDOFF": {
@@ -2566,7 +2601,10 @@
             "test/oneshell-lara.test.mjs",
             "test/k1-build.test.mjs",
             "test/documentation-reticulum.test.mjs",
-            "test/e2e.test.mjs"
+            "test/e2e.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/k4-dual-surface.test.mjs",
+            "scripts/k4-dual-surface-mutants.mjs"
           ]
         },
         "PROMPT": {
@@ -2584,7 +2622,10 @@
             "test/oneshell-133-distribution-test.py",
             "test/oneshell-lara.test.mjs",
             "test/k1-build.test.mjs",
-            "test/documentation-reticulum.test.mjs"
+            "test/documentation-reticulum.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/k4-dual-surface.test.mjs",
+            "scripts/k4-dual-surface-mutants.mjs"
           ]
         },
         "ONESHELL": {

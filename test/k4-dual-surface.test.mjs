@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {verifyK4DualContract,verifyK4DualFiles} from '../scripts/k4-dual-surface-check.mjs';
+import {verifyK4DualContract,verifyK4DualFiles,k4RouteHeading} from '../scripts/k4-dual-surface-check.mjs';
 import {verifyK4DualSurfaceOverlay,verifyCanonicalFiles} from '../scripts/canonical-roadmap-check.mjs';
 const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
 const clone=x=>structuredClone(x);
@@ -69,7 +69,14 @@ test('K4 D07: exact PR41 merge SHA is recorded but global K3 remains undeployed'
 test('K4 D08: prompt, handoff and UI are source rules, not a native ChatGPT hook',()=>{
  const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
  assert.ok(Buffer.byteLength(prompt)<=8000);
- assert.match(prompt,/Two products, four noninterchangeable routes/);
+ const heading=k4RouteHeading(prompt);
+ assert.ok(heading,'two products / four noninterchangeable routes and scoped source markers');
+ for(const neutral of ['## Two products, four noninterchangeable routes','## 2 products/4 noninterchangeable routes'])
+  assert.equal(k4RouteHeading(prompt.replace(heading,neutral)),neutral);
+ for(const lesion of ['## Four interchangeable products','## Routes',heading+'\n'+heading])
+  assert.equal(k4RouteHeading(prompt.replace(heading,lesion)),null,lesion);
+ for(const marker of ['HOST_METHOD_ONLY','SESSION_CHAT_LOCAL_NODE','HOST_LANGUAGE_RELAY','LOCAL_MCP_SOFTWARE','NO NATIVE CHATGPT HOOK','No observed runner => HOST_METHOD_ONLY'])
+  assert.equal(k4RouteHeading(prompt.replaceAll(marker,'REMOVED')),null,marker);
  assert.match(prompt,/NO NATIVE CHATGPT HOOK/);
  const guide=readFileSync(new URL('../docs/EDU_PROJECT_ACCEPTANCE.md',import.meta.url),'utf8');
  assert.match(guide,/K4\.EDU_PROJECT_FIELD_ACCEPTANCE/);

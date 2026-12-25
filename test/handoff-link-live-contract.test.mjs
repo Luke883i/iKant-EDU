@@ -526,7 +526,16 @@ test('Host channel physical model: counterexamples, neutral control and restore'
 test('Host channel source: explicit per-message route, first welcome, ordinary return and A boundary',()=>{
  const o=read('project/ONESHELL_PRESENTATION.md'),g=read('project/INSTALL_SESSION_CHAT.md');
  assert.ok(Buffer.byteLength(prompt)<8000);
- for(const a of ['Before ordinary routing: at character 0','`host:` (ASCII case-insensitive), `$ ` or `$[text]`','for this message only','Host/AI full answer in B, A empty','preserve pending/pin/consent','no dispatch/resume, implicit upload or grant','Unmarked input returns to ordinary routing','ready greetings are dialogue','First orientation in B','First chat input, even Host, orients','copy validated original A byte-for-byte'])assert.ok(prompt.includes(a),a);
+ for(const a of ['Before ordinary routing: at character 0','`host:` (ASCII case-insensitive), `$ ` or `$[text]`','for this message only','Host/AI full answer in B, A empty','preserve pending/pin/consent','no dispatch/resume, implicit upload or grant','Unmarked input returns to ordinary routing','First orientation in B','First chat input, even Host, orients','copy validated original A byte-for-byte'])assert.ok(prompt.includes(a),a);
+ // Accept the two reviewed equivalent spellings, not a greeting-route change.
+ const greetingPattern=/\bPre-ready greetings: startup; (?:ready greetings are dialogue|ready: dialogue)\./g;
+ const greetingOK=s=>[...s.matchAll(greetingPattern)].length===1;
+ assert.ok(greetingOK(prompt),'pre-ready startup / ready greeting dialogue');
+ const clause=[...prompt.matchAll(greetingPattern)][0][0];
+ for(const neutral of ['Pre-ready greetings: startup; ready: dialogue.','Pre-ready greetings: startup; ready greetings are dialogue.'])
+  assert.ok(greetingOK(prompt.replace(clause,neutral)),neutral);
+ for(const lesion of ['Pre-ready greetings: dialogue; ready: dialogue.','Pre-ready greetings: startup; ready: startup.','Pre-ready greetings: startup;','ready: dialogue.',clause+'\n'+clause])
+  assert.equal(greetingOK(prompt.replace(clause,lesion)),false,lesion);
  for(const a of ['Host / AI — not iKant','20-word support target never caps an explicit Host answer','normal chat text','No sticky switch'])assert.ok((o+'\n'+g).includes(a),a);
  assert.ok(g.includes('not a native ChatGPT hook'));
 });

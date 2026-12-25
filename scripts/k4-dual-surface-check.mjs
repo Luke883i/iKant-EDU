@@ -21,6 +21,15 @@ const intermediary=[
  ['I_M_RELIABILITY','K4.M',['M04','M05']],
  ['I_P_PARITY','K4.P',['P01','P02','P03']]
 ];
+// Reviewed editorial equivalents; keep the two-product/four-route boundary
+// and all original source markers within the same unique operative section.
+export function k4RouteHeading(prompt){
+ const headings=[...prompt.matchAll(/^## (?:Two products, four|2 products\/4) noninterchangeable routes$/gm)];
+ if(headings.length!==1)return null;
+ const heading=headings[0],body=prompt.slice(heading.index+heading[0].length).split(/^##[ \t]+/m)[0];
+ return ['HOST_METHOD_ONLY','SESSION_CHAT_LOCAL_NODE','HOST_LANGUAGE_RELAY','LOCAL_MCP_SOFTWARE',
+  'NO NATIVE CHATGPT HOOK','No observed runner => HOST_METHOD_ONLY'].every(s=>body.includes(s))?heading[0]:null;
+}
 export function verifyK4DualContract(c){
  const errors=[];
  if(c?.schema!=='ikant-k4-dual-surface-dod/1'||c?.authority!=='SUBORDINATE_TO_CANONICAL_K0_K5'||
@@ -93,10 +102,7 @@ export function verifyK4DualFiles(){
   roadmap.stages?.find(s=>s.id==='K3')?.status!=='NOT_DEPLOYED')
   errors.push('K4_PR41_MERGE_OR_GLOBAL_DRIFT');
  const prompt=read('project/PROMPT.md');
- if(Buffer.byteLength(prompt)>8000||
-  !prompt.includes('## Two products, four noninterchangeable routes')||
-  !['HOST_METHOD_ONLY','SESSION_CHAT_LOCAL_NODE','HOST_LANGUAGE_RELAY','LOCAL_MCP_SOFTWARE',
-    'NO NATIVE CHATGPT HOOK','No observed runner => HOST_METHOD_ONLY'].every(s=>prompt.includes(s)))
+ if(Buffer.byteLength(prompt)>8000||!k4RouteHeading(prompt))
   errors.push('K4_EDU_SURFACE_OR_HOOK_DRIFT');
  const install=read('project/INSTALL_SESSION_CHAT.md');
  if(!install.includes('One manual handoff')||!install.includes('independently verify digest')&&

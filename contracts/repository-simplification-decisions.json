@@ -9478,6 +9478,28 @@
           }
         },
         {
+          "path": "scripts/k4-dual-surface-check.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b2cf50585f0182f4e5fa90f4a18a39bfdc9e6d35"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "acc0f0468416fb00eaf4c783ab2d5e074cbbebc7"
+          }
+        },
+        {
+          "path": "scripts/k4-dual-surface-mutants.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "16f3cf05485a3dd05b196804518520b2c8a32b9a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b87f146aab4ef11c4e1dbc7fa102d1795a0146bd"
+          }
+        },
+        {
           "path": "scripts/session-host-carrier.py",
           "before": {
             "mode": "100644",
@@ -9508,6 +9530,28 @@
           "after": {
             "mode": "100644",
             "sha": "c2b294c83d43ef5040ccce6bb81b8dbb90e00c4e"
+          }
+        },
+        {
+          "path": "test/handoff-link-live-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "27ee43a31c6ece6c5937e2b4d252101e6ef5d16f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c194c6280f8e73a6ca13619a113dd9e14c8a58f8"
+          }
+        },
+        {
+          "path": "test/k4-dual-surface.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "7f1c30fd6965ad0ee87d56e07f1a956ec569c11a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "878a36866671fdd2952a0e4196a88935239de1ea"
           }
         },
         {
