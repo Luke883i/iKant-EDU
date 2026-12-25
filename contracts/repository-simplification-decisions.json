@@ -9577,6 +9577,202 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "0c8f54de1ccef1a322de9e110d6bdfc322a37c9b",
+      "source_base_tree": "5286bc33bdc04611d04641c9b9d0565dc879faab",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "9d2f3a6ca96e79031c70ff06cd1d80399c00d512"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "aebaf45978533fe4f2f210e31d3701232f404eb0"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "99eeedc7153ce8c8347c7232c3de15b803fddb0a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "628d5a71121e2bd70373a8df2bc1387a4244a1ff"
+          }
+        },
+        {
+          "path": "test/counterfactual-epistemic-revision.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "fc0948b59fbb1235398ac460f8aae747012810fd"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a26ceaceffbca426d6264718ff7a7da62773cdd0"
+          }
+        },
+        {
+          "path": "test/e2e.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "c2b294c83d43ef5040ccce6bb81b8dbb90e00c4e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b64f47d1aed8395e9235fbb791133d94607179c4"
+          }
+        },
+        {
+          "path": "test/handoff-link-live-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "c194c6280f8e73a6ca13619a113dd9e14c8a58f8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d78cdb53fd4659ffa31018ad5df8709f70b1a9bc"
+          }
+        },
+        {
+          "path": "test/host-brand-surface.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "da266e8fb628140dfa4b7e47697600fbb7ad0783"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6895b510914b9ad9aeb2c939e612c7f770f533f8"
+          }
+        },
+        {
+          "path": "test/ikcp.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "611b9cb2484b7ecbb9a4cd434db91d2ffab24df4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "adb205020db2885afca21e2bcf7bb821a59c48ae"
+          }
+        },
+        {
+          "path": "test/oneshell-lara-adaptive-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "4ef1d64039075ba51db2fd8c0339cb0624e17f0c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bc8d8fd04b7bb11560a00c5332346e6ea04835dd"
+          }
+        },
+        {
+          "path": "test/oneshell-lara.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "536457b05fe237b03ec42b44a41aa3fa0e7a18ac"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "aeb8a876a5e4d3ad42f87da0f476df615d591a98"
+          }
+        },
+        {
+          "path": "test/oneshell-mna-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "b6f7ec6ff2ae68aef3fe435397cb008ae1dd7663"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "214d5998b61566ca4992106bda898e470eac32b3"
+          }
+        },
+        {
+          "path": "test/oneshell-presentation-owner.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "91e7f95e5634f4190460c5763580fd17378838f0"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7e06cd94e6c29dc578247a5be8b3bd012382428e"
+          }
+        },
+        {
+          "path": "test/oneshell-r0-project-source.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "abe24fe3f9384a563e703d9d692a7cbc649b2be2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f197be76d236152176c51530712e8062bb96dda6"
+          }
+        },
+        {
+          "path": "test/pr3-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "16f5f5d88f4d4b1783d03eb9f8927d9796bf4121"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1796ebe95d3c4af8bb24a7ad40f6e740b8ed1a17"
+          }
+        },
+        {
+          "path": "test/progressive-bootstrap.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "9fb3f273235ed719ffff58f2b2055e3188991551"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "13e471352a2a001ac7b013a1cbe20f579db8447c"
+          }
+        },
+        {
+          "path": "test/session-handoff.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "3a767983c2e15a972f035763409b64fe61265e2c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6a4c9df98ea2467a4115de44b7eb266a3440d6f0"
+          }
+        },
+        {
+          "path": "test/session-host-ingress.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3ccba7bdbe382d35c5c001d9a49393407e227bef"
+          }
+        },
+        {
+          "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "ed3bea785dc78e8f1d13dda17d9f6783d586372d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "db04a7d1168247f6217641aba7cf34add4861657"
+          }
+        }
+      ]
     }
   ]
 }

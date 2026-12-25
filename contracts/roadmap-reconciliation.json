@@ -1,652 +1,41 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "e1ef184602d0339c04e9091823713b76d27cc37b",
+  "base_head": "0c8f54de1ccef1a322de9e110d6bdfc322a37c9b",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Reconcile exact WHR/PDCA successor with merged PR186 CSBOMA, retain both histories and all inherited gates; no external approval.",
+  "origin": "Bounded Host IAP4 session proposal: freeze F4 and qualify its real PR; no final merge.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / WHR/1 declarative presentation sovereignty",
-  "next_action": "Acquire exact native census on synchronized WHR/PDCA plus CSBOMA tree, install generated receipt, qualify all inherited native oracles and exact received archive. No external acceptance or PR merge.",
+  "selected": "ENGINEERING / E2:H2-H6 / IAP4 frozen F4",
+  "next_action": "Regenerate exact native census after the scoped OS/2 oracle correction, install receipt if changed and verify all voting runs on the final HEAD. Preserve F4 and no merge.",
   "session": {
-    "global": [
-      {
-        "id": "PROVENANCE_HYGIENE",
-        "title": "Canonical provenance and repository hygiene",
-        "status": "PARTIAL",
-        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "exit": "S01-S10 noncompensating; no release or independent legal conformity"
-      },
-      {
-        "id": "ACCOUNTABILITY_EVIDENCE",
-        "title": "Continuous compliance evidence without new authority",
-        "status": "PARTIAL",
-        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "exit": "Exact main, run attempts, native verification, portable evidence, living SBOM and separate external decisions"
-      },
-      {
-        "id": "LARA_ACCEPTANCE",
-        "title": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
-        "owner": "Existing owners and independent target observer",
-        "positive": "Exact source, native CI and qualified recurring dual anchors",
-        "negative": "Missing, displaced or refuted asset; stale source or uncertain effect",
-        "status": "OPEN",
-        "scope": "Non-compensatory acceptance",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      }
-    ],
-    "reticulum": [
-      {
-        "id": "OLMK_P",
-        "title": "Main provenance, exact locks, candidate laboratory only",
-        "status": "PASS_SCOPED_BASE"
-      },
-      {
-        "id": "OLMK_F",
-        "title": "FIELD and fresh owner, no stale A or effects",
-        "status": "PASS_SCOPED_LOCAL"
-      },
-      {
-        "id": "OLMK_C",
-        "title": "Existing consumer, six regions and canonical placements",
-        "status": "PASS_SCOPED_LOCAL"
-      },
-      {
-        "id": "OLMK_T",
-        "title": "Manifest and fail-closed carrier validation",
-        "status": "PASS_SCOPED_LOCAL"
-      },
-      {
-        "id": "OLMK_O",
-        "title": "Independent browser and native actual target",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "OLMK_R",
-        "title": "Read-only reconciliation and explicit stop",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "IKCP_D1",
-        "title": "Authenticated source and live pin",
-        "status": "PASS_SCOPED_LAB"
-      },
-      {
-        "id": "IKCP_D2",
-        "title": "Independent Node and Python contract binding",
-        "status": "PASS_SCOPED_LAB"
-      },
-      {
-        "id": "IKCP_D3",
-        "title": "Single actual OLMK reference challenge",
-        "status": "PASS_SCOPED_LAB"
-      },
-      {
-        "id": "IKCP_D4",
-        "title": "Fail closed report and refuted transport",
-        "status": "PASS_SCOPED_LAB"
-      },
-      {
-        "id": "IKCP_D5",
-        "title": "Continuity and original A with no cognitive effect",
-        "status": "PASS_SCOPED_LAB"
-      },
-      {
-        "id": "IKCP_D6",
-        "title": "Public protocol exact native CI and official archive",
-        "status": "OPEN"
-      },
-      {
-        "id": "IKCP_D7",
-        "title": "Independent native target acceptance",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "S01",
-        "title": "Canonical channel",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "S02",
-        "title": "Direct and transitive supply chain",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "S03",
-        "title": "Joined E2E composition",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "id": "S04",
-        "title": "Filesystem hygiene",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "id": "S05",
-        "title": "Formal retirement and recovery",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "S06",
-        "title": "CI economy without oracle loss",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "id": "S07",
-        "title": "Non-regression",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "id": "S08",
-        "title": "Normative evidence and quality",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "S09",
-        "title": "Reversibility",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "id": "S10",
-        "title": "External acceptance",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "MNA_N1",
-        "scope": "LOCAL_CONTROLLED_PUBLISHER",
-        "owner": "scripts/host-brand-plan.py",
-        "oracle": "test/oneshell-mna.test.mjs",
-        "status": "PASS_SCOPED_LAB",
-        "obligation": "Reject difform publisher input, preserve eligible originals, no native visibility claim."
-      },
-      {
-        "id": "MNA_N2",
-        "scope": "LOCAL_CARRIER_DECLARATION",
-        "owner": "scripts/session-host-carrier.py",
-        "oracle": "test/oneshell-mna-ikcp.test.mjs",
-        "status": "PASS_SCOPED_LAB",
-        "obligation": "Two exact per-frame anchors and correlated adopt; no persistent poisoning from pre-adoption absence."
-      },
-      {
-        "id": "MNA_EGRESS",
-        "scope": "EXTERNAL_AND",
-        "owner": "project/ONESHELL_PRESENTATION.md",
-        "oracle": "Independent exact client publication and capture over 48 proposed frames",
-        "status": "BLOCKED_EXTERNAL",
-        "obligation": "Native non-bypassability and actual recurrence are independent AND conditions."
-      },
-      {
-        "id": "AEB_D1",
-        "title": "Reuse canonical Gold declarations and original physical mutation IDs; exact Git scope",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "scripts/aoa-retain.py",
-        "oracle": "test/aoa-retain-test.py"
-      },
-      {
-        "id": "AEB_D2",
-        "title": "Retain original bytes and exits, no rerun, no overwrite or vote substitution",
-        "status": "PASS_SCOPED_LAB",
-        "owner": ".github/workflows/ci.yml",
-        "oracle": "test/v5-prompt-mutant-sensitivity.test.mjs"
-      },
-      {
-        "id": "AEB_D3",
-        "title": "10k finite hostile context transactions, bounded capture and replay",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "scripts/aoa-retain.py",
-        "oracle": "test/aoa-retain-test.py"
-      },
-      {
-        "id": "AEB_D4",
-        "title": "Actual native suite, physical report, exact census and received package",
-        "status": "NOT_RUN",
-        "owner": ".github/workflows/ci.yml",
-        "oracle": "Product Integrity Verification"
-      },
-      {
-        "id": "AEB_D5",
-        "title": "Compatible CORA One-Run consumer and independent continuation",
-        "status": "BLOCKED_EXTERNAL",
-        "owner": "CORA PR126 candidate",
-        "oracle": "Independent exact-byte replay and review"
-      },
-      {
-        "id": "CA01",
-        "title": "Canonical current source",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "CA02",
-        "title": "Current complete run attempts",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "CA03",
-        "title": "Noncompensating voting witnesses",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "CA04",
-        "title": "Received artifact identity and bytes",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "CA05",
-        "title": "Portable signed evidence custody",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "CA06",
-        "title": "Truthful normative scope",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "CA07",
-        "title": "Native consumer and CI continuity",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "CA08",
-        "title": "Independent acceptance and legal scope",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "DX01",
-        "title": "Visible root navigation",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "DX02",
-        "title": "Native npm operations and exit semantics",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "DX03",
-        "title": "Purpose, inputs, outputs and limits",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "DX04",
-        "title": "Exact documentation bindings and indices",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "DX05",
-        "title": "Independent developer benchmark",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "SB01",
-        "title": "Exact current source generation",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "SB02",
-        "title": "Prior and native artifact drift",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "SB03",
-        "title": "Governed refresh and unqualified lock-only candidate",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "SB04",
-        "title": "Structured alert and failure semantics",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "SB05",
-        "title": "Daily read-only hosted observation",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "SB06",
-        "title": "Original signed pair custody and version retention",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "SB07",
-        "title": "Fail closed; zero authority",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "SB08",
-        "title": "Native verification and qualified schema evidence",
-        "status": "PARTIAL"
-      },
-      {
-        "id": "LARA_L11",
-        "title": "Historical transport catalogue",
-        "owner": "project/ONESHELL_PRESENTATION.md",
-        "positive": "Exact original custody and eligible routes",
-        "negative": "Derived PNG or local preview counted as native",
-        "status": "PASS_SCOPED",
-        "scope": "Pre-PR laboratory",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "LARA_L12",
-        "title": "Adaptive transport selection",
-        "owner": "scripts/host-brand-plan.py",
-        "positive": "Independent route eligibility by role",
-        "negative": "Unknown adapter or rights asserted",
-        "status": "PASS_SCOPED",
-        "scope": "Synthetic adapter laboratory",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "LARA_L13",
-        "title": "Common failures",
-        "owner": "scripts/host-brand-plan.py",
-        "positive": "Global denial and uncertainty fence",
-        "negative": "Alternative bypasses common failure",
-        "status": "PASS_SCOPED",
-        "scope": "Finite model",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "LARA_L14",
-        "title": "Role-independent repair",
-        "owner": "scripts/session-host-carrier.py",
-        "positive": "Repair preserves eligible peer and exact A",
-        "negative": "Repair erases peer or changes A",
-        "status": "PASS_SCOPED",
-        "scope": "Isolated carrier",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "LARA_L15",
-        "title": "Bounded reiteration",
-        "owner": "scripts/session-host-carrier.py",
-        "positive": "Progress and finite prepublication corrections",
-        "negative": "Replay or exhausted route retried",
-        "status": "PASS_SCOPED",
-        "scope": "Isolated carrier",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "LARA_L16",
-        "title": "Longitudinal feedback",
-        "owner": "scripts/session-host-carrier.py",
-        "positive": "Scope-bound refutation retained",
-        "negative": "Stale or foreign refutation accepted",
-        "status": "PASS_SCOPED",
-        "scope": "Same-pin laboratory",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "LARA_L17",
-        "title": "Pre-Node",
-        "owner": "project/PROMPT.md",
-        "positive": "Recurring source scaffold and qualified anchors",
-        "negative": "Prompt treated as installed hook",
-        "status": "OPEN",
-        "scope": "Contract only",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "LARA_L18",
-        "title": "Causal comparison",
-        "owner": "test/oneshell-lara-adaptive-test.py",
-        "positive": "131072-case fixed-domain comparison",
-        "negative": "Alternative removal has no modeled effect",
-        "status": "PASS_SCOPED",
-        "scope": "Finite model",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "LARA_L19",
-        "title": "Contraction",
-        "owner": "scripts/host-brand-plan.py",
-        "positive": "No new runtime owner; preserve original controls",
-        "negative": "Unneeded alternative or broken inherited control",
-        "status": "PASS_SCOPED",
-        "scope": "Finite design domain",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "LARA_L20",
-        "title": "Native reliability",
-        "owner": "Independent observer",
-        "positive": "At least 99 percent scoped lower bound after preregistered independent episodes",
-        "negative": "Missing asset, common block or unverifiable observation",
-        "status": "BLOCKED_EXTERNAL",
-        "scope": "Actual native Project ChatGPT",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "WHR_D01",
-        "title": "Authenticated immutable WHAT",
-        "owner": "scripts/host-brand-plan.py",
-        "positive": "Exact original A, canonical identity, frame and digest independent of transport",
-        "negative": "Stale pin, forged asset or mutable WHAT",
-        "status": "PASS_SCOPED",
-        "scope": "Isolated candidate source",
-        "needs": [],
-        "rollback": "Reviewed inverse source successor and native regeneration; no live session replay or pin mutation."
-      },
-      {
-        "id": "WHR_D02",
-        "title": "Host-owned eligible HOW",
-        "owner": "scripts/session-host-carrier.py",
-        "positive": "Current rights, qualified method, distinct digest and single controlled reservation",
-        "negative": "Unauthorized or duplicate egress",
-        "status": "PASS_SCOPED",
-        "scope": "Isolated Node/socket overlay",
-        "needs": [],
-        "rollback": "Reviewed inverse source successor and native regeneration; no live session replay or pin mutation."
-      },
-      {
-        "id": "WHR_D03",
-        "title": "Result independent of method",
-        "owner": "scripts/host-brand-plan.py",
-        "positive": "Normalized exact contents and layout; partial and missing evidence distinct",
-        "negative": "False positive or caller self-promotion",
-        "status": "PASS_SCOPED",
-        "scope": "Finite model and controlled comparator",
-        "needs": [],
-        "rollback": "Reviewed inverse source successor and native regeneration; no live session replay or pin mutation."
-      },
-      {
-        "id": "WHR_D04",
-        "title": "Cross-layer contraction and inheritance",
-        "owner": "test/oneshell-lara-adaptive-test.py",
-        "positive": "37 planner controls, 11 structural lesions, 32 physical lesions, 129 isolated runtime controls and preserved wrappers",
-        "negative": "Lost inherited oracle or profile drift",
-        "status": "PASS_SCOPED",
-        "scope": "Prior authenticated pre-PR laboratory",
-        "needs": [],
-        "rollback": "Reviewed inverse source successor and native regeneration; no live session replay or pin mutation."
-      }
-    ],
+    "global": [],
+    "reticulum": [],
     "local": [
       {
-        "id": "OLMK_NATIVE",
-        "title": "Native exact candidate and inherited voting oracles",
-        "needs": [],
-        "status": "NOT_RUN"
-      },
-      {
-        "id": "OLMK_MAIN",
-        "title": "Owner reviewed main merge, official artifact, installed Project",
+        "id": "IAP4-F4",
+        "title": "Frozen F4 transplant",
         "needs": [
-          "OLMK_NATIVE"
+          "authenticated main",
+          "exact candidate source"
         ],
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "OLMK_FIELD",
-        "title": "Independent recurring native positions and actual adapter enforcement",
-        "needs": [
-          "OLMK_MAIN"
-        ],
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "IKCP_NATIVE",
-        "title": "Exact successor native voting and received archive",
-        "needs": [],
-        "status": "NOT_RUN"
-      },
-      {
-        "id": "IKCP_FIELD",
-        "title": "Independent target capture after official main handoff",
-        "needs": [
-          "IKCP_NATIVE"
-        ],
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "P0",
-        "title": "Setup and denominator",
-        "needs": [],
-        "status": "PASS_SCOPED",
-        "rollback": "Discard local candidate only; preserve inherited evidence and main"
-      },
-      {
-        "id": "P1",
-        "title": "Canonical provenance",
-        "needs": [
-          "P0"
-        ],
-        "status": "PASS_SCOPED",
-        "rollback": "Discard local candidate only; preserve inherited evidence and main"
-      },
-      {
-        "id": "P2",
-        "title": "Semantic hygiene",
-        "needs": [
-          "P1"
-        ],
-        "status": "PASS_SCOPED",
-        "rollback": "Discard local candidate only; preserve inherited evidence and main"
-      },
-      {
-        "id": "P3",
-        "title": "Joined SBOM composition",
-        "needs": [
-          "P2"
-        ],
-        "status": "PASS_SCOPED",
-        "rollback": "Discard local candidate only; preserve inherited evidence and main"
-      },
-      {
-        "id": "P4",
-        "title": "Historical qualification and reconciliation",
-        "needs": [
-          "P3"
-        ],
-        "status": "PASS_SCOPED",
-        "rollback": "Discard local candidate only; preserve inherited evidence and main"
-      },
-      {
-        "id": "P4bis",
-        "title": "Reconcile PR181 and qualify audit delivery",
-        "needs": [
-          "P4"
-        ],
-        "status": "OPEN",
-        "rollback": "Discard local candidate only; preserve official main"
-      },
-      {
-        "id": "AEB_NATIVE",
-        "title": "Qualify passive assurance adapter on actual target-native CI",
-        "needs": [],
-        "status": "NOT_RUN",
-        "rollback": "Revert exact source delta; retain original gates and diagnostic bytes"
-      },
-      {
-        "id": "CA_PREPR",
-        "title": "Harden K1 evidence, Living SBOM and developer entry points without adding tracked paths",
-        "needs": [],
         "status": "PROPOSED",
-        "rollback": "Discard candidate commits; preserve main and all state"
-      },
-      {
-        "id": "LARA_N4",
-        "title": "Exact PR transplant and native CI",
-        "owner": "Existing engineering and handoff owners",
-        "positive": "Ten exact source blobs, governance and all voting CI",
-        "negative": "Stale pins, failed oracle or census",
-        "status": "PASS_SCOPED",
-        "scope": "Current main",
-        "needs": [],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "LARA_N5",
-        "title": "Native adapter and Project qualification",
-        "owner": "Independent Host and observer",
-        "positive": "Actual supported target adapter and same-frame original pixels",
-        "negative": "Synthetic or self-declared capture",
-        "status": "BLOCKED_EXTERNAL",
-        "scope": "Independent target",
-        "needs": [
-          "LARA_N4"
-        ],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "LARA_N6",
-        "title": "Longitudinal reliability",
-        "owner": "Independent observer",
-        "positive": "Preregistered stable population and lower confidence bound",
-        "negative": "Uncounted failures or dependent repeated frames",
-        "status": "BLOCKED_EXTERNAL",
-        "scope": "Actual product",
-        "needs": [
-          "LARA_N5"
-        ],
-        "rollback": "Reviewed inverse source change; no live session replay or pin mutation."
-      },
-      {
-        "id": "WHR_N1",
-        "title": "Exact native successor qualification",
-        "owner": "Existing source, governance, CI and handoff owners",
-        "positive": "Eight exact postimages, exact census, received archive and all native votes",
-        "negative": "Any stale binding, failed oracle or missing vote",
-        "status": "OPEN",
-        "scope": "Candidate repository",
-        "needs": [
-          "LARA_N4"
-        ],
-        "rollback": "Reviewed inverse source successor and native regeneration; no live session replay or pin mutation."
-      },
-      {
-        "id": "WHR_N2",
-        "title": "Independent real Host acceptance",
-        "owner": "Independent Host and observer",
-        "positive": "Actual supported target and separately witnessed canonical pixels",
-        "negative": "Synthetic or self-attributed capture",
-        "status": "BLOCKED_EXTERNAL",
-        "scope": "Actual independent target",
-        "needs": [
-          "WHR_N1"
-        ],
-        "rollback": "Reviewed inverse source successor and native regeneration; no live session replay or pin mutation."
+        "owner": "project/PROMPT.md",
+        "scope": "Source only; native CI and independent FIELD remain pending",
+        "positive": "F4 7672 bytes, exact consumer migration, append-only pins, native census and all voting CI",
+        "negative": "Reject stale owner, altered admission, scope bypass, false evidence and stale census",
+        "oracle": "existing voting tests and source-bound IAP4 controls",
+        "rollback": "Exact V0 source successor; no live session replay",
+        "covers": [
+          "E2:H2-H6"
+        ]
       }
     ]
   },
   "report": {
     "base_gaps": [
       {
-        "id": "SESSION_ONLY:GLOBAL:ACCOUNTABILITY_EVIDENCE",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
       },
@@ -671,91 +60,11 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:GLOBAL:LARA_ACCEPTANCE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:PROVENANCE_HYGIENE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:AEB_D1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:AEB_D2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:AEB_D3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:AEB_D4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:AEB_D5",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:CA01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA08",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:DX01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:DX02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:DX03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:DX04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:DX05",
         "fields": []
       },
       {
@@ -771,187 +80,11 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D6",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D7",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L16",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L17",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L18",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L19",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L20",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:MNA_EGRESS",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:MNA_N1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:MNA_N2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_C",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_F",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_O",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_P",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_R",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_T",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB08",
         "fields": []
       },
       {
@@ -963,63 +96,11 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:WHR_D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:WHR_D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:WHR_D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:WHR_D04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:AEB_NATIVE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:CA_PREPR",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:LOCAL:ENGINEERING",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:IKCP_FIELD",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:IKCP_NATIVE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:LARA_N4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:LARA_N5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:LARA_N6",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OLMK_FIELD",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OLMK_MAIN",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OLMK_NATIVE",
+        "id": "SESSION_ONLY:LOCAL:IAP4-F4",
         "fields": []
       },
       {
@@ -1027,48 +108,12 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:P0",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:P1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:P2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:P3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:P4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:P4bis",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:LOCAL:VERIFY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:WHR_N1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:WHR_N2",
         "fields": []
       }
     ],
     "candidate_gaps": [
       {
-        "id": "SESSION_ONLY:GLOBAL:ACCOUNTABILITY_EVIDENCE",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
       },
@@ -1093,91 +138,11 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:GLOBAL:LARA_ACCEPTANCE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:PROVENANCE_HYGIENE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:AEB_D1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:AEB_D2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:AEB_D3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:AEB_D4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:AEB_D5",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:CA01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:CA08",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:DX01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:DX02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:DX03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:DX04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:DX05",
         "fields": []
       },
       {
@@ -1193,187 +158,11 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D6",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:IKCP_D7",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L16",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L17",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L18",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L19",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:LARA_L20",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:MNA_EGRESS",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:MNA_N1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:MNA_N2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_C",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_F",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_O",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_P",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_R",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:OLMK_T",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:S10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:SB08",
         "fields": []
       },
       {
@@ -1385,63 +174,11 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:WHR_D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:WHR_D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:WHR_D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:WHR_D04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:AEB_NATIVE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:CA_PREPR",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:LOCAL:ENGINEERING",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:IKCP_FIELD",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:IKCP_NATIVE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:LARA_N4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:LARA_N5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:LARA_N6",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OLMK_FIELD",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OLMK_MAIN",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OLMK_NATIVE",
+        "id": "SESSION_ONLY:LOCAL:IAP4-F4",
         "fields": []
       },
       {
@@ -1449,39 +186,7 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:P0",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:P1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:P2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:P3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:P4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:P4bis",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:LOCAL:VERIFY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:WHR_N1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:WHR_N2",
         "fields": []
       }
     ],
@@ -1491,632 +196,116 @@
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:ENGINEERING",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:OPERATE",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:VERIFY",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
-      "id": "SESSION_ONLY:GLOBAL:ACCOUNTABILITY_EVIDENCE",
+      "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
-      "id": "SESSION_ONLY:GLOBAL:LARA_ACCEPTANCE",
+      "id": "SESSION_ONLY:LOCAL:IAP4-F4",
       "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
-      "id": "SESSION_ONLY:GLOBAL:PROVENANCE_HYGIENE",
+      "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:AEB_NATIVE",
+      "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Transverse AEB development proposal, not a canonical maturity promotion; retain distinct native and independent proof obligations.",
-      "evidence": "Exact source proposal and scoped local fixture: scripts/aoa-retain.py; test/aoa-retain-test.py; actual native CI and independent target consumer remain open."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:CA_PREPR",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:IKCP_FIELD",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:IKCP_NATIVE",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:LARA_N4",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:LARA_N5",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:LARA_N6",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OLMK_FIELD",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OLMK_MAIN",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OLMK_NATIVE",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:P0",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:P1",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:P2",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:P3",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:P4",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:P4bis",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:WHR_N1",
-      "action": "KEEP_GAP",
-      "reason": "Bounded WHR proposal is not a canonical roadmap change; retain scope and require exact native and independent evidence.",
-      "evidence": "WHR/1 exact incremental manifest and isolated pre-PR evidence; bundle 946fa66eae31b8323cae1610694441b9f3234d3dd5c7890f688df26e49ed97de"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:WHR_N2",
-      "action": "KEEP_GAP",
-      "reason": "Bounded WHR proposal is not a canonical roadmap change; retain scope and require exact native and independent evidence.",
-      "evidence": "WHR/1 exact incremental manifest and isolated pre-PR evidence; bundle 946fa66eae31b8323cae1610694441b9f3234d3dd5c7890f688df26e49ed97de"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:AEB_D1",
-      "action": "KEEP_GAP",
-      "reason": "Transverse AEB development proposal, not a canonical maturity promotion; retain distinct native and independent proof obligations.",
-      "evidence": "Exact source proposal and scoped local fixture: scripts/aoa-retain.py; test/aoa-retain-test.py; actual native CI and independent target consumer remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:AEB_D2",
-      "action": "KEEP_GAP",
-      "reason": "Transverse AEB development proposal, not a canonical maturity promotion; retain distinct native and independent proof obligations.",
-      "evidence": "Exact source proposal and scoped local fixture: scripts/aoa-retain.py; test/aoa-retain-test.py; actual native CI and independent target consumer remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:AEB_D3",
-      "action": "KEEP_GAP",
-      "reason": "Transverse AEB development proposal, not a canonical maturity promotion; retain distinct native and independent proof obligations.",
-      "evidence": "Exact source proposal and scoped local fixture: scripts/aoa-retain.py; test/aoa-retain-test.py; actual native CI and independent target consumer remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:AEB_D4",
-      "action": "KEEP_GAP",
-      "reason": "Transverse AEB development proposal, not a canonical maturity promotion; retain distinct native and independent proof obligations.",
-      "evidence": "Exact source proposal and scoped local fixture: scripts/aoa-retain.py; test/aoa-retain-test.py; actual native CI and independent target consumer remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:AEB_D5",
-      "action": "KEEP_GAP",
-      "reason": "Transverse AEB development proposal, not a canonical maturity promotion; retain distinct native and independent proof obligations.",
-      "evidence": "Exact source proposal and scoped local fixture: scripts/aoa-retain.py; test/aoa-retain-test.py; actual native CI and independent target consumer remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:CA01",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:CA02",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:CA03",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:CA04",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:CA05",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:CA06",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:CA07",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:CA08",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:DX01",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:DX02",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:DX03",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:DX04",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:DX05",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:IKCP_D1",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:IKCP_D2",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:IKCP_D3",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:IKCP_D4",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:IKCP_D5",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:IKCP_D6",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:IKCP_D7",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:LARA_L11",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:LARA_L12",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:LARA_L13",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:LARA_L14",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:LARA_L15",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:LARA_L16",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:LARA_L17",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:LARA_L18",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:LARA_L19",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:LARA_L20",
-      "action": "KEEP_GAP",
-      "reason": "Local LARA proposal remains subordinate to the unchanged canonical plan; exact CI and external qualification remain open.",
-      "evidence": "LARA/2 pre-PR manifest and exact source transplant"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:MNA_EGRESS",
-      "action": "KEEP_GAP",
-      "reason": "Retain the MNA candidate scope without changing the canonical engineering benchmark.",
-      "evidence": "Exact source transplant and scoped offline N1/N2 receipts; native CI and independent target evidence remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:MNA_N1",
-      "action": "KEEP_GAP",
-      "reason": "Retain the MNA candidate scope without changing the canonical engineering benchmark.",
-      "evidence": "Exact source transplant and scoped offline N1/N2 receipts; native CI and independent target evidence remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:MNA_N2",
-      "action": "KEEP_GAP",
-      "reason": "Retain the MNA candidate scope without changing the canonical engineering benchmark.",
-      "evidence": "Exact source transplant and scoped offline N1/N2 receipts; native CI and independent target evidence remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OLMK_C",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OLMK_F",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OLMK_O",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OLMK_P",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OLMK_R",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:OLMK_T",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:S01",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:S02",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:S03",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:S04",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:S05",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:S06",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:S07",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:S08",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:S09",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:S10",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and bounded session provenance scope; no equivalence or closure inferred from a missing row.",
-      "evidence": "Native prepare on exact authentic BASE and rebased local HEAD; gap remains explicit pending owner review and runtime qualification."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:SB01",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:SB02",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:SB03",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:SB04",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:SB05",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:SB06",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:SB07",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:SB08",
-      "action": "KEEP_GAP",
-      "reason": "Preserve a distinct bounded session obligation without inferring canonical equivalence or closure.",
-      "evidence": "Exact source proposal and scoped historical lab; native hosted comparison and independent acceptance remain open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:WHR_D01",
-      "action": "KEEP_GAP",
-      "reason": "Bounded WHR proposal is not a canonical roadmap change; retain scope and require exact native and independent evidence.",
-      "evidence": "WHR/1 exact incremental manifest and isolated pre-PR evidence; bundle 946fa66eae31b8323cae1610694441b9f3234d3dd5c7890f688df26e49ed97de"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:WHR_D02",
-      "action": "KEEP_GAP",
-      "reason": "Bounded WHR proposal is not a canonical roadmap change; retain scope and require exact native and independent evidence.",
-      "evidence": "WHR/1 exact incremental manifest and isolated pre-PR evidence; bundle 946fa66eae31b8323cae1610694441b9f3234d3dd5c7890f688df26e49ed97de"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:WHR_D03",
-      "action": "KEEP_GAP",
-      "reason": "Bounded WHR proposal is not a canonical roadmap change; retain scope and require exact native and independent evidence.",
-      "evidence": "WHR/1 exact incremental manifest and isolated pre-PR evidence; bundle 946fa66eae31b8323cae1610694441b9f3234d3dd5c7890f688df26e49ed97de"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:WHR_D04",
-      "action": "KEEP_GAP",
-      "reason": "Bounded WHR proposal is not a canonical roadmap change; retain scope and require exact native and independent evidence.",
-      "evidence": "WHR/1 exact incremental manifest and isolated pre-PR evidence; bundle 946fa66eae31b8323cae1610694441b9f3234d3dd5c7890f688df26e49ed97de"
+      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
+      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
     }
   ],
   "source_decisions": [],
@@ -2264,282 +453,156 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "e1ef184602d0339c04e9091823713b76d27cc37b",
-    "previous_packet": "4771ba7677f33a3129d849e40fa8437dbd8a84d2",
+    "base_head": "0c8f54de1ccef1a322de9e110d6bdfc322a37c9b",
+    "previous_packet": "c5887a0533d48368c0867bca0253f5dce0d3d4d3",
     "changes": [
       {
-        "path": "README.md",
-        "before": "100644 blob 063a573549109c096b3693af3c23561ddfc4bfdf",
-        "after": "100644 blob b857b07130609f9990d8f5637cf2327d34df18da"
-      },
-      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 4a0854594b5ba760cbc64cf521ce2a570a7a3e8b",
-        "after": "100644 blob 9d2f3a6ca96e79031c70ff06cd1d80399c00d512"
+        "before": "100644 blob 9d2f3a6ca96e79031c70ff06cd1d80399c00d512",
+        "after": "100644 blob aebaf45978533fe4f2f210e31d3701232f404eb0"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 5270183355361a68e443e6ef77b7b253e66bf70b",
-        "after": "100644 blob 69e8cd1989873b2612f1677162d2125659c2d749"
-      },
-      {
-        "path": "docs/IKCP_CONTRACT_PIN.md",
-        "before": "100644 blob 579c4ef6c6c267d32ee816c4b4cdd60519c1ad15",
-        "after": "100644 blob f7e838c42d488cbbde85051cf15a8dfd229a83fe"
-      },
-      {
-        "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob adbaab0cedc52916c6811b2c9cf0c0f683c57599",
-        "after": "100644 blob 40e9e4fcdaf088dd915a613e60975dec4633b5c0"
-      },
-      {
-        "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob be48c98ad03e711b12a46842c4c81b58cd3018a9",
-        "after": "100644 blob aadd6dfb32888c16b4f0818a441b04aece8eb9b0"
-      },
-      {
-        "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 5bfab52e80c5e525d97b07449653ab1fb281e5f6",
-        "after": "100644 blob cc9a06e7fd8ccadfdb3c55c21994ade042a18e9a"
+        "before": "100644 blob 69e8cd1989873b2612f1677162d2125659c2d749",
+        "after": "100644 blob c6b4a2ac275178821c7919c04ae543e465c530b0"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob d81e7e99fd5c02e019430b9f4cc7f179da638727",
-        "after": "100644 blob 99eeedc7153ce8c8347c7232c3de15b803fddb0a"
+        "before": "100644 blob 99eeedc7153ce8c8347c7232c3de15b803fddb0a",
+        "after": "100644 blob 628d5a71121e2bd70373a8df2bc1387a4244a1ff"
       },
       {
-        "path": "scripts/host-brand-plan.py",
-        "before": "100644 blob 2d9b27947935dc4a563ad7c9e8f298b695f9f653",
-        "after": "100644 blob 07a604a097bc41797f80979e6f5b8bafc59b7132"
-      },
-      {
-        "path": "scripts/k4-dual-surface-check.mjs",
-        "before": "100644 blob b2cf50585f0182f4e5fa90f4a18a39bfdc9e6d35",
-        "after": "100644 blob acc0f0468416fb00eaf4c783ab2d5e074cbbebc7"
-      },
-      {
-        "path": "scripts/k4-dual-surface-mutants.mjs",
-        "before": "100644 blob 16f3cf05485a3dd05b196804518520b2c8a32b9a",
-        "after": "100644 blob b87f146aab4ef11c4e1dbc7fa102d1795a0146bd"
-      },
-      {
-        "path": "scripts/session-host-carrier.py",
-        "before": "100644 blob ddd37dd2dcb1daada15395108a8cd6ea333ea110",
-        "after": "100644 blob 863ce36c3b324101722a61927bf1de5c9249dc16"
-      },
-      {
-        "path": "test/documentation-reticulum.test.mjs",
-        "before": "100644 blob 7b9ffb00a9b62d2e7eaee829c33a40e067bdeaad",
-        "after": "100644 blob 9f83ee428b4e6d50ce71eb8150681dd5235df627"
+        "path": "test/counterfactual-epistemic-revision.test.mjs",
+        "before": "100644 blob fc0948b59fbb1235398ac460f8aae747012810fd",
+        "after": "100644 blob a26ceaceffbca426d6264718ff7a7da62773cdd0"
       },
       {
         "path": "test/e2e.test.mjs",
-        "before": "100644 blob 235c5543b9eb4b1f61680829f0ff3a7b507e5c47",
-        "after": "100644 blob c2b294c83d43ef5040ccce6bb81b8dbb90e00c4e"
+        "before": "100644 blob c2b294c83d43ef5040ccce6bb81b8dbb90e00c4e",
+        "after": "100644 blob b64f47d1aed8395e9235fbb791133d94607179c4"
       },
       {
         "path": "test/handoff-link-live-contract.test.mjs",
-        "before": "100644 blob 27ee43a31c6ece6c5937e2b4d252101e6ef5d16f",
-        "after": "100644 blob c194c6280f8e73a6ca13619a113dd9e14c8a58f8"
+        "before": "100644 blob c194c6280f8e73a6ca13619a113dd9e14c8a58f8",
+        "after": "100644 blob d78cdb53fd4659ffa31018ad5df8709f70b1a9bc"
       },
       {
-        "path": "test/k4-dual-surface.test.mjs",
-        "before": "100644 blob 7f1c30fd6965ad0ee87d56e07f1a956ec569c11a",
-        "after": "100644 blob 878a36866671fdd2952a0e4196a88935239de1ea"
+        "path": "test/host-brand-surface.test.mjs",
+        "before": "100644 blob da266e8fb628140dfa4b7e47697600fbb7ad0783",
+        "after": "100644 blob 6895b510914b9ad9aeb2c939e612c7f770f533f8"
+      },
+      {
+        "path": "test/ikcp.test.mjs",
+        "before": "100644 blob 611b9cb2484b7ecbb9a4cd434db91d2ffab24df4",
+        "after": "100644 blob adb205020db2885afca21e2bcf7bb821a59c48ae"
       },
       {
         "path": "test/oneshell-lara-adaptive-test.py",
-        "before": "100644 blob 338483b03a519dc7cda246e8bed0172a98f5e710",
-        "after": "100644 blob 4ef1d64039075ba51db2fd8c0339cb0624e17f0c"
+        "before": "100644 blob 4ef1d64039075ba51db2fd8c0339cb0624e17f0c",
+        "after": "100644 blob bc8d8fd04b7bb11560a00c5332346e6ea04835dd"
       },
       {
         "path": "test/oneshell-lara.test.mjs",
-        "before": "100644 blob de6f367629dbedaa5e8dd8b78494bbb231108dc5",
-        "after": "100644 blob 536457b05fe237b03ec42b44a41aa3fa0e7a18ac"
+        "before": "100644 blob 536457b05fe237b03ec42b44a41aa3fa0e7a18ac",
+        "after": "100644 blob aeb8a876a5e4d3ad42f87da0f476df615d591a98"
+      },
+      {
+        "path": "test/oneshell-mna-test.py",
+        "before": "100644 blob b6f7ec6ff2ae68aef3fe435397cb008ae1dd7663",
+        "after": "100644 blob 214d5998b61566ca4992106bda898e470eac32b3"
+      },
+      {
+        "path": "test/oneshell-presentation-owner.test.mjs",
+        "before": "100644 blob 91e7f95e5634f4190460c5763580fd17378838f0",
+        "after": "100644 blob 7e06cd94e6c29dc578247a5be8b3bd012382428e"
+      },
+      {
+        "path": "test/oneshell-r0-project-source.test.mjs",
+        "before": "100644 blob abe24fe3f9384a563e703d9d692a7cbc649b2be2",
+        "after": "100644 blob f197be76d236152176c51530712e8062bb96dda6"
+      },
+      {
+        "path": "test/pr3-contract.test.mjs",
+        "before": "100644 blob 16f5f5d88f4d4b1783d03eb9f8927d9796bf4121",
+        "after": "100644 blob 1796ebe95d3c4af8bb24a7ad40f6e740b8ed1a17"
+      },
+      {
+        "path": "test/progressive-bootstrap.test.mjs",
+        "before": "100644 blob 9fb3f273235ed719ffff58f2b2055e3188991551",
+        "after": "100644 blob 13e471352a2a001ac7b013a1cbe20f579db8447c"
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "before": "100644 blob 3a767983c2e15a972f035763409b64fe61265e2c",
+        "after": "100644 blob 6a4c9df98ea2467a4115de44b7eb266a3440d6f0"
+      },
+      {
+        "path": "test/session-host-ingress.test.mjs",
+        "before": "100644 blob 9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
+        "after": "100644 blob 3ccba7bdbe382d35c5c001d9a49393407e227bef"
+      },
+      {
+        "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
+        "before": "100644 blob ed3bea785dc78e8f1d13dda17d9f6783d586372d",
+        "after": "100644 blob db04a7d1168247f6217641aba7cf34add4861657"
       }
     ],
     "before_next": "ENGINEERING",
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Install exact WHR/1 declarative WHAT–HOW–RESULT separation on merged PR185; preserve all historical profiles and oracles, original A and no cognitive authority. Make the existing per-frame logo/avatar obligation explicit as bounded PDCA; preserve profile semantics and no retry. Preserve merged CSBOMA continuous compliance and developer assurance in the new baseline. Requalify obsolete editorial constraints against operative invariants without weakening any authority, provenance or global reader gates.",
-    "before_assessment": "Main advanced to e1ef1846 (PR186); old PR187 fa3d342c has 18/20 native success, both failures ARCH I0. Three native receipt paths agree on 607/193/5206/2766/83, census 589f7e52591d09ca518cfec50679d17b6acd54e5ad83e5f3cd042ecbaaa68c95, strategy b93c1a5cd9ff6c854930633de34f2a0e77f3426d6b2c08ff013b5f88d58ce7c2. This receipt is now obsolete for the synchronized tree.",
-    "after_assessment": "Exact eight WHR postimages from patch fd36b68f39c2ca9ce51b4868ed7bc71db781970882421b785d8541ba471494c1; prior pre-PR reports 1048576 model cases, 16384 new planner cases, 362144 inherited cases, 32 physical lesions and 129 isolated runtime controls. No candidate-native result yet. Authentic ancestor tree c7eebc2b7df6a74f21b198cfa68b71bbb590b97b measures 607 files/7877.833 kB, K1 39/1241.177, base handoff 26/1141.704, FIELD3 35/1513.395. README remains 1498 words and historical destinations retained. Source pins and compression provenance reconciled; regenerate candidate census. PDCA/1 recurrent Host obligation: exact isolated candidate replay of 262144 finite policy states, zero comparator mismatches, 3145728 mutant evaluations, 12 policy mutants with counterexamples, 12 physical text lesions rejected/restored, one neutral control. Retain all AXON/WHR source lesions (13+11); native-style local WHR, AXON and LARA/2 wrappers passed separately. Prompt 7999->7993 bytes; WHR section including heading 3522->3311 bytes; complete presentation 165226->165074 bytes. Earlier profile sections byte-identical. This is bounded source/model evidence, not LLM compliance or native pixels. No new runtime owner or changed planner/carrier. Current anatomy remains an explicitly pinned ancestor measurement with identical tracked-path inventory; no claim of live byte count. Regenerate native census on exact successor. Native e796e851 Handoff 51788816034 fails K2H source contract and full local cognitive cycle. Source readback proves K2H_PROMPT_DISPATCH_GAP: scripts/k2-handoff-contract-check.mjs requires literal K2 lane: use verified, removed by PDCA editorial compression. Restore original K2 clause and save four heading-spacing bytes, prompt 7998 bytes; all three K2 predicates now hold. No oracle changes, no WHR/PDCA algorithm changes; native exact requalification pending. Full job log inaccessible, do not claim sole cause. Native b8f20ed2 Handoff 51789498615 succeeds including downloaded ZIP runtime; Language response 51789505193 succeeds. Surface 51789505202 fails exact Surface bundle oracle 127; source requires /Capability routing/ missing from compressed prompt. Restore lexical route label; shorten only P0 and evidence headings, 7997-byte prompt, preserve K2 and PDCA. Three concordant native census paths for b8f20ed2: 607/193/5205/2766/83 f24ff17c9f1985c6aaa2443e1fdf6473bce27af0543f08eb2456e932bed7dc5b / 5f68e2f6800bb7487cae70db6d43e8b056cbd2b81f5966c474d6fcd639f7070e. Exact successor receipt must be regenerated, not reused. Main PR186 changes retained; exact eight WHR/PDCA source/test blobs unchanged. Authentic ancestor tree 3ee18796c7560c290ca797f2cd8787fc0489af30 measures 607 files/8012.652 kB, K1 39/1246.199, handoff 26/1146.726, FIELD3 35/1518.417. README 1498 words and all 71 unique main link destinations retained. Source successor #47 extends all 46 canonical transitions, both branch histories retained. Native candidate gates pending. Native 0d204b90 both Product Integrity runs 51796864405 / 51796871614 fail HARDEN PROJECT algorithm solely at first observed lexical heading check /Entry invariant \\(P0\\)/; actual P0/P0B body is intact. Migrate heading oracle to unique P0 section and five operative invariants; three neutral heading spellings and seven negative cases (five obligations removed, missing and duplicate section) checked against exact current prompt. Existing HARDEN assertions and physical mutant targets unchanged. README has two editorial budgets: historical compression 1500 and already voting reader-first 1800. Retain historical target and original blob/link provenance, use public_value_dod live 1800 owner without changing README. Add physical repinned boundary fixtures 1500/1799 neutral, 1800 rejected, and four new contract lesions including forged live budget. Native full regression pending. No runtime, prompt, presentation, CSBOMA, WHR or PDCA change. Regenerate census. Native 6806feec completed 19/21; exact installed census independently confirmed. Both Product Integrity runs 51801896299 / 51801891275 identify Host channel source literal ready greetings are dialogue as first failing assertion. Actual prompt retains paired pre-ready startup and ready dialogue. Accept exactly the two reviewed full-clause spellings and reject five negative variants (phase inversion, startup substitution, missing clauses, duplicate). Targeted source consumer audit also proves K4 checker, D08 and physical mutant still require old English heading Two products, four noninterchangeable routes; compact title has same semantics. Shared existing K4 source checker accepts two reviewed headings only, requires unique scoped section and all six inherited source markers, rejects nine negative variants; physical mutant retargets exact recognized heading to same interchangeable-product lesion, all existing mutation cases retained. Finite source predicates evaluated on exact prompt: 4 positive and 14 negative variants, no native claim. No product, prompt, source-lock definition, README, WHR/PDCA, CSBOMA, CI or global acceptance changes. Native tests including previous README physical boundaries still require votes; regenerate census.",
-    "next_action": "Acquire exact native census on synchronized WHR/PDCA plus CSBOMA tree, install generated receipt, qualify all inherited native oracles and exact received archive. No external acceptance or PR merge.",
-    "rollback": "Reviewed inverse source successor and native regeneration; no live session replay or pin mutation.",
+    "intent": "Transplant frozen IAP4 F4 and reconcile its known lexical consumers against exact main; retain historical source obligations, authenticated guide, WHR/1 and all global gates.",
+    "before_assessment": "Main 0c8f54de and exact tree 5286bc33; V0 7997 bytes. IAP4 archive manifest verified locally; F4 7672 bytes. Main CI is not candidate evidence.",
+    "after_assessment": "Exact F4 blob 628d5a71121e2bd70373a8df2bc1387a4244a1ff. Fifteen historical test consumers migrated with exact pre/postimage checks; active reader binding and append-only successor prepared from actual tree. Add scoped positional and authenticated guide tests; full native checks and census NOT_RUN. No runtime owner change. Native exact HEAD 358c6dd5: 19/21 workflow successes; Product Integrity push 51834845225 and PR 51834850331 fail first DOC semantic governance. Exact tree comparison isolates two stale active reverse bindings for test/e2e.test.mjs and test/session-host-ingress.test.mjs; update only these pins, retain all existing semantic and hash oracles. Native census generation and witness on 358c6dd5 succeeded and matched installed receipt. Restore complete frozen IAP3/IAP4 test appendices, Git blobs e9a96e76dd5aa0816382269df108d9c8e0cb558c and 284c34af248b4fe55a516c1ffe6336409ee570e0, replacing the provisional subset. Exact appendix tests on authenticated guide and frozen F4 locally pass 3/3 with 22+44+198 negative lesions, 4+33 explicit neutral controls. No prompt, guide, core, workflow or global gate change. Regenerate native census on successor. Native HEAD 9aa61565: 19/21 workflow successes, both Product Integrity votes fail the same iKCP documentary oracle. Old fixed +100 ASCII mutation remains 7772 bytes, so expects rejection of a valid in-budget source. Preserve F4 and all existing controls; target exact 7999/8000/8001 byte boundaries, include multibyte UTF-8 and neutral padding, explicitly distinguish legacy RAW from WHR independence, add three WHR source lesions. Scoped guard predicates evaluated on exact fetched sources; native successor tests and census pending. Native e16776ee: 19/21 workflow successes, exact census witness and governance succeeded. Both Product Integrity runs expose the same first failing OS/2 documentary predicate for the historical Display ESITO sentence, absent in F4 although the ordered six regions and machine/receipt invariants remain explicit. Verified source guard on exact prompt and owner, 13 targeted negative cases rejected and neutral editorial note accepted; existing 26 documentary clauses retained. Migrate the scoped order predicate into the existing physical mutation comparator, preserve owner visual and machine order, exact A and receipts, and all historical controls. Native successor tests and census pending.",
+    "next_action": "Regenerate exact native census after the scoped OS/2 oracle correction, install receipt if changed and verify all voting runs on the final HEAD. Preserve F4 and no merge.",
+    "rollback": "Reviewed inverse delta to exact V0 and historical consumer sources; regenerate native census and source provenance, never replay a live session.",
     "falsifiers": [
       {
-        "hypothesis": "Exact current main evidence cannot borrow a different source or attempt.",
-        "counterexample": "A stale run, skipped required step or wrong artifact source must fail.",
-        "oracle": "test/k1-build.test.mjs evidence index cases 01-14",
+        "hypothesis": "Factored launch obligations remain binding only with authenticated same-HEAD guide.",
+        "counterexample": "Missing, stale, ambiguous guide or changed receipt/route bypass must prevent execution without blocking independent H0.",
+        "oracle": "test/oneshell-lara.test.mjs and test/session-handoff.test.mjs",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Native archive pair can be verified without a new runtime or signature authority.",
-        "counterexample": "Rehashed wrong FIELD source lock or invented authority must fail.",
-        "oracle": "test/k1-build.test.mjs native archive pair and inherited K1 guards",
+        "hypothesis": "Every eligible canonical original is governed on every frame, even empty A.",
+        "counterexample": "First-only, omitted avatar, wrong anchor, or forced unqualified transport cannot satisfy original policy.",
+        "oracle": "test/oneshell-lara.test.mjs and inherited WHR/AXON tests",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Visible developer navigation and five exact npm aliases preserve native behavior and authority boundaries.",
-        "counterexample": "Wrong alias, missing pin, stale leaf count, hidden link or invented compliance must fail.",
-        "oracle": "DX01-DX04 and DX02 in test/k1-build.test.mjs; documentation-reticulum and documentation-reader-dod",
+        "hypothesis": "Exact source successor and native census preserve every inherited source pin.",
+        "counterexample": "Forged, stale or mismatched tree object, census or predecessor must reject.",
+        "oracle": "Native source successor, census and roadmap voting checks",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Living source generation is refreshed without erasing drift, changing authority or admitting new dependencies.",
-        "counterexample": "Tampered predecessor, new source, policy drift, corrupt producer, missing evidence, expired artifact or scheduled signing authority must be rejected or alerted.",
-        "oracle": "SB01-SB08 in test/k1-build.test.mjs, K1 scheduled observation and exact push verification",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "Historical source pins remain immutable and resolve to the exact approved current successor.",
-        "counterexample": "Forge original or current successor SHA, or alter current package bytes; resolver must reject and restore.",
-        "oracle": "test/repository-simplification-contract.test.mjs: Engineering source resolver preserves previous pin, rejects forged successor and restores physical bytes",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "Native operational qualification can isolate genealogy-heavy source test without losing any of the eight original files.",
-        "counterexample": "Missing group, nonzero child exit, timeout, failed or cancelled tests must block.",
-        "oracle": "scripts/cognitive-qualification-check.mjs; response-assurance-mutations.yml",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "The root reader navigation retains the inherited measured anatomy oracle and exact historical tree",
-        "counterexample": "ANATOMY_CORE_BYTES on 0b7fe8b2: correct 247.827 kB figure but changed 'cognitive core' label",
-        "oracle": "test/repository-simplification-contract.test.mjs verifyMeasuredAnatomy; authentic tree size readback",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Multiple routes can bypass denial or erase an eligible peer.",
-        "counterexample": "Finite role and route model, adverse scope and global denial controls; independent actual carrier prepublication repair.",
-        "oracle": "test/oneshell-lara-adaptive-test.py; pre-PR scoped 131072 cases and 16 physical mutants",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "All inherited native voting and received package controls pass at exact candidate.",
-        "counterexample": "Any failed native source binding, census, legacy oracle or received-package assertion.",
-        "oracle": "Product Integrity Verification and Conversation Handoff Package",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "A controlled publisher proves Project ChatGPT native delivery and permanent reliability.",
-        "counterexample": "Absent native adapter, independent actual capture or common client failure.",
-        "oracle": "Independent target client observation and preregistered reliability sample",
+        "hypothesis": "Local prompt tests imply independent native client compliance.",
+        "counterexample": "No independent client observation, original A admission or external acceptance follows from documentation.",
+        "oracle": "Independent native FIELD observation",
         "status": "BLOCKED_EXTERNAL"
       },
       {
-        "hypothesis": "The new prompt preserves the inherited R0 no-run and placement wording.",
-        "counterexample": "Exact pre-PR lacks render it beside and the comma-delimited before ESITO, even without Node clause; restored in source without changing the historical oracle.",
-        "oracle": "test/oneshell-r0-project-source.test.mjs source requirements, static readback; native execution pending",
+        "hypothesis": "The reader contract can repin the prompt alone after changing its selected test consumers.",
+        "counterexample": "Both native Product Integrity runs first fail DOC semantic governance; reverse binding comparisons identify two stale pins, while the actual F4 and the guide remain unchanged.",
+        "oracle": "test/documentation-reticulum.test.mjs SEMANTIC_BLOB_DRIFT, exact Git tree and active reverse bindings",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "One instance-local publisher guard prevents duplicate publication for the same frame; evidence refresh and partial capture need no distinct transition.",
-        "counterexample": "F01 two publishers for one frame; F02 new digest on identical route; F03 conforming single selected asset capture. AXON corrects in controlled isolated carrier and planner; uninstrumented native path remains outside enforcement.",
-        "oracle": "test/oneshell-lara-adaptive-test.py; pre-PR temporal 131072 and isolated runtime controls",
+        "hypothesis": "The complete cumulative IAP appendices reject loss of positional and authenticated guide obligations on frozen F4.",
+        "counterexample": "Physical deletion, duplicate, negation, relocation, wrong owner rule and altered eligibility; neutral controls must preserve valid source.",
+        "oracle": "Exact isolated appendices executed in Node 22.16.0 on frozen F4 and authenticated guide: 264 lesions and 37 explicit neutral controls.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Historical anatomy snapshot still covers all candidate paths and distribution sizes.",
-        "counterexample": "Prior snapshot had 604 tracked files; LARA adds three tests. Native Surface/Composition/Ranking/Access/Qualification first failing oracle Engineering measured anatomy; exact Git tree has 607 files.",
-        "oracle": "test/repository-simplification-contract.test.mjs verifyMeasuredAnatomy; authentic candidate tree 78a60b4696214b1aef7539822cf71531f5c98cb6",
+        "hypothesis": "An over-budget mutation must cross the actual byte boundary independent of contraction, while valid padding remains neutral.",
+        "counterexample": "F4 7672 bytes plus 100 spaces is 7772 bytes, so the former fixed mutation is a valid source, not a budget violation. The old expectation is refuted.",
+        "oracle": "test/ikcp.test.mjs exact ASCII and UTF-8 byte boundary, scoped RAW and WHR negative controls",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "One 300-second deadline can safely cover all eight independent native groups under current source/history cost.",
-        "counterexample": "Run 51679116612 qualification ETIMEDOUT; peer run 51679116571 exact source successor step succeeded in 316 seconds. New helper test rejects omission, empty result, failing group and timeout in each position; four physical helper lesions killed in isolated local test.",
-        "oracle": "test/cognitive-qualification.test.mjs additive orchestration oracle; all existing native groups and physical falsifiers retained",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Updating the general documentation binding alone preserves README compression provenance.",
-        "counterexample": "Both native Product Integrity runs 51767685077 and 51767676638 fail DOC semantic governance; compression candidate pin differs from the current README binding, despite unchanged 1500-word ceiling and retained historical links.",
-        "oracle": "test/documentation-reticulum.test.mjs inspectSemanticDocumentation SEMANTIC_COMPRESSION; exact source predicate readback",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The inherited prefix-only MNA freshness mutation anchor remains unique after LARA/AXON.",
-        "counterexample": "Actual carrier blob ddd37dd2dcb1daada15395108a8cd6ea333ea110 contains six prefix matches, one exact MNA_ADOPTION_STALE guard. Native MNA N2 wrapper failed; original test requires exactly one match. Retarget only the same predicate.",
-        "oracle": "test/oneshell-mna-ikcp-test.py skip-freshness; assert original.count(old)==1 and same stale rejection",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Parallel candidate histories can be integrated without loss of either native voting contract",
-        "counterexample": "Seven overlapping objects; old PR186 aggregate group and main PR185 per-file budgets must retain explicit cancellation denial and all eight original groups",
-        "oracle": "test/cognitive-qualification.test.mjs; exact source successor and native CI",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "The new source successor identifies the actual BASE tree, not the commit object",
-        "counterexample": "CRI_COMPLETION_SUCCESSOR_BASE on 456ff949, native jobs 160096716024, 160096947911, 160098279619; final source_base_tree equals commit SHA rather than commit.tree.sha",
-        "oracle": "scripts/recurrent-integral-completion.mjs successorRows exact tree and ancestry; independent exact tree delta and historical prefix readback",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "A universal closed transport catalogue is necessary for semantic outcome identity.",
-        "counterexample": "Finite WHR model: 1048576 configurations; qualified abstract additional method yields 1856 additional dual eligible configurations, without relaxed content/proof requirements. Not actual client frequency.",
-        "oracle": "Pre-PR whr_model.py, whr_results.json; test/oneshell-lara-adaptive-test.py new planner tests",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Host choice or self-reported result may redefine canonical WHAT or independently attest pixels.",
-        "counterexample": "Prior isolated candidate campaign rejected changed content/layout, unauthorized scope, duplicate publication and false independent acceptance; 32 compiled physical mutants killed and restored.",
-        "oracle": "test/oneshell-lara-adaptive-test.py and test/oneshell-lara.test.mjs; exact postimages",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Source and laboratory evidence alone establish actual client manifestation and longitudinal reliability.",
-        "counterexample": "No independent real Host adapter/capture; normalization only. An unavailable route remains unavailable.",
-        "oracle": "Same-HEAD project presentation and guide independent external gate",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "One initial or previously successful brand composition suffices for all later fresh frames, or recurring prompting must retry publication.",
-        "counterexample": "Finite policy model 262144 distinct states and 12 mutated variants: welcome-only differs in 229376, prior-success suppression in 131072, unbounded repair in 1920, caller proof promotion in 128. Twelve scoped physical text lesions rejected and restored, one neutral editorial control. No actual native client observation.",
-        "oracle": "test/oneshell-lara.test.mjs PDCA/1 source lesions and exhaustive finite policy model; inherited AXON/WHR tests unchanged",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "PDCA editorial contraction preserved every K2 source consumer.",
-        "counterexample": "Native run 51788816034 job 160105152173 fails K2H gate; exact source checker requires K2 lane: use verified, absent from e796e851 prompt. Restore it rather than relaxing gate.",
-        "oracle": "scripts/k2-handoff-contract-check.mjs K2H_PROMPT_DISPATCH_GAP; test/k2-handoff-contract.test.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "PDCA editorial contraction preserved every Surface source consumer.",
-        "counterexample": "Run 51789505202 diagnostic 160109958925 names Surface bundle verified offline ZIP; test requires literal Capability routing absent from b8f20ed2 prompt. Restore exact label without weakening oracle.",
-        "oracle": "test/surface-unification.test.mjs Surface bundle: verified offline ZIP carries current prompt and runs K2 plus original turn",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "An old-head native census is reusable after main has advanced.",
-        "counterexample": "PR186 modified 17 paths including CSBOMA owners and receipt; synchronized tree has different source objects. Old WHR receipt is retained as history only.",
-        "oracle": "ARCH DoD I0 and native census proposal exact candidate",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The exact English heading Entry invariant (P0) is necessary for the P0 operational contract.",
-        "counterexample": "Both native Product Integrity runs on 0d204b90 report regex mismatch while P0/P0B contains all five operative clauses. Exact source comparator rejects seven deletions/identity faults and accepts three neutral headings.",
-        "oracle": "test/e2e.test.mjs HARDEN PROJECT algorithm; existing falsify.mjs pr1_host_prompt_claim/admission remain",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Historical 1500-word editorial compression must remain a second permanent voting reader budget.",
-        "counterexample": "Existing public_value_dod and two root navigation oracles already vote at 1800; 1500 and 1799-word neutral editorial fixtures are admissible without losing any claim or link. Native physical repinned tests added; full native result not yet observed.",
-        "oracle": "test/documentation-reticulum.test.mjs SEMANTIC_COMPRESSION and public reader budget; historical quantitative provenance remains",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The literal phrase ready greetings are dialogue is necessary for the Host channel contract.",
-        "counterexample": "Both native Product Integrity diagnostics on 6806feec identify that string; actual paired clause Pre-ready greetings: startup; ready: dialogue. retains both meanings. Two reviewed spellings accepted; five adverse variants rejected.",
-        "oracle": "test/handoff-link-live-contract.test.mjs Host channel source and retained actual one-core composition",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Only the historic English route heading can protect K4's two-product/four-route boundary.",
-        "counterexample": "Exact current compact title retains the same cardinality and noninterchangeability. Source audit finds three K4 consumers of obsolete heading; two reviewed equivalents pass and nine negative source variants fail. The physical overclaim mutation targets the unique recognized heading, not an absent old string.",
-        "oracle": "scripts/k4-dual-surface-check.mjs, scripts/k4-dual-surface-mutants.mjs, test/k4-dual-surface.test.mjs D08",
+        "hypothesis": "Ordered OneShell regions and exact machine slots can be preserved without the historical Display ESITO wording.",
+        "counterexample": "Frozen F4 explicitly declares six regions, machine order, exact ESITO/A/machine B/receipts, while the old regex rejects it. A new comparator rejects reordered, duplicate, hidden, negated, moved and deleted order clauses and owner order lesions.",
+        "oracle": "test/oneshell-presentation-owner.test.mjs OS/2 physical policy counterexamples",
         "status": "REFUTED"
       }
     ],
@@ -2550,135 +613,114 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep AXON fixed transport recipe or introduce separate outcome identity while retaining LARA as qualified strategies. Exact additive WHR profile is the bounded choice.",
-      "risk": "Independent Host manifestation absent; new exact candidate handoff and CI remain mandatory; no installed adapter or production claim. Actual scheduled monitoring and independent CSBOMA acceptance remain open.",
-      "survivors": "All inherited profiles, H1-H6/K0-K5/F05/F06, original A, source provenance, historical oracle and safety fences remain necessary. Preserve all PR186 CSBOMA, continuous compliance and developer experience owners and native tests.",
-      "stop_or_replan_reason": "No merge or external promotion until native successor votes; independent evidence separate. Stop expansion if no new progress.",
+      "alternative": "Keep V0, or adopt aggressive F2. F4 is the single frozen bounded candidate retaining explicit authority and receipt fences.",
+      "risk": "Indirect consumers, candidate-native verification, exact delivered ZIP and independent FIELD remain open.",
+      "survivors": "All inherited H1-H6/K0-K5/F05/F06 gates, historical pins, WHR/1/AXON, CSBOMA, consent and original A.",
+      "stop_or_replan_reason": "Keep engineering open; no merge or promotion before exact native evidence and independent review.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Shared delivered setup and reader pins change; exact candidate package and inherited obligations require requalification.",
-          "consumer_evidence": "Exact source readback; inherited native old-head evidence only, synchronized candidate votes pending.",
+          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
-            "README.md",
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-133-distribution-test.py",
             "test/oneshell-lara.test.mjs",
-            "test/k1-build.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/e2e.test.mjs",
+            "test/session-handoff.test.mjs",
+            "test/pr3-contract.test.mjs",
             "test/handoff-link-live-contract.test.mjs",
-            "test/k4-dual-surface.test.mjs",
-            "scripts/k4-dual-surface-mutants.mjs"
+            "test/e2e.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
+            "test/documentation-reticulum.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Shared delivered setup and reader pins change; exact candidate package and inherited obligations require requalification.",
-          "consumer_evidence": "Exact source readback; inherited native old-head evidence only, synchronized candidate votes pending.",
+          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
-            "README.md",
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-133-distribution-test.py",
             "test/oneshell-lara.test.mjs",
-            "test/k1-build.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/e2e.test.mjs",
+            "test/session-handoff.test.mjs",
+            "test/pr3-contract.test.mjs",
             "test/handoff-link-live-contract.test.mjs",
-            "test/k4-dual-surface.test.mjs",
-            "scripts/k4-dual-surface-mutants.mjs"
+            "test/e2e.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
+            "test/documentation-reticulum.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UPDATED",
-          "reason": "Exact WHR owner changes; same-HEAD active profile and original source binding require native requalification.",
-          "consumer_evidence": "Exact source readback; inherited native old-head evidence only, synchronized candidate votes pending.",
+          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-133-distribution-test.py",
             "test/oneshell-lara.test.mjs",
-            "test/k1-build.test.mjs",
-            "test/documentation-reticulum.test.mjs",
+            "test/session-handoff.test.mjs",
+            "test/pr3-contract.test.mjs",
             "test/handoff-link-live-contract.test.mjs",
-            "test/k4-dual-surface.test.mjs",
-            "scripts/k4-dual-surface-mutants.mjs"
+            "test/e2e.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
+            "test/documentation-reticulum.test.mjs"
           ]
         },
         "ONESHELL": {
-          "decision": "UPDATED",
-          "reason": "Exact WHR owner changes; same-HEAD active profile and original source binding require native requalification.",
-          "consumer_evidence": "Exact source readback; inherited native old-head evidence only, synchronized candidate votes pending.",
+          "decision": "UNKNOWN",
+          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-133-distribution-test.py",
             "test/oneshell-lara.test.mjs",
-            "test/k1-build.test.mjs",
+            "test/session-handoff.test.mjs",
+            "test/pr3-contract.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/e2e.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
             "test/documentation-reticulum.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UPDATED",
-          "reason": "Exact WHR owner changes; same-HEAD active profile and original source binding require native requalification.",
-          "consumer_evidence": "Exact source readback; inherited native old-head evidence only, synchronized candidate votes pending.",
+          "decision": "UNKNOWN",
+          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-133-distribution-test.py",
             "test/oneshell-lara.test.mjs",
-            "test/k1-build.test.mjs",
+            "test/session-handoff.test.mjs",
+            "test/pr3-contract.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/e2e.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
             "test/documentation-reticulum.test.mjs"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
-          "reason": "Shared delivered setup and reader pins change; exact candidate package and inherited obligations require requalification.",
-          "consumer_evidence": "Exact source readback; inherited native old-head evidence only, synchronized candidate votes pending.",
+          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
+          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-133-distribution-test.py",
             "test/oneshell-lara.test.mjs",
-            "test/k1-build.test.mjs",
+            "test/session-handoff.test.mjs",
+            "test/pr3-contract.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
+            "test/e2e.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
             "test/documentation-reticulum.test.mjs"
           ]
         }

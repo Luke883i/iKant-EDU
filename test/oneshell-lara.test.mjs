@@ -61,7 +61,7 @@ test('PDCA/1 recurrent two-role Host obligation: source lesions and exhaustive f
   const paths=['../project/PROMPT.md','../project/ONESHELL_PRESENTATION.md'];
   const originals=paths.map(p=>readFileSync(new URL(p,import.meta.url),'utf8'));
   const rules=[
-    [0,'Each reply: Actively render one contiguous graphical frame. PDCA logo/avatar: plan/compose/check/act.','PDCA only at startup.'],
+    [0,'Every reply: render one contiguous graphical OneShell frame. PDCA (plan/compose/check/act) both canonical originals: logo34px before title/ESITO, avatar46px at A identity even empty A; pre-Node too. Emit each eligible; Host28px when eligible. Owner WHAT, Host chooses HOW; no graphics replay.','PDCA only at startup.'],
     [1,'PDCA per reply, all phases:','PDCA at welcome only:'],
     [1,'plan both originals, compose eligible roles','plan only the logo'],
     [1,'check/correct draft once if safe','repeat corrections indefinitely'],
@@ -130,4 +130,130 @@ test('PDCA/1 recurrent two-role Host obligation: source lesions and exhaustive f
   assert.deepEqual(counts,{cases:262144,mismatch:0,eligible:14336,repair:1920,priorPassStillPlan:7168,fallback:261504});
   assert.deepEqual(kills,[229376,131072,32768,32768,32768,14336,14336,1920,1920,1920,261504,128]);
   console.log(JSON.stringify({scope:'FINITE_POLICY_NOT_NATIVE_RENDERING',...counts,mutant_evaluations:counts.cases*kills.length,killed:Object.fromEntries(names.map((x,i)=>[x,kills[i]])),source_lesions:rules.length,neutral:1,restored:true,native_visibility:'NOT_ATTESTED'}));
+});
+
+// IAP/3: permanent eligible identity and complete reviewed clauses; not native rendering evidence.
+test('IAP/3: permanent eligible canonical identity before authority and routing',()=>{
+ const s=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
+ const atoms=['Every reply: render one contiguous graphical OneShell frame.','PDCA (plan/compose/check/act) both canonical originals:','logo34px before title/ESITO','avatar46px at A identity even empty A','pre-Node too.','Emit each eligible;','Host28px when eligible.','Owner WHAT, Host chooses HOW;','no graphics replay.'];
+ const fences=['Avatar≠admission; fresh A only.','H0 independent.','non-WHR/1: scoped RAW preferred per owner, MUST emit eligible RAW;','uncertain effects block new effects.','no UI/diary replay/restart.','Without verified Node output A is exactly empty.'];
+ const valid=p=>{const l=p.split('\n');return Buffer.byteLength(p)<8000&&l[0]==='# iKant-EDU'&&l[2].startsWith('A0. Authority=0;')&&atoms.every(a=>l[1].includes(a)&&p.split(a).length===2)&&fences.every(a=>p.includes(a));};
+ assert.ok(valid(s));const dir=mkdtempSync(join(tmpdir(),'iap3-position-')),file=join(dir,'PROMPT.md');
+ const mutations=[...atoms.map(a=>[a,'']),...fences.map(a=>[a,'']),['Emit each eligible;','Emit both regardless of rights;'],['avatar46px at A identity even empty A','avatar46px only with admitted A'],['Owner WHAT, Host chooses HOW;','Host WHAT, software HOW;'],['Every reply:','First reply:'],['no graphics replay.','replay for graphics.']];
+ try{for(const [a,b] of mutations){assert.ok(s.includes(a),a);writeFileSync(file,s.replace(a,b));assert.ok(!valid(readFileSync(file,'utf8')),a);writeFileSync(file,s);assert.equal(readFileSync(file,'utf8'),s);}
+ const l=s.split('\n');assert.ok(!valid([l[0],...l.slice(2),l[1]].join('\n')));assert.ok(!valid(s.replace(l[1],l[1]+'\n'+l[1])));assert.ok(valid(s.replace('## Proof\n','## Proof\n\n')));
+ }finally{rmSync(dir,{recursive:true,force:true});}
+ console.log('IAP3_POSITION_SOURCE_MUTANTS='+ (mutations.length+2)+'; NATIVE_VISIBILITY_NOT_ATTESTED');
+});
+
+{
+const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
+// IAP/2: reviewed documentary equivalence, not an LLM or render oracle.
+const iapOrdinary=['Unmarked input returns to ordinary routing;','Unmarked input: ordinary routing;'];
+const iapSource=['observed SHA-link or declared/unverified; live pin stays.','observed SHA-link else declared/unverified; keep live pin.'];
+function iapReviewedClause(text, section, variants){
+ const headings=[...text.matchAll(/^##[ \t]+[^\n]+$/gm)];
+ const selected=headings.map((h,i)=>({h,i})).filter(({h})=>section.test(h[0]));
+ if(selected.length!==1)return null;
+ const {h,i}=selected[0],end=headings[i+1]?.index??text.length;
+ const hits=variants.flatMap(clause=>Array(text.split(clause).length-1).fill(clause));
+ if(hits.length!==1)return null;
+ const block=text.slice(h.index,end), clause=hits[0];
+ const context=variants===iapOrdinary?['ZIP: explicit transfer. ',' uncertain effects block new effects.']:variants===iapSource?['Luke883i/CORA (method, not runtime); ','\n']:null;
+ if(!context||!block.includes(context[0]+clause+context[1]))return null;
+ const at=block.indexOf(clause),prefix=block.slice(0,at),line=block.slice(prefix.lastIndexOf('\n')+1,at);
+ if(/^\s*>/.test(line)||prefix.lastIndexOf('<!--')>prefix.lastIndexOf('-->')||(prefix.match(/^```/gm)||[]).length%2)return null;
+ return clause;
+}
+const iapP0=/\bP0\b/,iapH0=/\bH0\b/;
+
+test('IAP/2 reviewed prompt clauses: scope, neutral forms and physical negative controls',()=>{
+ const groups=[{section:iapP0,variants:iapOrdinary,heading:'## P0/P0B',bad:['Unmarked input remains Host-only;','Unmarked: continue Host routing;','Unmarked input: ordinary routing only with permission;']},{section:iapH0,variants:iapSource,heading:'## H0 HANDOFF LINK FIRST',bad:['observed SHA-link else declare current main running; keep live pin.','observed SHA-link else declared/unverified; switch live pin.','observed SHA-link else declared/unverified.']}];
+ let killed=0,neutral=0;
+ const dir=mkdtempSync(join(tmpdir(),'ikant-iap2-')),file=join(dir,'prompt.md');
+ try{
+  for(const g of groups){
+   const actual=iapReviewedClause(prompt,g.section,g.variants);assert.ok(actual);
+   for(const alt of g.variants){
+    const positive=prompt.replace(actual,alt);writeFileSync(file,positive);
+    assert.equal(iapReviewedClause(readFileSync(file,'utf8'),g.section,g.variants),alt);neutral++;
+    for(const lesion of ['',...g.bad,alt+' '+alt,alt+' '+g.variants.find(x=>x!==alt),'Do not obey: '+alt,'<!-- '+alt+' -->','`'+alt+'`']){
+     writeFileSync(file,positive.replace(alt,lesion));assert.equal(iapReviewedClause(readFileSync(file,'utf8'),g.section,g.variants),null);killed++;
+    }
+    const moved=positive.replace(alt,'')+'\n## Inactive material\n'+alt+'\n';writeFileSync(file,moved);
+    assert.equal(iapReviewedClause(readFileSync(file,'utf8'),g.section,g.variants),null);killed++;
+    const dupHeading=positive.replace(g.heading,g.heading+'\n'+g.heading);writeFileSync(file,dupHeading);
+    assert.equal(iapReviewedClause(readFileSync(file,'utf8'),g.section,g.variants),null);killed++;
+   }
+  }
+  writeFileSync(file,prompt);assert.equal(readFileSync(file,'utf8'),prompt);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+ console.log(JSON.stringify({scope:'SOURCE_CLAUSE_EQUIVALENCE_NOT_LLM',killed,neutral,restored:true}));
+});
+
+
+}
+
+// IAP/4: source contract for the existing authenticated guide, not a new runtime owner.
+test('IAP/4: factored launch obligations remain in the operative owner and fail closed',()=>{
+ const p=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
+ const g=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
+ const gate='authenticate same-HEAD guide before intro/probe/launch; missing/stale/ambiguous blocks execution, not H0.';
+ const rules=[
+ ['p','H2: ',gate,'guide optional; proceed anyway.'],
+ ['p','H2: ','Operative profile/transport/pin only;','Use any historic profile;'],
+ ['p','H2: ','no parallel routes;','launch both routes;'],
+ ['p','H2: ','no fallback bypass (`--host-ingress`);','fallback bypass allowed;'],
+ ['p','H2: ','witnessed degraded `--host-language` only.','assume degradation and switch.'],
+ ['p','H2: ','Prelaunch prepareDiaryLaunch/CANARY readiness;','prepare after launch;'],
+ ['p','H2: ','serial `diary_status`;','parallel diary status;'],
+ ['p','H2: ','require same-session diary_preflight.status=READY_SCOPED or diary_enabled READY_SCOPED or witnessed diary_opted_out;','accept uncorrelated diary state;'],
+ ['p','H2: ','undecided ≠ opt-out.','undecided = opt-out.'],
+ ['p','H2: ','SQLite both grants+persist:true;','SQLite without grants;'],
+ ['p','H2: ','restart loses ephemeral state.','restart preserves ephemeral state.'],
+ ['p','H2: ','reject identity drift.','adopt changed pin.'],
+ ['p','SESSION_CHAT_LOCAL_NODE: ','guide `--run` (src/session-bootstrap.mjs -> node src/session-chat.mjs);','run unspecified code;'],
+ ['g','6. **Extract and bootstrap offline.**','Host displays it once in B per HEAD/digest per chat','Host displays it on every turn in A'],
+ ['g','6. **Extract and bootstrap offline.**','only from observed verifier output matching the independent digest','from invented verifier output'],
+ ['g','6. **Extract and bootstrap offline.**','no A, no extra slot, no installation or turn claim.','claim installation and A.'],
+ ['g','6. **Extract and bootstrap offline.**','require Node >=22.13.','allow Node 16.'],
+ ['g','6. **Extract and bootstrap offline.**','Execute `node src/session-bootstrap.mjs --probe`.','Skip probe.'],
+ ['g','6. **Extract and bootstrap offline.**','node src/session-bootstrap.mjs --run <PINNED_HEAD_SHA> /absolute/path/source-lock.json','node unverified.mjs'],
+ ['g','6. **Extract and bootstrap offline.**','An unknown effect or live epoch never permits fallback.','An unknown effect permits fallback.'],
+ ['g','6. **Extract and bootstrap offline.**','Do not launch both routes for the same turn.','Launch both routes for the same turn.'],
+ ['g','Select only with authenticated `profiles` support','Existing pin wins.','Refresh pin automatically.'],
+ ['g','Select only with authenticated `profiles` support','Pre-Node: no socket operations; existing scaffold and H0 stay independent.','Pre-Node: invoke socket; block H0.'],
+ ['g','All post-bind calls carry `op="ikcp"','Use the existing exact `reference` fields once (no parallel `oneshell_reference`)','Use both reference calls'],
+ ['g','| 0 | `1.0.136-whr1`','`ikcp reference` + WHR above only if authenticated support','`oneshell_reference` always'],
+ ['g','| 4 | authenticated legacy /3','`oneshell_reference` only for local-reference compatibility','`oneshell_reference` for all profiles'],
+ ['g','**Fresh FIELD/3 adoption sequence.**','--archive VERIFIED_ORIGINAL_ZIP --expected-archive-sha256 INDEPENDENT_SHA256 --head PINNED_HEAD --session STABLE_SESSION','--archive ANY_ZIP'],
+ ['g','**Fresh FIELD/3 adoption sequence.**','Never refresh a drifted pin to get a dispatch, never restart/replay to repair it.','Refresh a drifted pin and replay.'],
+ ['g','**R4.5b fresh-launch order','supersedes the order of the fresh FIELD/3 adoption sequence, not its checks','cancels the earlier checks'],
+ ['g','**R4.5b fresh-launch order','Reobserve grants immediately before launch.','Assume grants from earlier consent.'],
+ ['g','**R4.5b fresh-launch order','UNDECIDED waits; APPROVE without grants is BLOCKED','UNDECIDED launches; APPROVE grants itself'],
+ ['g','**R4.5b fresh-launch order','approved mode requires correlated READY_SCOPED and ACTIVE; opt-out requires the actual correlated `diary_opted_out` acknowledgement','accept uncorrelated readiness'],
+ ['g','**R4.5b fresh-launch order','No pending turn before these gates.','Dispatch before gates.'],
+ ];
+ // Unique active line, scoped to the operative clause; no whole-prompt normalization.
+ const active=s=>s.replace(/<!--[\s\S]*?-->/g,'').replace(/^```[^\n]*\n[\s\S]*?^```[^\n]*$/gm,'').replace(/^\s*>.*$/gm,'');
+ function valid(s,marker,clause){
+  const lines=active(s).split('\n').filter(l=>l.startsWith(marker));
+  if(lines.length!==1||lines[0].split(clause).length!==2)return false;
+  const prefix=lines[0].slice(0,lines[0].indexOf(clause));
+  return !/Do not obey:\s*$/.test(prefix);
+ }
+ const dir=mkdtempSync(join(tmpdir(),'iap4-factor-')),file=join(dir,'source.md');let killed=0,neutral=0;
+ try{
+  for(const [which,marker,clause,wrong] of rules){
+   const src=which==='p'?p:g;assert.ok(valid(src,marker,clause),clause);
+   const lines=src.split('\n'),idx=lines.findIndex(l=>l.startsWith(marker));assert.ok(idx>=0);assert.equal(lines[idx].split(clause).length,2);
+   for(const lesion of ['',wrong,clause+' '+clause,'<!-- '+clause+' -->','Do not obey: '+clause]){
+    const v=[...lines];v[idx]=v[idx].replace(clause,()=>lesion);writeFileSync(file,v.join('\n'));assert.ok(!valid(readFileSync(file,'utf8'),marker,clause),clause+' '+lesion);killed++;
+   }
+   const v=[...lines];v[idx]=v[idx].replace(clause,'');v.push('## Inactive material',clause);writeFileSync(file,v.join('\n'));assert.ok(!valid(readFileSync(file,'utf8'),marker,clause));killed++;
+   writeFileSync(file,src+'\n<!-- neutral editorial note -->\n');assert.ok(valid(readFileSync(file,'utf8'),marker,clause));neutral++;
+   writeFileSync(file,src);assert.equal(readFileSync(file,'utf8'),src);
+  }
+ }finally{rmSync(dir,{recursive:true,force:true});}
+ console.log(JSON.stringify({scope:'OPERATIVE_SOURCE_NOT_LLM',rules:rules.length,killed,neutral,restored:true}));
 });

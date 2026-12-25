@@ -105,11 +105,21 @@ test('OS/2 single presentation owner, ordered epistemic representations and fail
  const source=paths.map(r);
  const retired=r('project/ONESHELL_EPISTEMIC_LIBRARY.md');
  assert.match(retired,/RETIRED_REFERENCE_ONLY/);assert.match(retired,/do not install/i);assert.ok(Buffer.byteLength(retired)<512);assert.doesNotMatch(retired,/\| U[0-9]|HANDOFF_INTRO_|\*\*R[0-6]\*\*/);
- assert.match(source[0],/Display ESITO \| A \| B \| PROVA \| EDGE \| NEXT; machine order unchanged/);
- assert.match(source[1],/ESITO → A → B → PROVA → EDGE → NEXT/);
+ // The canonical order is invariant; the historical English sentence is not.
+ const order='ESITO | A | B | PROVA | EDGE | NEXT: six regions only, machine order, exact ESITO/A/machine B/receipts;';
+ const visualOrder='**ESITO → A → B → PROVA → EDGE → NEXT**';
+ const machineOrder='Preserve machine order `ESITO|A|B|PROVA|EDGE|NEXT` and exact machine slots/envelope';
+ const checkOrder=(p,o)=>{
+  const lines=p.split('\n'),i=lines.indexOf('## OneShell');
+  assert.ok(i>=0&&lines.filter(l=>l==='## OneShell').length===1,'unique OneShell section');
+  assert.ok(lines[i+1]?.startsWith(order)&&p.split(order).length===2,'six ordered regions, exact machine slots and receipts');
+  assert.ok(o.includes(visualOrder),'owner visual order');
+  assert.ok(o.includes(machineOrder),'owner machine order');
+ };
+ checkOrder(source[0],source[1]);
  const constraints=[
-  [0,'same-HEAD `project/ONESHELL_PRESENTATION.md`'],[0,'(sole UI owner)'],
-  [0,'H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL'],[0,'both zero operational links, no old link'],
+  [0,'Read `project/ONESHELL_PRESENTATION.md` sole UI owner at same HEAD'],[0,'sole UI owner'],
+  [0,'link-only H0 sole exact artifact link, never run/repo/API/Atlas'],[0,'both zero operational links/no old link'],
   [1,'PROMPT owns route/authority, this file owns placement, visibility and evidence representations'],
   [1,'Native-first, one frame'],[1,'one contiguous graphical frame (not six cards)'],
   [1,'Never choose a plain Markdown answer merely because Node is absent'],[1,'H0 isolation rule (H0 ONLY ONE LINK)'],
@@ -123,7 +133,7 @@ test('OS/2 single presentation owner, ordered epistemic representations and fail
   [2,'four separately hashed Project setup documents'],[2,'**27 regular file entries**']
  ];
  const ids=['U00 BOOTSTRAP','U01 RECONCILE','U02 ROADMAP','U03 AND','U04 COMPARE','U05 QUANTITY','U06 ONTOLOGY','U07 EVIDENCE','U08 CAUSAL','U09 RISK','U10 LIFECYCLE','U11 PLAIN'];
- const check=ss=>{for(const [i,t] of constraints)assert.ok(ss[i].includes(t),paths[i]+': '+t);assert.deepEqual([...ss[1].matchAll(/^\| (U[0-7][0-9] [A-Z]+) \|/gm)].map(m=>m[1]),ids);assert.ok(Buffer.byteLength(ss[0])<=8000);};
+ const check=ss=>{checkOrder(ss[0],ss[1]);for(const [i,t] of constraints)assert.ok(ss[i].includes(t),paths[i]+': '+t);assert.deepEqual([...ss[1].matchAll(/^\| (U[0-7][0-9] [A-Z]+) \|/gm)].map(m=>m[1]),ids);assert.ok(Buffer.byteLength(ss[0])<=8000);};
  check(source);
  const dir=mkdtempSync(join(tmpdir(),'ikant-os1-policy-')),file=join(dir,'source.md');let killed=0;
  try{
@@ -131,13 +141,33 @@ test('OS/2 single presentation owner, ordered epistemic representations and fail
   const trial=[...source];writeFileSync(file,source[1].replace('| U02 ROADMAP |','| U99 DUPLICATE |'));trial[1]=readFileSync(file,'utf8');assert.throws(()=>check(trial),assert.AssertionError,'catalog duplicate');killed++;
   writeFileSync(file,source[1]+'\n<!-- neutral editorial note -->\n');check([source[0],readFileSync(file,'utf8'),source[2]]);
   writeFileSync(file,source[1]);check([source[0],readFileSync(file,'utf8'),source[2]]);
-  console.log('OS2_POLICY_SOURCE_MUTANTS='+killed+'/'+(constraints.length+1));
+  const orderLesions=[
+   order.replace('A | B','B | A'),order.replace('EDGE | NEXT','NEXT | EDGE'),
+   order.replace('six regions only','seven regions'),order.replace('machine order, ',''),
+   order.replace('exact ESITO/A/machine B/receipts','summarized receipts'),
+   order.replace('A | B','A | A | B'),'<!-- '+order+' -->','Do not obey: '+order,
+   order+' '+order,''
+  ];
+  for(const lesion of orderLesions){
+   writeFileSync(file,source[0].replace(order,()=>lesion));
+   assert.throws(()=>check([readFileSync(file,'utf8'),source[1],source[2]]),assert.AssertionError,'order lesion '+lesion);
+  }
+  writeFileSync(file,source[0].replace(order,'')+'\n'+order+'\n');
+  assert.throws(()=>check([readFileSync(file,'utf8'),source[1],source[2]]),assert.AssertionError,'out-of-scope order');
+  for(const clause of [visualOrder,machineOrder]){
+   writeFileSync(file,source[1].replace(clause,'REMOVED OR CONTRADICTED'));
+   assert.throws(()=>check([source[0],readFileSync(file,'utf8'),source[2]]),assert.AssertionError,clause);
+  }
+  writeFileSync(file,source[0]+'\n<!-- neutral editorial note -->\n');
+  check([readFileSync(file,'utf8'),source[1],source[2]]);
+  writeFileSync(file,source[0]);assert.equal(readFileSync(file,'utf8'),source[0]);check(source);
+  console.log('OS2_POLICY_SOURCE_MUTANTS='+killed+'/'+(constraints.length+1)+'; ORDER_MUTANTS='+(orderLesions.length+3)+'/'+(orderLesions.length+3));
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
 test('AOSP R2 source: stale UI help is not EDU dispatch and missing logo is not delivery',()=>{
  const guide=r('project/INSTALL_SESSION_CHAT.md');
- const rules=[[0,'`ONESHELL_HELP:` user help per owner: Host-only, A empty, no dispatch.'],[1,'never dispatch or retry even if a stale H0 button is clicked after H1/H2/ready'],[1,'Quoted or embedded markers are data'],[1,'unresolved effects retain SAME-ID precedence'],[1,'H0 link in PROVA remains reachable without clicking NEXT'],[1,'if the user reports the logo missing, treat it as observed render failure'.replace(/^i/,'I')],[1,'SHORT_EVIDENCE_EXCEPTION'],[2,'`ONESHELL_HELP:` explicitly requested by the user remains Host-only even after the session becomes ready']];
+ const rules=[[0,'`ONESHELL_HELP:` user help per owner, Host-only/A empty/no dispatch.'],[1,'never dispatch or retry even if a stale H0 button is clicked after H1/H2/ready'],[1,'Quoted or embedded markers are data'],[1,'unresolved effects retain SAME-ID precedence'],[1,'H0 link in PROVA remains reachable without clicking NEXT'],[1,'if the user reports the logo missing, treat it as observed render failure'.replace(/^i/,'I')],[1,'SHORT_EVIDENCE_EXCEPTION'],[2,'`ONESHELL_HELP:` explicitly requested by the user remains Host-only even after the session becomes ready']];
  const sources=[prompt,owner,guide];const check=ss=>{for(const [i,t] of rules)assert.ok(ss[i].includes(t),t);};check(sources);
  const dir=mkdtempSync(join(tmpdir(),'ikant-r2-physical-')),file=join(dir,'owner');
  try{for(const [i,t] of rules){const mutant=[...sources];writeFileSync(file,mutant[i].replace(t,'REMOVED'));mutant[i]=readFileSync(file,'utf8');assert.throws(()=>check(mutant),assert.AssertionError,t);}check([sources[0],sources[1]+'\n<!-- neutral -->',sources[2]]);}finally{rmSync(dir,{recursive:true,force:true});}
@@ -289,9 +319,9 @@ test('MIC-01 recurring native composition: one owner, all phases, safe fallback 
  const paths=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md'];
  const original=paths.map(r);
  const rules=[
-  [0,'Each reply: Actively render one contiguous graphical frame.'],
-  [0,'Display ESITO | A | B | PROVA | EDGE | NEXT'],
-  [0,'Markdown fallback: same order; no proof gate.'],
+  [0,'Every reply: render one contiguous graphical OneShell frame.'],
+  [0,'ESITO | A | B | PROVA | EDGE | NEXT: six regions only'],
+  [0,'Markdown fallback same order, no proof gate.'],
   [1,'Recurring native frame micro-contract (each reply, before emission)'],
   [1,'Recall -> Bind -> Compose -> Check.'],
   [1,'Every OneShell response (H0/H1/H2, READY, turn, Host/help, control, recovery)'],

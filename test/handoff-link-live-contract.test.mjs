@@ -18,11 +18,11 @@ const opts={run,artifact,pinnedHead:HEAD,asOf:'2026-11-26T20:20:00Z'};
 function requiredContract(p,g,w){
  assert.ok(!p.includes('session-chat-offline-handoff')&&!g.includes('session-chat-offline-handoff'),'STALE_LIVE_WORKFLOW_NAME');
  assert.ok(Buffer.byteLength(p,'utf8')<=8000,'canonical prompt must fit Project limit');
- for(const anchor of ['HANDOFF LINK FIRST','on each explicit link-only or missing-source request','main','SUCCESS','Conversation Handoff Package',
+ for(const anchor of ['HANDOFF LINK FIRST','each explicit link-only/missing-source request','main','SUCCESS','Conversation Handoff Package',
   'ikant-session-<HEAD>','independent SHA-256','artifact-url',
   '/actions/runs/<run_id>/artifacts/<artifact_id>','Expose observed clickable',
   'GitHub login','browser access NOT_ATTESTED','DIRECT_LINK_NOT_ATTESTED',
-  'HANDOFF_UNAVAILABLE','H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL','no old link','Do not invent rendering, authority, links or native delivery','Ask for one ZIP',
+  'HANDOFF_UNAVAILABLE','link-only H0 sole exact artifact link, never run/repo/API/Atlas','no old link','No invented rendering/authority/links/native delivery','Ask for one ZIP',
   'BEFORE extracting or executing','Missing digest or failed check','HOST_METHOD_ONLY','SOURCE_FILES'])
    assert.ok(p.toLowerCase().includes(anchor.toLowerCase()),'prompt missing '+anchor);
  for(const anchor of ['current `main` HEAD','expired === false','CANDIDATE_TEST',
@@ -40,21 +40,21 @@ test('H0 host discovers fresh SHA-bound ZIP link first; no permanent URL or fabr
  requiredContract(prompt,guide,workflow);
  assert.match(prompt,/unverified ZIP -> H1 even with link request/);
  assert.match(prompt,/live `ikant-session-<HEAD>`.*expiry/);
- assert.match(prompt,/H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL/);
+ assert.match(prompt,/link-only H0 sole exact artifact link, never run\/repo\/API\/Atlas/);
  assert.match(guide,/show \*\*zero links\*\*/);
  assert.match(guide,/do \*\*not\*\* manufacture the `\/artifacts\/<id>` URL/);
 });
 
 test('H0 negative text mutants must break the host discovery contract',()=>{
  const bad=[
-  prompt.replace('on each explicit link-only or missing-source request','once per conversation'),
+  prompt.replace('each explicit link-only/missing-source request','once per conversation'),
   prompt.replace('Expose observed clickable','Do not show URL'),
   prompt.replace('independent SHA-256','digest optional'),
   prompt.replace('HANDOFF_UNAVAILABLE','ASSUME_LIVE'),
   prompt.replace('DIRECT_LINK_NOT_ATTESTED','DIRECT_LINK_ATTESTED'),
-  prompt.replace('Do not invent rendering, authority, links or native delivery','You may invent links'),
+  prompt.replace('No invented rendering/authority/links/native delivery','You may invent links'),
   prompt.replace('no old link','reuse old link'),
-  prompt.replace('H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL','allow a run URL'),
+  prompt.replace('link-only H0 sole exact artifact link, never run/repo/API/Atlas','allow a run URL'),
   prompt.replace('BEFORE extracting or executing','DOPO aver eseguito'),
  ];
  for(const mutated of bad)assert.throws(()=>requiredContract(mutated,guide,workflow));
@@ -117,7 +117,7 @@ test('H0 initial orientation source links, Atlas plus ZIP; link-only refresh exa
  const owner=read('project/ONESHELL_PRESENTATION.md');
  const check=(p,o,g)=>{
   requiredContract(p,g,workflow);
-  assert.match(p,/Any first input starts bootstrap/);assert.match(p,/missing source -> H0/);assert.match(p,/ZIP name immediately in PROVA.*H0 ONLY ONE LINK/);assert.match(p,/Atlas optional illustrated/);
+  assert.match(p,/First input starts bootstrap/);assert.match(p,/missing source -> H0/);assert.match(p,/ZIP name immediately in PROVA.*link-only H0 sole exact artifact link/);assert.match(p,/Optional illustrated Atlas/);
   assert.match(o,/n\/a - Core Runtime iKant non ancora attivo.*actual A=""/);
   assert.match(o,/first H0 in B.*verified H1 extraction in H2, even before diary consent\/readiness or a core turn/);assert.match(o,/matching descriptor path, blob and size/);assert.match(o,/once per HEAD\/chat/);
   assert.match(o,/Initial H0 allows the source header links and one independently verified informational Atlas link in B/);assert.match(g,/show the exact artifact name plus `\.zip` and its verified direct login-gated link/);
@@ -125,7 +125,7 @@ test('H0 initial orientation source links, Atlas plus ZIP; link-only refresh exa
  };
  check(prompt,owner,guide);
  const dir=mkdtempSync(join(tmpdir(),'ikant-startup-lesions-')),path=join(dir,'candidate.md');
- const lesions=[[0,'Any first input starts bootstrap','dispatch greeting'],[0,'ZIP name immediately in PROVA','omit ZIP name'],[0,'Atlas optional illustrated','Defer Atlas until extraction'],[1,'n/a - Core Runtime iKant non ancora attivo',''],[1,'first H0 in B','after H2 only'],[1,'even before diary consent/readiness or a core turn','only after diary readiness and a core turn'],[1,'matching descriptor path, blob and size','any URL'],[1,'once per HEAD/chat','every turn'],[2,'exact artifact name plus `.zip`','generic ZIP'],[0,'diary_preflight.status=READY_SCOPED','ignore readiness'],[0,'no fallback bypass','fallback bypass allowed'],[1,'label Host research separately','merge Host research into runtime evidence']];
+ const lesions=[[0,'First input starts bootstrap','dispatch greeting'],[0,'ZIP name immediately in PROVA','omit ZIP name'],[0,'Optional illustrated Atlas','Defer Atlas until extraction'],[1,'n/a - Core Runtime iKant non ancora attivo',''],[1,'first H0 in B','after H2 only'],[1,'even before diary consent/readiness or a core turn','only after diary readiness and a core turn'],[1,'matching descriptor path, blob and size','any URL'],[1,'once per HEAD/chat','every turn'],[2,'exact artifact name plus `.zip`','generic ZIP'],[0,'diary_preflight.status=READY_SCOPED','ignore readiness'],[0,'no fallback bypass','fallback bypass allowed'],[1,'label Host research separately','merge Host research into runtime evidence']];
  try{const source=[prompt,owner,guide];for(const [i,needle,wrong] of lesions){assert.ok(source[i].includes(needle),needle);const trial=[...source];writeFileSync(path,source[i].replace(needle,wrong));trial[i]=readFileSync(path,'utf8');assert.throws(()=>check(...trial),undefined,needle);}writeFileSync(path,owner+'\n<!-- neutral -->\n');check(prompt,readFileSync(path,'utf8'),guide);writeFileSync(path,owner);assert.equal(readFileSync(path,'utf8'),owner);check(prompt,owner,guide);console.log(JSON.stringify({scope:'PHYSICAL_STARTUP_SOURCE_NOT_LLM',killed:lesions.length,total:lesions.length,neutral:1}));}finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -169,7 +169,7 @@ test('OS/1.4 Host-first source contract: positive action, alternate discovery, i
  const source=files.map(read);
  const constraints=[
   [0,'Valid consistent metadata => MUST derive `https://github.com/Luke883i/iKant-EDU/actions/runs/<run_id>/artifacts/<artifact_id>`'],
-  [0,'even absent `artifact-url`'],[0,'try authorized alternatives; no Node'],[0,'browser access NOT_ATTESTED ≠ blocker'],
+  [0,'even absent `artifact-url`'],[0,'authorized alternatives if needed, no Node'],[0,'browser access NOT_ATTESTED not blocker'],
   [0,'by blob identity; unchanged bytes valid'],[0,'H0 independent'],[0,'keep live session pin'],
   [1,'/actions/artifacts?name=ikant-session-<HEAD>&per_page=100&page=1'],[1,'Never infer all metadata inaccessible from one endpoint failure'],
   [1,'missing fields or ranking data that could change the winner => unknown'],[1,'If two complete observations conflict, re-query'],
@@ -314,7 +314,7 @@ assert.equal(count,16777216);assert.equal(selectCases,65536);assert.equal(links,
 // OS/1.5 positive structural contract. These physical source lesions do not attest the Host renderer.
 test('OS/1.5 composition is independent of evidence capability and preserves operational authority',()=>{
  const files=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md'];
- const anchors=[["R2-01",0,"Markdown fallback: same order; no proof gate."],["R2-02",1,"Compose the frame and ordered slots, then select B/PROVA evidence from the verified catalog; keep authorized operations available."],["R2-03",1,"Priority (PROMPT owns dispatch): use P0B's observed-state precedence"],["R2-04",1,"never select a new route, bypass permission or switch/restart a session to repair display"],["R2-05",1,"Use one sentence per B/PROVA/EDGE/NEXT summary (20 words target, never a truncation)"],["R2-06",1,"use this catalog only from verified current presentation bytes"],["R2-07",1,"full plain originals without forcing a structural downgrade"],["R2-08",1,"use PRESENTATION_SOURCE_GAP: trusted fixed scaffold and full originals"],["R2-09",1,"at most one rich native epistemic element (zero in H0)"],["R2-10",1,"A necessary standalone report link is delivery, not a second embedded element"],["R2-11",1,"if its preview is the primary evidence view it uses the one budget"],["R2-12",1,"a supported accessible disclosure containing full originals is a reading path, not an epistemic decision or filter"],["R2-13",1,"if reachability is uncertain use complete inline detail or a verified accessible artifact"],["R2-14",1,"no candidate-conformance claim"]];
+ const anchors=[["R2-01",0,"Markdown fallback same order, no proof gate."],["R2-02",1,"Compose the frame and ordered slots, then select B/PROVA evidence from the verified catalog; keep authorized operations available."],["R2-03",1,"Priority (PROMPT owns dispatch): use P0B's observed-state precedence"],["R2-04",1,"never select a new route, bypass permission or switch/restart a session to repair display"],["R2-05",1,"Use one sentence per B/PROVA/EDGE/NEXT summary (20 words target, never a truncation)"],["R2-06",1,"use this catalog only from verified current presentation bytes"],["R2-07",1,"full plain originals without forcing a structural downgrade"],["R2-08",1,"use PRESENTATION_SOURCE_GAP: trusted fixed scaffold and full originals"],["R2-09",1,"at most one rich native epistemic element (zero in H0)"],["R2-10",1,"A necessary standalone report link is delivery, not a second embedded element"],["R2-11",1,"if its preview is the primary evidence view it uses the one budget"],["R2-12",1,"a supported accessible disclosure containing full originals is a reading path, not an epistemic decision or filter"],["R2-13",1,"if reachability is uncertain use complete inline detail or a verified accessible artifact"],["R2-14",1,"no candidate-conformance claim"]];
  const original=files.map(read);
  const check=values=>{assert.ok(Buffer.byteLength(values[0])<8000);for(const [id,i,phrase] of anchors)assert.ok(values[i].includes(phrase),id);};
  check(original);
@@ -371,7 +371,7 @@ test('Bootstrap evolution model: unresolved effect and lost runner dominate new 
 test('Bootstrap evolution source: initial orientation, optional storyboard and immutable boundaries',()=>{
  const p=read('project/PROMPT.md'),o=read('project/ONESHELL_PRESENTATION.md'),g=read('project/INSTALL_SESSION_CHAT.md');
  assert.ok(Buffer.byteLength(p,'utf8')<8000);
- for(const a of ['Any first input starts bootstrap','First orientation in B','Atlas optional illustrated','no mandatory manual Markdown Source','retain exact pending text across ZIP/consent','refresh H0 ONLY ONE LINK','A empty','no fallback bypass','reject identity drift','copy validated original A byte-for-byte'])assert.ok(p.includes(a),a);
+ for(const a of ['First input starts bootstrap','First orientation in B','Optional illustrated Atlas','no mandatory manual Markdown Source','retain exact pending text across ZIP/consent','link-only H0 sole exact artifact link','A empty','no fallback bypass','reject identity drift','copy validated original A byte-for-byte'])assert.ok(p.includes(a),a);
  for(const a of ['not a required ChatGPT Project Source','Initial H0 allows the source header links and one independently verified informational Atlas link in B','technical confirmation, not repeated orientation','LOCAL_CORE_CONSTITUTIONAL_ANSWER'])assert.ok(o.includes(a),a);
  for(const a of ['no manual storyboard required','independent of artifact availability','27 regular file entries','IKANT_IDENTITY_PROJECTION_MODE=OFF','The existing qualified COMPLETE/RCI_PRAGMATIC profile'])assert.ok(g.includes(a),a);
  assert.equal((o.match(/^> HANDOFF_INTRO_IT: /gm)||[]).length,1);assert.equal((o.match(/^> HANDOFF_INTRO_EN: /gm)||[]).length,1);
@@ -526,7 +526,7 @@ test('Host channel physical model: counterexamples, neutral control and restore'
 test('Host channel source: explicit per-message route, first welcome, ordinary return and A boundary',()=>{
  const o=read('project/ONESHELL_PRESENTATION.md'),g=read('project/INSTALL_SESSION_CHAT.md');
  assert.ok(Buffer.byteLength(prompt)<8000);
- for(const a of ['Before ordinary routing: at character 0','`host:` (ASCII case-insensitive), `$ ` or `$[text]`','for this message only','Host/AI full answer in B, A empty','preserve pending/pin/consent','no dispatch/resume, implicit upload or grant','Unmarked input returns to ordinary routing','First orientation in B','First chat input, even Host, orients','copy validated original A byte-for-byte'])assert.ok(prompt.includes(a),a);
+ for(const a of ['Before routing at char0','`host:` (ASCII case-insensitive), `$ ` or `$[text]`','Host this message only','Host/AI full answer B, A empty','preserve pending/pin/consent','no dispatch/resume/implicit upload/grant','Unmarked input: ordinary routing','First orientation in B','First input starts bootstrap/orientation even Host','copy validated original A byte-for-byte'])assert.ok(prompt.includes(a),a);
  // Accept the two reviewed equivalent spellings, not a greeting-route change.
  const greetingPattern=/\bPre-ready greetings: startup; (?:ready greetings are dialogue|ready: dialogue)\./g;
  const greetingOK=s=>[...s.matchAll(greetingPattern)].length===1;
@@ -569,7 +569,7 @@ test('Welcome source and identity contract: visible repositories, distinct roles
  const originals=paths.map(read);
  const checks=[
  [0,'Above ESITO link GitHub Luke883i/iKant-EDU (target), Luke883i/CORA (method, not runtime)','Show sources at the bottom'],
- [0,'observed SHA-link or declared/unverified; live pin stays.','Assume current main is running.'],
+ [0,'observed SHA-link else declared/unverified; keep live pin.','Assume current main is running.'],
  [0,'sources/status/limits/ZIP visible','hide sources/status/limits/ZIP'],
  [0,'accessible disclosure or full inline','mandatory widget'],
  [1,'above ESITO and below the emblem/title','below NEXT'],

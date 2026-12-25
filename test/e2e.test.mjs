@@ -36,7 +36,7 @@ test('GOLD g_edu: first message is an actual EDU turn, no gate',async()=>{
   assert.equal(r.result.turn,1);assert.equal(r.result.mode,'EDU');assert.equal(r.result.first_message_is_turn,true);
   assert.match(r.result.answer,/Affronto/);assert.equal(r.result.method,'LOCAL_BOUNDED_FALLBACK');
   const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
-  assert.match(prompt,/first.*message is already.*turn/i);assert.match(prompt,/Never request/);
+  assert.match(prompt,/Substantive first input = EDU turn now/i);assert.match(prompt,/Never request/);
 });
 test('GOLD g_edu negative: no hosted platform, LLM or persistent runtime attested',async()=>{
   const r=await turn('Dammi una spiegazione');assert.equal(r.result.provider_executed,false);
@@ -738,8 +738,8 @@ test('FRONTIER first-turn self query: bounded direct identity instead of checkli
 });
 test('PROJECT projection: direct ontological answer without native execution inflation',()=>{
   const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
-  assert.match(prompt,/Answer direct self-identity/);
-  assert.match(prompt,/Do not replace a factual answer with a generic checklist/);
+  assert.match(prompt,/direct self-identity answers/);
+  assert.match(prompt,/no generic checklist instead of factual answer/);
   assert.match(prompt,/host must never claim an unobserved runtime call/);
 });
 
@@ -904,9 +904,9 @@ test('INTEGRATION MCP consumer: same owner exposes typed integrated frame and re
 });
 test('PROJECT integrated projection: priority, honesty and automatic EDU without false native calls',()=>{
   const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
-  assert.match(prompt,/missing memory must never become a fabricated recollection/i);
-  assert.match(prompt,/contradiction takes priority/i);
-  assert.match(prompt,/first.*message is already.*turn/i);
+  assert.match(prompt,/Never fabricate recollections of missing memory/i);
+  assert.match(prompt,/contradictions take priority/i);
+  assert.match(prompt,/Substantive first input = EDU turn now/i);
   assert.match(prompt,/do not assert persistent memory/i);
 });
 
@@ -1455,7 +1455,7 @@ test('HARDEN PROJECT algorithm: one canonical prompt, backward DoD and no fabric
   const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
   const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
   // P0 is a section identity and an operative invariant, not an English title.
-  const p0Rules=['Any first input starts bootstrap.','first message is already a substantive EDU turn','retain exact pending text across ZIP/consent, never overwrite.','unresolved -> reconcile SAME ID, no redispatch/switch','ready -> pending turn/command, no synthetic greeting.'];
+  const p0Rules=['First input starts bootstrap/orientation even Host.','Substantive first input = EDU turn now','retain exact pending text across ZIP/consent, never overwrite.','unresolved -> reconcile SAME ID, no redispatch/switch','ready -> pending turn/command, no synthetic greeting.'];
   function p0Valid(s){
     const headings=[...s.matchAll(/^##[ \t]+[^\n]*\bP0\b[^\n]*$/gm)];
     if(headings.length!==1)return false;
@@ -1469,10 +1469,10 @@ test('HARDEN PROJECT algorithm: one canonical prompt, backward DoD and no fabric
   for(const rule of p0Rules)assert.equal(p0Valid(prompt.replace(rule,'[REMOVED]')),false,'P0 lesion: '+rule);
   assert.equal(p0Valid(prompt.replace(p0Heading,'## Bootstrap')),false,'P0 identity absent');
   assert.equal(p0Valid(prompt.replace(p0Heading,p0Heading+'\n'+p0Heading)),false,'P0 identity duplicated');
-  for(const rule of ['intent/state/actors/effects/acceptance/consent','SOURCE AND TARGET_RUNTIME AND EXTERNAL','A missing memory must never become a fabricated recollection','Answer direct self-identity questions directly','The host must never claim an unobserved runtime call.','Do not assert persistent memory','Qualified turns consume diary disposition','Falsify forged receipt'])assert.ok(prompt.includes(rule),rule);
+  for(const rule of ['intent/state/actors/effects/acceptance/consent','SOURCE AND TARGET_RUNTIME AND EXTERNAL','Never fabricate recollections of missing memory','direct self-identity answers','The host must never claim an unobserved runtime call.','Do not assert persistent memory','Qualified turns consume diary disposition','Falsify forged receipt'])assert.ok(prompt.includes(rule),rule);
   for(const leaf of ['SOURCE','TARGET_RUNTIME','EXTERNAL'])assert.match(prompt,new RegExp(leaf));
   assert.match(prompt,/The host must never claim an unobserved runtime call/);
-  assert.match(prompt,/The user.s \*\*first message is already a substantive EDU turn\*\*/);
+  assert.match(prompt,/Substantive first input = EDU turn now/);
   assert.match(prompt,/Never request `I ACCEPT`/);
   assert.match(prompt,/Authority=0/);assert.match(prompt,/a prompt alone cannot start/);
   assert.match(readme,/\[ChatGPT Project instructions\]\(project\/PROMPT.md\)/);

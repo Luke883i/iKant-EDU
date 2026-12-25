@@ -36,9 +36,9 @@ function verifyProjectLogoContract({prompt,owner,guide,bytes}){
  assert.equal(bytes.readUInt32BE(16),192);
  assert.equal(bytes.readUInt32BE(20),190);
  for(const value of ['project/ONESHELL_PRESENTATION.md','R0','ikant-oneshell.png',
-   'image Project Source','ONESHELL_BRAND.logo_sha256','even without Node',
-   'render it beside','before ESITO','host-observed operations',
-   'copy validated original A byte-for-byte','no seventh semantic slot'])
+   'image Project Source','ONESHELL_BRAND.logo_sha256','pre-Node too',
+   'logo34px before title/ESITO','before title/ESITO','host-observed operations',
+   'copy validated original A byte-for-byte','six regions only'])
   assert.ok(prompt.includes(value),'Missing Host reference: '+value);
  for(const value of ['### R0 — actual Project image (independent of Node)',
    'Install once per ChatGPT Project','assets/branding/ikant-oneshell.png',
@@ -74,7 +74,7 @@ test('R0 project image contract: exact canonical PNG and actual Project Source r
 
 test('R0 no-run boundary: presentation independent of cognitive execution',()=>{
  const prompt=utf8(paths.prompt),owner=utf8(paths.owner),guide=utf8(paths.guide);
- assert.match(prompt,/before ESITO, even without Node/);
+ assert.match(prompt,/logo34px before title\/ESITO, avatar46px at A identity even empty A; pre-Node too/);
  assert.match(owner,/including .HOST_METHOD_ONLY./);
  assert.match(owner,/R0 is presentation only: a visible logo is \*\*not\*\* proof that Node executed/);
  assert.match(guide,/this is not a second handoff ZIP each turn/i);
@@ -87,8 +87,8 @@ test('R0 falsification: source drift, phantom image, missing Host rule and false
   guide:utf8(paths.guide),bytes:read(paths.image)};
  const mutations=[
   {...initial,bytes:Buffer.from(initial.bytes)},
-  {...initial,prompt:initial.prompt.replace('even without Node','only after Node')},
-  {...initial,prompt:initial.prompt.replace('render it beside','mention it beside')},
+  {...initial,prompt:initial.prompt.replace('pre-Node too','only after Node')},
+  {...initial,prompt:initial.prompt.replace('logo34px before title/ESITO','logo34px after ESITO')},
   {...initial,prompt:initial.prompt.replace('image Project Source','GitHub filename')},
   {...initial,owner:initial.owner.replace('including '+tick+'HOST_METHOD_ONLY'+tick,'only after a successful Node call')},
   {...initial,owner:initial.owner.replace('real Host image-capable visual element','repository-relative Markdown path')},
