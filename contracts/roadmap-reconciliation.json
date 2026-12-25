@@ -943,12 +943,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob b7568f5a68c0dd0dd135da88f449ca81694b1667",
-        "after": "100644 blob 80558176f5f2ad8c7d41c19e247c07ae026a2a84"
+        "after": "100644 blob 4bef8ab181f65f9e1268d93d9714d72fb9ca4cc4"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob d7c4e1e8ce5c9a057916b90876638d2a32c66dea",
-        "after": "100644 blob 72154af54c2fe1a6ca0886707ebf7c38b3d07b14"
+        "after": "100644 blob 5d52be060dfcb3191d8b3e54821510eaf5cddd90"
       },
       {
         "path": "docs/IKCP_CONTRACT_PIN.md",
@@ -968,12 +968,12 @@
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob 5bfab52e80c5e525d97b07449653ab1fb281e5f6",
-        "after": "100644 blob 4ccde6495922392aebfdd7cc018fb343eb289bba"
+        "after": "100644 blob cc9a06e7fd8ccadfdb3c55c21994ade042a18e9a"
       },
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob d81e7e99fd5c02e019430b9f4cc7f179da638727",
-        "after": "100644 blob afbeb306cbe9ce6bb806caef75f1f2b155f87fdf"
+        "after": "100644 blob ec5062a6b7dfc246a05d2b7fd210913ca47432b9"
       },
       {
         "path": "scripts/host-brand-plan.py",
@@ -993,15 +993,15 @@
       {
         "path": "test/oneshell-lara.test.mjs",
         "before": "100644 blob de6f367629dbedaa5e8dd8b78494bbb231108dc5",
-        "after": "100644 blob 55b8a303fdd592ea5494e755a0cfabcf08b7a383"
+        "after": "100644 blob 536457b05fe237b03ec42b44a41aa3fa0e7a18ac"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Install exact WHR/1 declarative WHAT–HOW–RESULT separation on merged PR185; preserve all historical profiles and oracles, original A and no cognitive authority.",
+    "intent": "Install exact WHR/1 declarative WHAT–HOW–RESULT separation on merged PR185; preserve all historical profiles and oracles, original A and no cognitive authority. Make the existing per-frame logo/avatar obligation explicit as bounded PDCA; preserve profile semantics and no retry.",
     "before_assessment": "PR185 cbb81118 native 21/21 green, merged tree 7d2a4e9405330721aa57b097b415f18855882db9; current main is identical. Existing AXON couples outcome and selected transport. External native manifestation remains unqualified.",
-    "after_assessment": "Exact eight WHR postimages from patch fd36b68f39c2ca9ce51b4868ed7bc71db781970882421b785d8541ba471494c1; prior pre-PR reports 1048576 model cases, 16384 new planner cases, 362144 inherited cases, 32 physical lesions and 129 isolated runtime controls. No candidate-native result yet. Authentic ancestor tree c7eebc2b7df6a74f21b198cfa68b71bbb590b97b measures 607 files/7877.833 kB, K1 39/1241.177, base handoff 26/1141.704, FIELD3 35/1513.395. README remains 1498 words and historical destinations retained. Source pins and compression provenance reconciled; regenerate candidate census.",
+    "after_assessment": "Exact eight WHR postimages from patch fd36b68f39c2ca9ce51b4868ed7bc71db781970882421b785d8541ba471494c1; prior pre-PR reports 1048576 model cases, 16384 new planner cases, 362144 inherited cases, 32 physical lesions and 129 isolated runtime controls. No candidate-native result yet. Authentic ancestor tree c7eebc2b7df6a74f21b198cfa68b71bbb590b97b measures 607 files/7877.833 kB, K1 39/1241.177, base handoff 26/1141.704, FIELD3 35/1513.395. README remains 1498 words and historical destinations retained. Source pins and compression provenance reconciled; regenerate candidate census. PDCA/1 recurrent Host obligation: exact isolated candidate replay of 262144 finite policy states, zero comparator mismatches, 3145728 mutant evaluations, 12 policy mutants with counterexamples, 12 physical text lesions rejected/restored, one neutral control. Retain all AXON/WHR source lesions (13+11); native-style local WHR, AXON and LARA/2 wrappers passed separately. Prompt 7999->7993 bytes; WHR section including heading 3522->3311 bytes; complete presentation 165226->165074 bytes. Earlier profile sections byte-identical. This is bounded source/model evidence, not LLM compliance or native pixels. No new runtime owner or changed planner/carrier. Current anatomy remains an explicitly pinned ancestor measurement with identical tracked-path inventory; no claim of live byte count. Regenerate native census on exact successor.",
     "next_action": "Acquire exact candidate-native census, commit receipt, reconcile all voting oracles and exact received package. Actual independent Host manifestation remains external.",
     "rollback": "Reviewed inverse source successor and native regeneration; no live session replay or pin mutation.",
     "falsifiers": [
@@ -1022,6 +1022,12 @@
         "counterexample": "No independent real Host adapter/capture; normalization only. An unavailable route remains unavailable.",
         "oracle": "Same-HEAD project presentation and guide independent external gate",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "One initial or previously successful brand composition suffices for all later fresh frames, or recurring prompting must retry publication.",
+        "counterexample": "Finite policy model 262144 distinct states and 12 mutated variants: welcome-only differs in 229376, prior-success suppression in 131072, unbounded repair in 1920, caller proof promotion in 128. Twelve scoped physical text lesions rejected and restored, one neutral editorial control. No actual native client observation.",
+        "oracle": "test/oneshell-lara.test.mjs PDCA/1 source lesions and exhaustive finite policy model; inherited AXON/WHR tests unchanged",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

@@ -564,7 +564,7 @@
       "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
       "ontology.json": "bce115479b4762f36de641eba686718f3a350756",
-      "project/PROMPT.md": "afbeb306cbe9ce6bb806caef75f1f2b155f87fdf",
+      "project/PROMPT.md": "ec5062a6b7dfc246a05d2b7fd210913ca47432b9",
       "scripts/adaptive-local-adoption.mjs": "a2eb145d2aef2b85612ba52bc10b852c28be6d13",
       "scripts/adaptive-recurrent-learning.mjs": "f1852b2397db85997ae617856f5841e0656ce50e",
       "src/core.mjs": "3736c5ce76aaff71c0d7b7f7f1bc159f62f0f1c4",
@@ -578,7 +578,7 @@
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "4ccde6495922392aebfdd7cc018fb343eb289bba",
+      "project/ONESHELL_PRESENTATION.md": "cc9a06e7fd8ccadfdb3c55c21994ade042a18e9a",
       "project/INSTALL_SESSION_CHAT.md": "aadd6dfb32888c16b4f0818a441b04aece8eb9b0"
     },
     "source_snapshot": {
