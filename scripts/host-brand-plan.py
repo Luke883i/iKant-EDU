@@ -762,7 +762,7 @@ def author_v31_frame(field, *, emit, draft=None, **scope):
     if not callable(emit): raise ValueError('V31_AUTHOR_INVALID')
     from copy import deepcopy
     recipe=prepare_v31_frame(field,**scope); digest=_bridge_hash(recipe)
-    if recipe['configuration']=='1.0.136-lara2':raise ValueError('ADAPTIVE_CONTROLLED_BOUNDARY_REQUIRED')
+    if recipe['configuration'] in ('1.0.136-lara2','1.0.136-whr1'):raise ValueError('ADAPTIVE_CONTROLLED_BOUNDARY_REQUIRED')
     if recipe['configuration'] in ('1.0.135-mna','1.0.136-lara'):
         return mna_publish_v31(recipe,expected_recipe_sha256=digest,draft=draft,publish=emit)
     if draft is not None: raise ValueError('MNA_CONFIGURATION_REQUIRED')
@@ -816,7 +816,7 @@ def mna_publish_v31(recipe, *, expected_recipe_sha256, draft, publish):
         return dict(result,status='MNA_INPUT_INVALID')
     if brand.hashlib.sha256(source).hexdigest()!=expected_recipe_sha256:
         return dict(result,status='MNA_RECIPE_BINDING_MISMATCH')
-    if recipe.get('configuration')=='1.0.136-lara2':return dict(result,status='ADAPTIVE_CONTROLLED_BOUNDARY_REQUIRED')
+    if recipe.get('configuration') in ('1.0.136-lara2','1.0.136-whr1'):return dict(result,status='ADAPTIVE_CONTROLLED_BOUNDARY_REQUIRED')
     roles=recipe.get('roles'); view=recipe.get('view'); layout=recipe.get('layout')
     if (recipe.get('schema')!='ikant-oneshell-frame/3.1' or
         type(recipe.get('authority')) is not int or recipe['authority']!=0 or
@@ -1113,3 +1113,111 @@ def adaptive_capture(recipe,adoption,capture):
     return ('NATIVE_CAPTURE_CONTENT_MATCHED_OBSERVER_UNATTESTED' if len(selected)==2 else
             'ADAPTIVE_PARTIAL_CAPTURE_MATCHED_OBSERVER_UNATTESTED' if selected else
             'ADAPTIVE_NO_SELECTED_CAPTURE_OBSERVER_UNATTESTED')
+
+# WHR/1: declarative outcome projection. The old LARA/AXON profile is unchanged.
+WHR_PROFILE='1.0.136-whr1'
+WHR_MATCHES=('WHR_FULL_MATCH_OBSERVER_UNATTESTED','WHR_PARTIAL_MATCH_OBSERVER_UNATTESTED','WHR_NO_SELECTED_OBSERVER_UNATTESTED')
+
+def whr_what(recipe, session, assets, metadata):
+    """Immutable desired semantics. No surface, adapter, transport or grant."""
+    from copy import deepcopy
+    v=recipe['view'];layout=recipe['layout']
+    if recipe['configuration']!=WHR_PROFILE or recipe['schema']!='ikant-oneshell-frame/3.1' or type(recipe['authority']) is not int or recipe['authority']!=0 or recipe['new_turn'] is not False or recipe['native_visibility']!='NOT_ATTESTED' or not brand.valid_pin(recipe['head'],recipe['head']) or not _bridge_token(session) or v['order']!=list(_RAW_SLOTS) or layout['order']!=list(_RAW_SLOTS) or type(v['frame_count']) is not int or v['frame_count']!=1 or type(layout['frame_count']) is not int or layout['frame_count']!=1:
+        raise ValueError('WHR_RECIPE_INVALID')
+    roles=[]
+    for role,anchor,px in (('logo','R0_HEADER',34),('voice','R2_A_IDENTITY',46)):
+        name,blob,digest,size,dim=brand.SPECS[role]
+        if type(assets.get(role)) is not bytes or not brand.checked(role,assets[role]) or metadata.get(role)!={'repository':brand.REPOSITORY,'path':'assets/branding/'+name,'blob':blob,'size':size,'head':recipe['head']}:
+            raise ValueError('WHR_ORIGINAL_INVALID')
+        roles.append(dict(role=role,anchor=anchor,display_px=px,asset_sha256=digest,asset_blob=blob,natural=list(dim),required=True))
+    return deepcopy(dict(schema='ikant-whr-what/1',head=recipe['head'],session=session,frame_id=recipe['frame_id'],view=v,layout=layout,roles=roles,authority=0))
+
+def whr_binding(what, surface):
+    return {**{k:what[k] for k in ('head','session','frame_id')},'surface':surface,'configuration':WHR_PROFILE}
+
+def whr_route_id(offer):
+    # Evidence may renew; a change of route, asset or exposure is not renewal.
+    return _bridge_hash({k:v for k,v in offer.items() if k not in ('evidence_sha256','qualification_observed')})
+
+def whr_scope(scope,binding):
+    """Validate observations, not the truth of caller declarations or grants."""
+    def token(s):return type(s) is str and 0<len(s)<=128 and all(c.isascii() and (c.isalnum() or c in '_.:-') for c in s)
+    def hex64(s):return type(s) is str and len(s)==64 and all(c in '0123456789abcdef' for c in s)
+    base=('rights','public_fetch_allowed','public_attempt_authorized','denial_observed')
+    if type(scope) is not dict or set(scope)!=set(base)|{'binding','offers','refuted'} or scope['binding']!=binding or not lara_scope_valid({k:scope[k] for k in base}) or type(scope['offers']) is not list or len(scope['offers'])>12 or type(scope['refuted']) is not list or len(scope['refuted'])>12:raise ValueError('WHR_SCOPE_INVALID')
+    offers={};fences=set()
+    for e in scope['offers']:
+        if type(e) is not dict or set(e)!={'role','method','adapter','handle','asset_sha256','evidence_sha256','qualification_observed','exposure'} or e['role'] not in ADAPTIVE_ROLES or not all(token(e[k]) for k in ('method','adapter')) or not hex64(e['asset_sha256']) or not hex64(e['evidence_sha256']) or type(e['qualification_observed']) is not bool or e['method']!='pinned_public_url' and e['qualification_observed'] is not True or e['exposure'] not in ('local_or_native','public_original_only'):raise ValueError('WHR_OFFER_INVALID')
+        if e['method']=='pinned_public_url':
+            uri=f'https://raw.githubusercontent.com/{brand.REPOSITORY}/{binding["head"]}/assets/branding/{brand.SPECS[e["role"]][0]}'
+            if e['handle']!=uri or e['exposure']!='public_original_only':raise ValueError('WHR_OFFER_INVALID')
+        elif not token(e['handle']):raise ValueError('WHR_OFFER_INVALID')
+        key=whr_route_id(e)
+        if key in offers:raise ValueError('WHR_DUPLICATE_OFFER')
+        offers[key]=e
+    for e in scope['refuted']:
+        if type(e) is not dict or set(e)!={'role','adapter','evidence_sha256','outcome'} or e['role'] not in (*ADAPTIVE_ROLES,'all') or not token(e['adapter']) or not hex64(e['evidence_sha256']) or e['outcome']!='PREFLIGHT_UNAVAILABLE':raise ValueError('WHR_NEGATIVE_INVALID')
+        fences.add((e['role'],e['adapter']))
+    return offers,fences
+
+def whr_how(what,scope,choices,*,surface,blocked=False,fences=()):
+    """Host chooses any qualified current offer, never a catalogue priority.
+    A selected offer is not an independent authorization or proof of rendering.
+    """
+    from copy import deepcopy
+    binding=whr_binding(what,surface);offers,negative=whr_scope(scope,binding);negative.update(fences)
+    if type(choices) is not dict or set(choices)!=set(ADAPTIVE_ROLES):raise ValueError('WHR_CHOICES_INVALID')
+    selected={};safe=not blocked and not scope['denial_observed'] and what['view']['identity']['new_image_attempt_eligible'] is True and not what['view'].get('NEXT',{}).get('pending_original_retained',False)
+    for role in ADAPTIVE_ROLES:
+        eligible={k:e for k,e in offers.items() if safe and scope['rights'][role] is True and e['role']==role and e['asset_sha256']==brand.SPECS[role][2] and (role,e['adapter']) not in negative and ('all',e['adapter']) not in negative and (e['exposure']=='local_or_native' or scope['public_fetch_allowed'] and scope['public_attempt_authorized'])}
+        key=choices[role]
+        if key is None:
+            if eligible:raise ValueError('WHR_ELIGIBLE_PEER_OMITTED')
+            selected[role]=None
+        elif type(key) is not str or key not in eligible:raise ValueError('WHR_METHOD_NOT_ELIGIBLE')
+        else:selected[role]=eligible[key]
+    return deepcopy(dict(schema='ikant-whr-how/1',what_sha256=_bridge_hash(what),binding=binding,choices=choices,selected=selected))
+
+def whr_same_how(old,new):
+    return old['what_sha256']==new['what_sha256'] and old['binding']==new['binding'] and old['choices']==new['choices'] and all((a is None and b is None) or (a is not None and b is not None and whr_route_id(a)==whr_route_id(b)) for a,b in ((old['selected'][r],new['selected'][r]) for r in ADAPTIVE_ROLES))
+
+def whr_result(what,how,capture):
+    """Normalized result comparator. No caller-supplied observer flag can vote
+    for independent client visibility. Method is not a visual invariant.
+    """
+    if type(how) is not dict or how.get('schema')!='ikant-whr-how/1' or how.get('what_sha256')!=_bridge_hash(what):return 'WHR_RESULT_SCOPE_REFUTED'
+    if capture is None:return 'WHR_RESULT_NOT_OBSERVED'
+    expected_binding={**how['binding'],'what_sha256':_bridge_hash(what),'how_sha256':_bridge_hash(how)}
+    if type(capture) is not dict or set(capture)!={'binding','channel','view','layout','images','overflow'} or capture['binding']!=expected_binding or capture['channel']!='NATIVE_CLIENT_CAPTURE' or capture['overflow'] is not False:return 'WHR_RESULT_SCOPE_REFUTED'
+    if _bridge_hash(capture['view'])!=_bridge_hash(what['view']) or _bridge_hash(capture['layout'])!=_bridge_hash(what['layout']):return 'WHR_RESULT_SEMANTICS_REFUTED'
+    expected=[dict(role=r['role'],anchor=r['anchor'],asset_sha256=r['asset_sha256'],natural=r['natural'],geometry=[r['display_px']]*2,loaded=True,visible=True,alt_fallback=False,first=True,inside=True) for r in what['roles'] if how['selected'][r['role']] is not None]
+    if type(capture['images']) is not list or _bridge_hash(capture['images'])!=_bridge_hash(expected):return 'WHR_RESULT_IMAGES_REFUTED'
+    return WHR_MATCHES[2-len(expected)]
+
+
+def whr_publisher(what,how,*,expected_what_sha256,expected_how_sha256,expected_challenge,assets,reserve,publish):
+    """Optional controlled adapter boundary; never an installed native hook."""
+    if not callable(reserve) or not callable(publish) or _bridge_hash(what)!=expected_what_sha256 or _bridge_hash(how)!=expected_how_sha256 or how.get('what_sha256')!=expected_what_sha256:raise ValueError('WHR_PUBLISH_BINDING_INVALID')
+    originals=[]
+    for role in ADAPTIVE_ROLES:
+        if how['selected'][role] is not None:
+            data=assets.get(role)
+            if type(data) is not bytes or not brand.checked(role,data):raise ValueError('WHR_ORIGINAL_INVALID')
+            originals.append((role,data))
+    exact=json.dumps({'what':what,'how':how},ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+    retired=False;attempts=0
+    def submit(draft):
+        nonlocal retired,attempts
+        if retired:return 'WHR_RETIRED'
+        attempts+=1
+        if type(draft) is not bytes or draft!=exact:
+            if attempts>=2:retired=True
+            return 'WHR_DRAFT_MISMATCH'
+        retired=True
+        if not originals:return 'WHR_DEGRADED_REQUIRED'
+        try:receipt=reserve(expected_how_sha256)
+        except Exception:return 'WHR_RESERVATION_UNCERTAIN'
+        if type(receipt) is not dict or any(receipt.get(k)!=v for k,v in {'status':'WHR_PUBLICATION_RESERVED','frame_id':what['frame_id'],'what_sha256':expected_what_sha256,'how_sha256':expected_how_sha256,'challenge':expected_challenge}.items()):return 'WHR_RESERVATION_REFUSED'
+        try:return 'WHR_CALL_RETURNED_NO_CAPTURE' if publish(draft,tuple(originals)) is True else 'WHR_CALL_UNCERTAIN'
+        except Exception:return 'WHR_CALL_UNCERTAIN'
+    return submit

@@ -4,7 +4,23 @@
 
 **ACTIVE OWNER — VERIFIED HANDOFF REFERENCE.** Manual installation as a ChatGPT Project Source is retired. Install only `project/PROMPT.md`; the canonical PNG is optional for early R0. This Markdown remains active in the repository and the verified ZIP. Do not manually upload it. This notice changes neither authority nor owner.
 
-For current /3 start with the operative boundary immediately below. Follow the relevant phase, identity and evidence sections only as needed; the FIELD matrix remains normative for machines. Earlier visual layouts and publication choreography are historical compatibility or direct-route instructions, not competing current rules.
+PDCA per reply, all phases: plan both originals, compose eligible roles, check/correct draft once if safe, record result/gaps; repeat on each fresh frame, never replay. Use the selected profile, including pre-Node scaffold. FIELD matrix remains machine-normative; use phase/identity/evidence sections as needed. Earlier layouts/choreography: historical compatibility or direct routes only.
+
+## WHR/1 — declarative manifestation
+
+**Applicability:** fresh authenticated `1.0.136-whr1` or existing exact WHR pin; candidate LAB_ONLY. Other profiles and the pre-Node scaffold retain their existing rules. Do not mix algorithms. WHAT: software; HOW: Host; RESULT: independent observation. No new writer, grant, renderer or native hook.
+
+| Step | Natural algorithm |
+| --- | --- |
+| W01 BIND | PLAN logo and avatar every fresh frame, not only startup; prior success grants nothing. Preserve source/session/frame and exact A (fresh or empty); unresolved effects reconcile SAME ID, never redispatch. One iKCP reference; retain WHAT/digest. |
+| W02 WHAT | One contiguous frame; R0_HEADER 34 px logo original, original avatar at R2_A_IDENTITY 46 px even with empty A, Host 28 px when eligible; six regions ESITO/A/B/PROVA/EDGE/NEXT in order, six safe NEXT gate first. Preserve exact machine originals, receipts, link and material limits; Host adds only attributed B/PROVA/EDGE. WHAT has no transport, adapter, grant or target surface. |
+| W03 HOW | Per role choose available, scoped, authorized original-fidelity inline method. LARA RAW/native bytes/Project: optional, not a closed catalogue or priority for WHR. Unqualified public RAW: both public flags + role rights; others require observed qualification. Emit each eligible role; absent capture alone is not omission grounds. Never publish private A/diary or fabricate capability. Invalid bytes, denial, lost right or uncertainty block affected native effects. |
+| W04 ADOPT | Offer current observations + route identities; carrier validates HOW against WHAT/scope. No inferred grant. Only actual preflight progress, at most 12 validation attempts; no repeat of retired effect. Adopted HOW fixed; evidence renewal alone is not route change. |
+| W05 EMIT | DO/CHECK: compose eligible logo and avatar; compare actual semantic/visual draft with WHAT. Correct draft once if possible. Controlled adapter reserves once with current HOW/scope before callback; no callback on lost/refused reserve, no resend. Uninstrumented Host uses supported means, no controlled-egress claim. Truthful ordered fallback preserves A/H0, eligible peer; explicit role gaps. |
+| W06 RESULT | Report exact current tuple + normalized actual observation, not plan or guessed pixels. Compare WHAT semantics, original role identity/digest, anchor, geometry, visibility, layout. Bind HOW separately for safety/attribution; method is not a visual invariant. Distinguish full/partial/missing/refuted/absent capture; caller match is OBSERVER_UNATTESTED, never dual acceptance or native visibility. |
+| W07 RETURN | ACT: retire frame; retain applicable same-pin negatives/denial fences, not grants; no retry on uncertainty. Repeat PLAN on every next fresh frame. Independent client pixels, installation and longitudinal reliability remain BLOCKED_EXTERNAL. |
+
+**Output contract:** same source/session/frame/payload: changing method/surface cannot change WHAT. Safety/proof noncompensatory; unknown is not permission or PASS; partial is not dual success. Rollback by reviewed source successor, not live pin mutation. Wire: INSTALL_SESSION_CHAT WHR only. AXON/LARA and earlier profiles remain compatibility and qualified strategy owners; do not apply their mandatory transport selection to WHR.
 
 ## AXON/1 — single active algorithm for LARA/2 manifestation
 

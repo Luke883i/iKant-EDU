@@ -547,10 +547,10 @@
       }
     ],
     "bindings": {
-      "README.md": "063a573549109c096b3693af3c23561ddfc4bfdf",
+      "README.md": "b857b07130609f9990d8f5637cf2327d34df18da",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "764e385df16fa97a012168e1fdc97557b9aea2c9",
-      "docs/MCP_FIRST_DEVELOPER.md": "adbaab0cedc52916c6811b2c9cf0c0f683c57599",
+      "docs/MCP_FIRST_DEVELOPER.md": "40e9e4fcdaf088dd915a613e60975dec4633b5c0",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -564,7 +564,7 @@
       "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
       "ontology.json": "bce115479b4762f36de641eba686718f3a350756",
-      "project/PROMPT.md": "d81e7e99fd5c02e019430b9f4cc7f179da638727",
+      "project/PROMPT.md": "99eeedc7153ce8c8347c7232c3de15b803fddb0a",
       "scripts/adaptive-local-adoption.mjs": "a2eb145d2aef2b85612ba52bc10b852c28be6d13",
       "scripts/adaptive-recurrent-learning.mjs": "f1852b2397db85997ae617856f5841e0656ce50e",
       "src/core.mjs": "3736c5ce76aaff71c0d7b7f7f1bc159f62f0f1c4",
@@ -573,13 +573,13 @@
       "test/cognitive-foundations.test.mjs": "076a0322d490fa8459542e4f20c0348c06ca3d94",
       "src/session-chat.mjs": "e1cc6ac02266baf6f3e4ed8204ae4d6d99c085db",
       "src/store.mjs": "cc9200aca0d52d5d2da7313ea60705352ded7972",
-      "test/e2e.test.mjs": "235c5543b9eb4b1f61680829f0ff3a7b507e5c47",
+      "test/e2e.test.mjs": "c2b294c83d43ef5040ccce6bb81b8dbb90e00c4e",
       "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "5bfab52e80c5e525d97b07449653ab1fb281e5f6",
-      "project/INSTALL_SESSION_CHAT.md": "be48c98ad03e711b12a46842c4c81b58cd3018a9"
+      "project/ONESHELL_PRESENTATION.md": "cc9a06e7fd8ccadfdb3c55c21994ade042a18e9a",
+      "project/INSTALL_SESSION_CHAT.md": "aadd6dfb32888c16b4f0818a441b04aece8eb9b0"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
@@ -594,10 +594,10 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "063a573549109c096b3693af3c23561ddfc4bfdf",
+      "candidate_readme_blob": "b857b07130609f9990d8f5637cf2327d34df18da",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
-      "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"
+      "policy": "HISTORICAL_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"
     },
     "bulk_dispositions": [
       {
@@ -664,7 +664,8 @@
       "Installed Host relay, independent readers and external acceptance",
       "AEB/1 development-only retention: partial Gold registry, full native TAP capacity and CORA PR126 consumer acceptance remain unqualified; no cognitive or external promotion.",
       "LARA/2: current Host setup projections reconciled to exact candidate source; alternate native adapters, actual Project installation, independent captures and longitudinal reliability remain unqualified. Preserve canonical identity and prior oracles.",
-      "AXON/1: exact active owner slices, renewal and partial capture, per-frame controlled publication reservation. Full candidate native voting, actual Project installation, independent captures and longitudinal reliability remain open."
+      "AXON/1: exact active owner slices, renewal and partial capture, per-frame controlled publication reservation. Full candidate native voting, actual Project installation, independent captures and longitudinal reliability remain open.",
+      "WHR/1: exact declarative WHAT, independent HOW choice and normalized RESULT comparator; finite model and isolated received-package overlay evidence only. Exact native candidate CI, actual Host installation, independent captures and longitudinal reliability remain open."
     ],
     "proof_ceiling": "Blob pins catch unreviewed changes, not source truth or reviewed semantic equivalence. Coordinated arbitrary prose and repinning still require independent review.",
     "rollback": "Revert this documentation successor and its provenance transitions, restore prior roadmap and regenerate census; no product state or runtime rollback needed.",

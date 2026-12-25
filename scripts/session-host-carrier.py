@@ -886,6 +886,7 @@ class Carrier:
             if action=='status' and set(obj)==common:
                 pending=state['pending']
                 extra={'adoption':pending['adoption'],'adopted':pending['adopted']} if pending and 'adoption' in pending else {}
+                if pending and 'what' in pending:extra.update(what=pending['what'],what_sha256=pending['what_sha256'],how=pending['how'],publication_reserved=pending['publication_reserved'],whr_attempts=pending['whr_attempts'])
                 if pending and 'lara_feedback' in pending:extra['lara_feedback']=pending['lara_feedback']
                 if 'adaptive_refuted' in state:extra['adaptive_refuted']=[list(x) for x in sorted(state['adaptive_refuted'])]
                 if pending and 'adaptive_gains' in pending:extra.update(adaptive_gains=pending['adaptive_gains'],adaptive_attempts=pending['adaptive_attempts'],publication_reserved=pending['publication_reserved'])
@@ -917,7 +918,21 @@ class Carrier:
                         part=text[text.index(start):text.index(end)]
                         require(0<len(part.encode('utf-8'))<=16000,'AXON_ALGORITHM_BUDGET')
                         algorithms.append(dict(path=name,git_blob=row['sha'],source_sha256=row['sha256'],algorithm_sha256=digest(part),text=part))
-                return out('IKCP_PROFILES_OBSERVED',configurations=['1.0.136-lara2','1.0.136-lara','1.0.135-mna'],current=current,algorithms=algorithms)
+                extra={}
+                if current is None or current=='1.0.136-whr1':
+                    lock=strict_json((self.field_source/'source-lock.json').read_bytes());parts=[]
+                    for name,start,end in (
+                        ('project/ONESHELL_PRESENTATION.md','## WHR/1 — declarative manifestation','## AXON/1 — single active algorithm for LARA/2 manifestation'),
+                        ('project/INSTALL_SESSION_CHAT.md','### WHR/1 — declarative iKCP wire','### AXON/1 — LARA/2 candidate — adaptive selection and bounded composition')):
+                        rows=[r for r in lock['handoff_setup'] if r['path']==name]
+                        require(len(rows)==1,'WHR_SETUP_BINDING_MISSING')
+                        path=self.field_source/name;raw=path.read_bytes();row=rows[0]
+                        require(path.resolve(strict=True)==path.absolute() and hashlib.sha256(raw).hexdigest()==row['sha256'] and hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==row['sha'],'WHR_SETUP_BINDING_MISMATCH')
+                        text=raw.decode('utf-8');require(text.count(start)==1 and text.count(end)==1 and text.index(start)<text.index(end),'WHR_ALGORITHM_BOUNDARY_INVALID')
+                        part=text[text.index(start):text.index(end)];require(0<len(part.encode('utf-8'))<=8000,'WHR_ALGORITHM_BUDGET')
+                        parts.append(dict(path=name,git_blob=row['sha'],source_sha256=row['sha256'],algorithm_sha256=digest(part),text=part))
+                    extra={'whr_algorithms':parts,'preferred_configuration':'1.0.136-whr1'}
+                return out('IKCP_PROFILES_OBSERVED',configurations=['1.0.136-lara2','1.0.136-lara','1.0.135-mna','1.0.136-whr1'],current=current,algorithms=algorithms,**extra)
             if action=='contract' and set(obj)==common|{'surface','configuration'}:
                 require(token(obj['surface']) and obj['surface']!='verified-local-reference' and token(obj['configuration']),'IKCP_SCOPE_INVALID')
                 if state['contract'] is None:
@@ -935,12 +950,59 @@ class Carrier:
             common=common|{'pinSha256'}
             lara=c['configuration']=='1.0.136-lara'
             adaptive=c['configuration']=='1.0.136-lara2'
+            whr=c['configuration']=='1.0.136-whr1'
             mna=adaptive or lara or c['configuration']=='1.0.135-mna'
             def lara_owner():
                 path=self.field_source/'scripts/host-brand-plan.py';raw=path.read_bytes()
                 require(hashlib.sha256(raw).hexdigest()==pins['scripts/host-brand-plan.py'],'IKCP_COMPONENT_MISMATCH')
                 module=types.ModuleType('ikcp_lara_owner');module.__file__=str(path);exec(compile(raw,str(path),'exec'),module.__dict__)
                 return module
+            def whr_scope(scope,binding):
+                module=lara_owner()
+                try:_,negative=module.whr_scope(scope,binding)
+                except ValueError as e:raise GuardError(str(e)) from e
+                if scope['denial_observed']:state['transport_blocked']=True
+                fences=state.setdefault('whr_refuted',set());fences.update(negative)
+                return module,fences
+            def whr_selection(pending,scope,choices):
+                module=lara_owner();what=pending['what'];module,fences=whr_scope(scope,module.whr_binding(what,c['surface']))
+                try:return module.whr_how(what,scope,choices,surface=c['surface'],blocked=state['transport_blocked'],fences=fences)
+                except ValueError as e:raise GuardError(str(e)) from e
+            if whr and action in ('adopt','reserve_publication','report'):
+                pending=state['pending'];require(pending is not None,'IKCP_NO_PENDING_FRAME');e=pending['expected']
+                def matching(d):return type(d) is dict and all(d.get(k)==e[k] for k in ('pin_sha256','challenge','frame_id','recipe_sha256'))
+                stale=pending['snapshot_sha256']!=digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False))
+                if action=='adopt' and set(obj)==common|{'declaration','targetScope'}:
+                    d=obj['declaration']
+                    require(not pending['adopted'] and pending['whr_attempts']<12,'WHR_ADOPTION_FENCED')
+                    require(exact(d,('pin_sha256','challenge','frame_id','recipe_sha256','what_sha256','choices')) and matching(d) and d['what_sha256']==pending['what_sha256'] and not stale,'WHR_ADOPTION_BINDING_MISMATCH')
+                    pending['whr_attempts']+=1
+                    how=whr_selection(pending,obj['targetScope'],d['choices'])
+                    pending.update(how=how,adopted=True,how_sha256=digest(json.dumps(how,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)))
+                    return out('WHR_HOW_ADOPTED_SELF_DECLARED',what_sha256=pending['what_sha256'],how=how,how_sha256=pending['how_sha256'],frame_id=e['frame_id'])
+                if action=='reserve_publication' and set(obj)==common|{'expected','planSha256','targetScope'}:
+                    require(pending['adopted'] and not pending['publication_reserved'] and not stale,'WHR_PUBLICATION_FENCED')
+                    require(exact(obj['expected'],e) and all(type(obj['expected'][k]) is type(v) and obj['expected'][k]==v for k,v in e.items()) and obj['planSha256']==pending['how_sha256'],'WHR_PUBLICATION_BINDING_MISMATCH')
+                    how=pending['how'];fresh=whr_selection(pending,obj['targetScope'],how['choices'])
+                    require(not state['transport_blocked'] and any(how['selected'].values()) and lara_owner().whr_same_how(how,fresh),'WHR_PUBLICATION_FENCED')
+                    pending['publication_reserved']=True
+                    return out('WHR_PUBLICATION_RESERVED',frame_id=e['frame_id'],what_sha256=pending['what_sha256'],how_sha256=pending['how_sha256'],challenge=e['challenge'])
+                if action=='report' and set(obj)==common|{'report','capture','targetScope'}:
+                    report=obj['report'];capture=obj['capture'];scope=obj['targetScope'];what=pending['what'];how=pending['how']
+                    require(exact(report,('pin_sha256','challenge','frame_id','recipe_sha256','outcome')) and matching(report) and report['outcome'] in ('AUTHORED','ADVERSE','UNAVAILABLE'),'WHR_REPORT_MISMATCH')
+                    module=lara_owner();module,fences=whr_scope(scope,module.whr_binding(what,c['surface']))
+                    if report['outcome']=='AUTHORED':require(pending['adopted'],'WHR_ADOPTION_REQUIRED')
+                    pre=report['outcome']=='UNAVAILABLE' and not pending['adopted'] and capture is None
+                    result='WHR_RESULT_NOT_OBSERVED'
+                    if stale:result='WHR_STALE_NOT_ATTESTED'
+                    elif report['outcome']=='AUTHORED':
+                        if state['transport_blocked'] or any(not scope['rights'][r] or (r,how['selected'][r]['adapter']) in fences or ('all',how['selected'][r]['adapter']) in fences or how['selected'][r]['exposure']=='public_original_only' and not (scope['public_fetch_allowed'] and scope['public_attempt_authorized']) for r in ('logo','voice') if how['selected'][r] is not None):result='WHR_SCOPE_WITHDRAWN'
+                        else:result=module.whr_result(what,how,capture)
+                    elif not pre:result='WHR_HOST_REPORTED_'+report['outcome']
+                    if not stale and not pre and (report['outcome']!='AUTHORED' or result not in (*module.WHR_MATCHES,'WHR_RESULT_NOT_OBSERVED')):state['transport_blocked']=True
+                    receipt=out('WHR_FRAME_RETIRED',frame_id=e['frame_id'],challenge=e['challenge'],pin_sha256=e['pin_sha256'],recipe_sha256=e['recipe_sha256'],what_sha256=pending['what_sha256'],how_sha256=pending.get('how_sha256'),result=result,proof='CALLER_OBSERVATION_NOT_INDEPENDENT',publication_reserved=pending['publication_reserved'])
+                    state['last']=receipt;state['pending']=None;return receipt
+                raise GuardError('WHR_OPERATION_INVALID')
             def adaptive_scope(scope):
                 module=lara_owner()
                 require(module.adaptive_scope_valid(scope),'ADAPTIVE_SCOPE_INVALID')
@@ -961,7 +1023,9 @@ class Carrier:
                 f=obj['frameId'];scope=obj['targetScope']
                 require(state['pending'] is None and type(f) is str and NAME.fullmatch(f) and f not in state['ids'] and len(state['ids'])<4096,'IKCP_FRAME_PENDING_OR_REUSED')
                 require(obj['uncertainEffect'] is False and type(obj['pendingOriginal']) is bool,'IKCP_RECONCILE_FIRST')
-                if adaptive:
+                if whr:
+                    whr_scope(scope,dict(head=self.head,session=self.session,frame_id=f,surface=c['surface'],configuration=c['configuration']))
+                elif adaptive:
                     adaptive_scope(scope)
                 elif lara:
                     require(lara_owner().lara_scope_valid(scope),'IKCP_TARGET_SCOPE_INVALID')
@@ -970,15 +1034,24 @@ class Carrier:
                     require(exact(scope,('rights','public_fetch_allowed','public_attempt_authorized')) and exact(scope['rights'],('logo','voice')) and all(type(x) is bool for x in (*scope['rights'].values(),scope['public_fetch_allowed'],scope['public_attempt_authorized'])),'IKCP_TARGET_SCOPE_INVALID')
                 # Adaptive profile retains a transport-neutral original FIELD view;
                 # the typed adoption is the only selected transport plan.
-                target={'surface':c['surface'],'configuration':c['configuration'],**({'rights':{'logo':False,'voice':False},'public_fetch_allowed':False,'public_attempt_authorized':False} if adaptive else {k:v for k,v in scope.items() if k!='denial_observed'}),**({'denied':['all']} if state['transport_blocked'] else {})}
+                target={'surface':c['surface'],'configuration':c['configuration'],**({'rights':{'logo':False,'voice':False},'public_fetch_allowed':False,'public_attempt_authorized':False} if adaptive or whr else {k:v for k,v in scope.items() if k!='denial_observed'}),**({'denied':['all']} if state['transport_blocked'] else {})}
                 packet=self.oneshell_reference(pin,f,obj['ownerObservation'],pending_original=obj['pendingOriginal'],ikcp_target=target)
                 recipe=packet['target_recipe'];require(type(recipe) is dict,'IKCP_TARGET_RECIPE_REQUIRED')
                 expected={'pin_sha256':p['pin_sha256'],'challenge':uuid.uuid4().hex+uuid.uuid4().hex,'frame_id':f,'recipe_sha256':packet['target_recipe_sha256'],'uncertain':False}
                 adaptive_initial=adaptive_selection(recipe,scope) if adaptive else None
+                what=None
+                if whr:
+                    module=lara_owner();data=module.v3_handoff_assets(self.field_source,head=self.head,trusted_head=self.head)
+                    try:what=module.whr_what(recipe,self.session,data['assets'],data['metadata'])
+                    except ValueError as e:raise GuardError(str(e)) from e
                 state['pending']={'expected':expected,'recipe':recipe,'snapshot_sha256':digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False))}
                 state['ids'].add(f)
                 extra={}
-                if adaptive:
+                if whr:
+                    what_sha256=digest(json.dumps(what,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False))
+                    state['pending'].update(what=what,what_sha256=what_sha256,how=None,adopted=False,publication_reserved=False,whr_attempts=0)
+                    extra={'what':what,'what_sha256':what_sha256}
+                elif adaptive:
                     adoption=adaptive_initial
                     state['pending'].update(adoption=adoption,adopted=False,adaptive_gains=0,adaptive_attempts=0,adaptive_used=lara_owner().adaptive_used(adoption),adaptive_scope=scope,publication_reserved=False)
                     extra={'adoption':adoption,'adaptive_gains':0,'adaptive_attempts':0}

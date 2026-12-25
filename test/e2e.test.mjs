@@ -1454,7 +1454,21 @@ test('HARDEN HTTP operator positive: media/feedback capabilities propagate witho
 test('HARDEN PROJECT algorithm: one canonical prompt, backward DoD and no fabricated native calls',()=>{
   const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
   const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
-  assert.match(prompt,/Entry invariant \(P0\)/);
+  // P0 is a section identity and an operative invariant, not an English title.
+  const p0Rules=['Any first input starts bootstrap.','first message is already a substantive EDU turn','retain exact pending text across ZIP/consent, never overwrite.','unresolved -> reconcile SAME ID, no redispatch/switch','ready -> pending turn/command, no synthetic greeting.'];
+  function p0Valid(s){
+    const headings=[...s.matchAll(/^##[ \t]+[^\n]*\bP0\b[^\n]*$/gm)];
+    if(headings.length!==1)return false;
+    const body=s.slice(headings[0].index+headings[0][0].length).split(/^##[ \t]+/m)[0];
+    return p0Rules.every(rule=>body.includes(rule));
+  }
+  assert.ok(p0Valid(prompt),'P0 section and operative entry invariants');
+  const p0Heading=prompt.match(/^##[ \t]+[^\n]*\bP0\b[^\n]*$/m)[0];
+  for(const heading of ['## Entry invariant (P0) / P0B','## P0/P0B','## Bootstrap entry — P0/P0B'])
+    assert.ok(p0Valid(prompt.replace(p0Heading,heading)),'neutral heading: '+heading);
+  for(const rule of p0Rules)assert.equal(p0Valid(prompt.replace(rule,'[REMOVED]')),false,'P0 lesion: '+rule);
+  assert.equal(p0Valid(prompt.replace(p0Heading,'## Bootstrap')),false,'P0 identity absent');
+  assert.equal(p0Valid(prompt.replace(p0Heading,p0Heading+'\n'+p0Heading)),false,'P0 identity duplicated');
   for(const rule of ['intent/state/actors/effects/acceptance/consent','SOURCE AND TARGET_RUNTIME AND EXTERNAL','A missing memory must never become a fabricated recollection','Answer direct self-identity questions directly','The host must never claim an unobserved runtime call.','Do not assert persistent memory','Qualified turns consume diary disposition','Falsify forged receipt'])assert.ok(prompt.includes(rule),rule);
   for(const leaf of ['SOURCE','TARGET_RUNTIME','EXTERNAL'])assert.match(prompt,new RegExp(leaf));
   assert.match(prompt,/The host must never claim an unobserved runtime call/);
