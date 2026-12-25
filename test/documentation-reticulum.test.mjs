@@ -234,7 +234,7 @@ const semanticRow=r=>{const q=String.fromCharCode(96);return '| '+q+r[0]+q+' | '
 export function inspectSemanticDocumentation({root=ROOT}={}){
  const errors=[],fail=(ok,code)=>{if(!ok)errors.push(code);},get=p=>readFileSync(join(root,p),'utf8'),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  try{
- const c=JSON.parse(get(SEMANTIC_CONTRACT)).semantic_governance;
+ const contract=JSON.parse(get(SEMANTIC_CONTRACT)),c=contract.semantic_governance;
  if(!c||!Array.isArray(c.claims))return ['SEMANTIC_CONTRACT_MISSING'];
  fail(c.schema==='ikant-semantic-documentation-governance/1'&&c.authority===0&&c.external==='BLOCKED_EXTERNAL'&&c.scope==='SELECTED_SOURCE_RETICULUM_NOT_FULL_DOCUMENTATION_ACCEPTANCE','SEMANTIC_FALSE_PROMOTION');
  fail(c.logic==='SOURCE AND TARGET_RUNTIME AND EXTERNAL'&&same(c.leaves?.map(x=>[x.id,x.layer,x.status]),['SOURCE','SOURCE','SOURCE','SOURCE','SOURCE','TARGET_RUNTIME','TARGET_RUNTIME','EXTERNAL'].map((l,i)=>['G0'+(i+1),l,l==='EXTERNAL'?'BLOCKED_EXTERNAL':'REQUIRES_SHA_PINNED_NATIVE_PROOF']))&&c.leaves.every(x=>x.positive&&x.oracle),'SEMANTIC_AND_GATE');
@@ -262,7 +262,9 @@ export function inspectSemanticDocumentation({root=ROOT}={}){
  const n=JSON.parse(get('ontology.json')).gold.length,readme=get('README.md'),guide=get('docs/MCP_FIRST_DEVELOPER.md');
  fail(readme.includes('The '+n+' Gold in')&&readme.includes(n+' functional responsibilities')&&guide.includes(n+' declared Gold responsibilities')&&md.includes('**'+n+' functional responsibilities**')&&get('docs/INDEX.md').includes(n+' Gold generated semantic atlas')&&get('docs/DOCUMENTATION_REGISTER.md').includes(n+' Gold responsibilities'),'SEMANTIC_GOLD_COUNT');
  fail(!/\b\d+ Markdown documents are classified\b/.test(guide)&&guide.includes('[register](DOCUMENTATION_REGISTER.md)'),'SEMANTIC_STALE_COUNT');
- fail(c.compression?.max_words_exclusive===1500&&readme.split(/\s+/).length<1500&&c.compression.candidate_readme_blob===c.bindings?.['README.md']&&c.compression.original_readme_blob=== 'c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77'&&c.compression.baseline_unique_link_destinations===38,'SEMANTIC_COMPRESSION');
+ // Historical compression target is provenance, not a second live reader budget.
+ const limit=contract.public_value_dod?.limits?.readme_max_words_exclusive;
+ fail(c.compression?.max_words_exclusive===1500&&c.compression.policy==='HISTORICAL_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM'&&limit===1800&&readme.split(/\s+/).length<limit&&c.compression.candidate_readme_blob===c.bindings?.['README.md']&&c.compression.original_readme_blob=== 'c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77'&&c.compression.baseline_unique_link_destinations===38,'SEMANTIC_COMPRESSION');
  fail(readme.includes('Local research — not product admission.')&&readme.includes('docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map')&&get('AGENTS.md').includes('UNKNOWN_CONSUMER blocks deletion')&&get('project/PROMPT.md').includes('Roadmap: read AGENTS.md.'),'SEMANTIC_GOVERNANCE');
  const actions=c.bulk_dispositions??[];
  fail(same(actions.map(x=>[x.id,x.action]),[['README-PRODUCT','COMPRESS'],['README-OPERATIONS','COMPRESS'],['HIST-FOCUS','ABSORB_WITH_OWNER'],['HIST-COMPETITIVE','ABSORB_WITH_OWNER'],['HIST-SELFLENS','ABSORB_WITH_OWNER'],['MD-COUNT','QUALIFY'],['RECENT-STRATEGY','QUALIFY'],['ALL-OTHER-CONSUMERS','UNKNOWN_CONSUMER']])&&actions.every(x=>x.propositions&&x.disposition&&(x.owner===null||semanticPaths().includes(x.owner))),'SEMANTIC_BULK_BOUNDARY');
@@ -308,6 +310,27 @@ test('DOC semantic governance: physical source lesions and neutral contract seri
  edit(main,mutate(c=>c.claims.find(x=>x.id==='REASSESSMENT').evidence='contracts/not-present.json'),'SEMANTIC_BINDING:REASSESSMENT');
  edit(main,mutate(c=>delete c.bindings[sp]),'SEMANTIC_REVERSE_COVERAGE');
  edit(main,mutate(c=>c.bulk_dispositions.at(-1).action='DELETE'),'SEMANTIC_BULK_BOUNDARY');
+ edit(main,mutate(c=>c.compression.max_words_exclusive=1800),'SEMANTIC_COMPRESSION');
+ edit(main,mutate(c=>c.compression.policy='UNBOUNDED'),'SEMANTIC_COMPRESSION');
+ edit(main,mutate(c=>c.compression.candidate_readme_blob='0'.repeat(40)),'SEMANTIC_COMPRESSION');
+ edit(main,s=>{const j=JSON.parse(s);j.public_value_dod.limits.readme_max_words_exclusive=5000;return JSON.stringify(j);},'SEMANTIC_COMPRESSION');
+ // Repin deliberately to isolate the reader budget from the independent blob-drift gate.
+ const budgetReadme=get('README.md'),budgetContract=get(main);
+ try{
+  for(const count of [1500,1799,1800]){
+   const prefix=budgetReadme.trim(),extra=count-prefix.split(/\s+/).length;
+   assert.ok(extra>=0,'editorial boundary fixture');
+   const text=prefix+' '+Array(extra).fill('editorial').join(' ');
+   assert.equal(text.split(/\s+/).length,count);
+   const j=JSON.parse(budgetContract),pin=semanticBlob(Buffer.from(text));
+   j.semantic_governance.bindings['README.md']=pin;
+   j.semantic_governance.compression.candidate_readme_blob=pin;
+   put('README.md',text);put(main,JSON.stringify(j));
+   if(count<1800)assert.deepEqual(inspect(),[],'neutral editorial budget '+count);
+   else assert.deepEqual(inspect(),['SEMANTIC_COMPRESSION'],'live reader budget remains voting');
+  }
+ }finally{put('README.md',budgetReadme);put(main,budgetContract);}
+ assert.deepEqual(inspect(),[]);
  edit(mp,s=>s.replace(semanticRow(SEMANTIC_ROWS.at(-1))+'\n',''),'SEMANTIC_PROJECTION');
  edit(mp,s=>s.replace('riaprire l’eleggibilità, mai il permesso','concedere automaticamente il permesso'),'SEMANTIC_PROJECTION');
  edit(mp,s=>s+'\nThe software grants permission automatically.\n','SEMANTIC_BLOB_DRIFT:'+mp);

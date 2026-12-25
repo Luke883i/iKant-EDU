@@ -9408,7 +9408,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "84f3fc3087611f3ab9608a641838c98b2ff8dc16"
+            "sha": "9d2f3a6ca96e79031c70ff06cd1d80399c00d512"
           }
         },
         {
@@ -9486,6 +9486,28 @@
           "after": {
             "mode": "100644",
             "sha": "863ce36c3b324101722a61927bf1de5c9249dc16"
+          }
+        },
+        {
+          "path": "test/documentation-reticulum.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "7b9ffb00a9b62d2e7eaee829c33a40e067bdeaad"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9f83ee428b4e6d50ce71eb8150681dd5235df627"
+          }
+        },
+        {
+          "path": "test/e2e.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "235c5543b9eb4b1f61680829f0ff3a7b507e5c47"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c2b294c83d43ef5040ccce6bb81b8dbb90e00c4e"
           }
         },
         {

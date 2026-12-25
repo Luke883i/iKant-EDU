@@ -2275,12 +2275,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 4a0854594b5ba760cbc64cf521ce2a570a7a3e8b",
-        "after": "100644 blob 84f3fc3087611f3ab9608a641838c98b2ff8dc16"
+        "after": "100644 blob 9d2f3a6ca96e79031c70ff06cd1d80399c00d512"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 5270183355361a68e443e6ef77b7b253e66bf70b",
-        "after": "100644 blob b48f50f122c78a371506a2f91afd045b3df9ef1b"
+        "after": "100644 blob 8fae8becca2ce8375426111cb276214bc32e8c64"
       },
       {
         "path": "docs/IKCP_CONTRACT_PIN.md",
@@ -2318,6 +2318,16 @@
         "after": "100644 blob 863ce36c3b324101722a61927bf1de5c9249dc16"
       },
       {
+        "path": "test/documentation-reticulum.test.mjs",
+        "before": "100644 blob 7b9ffb00a9b62d2e7eaee829c33a40e067bdeaad",
+        "after": "100644 blob 9f83ee428b4e6d50ce71eb8150681dd5235df627"
+      },
+      {
+        "path": "test/e2e.test.mjs",
+        "before": "100644 blob 235c5543b9eb4b1f61680829f0ff3a7b507e5c47",
+        "after": "100644 blob c2b294c83d43ef5040ccce6bb81b8dbb90e00c4e"
+      },
+      {
         "path": "test/oneshell-lara-adaptive-test.py",
         "before": "100644 blob 338483b03a519dc7cda246e8bed0172a98f5e710",
         "after": "100644 blob 4ef1d64039075ba51db2fd8c0339cb0624e17f0c"
@@ -2332,9 +2342,9 @@
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Install exact WHR/1 declarative WHAT–HOW–RESULT separation on merged PR185; preserve all historical profiles and oracles, original A and no cognitive authority. Make the existing per-frame logo/avatar obligation explicit as bounded PDCA; preserve profile semantics and no retry. Preserve merged CSBOMA continuous compliance and developer assurance in the new baseline.",
+    "intent": "Install exact WHR/1 declarative WHAT–HOW–RESULT separation on merged PR185; preserve all historical profiles and oracles, original A and no cognitive authority. Make the existing per-frame logo/avatar obligation explicit as bounded PDCA; preserve profile semantics and no retry. Preserve merged CSBOMA continuous compliance and developer assurance in the new baseline. Requalify obsolete editorial constraints against operative invariants without weakening any authority, provenance or global reader gates.",
     "before_assessment": "Main advanced to e1ef1846 (PR186); old PR187 fa3d342c has 18/20 native success, both failures ARCH I0. Three native receipt paths agree on 607/193/5206/2766/83, census 589f7e52591d09ca518cfec50679d17b6acd54e5ad83e5f3cd042ecbaaa68c95, strategy b93c1a5cd9ff6c854930633de34f2a0e77f3426d6b2c08ff013b5f88d58ce7c2. This receipt is now obsolete for the synchronized tree.",
-    "after_assessment": "Exact eight WHR postimages from patch fd36b68f39c2ca9ce51b4868ed7bc71db781970882421b785d8541ba471494c1; prior pre-PR reports 1048576 model cases, 16384 new planner cases, 362144 inherited cases, 32 physical lesions and 129 isolated runtime controls. No candidate-native result yet. Authentic ancestor tree c7eebc2b7df6a74f21b198cfa68b71bbb590b97b measures 607 files/7877.833 kB, K1 39/1241.177, base handoff 26/1141.704, FIELD3 35/1513.395. README remains 1498 words and historical destinations retained. Source pins and compression provenance reconciled; regenerate candidate census. PDCA/1 recurrent Host obligation: exact isolated candidate replay of 262144 finite policy states, zero comparator mismatches, 3145728 mutant evaluations, 12 policy mutants with counterexamples, 12 physical text lesions rejected/restored, one neutral control. Retain all AXON/WHR source lesions (13+11); native-style local WHR, AXON and LARA/2 wrappers passed separately. Prompt 7999->7993 bytes; WHR section including heading 3522->3311 bytes; complete presentation 165226->165074 bytes. Earlier profile sections byte-identical. This is bounded source/model evidence, not LLM compliance or native pixels. No new runtime owner or changed planner/carrier. Current anatomy remains an explicitly pinned ancestor measurement with identical tracked-path inventory; no claim of live byte count. Regenerate native census on exact successor. Native e796e851 Handoff 51788816034 fails K2H source contract and full local cognitive cycle. Source readback proves K2H_PROMPT_DISPATCH_GAP: scripts/k2-handoff-contract-check.mjs requires literal K2 lane: use verified, removed by PDCA editorial compression. Restore original K2 clause and save four heading-spacing bytes, prompt 7998 bytes; all three K2 predicates now hold. No oracle changes, no WHR/PDCA algorithm changes; native exact requalification pending. Full job log inaccessible, do not claim sole cause. Native b8f20ed2 Handoff 51789498615 succeeds including downloaded ZIP runtime; Language response 51789505193 succeeds. Surface 51789505202 fails exact Surface bundle oracle 127; source requires /Capability routing/ missing from compressed prompt. Restore lexical route label; shorten only P0 and evidence headings, 7997-byte prompt, preserve K2 and PDCA. Three concordant native census paths for b8f20ed2: 607/193/5205/2766/83 f24ff17c9f1985c6aaa2443e1fdf6473bce27af0543f08eb2456e932bed7dc5b / 5f68e2f6800bb7487cae70db6d43e8b056cbd2b81f5966c474d6fcd639f7070e. Exact successor receipt must be regenerated, not reused. Main PR186 changes retained; exact eight WHR/PDCA source/test blobs unchanged. Authentic ancestor tree 3ee18796c7560c290ca797f2cd8787fc0489af30 measures 607 files/8012.652 kB, K1 39/1246.199, handoff 26/1146.726, FIELD3 35/1518.417. README 1498 words and all 71 unique main link destinations retained. Source successor #47 extends all 46 canonical transitions, both branch histories retained. Native candidate gates pending.",
+    "after_assessment": "Exact eight WHR postimages from patch fd36b68f39c2ca9ce51b4868ed7bc71db781970882421b785d8541ba471494c1; prior pre-PR reports 1048576 model cases, 16384 new planner cases, 362144 inherited cases, 32 physical lesions and 129 isolated runtime controls. No candidate-native result yet. Authentic ancestor tree c7eebc2b7df6a74f21b198cfa68b71bbb590b97b measures 607 files/7877.833 kB, K1 39/1241.177, base handoff 26/1141.704, FIELD3 35/1513.395. README remains 1498 words and historical destinations retained. Source pins and compression provenance reconciled; regenerate candidate census. PDCA/1 recurrent Host obligation: exact isolated candidate replay of 262144 finite policy states, zero comparator mismatches, 3145728 mutant evaluations, 12 policy mutants with counterexamples, 12 physical text lesions rejected/restored, one neutral control. Retain all AXON/WHR source lesions (13+11); native-style local WHR, AXON and LARA/2 wrappers passed separately. Prompt 7999->7993 bytes; WHR section including heading 3522->3311 bytes; complete presentation 165226->165074 bytes. Earlier profile sections byte-identical. This is bounded source/model evidence, not LLM compliance or native pixels. No new runtime owner or changed planner/carrier. Current anatomy remains an explicitly pinned ancestor measurement with identical tracked-path inventory; no claim of live byte count. Regenerate native census on exact successor. Native e796e851 Handoff 51788816034 fails K2H source contract and full local cognitive cycle. Source readback proves K2H_PROMPT_DISPATCH_GAP: scripts/k2-handoff-contract-check.mjs requires literal K2 lane: use verified, removed by PDCA editorial compression. Restore original K2 clause and save four heading-spacing bytes, prompt 7998 bytes; all three K2 predicates now hold. No oracle changes, no WHR/PDCA algorithm changes; native exact requalification pending. Full job log inaccessible, do not claim sole cause. Native b8f20ed2 Handoff 51789498615 succeeds including downloaded ZIP runtime; Language response 51789505193 succeeds. Surface 51789505202 fails exact Surface bundle oracle 127; source requires /Capability routing/ missing from compressed prompt. Restore lexical route label; shorten only P0 and evidence headings, 7997-byte prompt, preserve K2 and PDCA. Three concordant native census paths for b8f20ed2: 607/193/5205/2766/83 f24ff17c9f1985c6aaa2443e1fdf6473bce27af0543f08eb2456e932bed7dc5b / 5f68e2f6800bb7487cae70db6d43e8b056cbd2b81f5966c474d6fcd639f7070e. Exact successor receipt must be regenerated, not reused. Main PR186 changes retained; exact eight WHR/PDCA source/test blobs unchanged. Authentic ancestor tree 3ee18796c7560c290ca797f2cd8787fc0489af30 measures 607 files/8012.652 kB, K1 39/1246.199, handoff 26/1146.726, FIELD3 35/1518.417. README 1498 words and all 71 unique main link destinations retained. Source successor #47 extends all 46 canonical transitions, both branch histories retained. Native candidate gates pending. Native 0d204b90 both Product Integrity runs 51796864405 / 51796871614 fail HARDEN PROJECT algorithm solely at first observed lexical heading check /Entry invariant \\(P0\\)/; actual P0/P0B body is intact. Migrate heading oracle to unique P0 section and five operative invariants; three neutral heading spellings and seven negative cases (five obligations removed, missing and duplicate section) checked against exact current prompt. Existing HARDEN assertions and physical mutant targets unchanged. README has two editorial budgets: historical compression 1500 and already voting reader-first 1800. Retain historical target and original blob/link provenance, use public_value_dod live 1800 owner without changing README. Add physical repinned boundary fixtures 1500/1799 neutral, 1800 rejected, and four new contract lesions including forged live budget. Native full regression pending. No runtime, prompt, presentation, CSBOMA, WHR or PDCA change. Regenerate census.",
     "next_action": "Acquire exact native census on synchronized WHR/PDCA plus CSBOMA tree, install generated receipt, qualify all inherited native oracles and exact received archive. No external acceptance or PR merge.",
     "rollback": "Reviewed inverse source successor and native regeneration; no live session replay or pin mutation.",
     "falsifiers": [
@@ -2487,6 +2497,18 @@
         "counterexample": "PR186 modified 17 paths including CSBOMA owners and receipt; synchronized tree has different source objects. Old WHR receipt is retained as history only.",
         "oracle": "ARCH DoD I0 and native census proposal exact candidate",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The exact English heading Entry invariant (P0) is necessary for the P0 operational contract.",
+        "counterexample": "Both native Product Integrity runs on 0d204b90 report regex mismatch while P0/P0B contains all five operative clauses. Exact source comparator rejects seven deletions/identity faults and accepts three neutral headings.",
+        "oracle": "test/e2e.test.mjs HARDEN PROJECT algorithm; existing falsify.mjs pr1_host_prompt_claim/admission remain",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Historical 1500-word editorial compression must remain a second permanent voting reader budget.",
+        "counterexample": "Existing public_value_dod and two root navigation oracles already vote at 1800; 1500 and 1799-word neutral editorial fixtures are admissible without losing any claim or link. Native physical repinned tests added; full native result not yet observed.",
+        "oracle": "test/documentation-reticulum.test.mjs SEMANTIC_COMPRESSION and public reader budget; historical quantitative provenance remains",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -2521,7 +2543,8 @@
             "test/oneshell-133-distribution-test.py",
             "test/oneshell-lara.test.mjs",
             "test/k1-build.test.mjs",
-            "test/documentation-reticulum.test.mjs"
+            "test/documentation-reticulum.test.mjs",
+            "test/e2e.test.mjs"
           ]
         },
         "HANDOFF": {
@@ -2542,7 +2565,8 @@
             "test/oneshell-133-distribution-test.py",
             "test/oneshell-lara.test.mjs",
             "test/k1-build.test.mjs",
-            "test/documentation-reticulum.test.mjs"
+            "test/documentation-reticulum.test.mjs",
+            "test/e2e.test.mjs"
           ]
         },
         "PROMPT": {
