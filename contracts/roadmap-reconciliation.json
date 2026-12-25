@@ -782,6 +782,11 @@
     "previous_packet": "a3ea023911f4fdaec466fa0fd22847fcd79a54a4",
     "changes": [
       {
+        "path": ".github/workflows/response-assurance-mutations.yml",
+        "before": "100644 blob 7d0de4a437718540ebbc4d53a2e9b4e634f51483",
+        "after": "100644 blob d45aff1cd82a80ccd8051eee64aef545bc84fbb9"
+      },
+      {
         "path": "README.md",
         "before": "100644 blob 53e6b6fac21be43aa221e2721f046cf81b57628f",
         "after": "100644 blob 2a638c57ae87bccc272b4a402f15958184ce4b08"
@@ -794,7 +799,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 98ebb589cadb121372a4ab45652215ddeacbc4a4",
-        "after": "100644 blob d9b82f043d4186ec12f2bca62992f6b11313c8af"
+        "after": "100644 blob 994e32fc709608b89931ffba8503bbfa69baa3dc"
       },
       {
         "path": "docs/IKCP_CONTRACT_PIN.md",
@@ -822,6 +827,11 @@
         "after": "100644 blob d81e7e99fd5c02e019430b9f4cc7f179da638727"
       },
       {
+        "path": "scripts/cognitive-qualification-check.mjs",
+        "before": "100644 blob cd2569fcde0edb621ccecfc64dbc3fc66092e8bb",
+        "after": "100644 blob 5faf55366b806d88229559bc031efb6e07db43e6"
+      },
+      {
         "path": "scripts/host-brand-plan.py",
         "before": "100644 blob ee160a1a8550bc73c5457a6e54b2da86b4d7d3e2",
         "after": "100644 blob 2d9b27947935dc4a563ad7c9e8f298b695f9f653"
@@ -830,6 +840,11 @@
         "path": "scripts/session-host-carrier.py",
         "before": "100644 blob 288d659401f6ba199790b631bbf244a2cd8ed18d",
         "after": "100644 blob ddd37dd2dcb1daada15395108a8cd6ea333ea110"
+      },
+      {
+        "path": "test/cognitive-qualification.test.mjs",
+        "before": "100644 blob b6171430e95aafbefaa504918573912d284cdd4c",
+        "after": "100644 blob 0c6db6153ceaec534c726fb0bd9ed6a3e821269b"
       },
       {
         "path": "test/oneshell-133-distribution-test.py",
@@ -857,7 +872,7 @@
     "decision": "KEEP",
     "intent": "Install LARA/2 with three independently eligible routes and recurrent bounded prepublication correction; preserve exact original A, PNGs, historical oracles and no cognitive authority.",
     "before_assessment": "MNA and iKCP preserve eligible RAW anchors but cannot recover alternative transport when scope is missing or refuted. LARA/1 limited repair to one RAW recomputation.",
-    "after_assessment": "Exact ten pre-PR blobs and reader bindings transferred to Git; pre-PR records 131072 finite cases, 69 named controls and 16 new physical lesions, synthetic native adapters. Exact candidate native CI and actual client remain unobserved. Native R0 source counterexample identified during review: the exact original pre-PR omitted the required render-it-beside and before-ESITO clauses. Restored in 7996-byte prompt; native check still pending. AXON incremental transplant: eight exact candidate postimages; isolated laboratory records 131072 temporal cases, zero mismatches, 27 physical lesions rejected including inherited, 96 runtime controls, 3 Node wrappers. Corrected F01 reservation per carrier frame for cooperating adapters, F02 evidence renewal, F03 partial capture. Native CI of this successor not yet run; independent Project client still open. Prior exact-HEAD CI diagnostic identifies stale measured anatomy and stale generated census; README and developer guide now derive from authentic ancestor tree 78a60b4696214b1aef7539822cf71531f5c98cb6 (607 tracked files, 7819.067 decimal kB; K1 39, legacy handoff 26, FIELD/3 35 tracked inputs); preserve all measurement and mutation oracles. Exact new census still required.",
+    "after_assessment": "Exact ten pre-PR blobs and reader bindings transferred to Git; pre-PR records 131072 finite cases, 69 named controls and 16 new physical lesions, synthetic native adapters. Exact candidate native CI and actual client remain unobserved. Native R0 source counterexample identified during review: the exact original pre-PR omitted the required render-it-beside and before-ESITO clauses. Restored in 7996-byte prompt; native check still pending. AXON incremental transplant: eight exact candidate postimages; isolated laboratory records 131072 temporal cases, zero mismatches, 27 physical lesions rejected including inherited, 96 runtime controls, 3 Node wrappers. Corrected F01 reservation per carrier frame for cooperating adapters, F02 evidence renewal, F03 partial capture. Native CI of this successor not yet run; independent Project client still open. Prior exact-HEAD CI diagnostic identifies stale measured anatomy and stale generated census; README and developer guide now derive from authentic ancestor tree 78a60b4696214b1aef7539822cf71531f5c98cb6 (607 tracked files, 7819.067 decimal kB; K1 39, legacy handoff 26, FIELD/3 35 tracked inputs); preserve all measurement and mutation oracles. Exact new census still required. Exact native anatomy fix validated: 17/20 runs successful at 5b0e2cdb. Native census proposal and independent matching diagnostics installed at 65383ddd. Qualification native gate hit ETIMEDOUT after shared 300s; peer successful exact source successor step took 316s for repository-simplification and decision-control. Disaggregate eight unchanged native groups into sequential individually bounded subprocesses; require each positive count and zero failure; keep all GOLD positives/negatives and physical mutation step. Dedicated 480s provenance group and 20-minute job envelope. Additive orchestrator oracle locally passes with synthetic execution (24 negative cases and four physical helper lesions killed, restored). No native result claimed for successor; regenerate its census.",
     "next_action": "Acquire the native candidate census from the existing read-only proposal job, commit the generated receipt, reconcile all voting oracles and exact received package. Actual native manifestation remains external.",
     "rollback": "Reviewed inverse source successor and native regeneration of receipts; do not replay, restart or modify the live cognitive session.",
     "falsifiers": [
@@ -895,6 +910,12 @@
         "hypothesis": "Historical anatomy snapshot still covers all candidate paths and distribution sizes.",
         "counterexample": "Prior snapshot had 604 tracked files; LARA adds three tests. Native Surface/Composition/Ranking/Access/Qualification first failing oracle Engineering measured anatomy; exact Git tree has 607 files.",
         "oracle": "test/repository-simplification-contract.test.mjs verifyMeasuredAnatomy; authentic candidate tree 78a60b4696214b1aef7539822cf71531f5c98cb6",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "One 300-second deadline can safely cover all eight independent native groups under current source/history cost.",
+        "counterexample": "Run 51679116612 qualification ETIMEDOUT; peer run 51679116571 exact source successor step succeeded in 316 seconds. New helper test rejects omission, empty result, failing group and timeout in each position; four physical helper lesions killed in isolated local test.",
+        "oracle": "test/cognitive-qualification.test.mjs additive orchestration oracle; all existing native groups and physical falsifiers retained",
         "status": "REFUTED"
       }
     ],

@@ -9040,6 +9040,17 @@
       "external_release": "BLOCKED_EXTERNAL",
       "files": [
         {
+          "path": ".github/workflows/response-assurance-mutations.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "7d0de4a437718540ebbc4d53a2e9b4e634f51483"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d45aff1cd82a80ccd8051eee64aef545bc84fbb9"
+          }
+        },
+        {
           "path": "README.md",
           "before": {
             "mode": "100644",
@@ -9117,6 +9128,17 @@
           }
         },
         {
+          "path": "scripts/cognitive-qualification-check.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "cd2569fcde0edb621ccecfc64dbc3fc66092e8bb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5faf55366b806d88229559bc031efb6e07db43e6"
+          }
+        },
+        {
           "path": "scripts/host-brand-plan.py",
           "before": {
             "mode": "100644",
@@ -9136,6 +9158,17 @@
           "after": {
             "mode": "100644",
             "sha": "ddd37dd2dcb1daada15395108a8cd6ea333ea110"
+          }
+        },
+        {
+          "path": "test/cognitive-qualification.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b6171430e95aafbefaa504918573912d284cdd4c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0c6db6153ceaec534c726fb0bd9ed6a3e821269b"
           }
         },
         {
