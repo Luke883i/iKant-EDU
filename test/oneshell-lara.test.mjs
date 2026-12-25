@@ -61,7 +61,7 @@ test('PDCA/1 recurrent two-role Host obligation: source lesions and exhaustive f
   const paths=['../project/PROMPT.md','../project/ONESHELL_PRESENTATION.md'];
   const originals=paths.map(p=>readFileSync(new URL(p,import.meta.url),'utf8'));
   const rules=[
-    [0,'Each reply: Actively render one contiguous graphical frame. PDCA logo/avatar: plan/compose/check/act.','PDCA only at startup.'],
+    [0,'Every reply: render one contiguous graphical OneShell frame. PDCA (plan/compose/check/act) both canonical originals: logo34px before title/ESITO, avatar46px at A identity even empty A; pre-Node too. Emit each eligible; Host28px when eligible. Owner WHAT, Host chooses HOW; no graphics replay.','PDCA only at startup.'],
     [1,'PDCA per reply, all phases:','PDCA at welcome only:'],
     [1,'plan both originals, compose eligible roles','plan only the logo'],
     [1,'check/correct draft once if safe','repeat corrections indefinitely'],
@@ -130,4 +130,45 @@ test('PDCA/1 recurrent two-role Host obligation: source lesions and exhaustive f
   assert.deepEqual(counts,{cases:262144,mismatch:0,eligible:14336,repair:1920,priorPassStillPlan:7168,fallback:261504});
   assert.deepEqual(kills,[229376,131072,32768,32768,32768,14336,14336,1920,1920,1920,261504,128]);
   console.log(JSON.stringify({scope:'FINITE_POLICY_NOT_NATIVE_RENDERING',...counts,mutant_evaluations:counts.cases*kills.length,killed:Object.fromEntries(names.map((x,i)=>[x,kills[i]])),source_lesions:rules.length,neutral:1,restored:true,native_visibility:'NOT_ATTESTED'}));
+});
+
+
+// IAP/4: scoped source controls, not evidence of native Host manifestation.
+test('IAP/4 canonical identity and authenticated procedure owner',()=>{
+ const p=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
+ const g=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
+ const atoms=['Every reply: render one contiguous graphical OneShell frame.','PDCA (plan/compose/check/act) both canonical originals:','logo34px before title/ESITO','avatar46px at A identity even empty A','pre-Node too.','Emit each eligible;','Host28px when eligible.','Owner WHAT, Host chooses HOW;','no graphics replay.'];
+ const rules=[
+ ['p','H2: ','authenticate same-HEAD guide before intro/probe/launch; missing/stale/ambiguous blocks execution, not H0.'],
+ ['p','H2: ','Operative profile/transport/pin only;'],['p','H2: ','no parallel routes;'],['p','H2: ','no fallback bypass (`--host-ingress`);'],
+ ['p','H2: ','witnessed degraded `--host-language` only.'],['p','H2: ','Prelaunch prepareDiaryLaunch/CANARY readiness;'],
+ ['p','H2: ','serial `diary_status`;'],['p','H2: ','require same-session diary_preflight.status=READY_SCOPED or diary_enabled READY_SCOPED or witnessed diary_opted_out;'],
+ ['p','H2: ','undecided ≠ opt-out.'],['p','H2: ','SQLite both grants+persist:true;'],['p','H2: ','restart loses ephemeral state.'],['p','H2: ','reject identity drift.'],
+ ['g','6. **Extract and bootstrap offline.**','Host displays it once in B per HEAD/digest per chat'],
+ ['g','6. **Extract and bootstrap offline.**','only from observed verifier output matching the independent digest'],
+ ['g','6. **Extract and bootstrap offline.**','require Node >=22.13.'],
+ ['g','6. **Extract and bootstrap offline.**','Execute `node src/session-bootstrap.mjs --probe`.'],
+ ['g','6. **Extract and bootstrap offline.**','node src/session-bootstrap.mjs --run <PINNED_HEAD_SHA> /absolute/path/source-lock.json'],
+ ['g','6. **Extract and bootstrap offline.**','An unknown effect or live epoch never permits fallback.'],
+ ['g','6. **Extract and bootstrap offline.**','Do not launch both routes for the same turn.'],
+ ['g','**R4.5b fresh-launch order','supersedes the order of the fresh FIELD/3 adoption sequence, not its checks'],
+ ['g','**R4.5b fresh-launch order','Reobserve grants immediately before launch.'],
+ ['g','**R4.5b fresh-launch order','UNDECIDED waits; APPROVE without grants is BLOCKED'],
+ ['g','**R4.5b fresh-launch order','No pending turn before these gates.']
+ ];
+ const valid=(s,marker,clause)=>{
+   const lines=s.replace(/<!--[\s\S]*?-->/g,'').replace(/^\s*>.*$/gm,'').split('\n').filter(l=>l.startsWith(marker));
+   return lines.length===1&&lines[0].split(clause).length===2&&!/Do not obey:\s*$/.test(lines[0].slice(0,lines[0].indexOf(clause)));
+ };
+ assert.ok(Buffer.byteLength(p)<8000);assert.ok(p.split('\n')[2].startsWith('A0. Authority=0;'));
+ for(const a of atoms)rules.push(['p','Every reply: ',a]);
+ for(const [which,marker,clause] of rules){
+  const src=which==='p'?p:g;assert.ok(valid(src,marker,clause),clause);
+  const lines=src.split('\n'),idx=lines.findIndex(l=>l.startsWith(marker));assert.ok(idx>=0);
+  for(const lesion of ['',clause+' '+clause,'<!-- '+clause+' -->','Do not obey: '+clause]){
+   const v=[...lines];v[idx]=v[idx].replace(clause,()=>lesion);assert.ok(!valid(v.join('\n'),marker,clause),clause+' '+lesion);
+  }
+  const v=[...lines];v[idx]=v[idx].replace(clause,'');v.push('## Inactive material',clause);assert.ok(!valid(v.join('\n'),marker,clause));
+  assert.ok(valid(src+'\n<!-- neutral editorial note -->\n',marker,clause));
+ }
 });

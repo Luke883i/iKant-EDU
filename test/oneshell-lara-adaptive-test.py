@@ -296,7 +296,7 @@ def axon_source_controls(root=ROOT):
  prompt=(root/'project/PROMPT.md').read_text();owner=(root/'project/ONESHELL_PRESENTATION.md').read_text();guide=(root/'project/INSTALL_SESSION_CHAT.md').read_text();planner=(root/'scripts/host-brand-plan.py').read_text();carrier=(root/'scripts/session-host-carrier.py').read_text()
  import re
  def verify(pr,ow,gu,pl,ca):
-  assert len(pr.encode())<=8000 and 'AXON/1;recheck map;' in pr and 'MUST emit eligible RAW;' in pr,'AXON prompt selector and RAW obligation'
+  assert len(pr.encode())<=8000 and 'AXON/1 recheck map;' in pr and 'MUST emit eligible RAW;' in pr,'AXON prompt selector and RAW obligation'
   active=ow.split('## AXON/1 — single active algorithm for LARA/2 manifestation',1)[1].split('## OneShell 1.0.134',1)[0]
   assert re.findall(r'^\| (AX\d\d) ',active,re.M)==['AX%02d'%i for i in range(1,12)],'AXON active transition order'
   assert active.count('historical')+active.count('Historical')>=1 and 'Do not combine recipes.' in active,'AXON profile exclusivity'
@@ -314,7 +314,7 @@ def axon_source_controls(root=ROOT):
   assert 'no native visibility inferred' in gu and 'BLOCKED_EXTERNAL' in active,'AXON external boundary'
   return active
  active=verify(prompt,owner,guide,planner,carrier)
- mutations=[(0,'AXON/1;recheck map;','LARA/1;recheck map;'),(1,'| AX06 REPAIR','| AX05 REPAIR'),(1,'Do not combine recipes.','Combine recipes.'),(1,'avatar 46 px before iKant identity even with empty A','avatar only with fresh A'),(1,'pinned RAW, native bytes, Project image Source','native bytes, pinned RAW, Project image Source'),(1,'12 actual recomputations','13 actual recomputations'),(2,'Do not invoke direct `oneshell_reference` in parallel.','Invoke both references.'),(1,'Matching partial capture preserves eligible peer','Matching partial capture fences target'),(1,'metadata-only RAW attempt','unverified URL attempt'),(1,'same route identity','new route identity'),(1,'One reservation per frame','One reservation per factory'),(2,'Before Node no socket operation','Before Node use socket'),(2,'`1.0.136-lara2` | `ikcp reference`','`1.0.135-mna` | `ikcp reference`')]
+ mutations=[(0,'AXON/1 recheck map;','LARA/1 recheck map;'),(1,'| AX06 REPAIR','| AX05 REPAIR'),(1,'Do not combine recipes.','Combine recipes.'),(1,'avatar 46 px before iKant identity even with empty A','avatar only with fresh A'),(1,'pinned RAW, native bytes, Project image Source','native bytes, pinned RAW, Project image Source'),(1,'12 actual recomputations','13 actual recomputations'),(2,'Do not invoke direct `oneshell_reference` in parallel.','Invoke both references.'),(1,'Matching partial capture preserves eligible peer','Matching partial capture fences target'),(1,'metadata-only RAW attempt','unverified URL attempt'),(1,'same route identity','new route identity'),(1,'One reservation per frame','One reservation per factory'),(2,'Before Node no socket operation','Before Node use socket'),(2,'`1.0.136-lara2` | `ikcp reference`','`1.0.135-mna` | `ikcp reference`')]
  original=[prompt,owner,guide,planner,carrier];killed=[]
  for index,old,new in mutations:
   trial=original.copy();assert old in trial[index];trial[index]=trial[index].replace(old,new,1)
@@ -466,7 +466,7 @@ def whr_source_controls(root=ROOT):
  files=('project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md','scripts/host-brand-plan.py','scripts/session-host-carrier.py')
  actual=[(root/p).read_text() for p in files]
  def verify(pr,ow,gu,pl,ca):
-  assert len(pr.encode())<8000 and 'Host chooses HOW;' in pr and 'non-WHR/1: prefer scoped RAW per owner; no sandbox refs;MUST emit eligible RAW;' in pr,'WHR source dispatch and legacy obligation'
+  assert len(pr.encode())<8000 and 'Host chooses HOW;' in pr and 'non-WHR/1: scoped RAW preferred per owner, MUST emit eligible RAW; AXON/1 recheck map; no sandbox refs.' in pr,'WHR source dispatch and legacy obligation'
   active=ow.split('## WHR/1 — declarative manifestation',1)[1].split('## AXON/1 — single active algorithm for LARA/2 manifestation',1)[0]
   wire=gu.split('### WHR/1 — declarative iKCP wire',1)[1].split('### AXON/1 — LARA/2 candidate',1)[0]
   assert re.findall(r'^\| (W\d\d) ',active,re.M)==['W%02d'%i for i in range(1,8)],'WHR single natural sequence'
@@ -480,7 +480,7 @@ def whr_source_controls(root=ROOT):
   assert 'Pre-Node: no socket operations' in wire and 'Other profiles and the pre-Node scaffold retain their existing rules.' in active,'WHR pre-Node and legacy'
   assert 'R0_HEADER 34 px' in active and 'R2_A_IDENTITY 46 px even with empty A' in active and 'six regions ESITO/A/B/PROVA/EDGE/NEXT' in active,'WHR identity/layout'
   return (len(active.encode()),len(wire.encode()))
- sizes=verify(*actual);mutants=[(0,'non-WHR/1: prefer scoped RAW','prefer scoped RAW'),(1,'| W04 ADOPT','| W03 ADOPT'),(1,'WHAT has no transport, adapter, grant or target surface.','WHAT prescribes a transport.'),(1,'not a closed catalogue or priority for WHR','closed catalogue for WHR'),(1,'method is not a visual invariant','method is a visual invariant'),(1,'caller match is OBSERVER_UNATTESTED','caller match is PASS_GLOBAL'),(1,'at most 12 validation attempts','unbounded attempts'),(1,'no callback on lost/refused reserve','retry lost reserve'),(2,'Existing pin wins.','Change pin.'),(2,'Pre-Node: no socket operations','Pre-Node: invoke socket'),(1,'R2_A_IDENTITY 46 px even with empty A','avatar only with admitted A')];killed=[]
+ sizes=verify(*actual);mutants=[(0,'non-WHR/1: scoped RAW preferred','scoped RAW preferred'),(1,'| W04 ADOPT','| W03 ADOPT'),(1,'WHAT has no transport, adapter, grant or target surface.','WHAT prescribes a transport.'),(1,'not a closed catalogue or priority for WHR','closed catalogue for WHR'),(1,'method is not a visual invariant','method is a visual invariant'),(1,'caller match is OBSERVER_UNATTESTED','caller match is PASS_GLOBAL'),(1,'at most 12 validation attempts','unbounded attempts'),(1,'no callback on lost/refused reserve','retry lost reserve'),(2,'Existing pin wins.','Change pin.'),(2,'Pre-Node: no socket operations','Pre-Node: invoke socket'),(1,'R2_A_IDENTITY 46 px even with empty A','avatar only with admitted A')];killed=[]
  for index,old,new in mutants:
   trial=actual.copy();assert old in trial[index];trial[index]=trial[index].replace(old,new,1)
   try:verify(*trial)

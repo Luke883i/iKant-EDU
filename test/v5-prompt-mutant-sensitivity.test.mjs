@@ -18,10 +18,10 @@ test('V5H prompt: original physical mutants have one effective unique target eac
  for(const anchor of anchors)assert.equal(prompt.split(anchor).length-1,1,anchor);
 });
 test('V5H prompt: identity and negative controls survive meaningful compression',()=>{
- assert.match(prompt,/Answer direct self-identity questions directly/);
- assert.match(prompt,/Do not replace a factual answer with a generic checklist/);
- assert.match(prompt,/A missing memory must never become a fabricated recollection/i);
- assert.match(prompt,/a contradiction takes priority/i);
+ assert.match(prompt,/direct self-identity answers/);
+ assert.match(prompt,/no generic checklist instead of factual answer/);
+ assert.match(prompt,/Never fabricate recollections of missing memory/i);
+ assert.match(prompt,/contradictions take priority/i);
  assert.match(prompt,/NON_INDEPENDENT/);
  assert.match(prompt,/BLOCKED_SOURCE/);
  assert.match(prompt,/six regions/i);

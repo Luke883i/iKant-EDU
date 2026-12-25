@@ -460,7 +460,7 @@ check(raw_roles(raw(observations=[dict(local_obs,outcome='DENIED_ALL')]))==[])
 # Documentary source mutation controls, independent of the renderer.
 prompt=(root/'project/PROMPT.md').read_text(encoding='utf-8')
 story=(root/'project/ONESHELL_PRESENTATION.md').read_text(encoding='utf-8')
-clauses=[(0,'prefer scoped RAW per owner'),(1,'No default derivative, matrix, SVG tracing, decoder or HTML preview'),(1,'never a hard-coded successor self-reference or mutable branch'),(1,'never a cached field_plan, Host or duplicate'),(1,'allow_geometry=False'),(1,'A positively established omission before emission is an authoring defect'),(1,'Explicit denial or authored-but-missing evidence still excludes the relevant adapter')]
+clauses=[(0,'scoped RAW preferred per owner'),(1,'No default derivative, matrix, SVG tracing, decoder or HTML preview'),(1,'never a hard-coded successor self-reference or mutable branch'),(1,'never a cached field_plan, Host or duplicate'),(1,'allow_geometry=False'),(1,'A positively established omission before emission is an authoring defect'),(1,'Explicit denial or authored-but-missing evidence still excludes the relevant adapter')]
 def source_guard(values):
  return len(values[0].encode('utf-8'))<=8000 and all(clause in values[i] for i,clause in clauses)
 check(source_guard([prompt,story]))

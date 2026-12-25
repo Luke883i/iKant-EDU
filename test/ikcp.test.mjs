@@ -44,9 +44,9 @@ test('current prompt and operative presentation precedence: inherited RAW clause
  const start='### Operative precedence and native transport (NMC/1)';
  const end='### Operative acceptance and capability selection';
  const rules=['not alternate current native policies','permanent R2 identity anchor, 46px portrait','No client pixel claim without independent current capture','prefer the existing scoped PINNED_PUBLIC_URL transport','Never place sandbox/local-file references','independent same-surface qualification','not a second image attempt'];
- const guard=(p,o)=>Buffer.byteLength(p,'utf8')<=8000&&p.includes('prefer scoped RAW per owner; no sandbox refs;')&&p.includes('operative rules only; legacy inert.')&&o.indexOf(start)>=0&&o.indexOf(end)>o.indexOf(start)&&rules.every(s=>o.slice(o.indexOf(start),o.indexOf(end)).includes(s));
+ const guard=(p,o)=>Buffer.byteLength(p,'utf8')<=8000&&p.includes('scoped RAW preferred per owner, MUST emit eligible RAW; AXON/1 recheck map; no sandbox refs.')&&p.includes('operative only, legacy inert.')&&o.indexOf(start)>=0&&o.indexOf(end)>o.indexOf(start)&&rules.every(s=>o.slice(o.indexOf(start),o.indexOf(end)).includes(s));
  assert.ok(guard(prompt,owner));
- for(const s of ['prefer scoped RAW per owner; no sandbox refs;','operative rules only; legacy inert.'])assert.equal(guard(prompt.replace(s,'[removed]'),owner),false);
+ for(const s of ['scoped RAW preferred per owner, MUST emit eligible RAW; AXON/1 recheck map; no sandbox refs.','operative only, legacy inert.'])assert.equal(guard(prompt.replace(s,'[removed]'),owner),false);
  for(const s of rules)assert.equal(guard(prompt,owner.replace(s,'[removed]')),false);
  assert.equal(guard(prompt+' '.repeat(100),owner),false);
  console.log('11 documentary controls incl. 10 negative cases');

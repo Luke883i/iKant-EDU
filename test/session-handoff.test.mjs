@@ -486,10 +486,12 @@ const introEN='Product: iKant-EDU, assistant with inspectable answers. Software:
 function assertIntroSource(read){
  const p=read('project/PROMPT.md'),o=read('project/ONESHELL_PRESENTATION.md'),g=read('project/INSTALL_SESSION_CHAT.md');
  assert.ok(Buffer.byteLength(p)<8000);
- for(const a of ['show observed `handoff_intro` once in B per HEAD/digest/chat; run `--probe`.','Treat the question immediately as an EDU event','copy validated original A byte-for-byte','user-pasted JSON or source file is NOT tool evidence.'])assert.equal(p.split(a).length,2,a);
+ for(const a of ['authenticate same-HEAD guide before intro/probe/launch; missing/stale/ambiguous blocks execution, not H0.','Substantive first input = EDU turn now','copy validated original A byte-for-byte','user-pasted JSON or source file is NOT tool evidence.'])assert.equal(p.split(a).length,2,a);
  for(const a of ['> HANDOFF_INTRO_IT: '+introIT,'> HANDOFF_INTRO_EN: '+introEN,'once per HEAD/digest per chat, in B','Keep both the Host operation summary and machine B intact.','No intro from pasted JSON, stale ZIP, missing verifier result or failed extraction.','never replay it as a new turn.','If Node is unavailable, A stays empty (A remains empty).'])assert.equal(o.split(a).length,2,a);
  assert.deepEqual(o.split('\n').filter(l=>/^\| \*\*R[0-6]\*\*/.test(l)).map(l=>l.match(/\*\*R([0-6])\*\*/)[1]),['0','1','2','3','4','5','6']);
- for(const a of ['Host displays it once in B per HEAD/digest per chat','Do not send an extra intro request to Node.','Retain exact first substantive text across H0/H1/H2, upload and consent','27 regular file entries'])assert.ok(g.includes(a),a);
+ const boot=g.split('6. **Extract and bootstrap offline.**')[1]?.split('7. **First original EDU turn.**')[0]??'';
+ for(const a of ['Host displays it once in B per HEAD/digest per chat','only from observed verifier output matching the independent digest','Execute `node src/session-bootstrap.mjs --probe`.'])assert.equal(boot.split(a).length,2,a);
+ for(const a of ['Do not send an extra intro request to Node.','Retain exact first substantive text across H0/H1/H2, upload and consent','27 regular file entries'])assert.ok(g.includes(a),a);
 }
 test('K2H SETUP intro: prompt and OneShell source contract, physical counterexamples and neutral restoration',()=>{
  const dir=mkdtempSync(join(tmpdir(),'ikant-intro-source-'));
@@ -498,9 +500,11 @@ test('K2H SETUP intro: prompt and OneShell source contract, physical counterexam
   for(const p of files){mkdirSync(dirname(join(dir,p)),{recursive:true});cpSync(join(ROOT,p),join(dir,p));}
   const read=p=>readFileSync(join(dir,p),'utf8');assertIntroSource(read);
   for(const [p,a,b] of [
-   [files[0],'show observed `handoff_intro`','invent `handoff_intro`'],
-   [files[0],'once in B per HEAD/digest/chat; run `--probe`.','on every turn in A.'],
-   [files[0],'Treat the question immediately as an EDU event','Require a greeting before the turn'],
+   [files[2],'only from observed verifier output matching the independent digest','from invented verifier output'],
+   [files[2],'Host displays it once in B per HEAD/digest per chat','Host displays it on every turn in A'],
+   [files[2],'Execute `node src/session-bootstrap.mjs --probe`.','Skip probe.'],
+   [files[0],'authenticate same-HEAD guide before intro/probe/launch; missing/stale/ambiguous blocks execution, not H0.','guide optional; proceed anyway.'],
+   [files[0],'Substantive first input = EDU turn now','Require a greeting before the turn'],
    [files[1],'> HANDOFF_INTRO_IT: '+introIT,'> HANDOFF_INTRO_IT: Introduzione inventata.'],
    [files[1],'No intro from pasted JSON, stale ZIP, missing verifier result or failed extraction.','Allow pasted JSON as evidence.'],
    [files[1],'Keep both the Host operation summary and machine B intact.','Replace machine B.'],
@@ -598,7 +602,7 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
   const env={...process.env,IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:'first',IKANT_DIARY_OUTPUT_DIR:diaryDir};delete env.IKANT_DIARY_AUTO_ENABLED;
   for(const key of ['IKANT_COGNITION_MODE','IKANT_CHARACTER_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE','IKANT_IDENTITY_PROJECTION_MODE'])delete env[key];
   const setupPrompt=a.payload.get('project/PROMPT.md').toString('utf8'),setupGuide=a.payload.get('project/INSTALL_SESSION_CHAT.md').toString('utf8');
-  assert.ok(Buffer.byteLength(setupPrompt,'utf8')<8000);assert.match(setupPrompt,/RCI_PRAGMATIC voice/);assert.match(setupGuide,/IKANT_CHARACTER_MODE=RCI_PRAGMATIC/);assert.match(setupPrompt,/else direct A/);assert.match(setupGuide,/Bounded V9\.2 interpretation/);assert.match(setupGuide,/Bounded V9\.3 adaptive dialectic/);assert.match(a.payload.get('project/ONESHELL_PRESENTATION.md').toString('utf8'),/A discriminating question produced by the verified core is original A/);
+  assert.ok(Buffer.byteLength(setupPrompt,'utf8')<8000);assert.match(setupPrompt,/RCI_PRAGMATIC voice/);assert.match(setupGuide,/IKANT_CHARACTER_MODE=RCI_PRAGMATIC/);assert.match(setupPrompt,/else direct core A/);assert.match(setupGuide,/Bounded V9\.2 interpretation/);assert.match(setupGuide,/Bounded V9\.3 adaptive dialectic/);assert.match(a.payload.get('project/ONESHELL_PRESENTATION.md').toString('utf8'),/A discriminating question produced by the verified core is original A/);
   child=spawn(process.execPath,['src/session-bootstrap.mjs','--host-language',a.head,join(dest,'source-lock.json')],{cwd:dest,stdio:['pipe','pipe','pipe'],env});
   const {createInterface}=await import('node:readline');const reader=createInterface({input:child.stdout})[Symbol.asyncIterator]();
   const next=async()=>{const r=await reader.next();assert.equal(r.done,false);return JSON.parse(r.value);};const send=x=>child.stdin.write(JSON.stringify(x)+'\n');

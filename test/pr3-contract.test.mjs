@@ -12,9 +12,9 @@ test('PR3 PROMPT: explicit session-chat local runner is not auto-activated by pr
  'The host must never claim an unobserved runtime call.','user-pasted JSON or source file is NOT tool evidence.',
  'OneShell','six regions','EXTERNAL','TARGET_RUNTIME','SOURCE'])
  assert.ok(prompt.toLowerCase().includes(s.toLowerCase()),s);
- assert.match(prompt,/first message is already a substantive EDU turn/i);
+ assert.match(prompt,/Substantive first input = EDU turn now/i);
  assert.match(prompt,/Never request `I ACCEPT`/);
- for(const rule of ['intent/state/actors/effects/acceptance/consent','SOURCE AND TARGET_RUNTIME AND EXTERNAL','A missing memory must never become a fabricated recollection','Answer direct self-identity questions directly','The host must never claim an unobserved runtime call.','Do not assert persistent memory','Qualified turns consume diary disposition','Falsify forged receipt'])assert.ok(prompt.includes(rule),rule);
+ for(const rule of ['intent/state/actors/effects/acceptance/consent','SOURCE AND TARGET_RUNTIME AND EXTERNAL','Never fabricate recollections of missing memory','direct self-identity answers','The host must never claim an unobserved runtime call.','Do not assert persistent memory','Qualified turns consume diary disposition','Falsify forged receipt'])assert.ok(prompt.includes(rule),rule);
  assert.equal(doc.surface_contract.SESSION_CHAT_LOCAL_NODE.mcp,false);
  assert.equal(doc.surface_contract.LOCAL_MCP_SOFTWARE.implicit_chat_tool,false);
  assert.equal(doc.result_ceiling,'PASS_SCOPED_SOURCE_TARGET_NATIVE_ONLY; D8_BLOCKED_EXTERNAL');
@@ -22,21 +22,24 @@ test('PR3 PROMPT: explicit session-chat local runner is not auto-activated by pr
 test('PR3 PROMPT negative: never infer native iKant or deployment from method-only',()=>{
  assert.match(prompt,/No observed runner => HOST_METHOD_ONLY/);
  assert.match(prompt,/copy validated original A byte-for-byte/);
- assert.match(prompt,/no seventh semantic slot/);
+ assert.match(prompt,/six regions only/);
  assert.match(prompt,/Do not assert persistent memory/i);
  assert.match(prompt,/UNKNOWN is not PASS/);
  assert.deepEqual(doc.nodes.filter(x=>x.scope==='EXTERNAL').map(x=>x.state),['BLOCKED_EXTERNAL','BLOCKED_EXTERNAL']);
 });
 
 test('PR3 BOOT PROMPT: first-turn startup protocol is bounded and never invented',()=>{
- for(const p of ['P0B','--probe','--run <HEAD>','session-bootstrap.mjs','source-lock','GitHub','HOST_METHOD_ONLY','persist:true','SQLite','Node >=22.13'])assert.ok(prompt.includes(p),p);
+ for(const p of ['P0B','session-bootstrap.mjs','source-lock','GitHub','HOST_METHOD_ONLY','persist:true','SQLite','authenticate same-HEAD guide before intro/probe/launch; missing/stale/ambiguous blocks execution, not H0.','SESSION_CHAT_LOCAL_NODE: guide `--run`'])assert.ok(prompt.includes(p),p);
+ const guide=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
+ const boot=guide.split('6. **Extract and bootstrap offline.**')[1]?.split('7. **First original EDU turn.**')[0]??'';
+ for(const p of ['require Node >=22.13.','Execute `node src/session-bootstrap.mjs --probe`.','node src/session-bootstrap.mjs --run <PINNED_HEAD_SHA> /absolute/path/source-lock.json'])assert.ok(boot.includes(p),p);
  assert.equal(doc.bootstrap_dod.length,8);
  assert.equal(doc.bootstrap_dod.at(-1).state,'BLOCKED_EXTERNAL');
 });
 
 test('HANDOFF prompt negative: offline-only transfer, no DNS/network retries',()=>{
  const p=prompt.toLowerCase();
- for(const token of ['negative offline gate','dns','git clone','git fetch','curl','wget','npm install','network retries','reconstructing large files','ask for one zip','source-lock.json','conversation handoff package','do not invent rendering, authority, links'])
+ for(const token of ['offline: no container dns','dns','git clone','git fetch','curl','wget','npm install','network retries','reconstructing large files','ask for one zip','source-lock.json','conversation handoff package','no invented rendering/authority/links'])
   assert.ok(p.includes(token),token);
  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
 });
@@ -60,7 +63,7 @@ test('HANDOFF release policy: authenticate URL and digest without optional downl
 
 test('HANDOFF preview: candidate branch experiments must be explicitly labelled, never mistaken for main',()=>{
  const p=prompt.toLowerCase();
- assert.ok(p.includes('candidate only labeled candidate_test'));
+ assert.ok(p.includes('candidate label candidate_test only'));
  assert.ok(p.includes('main'));
  const guide=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
  assert.ok(guide.includes('CANDIDATE_TEST'));
@@ -76,8 +79,8 @@ test('HANDOFF candidate PR: ZIP workflow triggers on feature and fix branch push
 
 test('H4.3/H4.4 Project Host layout is a conditional real UI action; source inventory has one owner',()=>{
  const p=prompt.toLowerCase();
- for(const tok of ['actively render one contiguous graphical frame',
-   'no seventh semantic slot','markdown fallback','host-observed operations',
+ for(const tok of ['every reply: render one contiguous graphical oneshell frame',
+   'six regions only','markdown fallback','host-observed operations',
    'not_attested','source_files','trusted verifier','source-lock.json'])
   assert.ok(p.includes(tok),tok);
  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
@@ -119,7 +122,7 @@ test('BRAND prompt+DoD: exact canonical OneShell header, no seventh slot or unve
  for(const phrase of ['assets/branding/ikant-oneshell.png','SHA-256 readback',
     'light patch','R0','R1','R2','R3','R4','R5','R6','six semantic slots'])
   assert.ok(owner.toLowerCase().includes(phrase.toLowerCase()),phrase);
- assert.match(p,/no seventh semantic slot/);
+ assert.match(p,/six regions only/);
  assert.match(owner,/\*\*Unlabelled A\*\*/);
  assert.match(owner,/\*\*Host\/Local Agent\*\*/);
  assert.equal(Buffer.byteLength(p,'utf8')<=8000,true);
