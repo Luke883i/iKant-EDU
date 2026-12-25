@@ -1782,7 +1782,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 98ebb589cadb121372a4ab45652215ddeacbc4a4",
-        "after": "100644 blob b86060f05a014739fc83baf751937c046bbb44eb"
+        "after": "100644 blob 5e25df1e6766ab71aa9e2e6786275a3474ae806d"
       },
       {
         "path": "docs/DOCUMENTATION_REGISTER.md",
@@ -1810,6 +1810,11 @@
         "after": "100644 blob d028eabadc6391df8f1aea85f138e661c0d80965"
       },
       {
+        "path": "scripts/cognitive-qualification-check.mjs",
+        "before": "100644 blob cd2569fcde0edb621ccecfc64dbc3fc66092e8bb",
+        "after": "100644 blob 9c4b5479ca3c5bc89192790a1381c4732ab1a8c6"
+      },
+      {
         "path": "scripts/k1-verify-build.mjs",
         "before": "100644 blob 3e6fdb5a6ac8e93085c3a6547a670efc216d5d7c",
         "after": "100644 blob 1e0a16249f720197630a33a9295b5b8dea3535ea"
@@ -1818,6 +1823,11 @@
         "path": "test/k1-build.test.mjs",
         "before": "100644 blob 69987ea5aa040b92c13f985420828e5b2a79e4b5",
         "after": "100644 blob 2f5be16864020f5b9ace554d902b811ec9392a03"
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "before": "100644 blob fce5d8ecf79f9a1c8dab498e081e7ae77eaa5436",
+        "after": "100644 blob bb6c4fea324155b180e6cf51806cc999a32e2dec"
       }
     ],
     "before_next": "ENGINEERING",
@@ -1826,7 +1836,7 @@
     "decision": "KEEP",
     "intent": "Reuse existing K1 verifier, workflow, contract, dossier and native tests for CSBOMA continuous evidence and discoverable developer paths.",
     "before_assessment": "PR182 source assurance and PR184 AEB adapter are inherited; exact current main, periodic inventory and custody require further qualification.",
-    "after_assessment": "All eleven affected official preimages and candidate postimages bound to Git blobs. Scoped historical lab verified Living source regeneration, drift, denied lock graph, native corruption and read-only oracles; exact candidate CI and hosted schedule remain NOT_RUN.",
+    "after_assessment": "Initial candidate 7594e844: 12/20 hosted runs succeeded, K1 schema/signature and FIELD receipt join succeeded; five source successor consumer workflows failed the obsolete package pin oracle, two Product Integrity runs failed stale census, one qualification gate timed out. Scoped local authentic historical Git plus candidate package reproduces expected old/current SHA mismatch; exact repaired test passes including historical and forged current pins and physical drift restoration. Native qualification groups now isolate genealogy-heavy tests with unchanged per-process deadline and preserve all eight files. Exact hosted candidate CI and new census required; no release or operational acceptance.",
     "next_action": "Run exact candidate native CI, reconcile census, verify scheduled read-only observation and independent evidence replay; retain all external obligations.",
     "rollback": "Discard candidate commits, leave canonical source, release authority, runtime and state unchanged.",
     "falsifiers": [
@@ -1853,6 +1863,18 @@
         "counterexample": "Tampered predecessor, new source, policy drift, corrupt producer, missing evidence, expired artifact or scheduled signing authority must be rejected or alerted.",
         "oracle": "SB01-SB08 in test/k1-build.test.mjs, K1 scheduled observation and exact push verification",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Historical source pins remain immutable and resolve to the exact approved current successor.",
+        "counterexample": "Forge original or current successor SHA, or alter current package bytes; resolver must reject and restore.",
+        "oracle": "test/repository-simplification-contract.test.mjs: Engineering source resolver preserves previous pin, rejects forged successor and restores physical bytes",
+        "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Native operational qualification can isolate genealogy-heavy source test without losing any of the eight original files.",
+        "counterexample": "Missing group, nonzero child exit, timeout, failed or cancelled tests must block.",
+        "oracle": "scripts/cognitive-qualification-check.mjs; response-assurance-mutations.yml",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -1863,7 +1885,7 @@
       "selected_obligation": "E5",
       "next_obligation": "E2:H2-H6",
       "alternative": "Reuse existing K1 verification and source builder, test, contract, dossier, workflow and developer guides; reject a separate engine, auto-admission or new tracked paths.",
-      "risk": "Exact candidate hosted CI, actual signature capture, runtime/service inventory, legal applicability and independent review remain open.",
+      "risk": "Exact successor CI and census, real scheduled monitoring/current-main capture, vulnerability coverage, human acknowledgement, durable custody and independent review remain open; no release authority.",
       "survivors": "All inherited K0-K5, S01-S10 and Host acceptance obligations remain; no new cognitive runtime or grant; one bounded read-only scheduled job in existing workflow.",
       "stop_or_replan_reason": "Keep active canonical priority and stop on failed source, native oracle or independent witness.",
       "affected_acceptance": "OPEN",

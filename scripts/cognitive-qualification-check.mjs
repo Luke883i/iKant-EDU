@@ -20,8 +20,18 @@ for(const {id} of contract.responsibilities){
  assert.ok(names.some(l=>l.includes('GOLD '+id+' negative:')),'MISSING_EXECUTED_NEGATIVE:'+id);
 }
 const paths=['test/structured-cognitive-voice.test.mjs','test/semantic-generalization.test.mjs','test/cognitive-coordination.test.mjs','test/cognitive-qualification.test.mjs','test/session-transaction-recovery.test.mjs','test/repository-simplification-contract.test.mjs','test/decision-control-contract.test.mjs','test/w2-bounded-fallback.test.mjs'];
-const native=run(['--test','--test-reporter=tap',...paths]);
-const passed=Number(/^# pass (\d+)$/m.exec(native)?.[1]);
-assert.ok(passed>=paths.length);assert.match(native,/^# fail 0$/m);
+// The genealogy-heavy source contract runs in its own bounded subprocess.
+// Do not drop any original file or treat a timeout as a successful test.
+const history='test/repository-simplification-contract.test.mjs';
+const groups=[paths.filter(path=>path!==history),[history]];
+assert.deepEqual(groups.flat().sort(),[...paths].sort());
+let passed=0;
+for(const group of groups){
+ const native=run(['--test','--test-reporter=tap',...group]);
+ const count=Number(/^# pass (\d+)$/m.exec(native)?.[1]);
+ assert.ok(count>=group.length);assert.match(native,/^# fail 0$/m);
+ assert.match(native,/^# cancelled 0$/m);
+ passed+=count;
+}
 const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 console.log(JSON.stringify({schema:'ikant-operational-qualification-run/1',source,gold_responsibilities:contract.responsibilities.length,gold_named_tests:names.length,native_tests:passed,operational_native_groups:paths.length,external:'BLOCKED_EXTERNAL',scientific_benefit:'NOT_MEASURED'}));

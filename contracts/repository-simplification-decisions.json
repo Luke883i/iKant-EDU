@@ -9139,6 +9139,17 @@
           }
         },
         {
+          "path": "scripts/cognitive-qualification-check.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "cd2569fcde0edb621ccecfc64dbc3fc66092e8bb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9c4b5479ca3c5bc89192790a1381c4732ab1a8c6"
+          }
+        },
+        {
           "path": "scripts/k1-verify-build.mjs",
           "before": {
             "mode": "100644",
@@ -9158,6 +9169,17 @@
           "after": {
             "mode": "100644",
             "sha": "2f5be16864020f5b9ace554d902b811ec9392a03"
+          }
+        },
+        {
+          "path": "test/repository-simplification-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "fce5d8ecf79f9a1c8dab498e081e7ae77eaa5436"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bb6c4fea324155b180e6cf51806cc999a32e2dec"
           }
         }
       ]
