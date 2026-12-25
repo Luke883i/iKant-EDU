@@ -37,3 +37,17 @@ test('LARA/2 adaptive multichannel selection and controlled egress', () => {
   assert.equal(result.source.mutants, 13);
   assert.equal(result.native_visibility, 'NOT_ATTESTED');
 });
+
+ test('WHR/1 declarative WHAT HOW RESULT, open qualified methods and fail-closed capture', () => {
+  const run = spawnSync('python3', [fileURLToPath(new URL('./oneshell-lara-adaptive-test.py', import.meta.url)), '--whr-only'], { encoding: 'utf8', timeout: 120000 });
+  assert.equal(run.status, 0, run.stderr || String(run.error));
+  const result = JSON.parse(run.stdout);
+  assert.equal(result.campaign.cases, 16384);
+  assert.equal(result.campaign.mismatches, 0);
+  assert.equal(result.campaign.unsafe, 0);
+  assert.equal(result.source.mutants, 11);
+  assert.equal(result.native_visibility, 'NOT_ATTESTED');
+  assert.ok(result.controls.includes('WHR06 new qualified method accepted without priority'));
+  assert.ok(result.controls.includes('WHR27 forged independent proof rejected'));
+  assert.ok(result.controls.includes('WHR34 controlled one callback'));
+});

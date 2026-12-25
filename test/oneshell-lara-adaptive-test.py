@@ -228,6 +228,7 @@ def received_checks(m,src,ext,head,root,check):
  finally:
   c.close()
   worker.join(2)
+ whr_received_checks(m,src,ext,head,root,check)
 
 def axon_temporal(root=ROOT,quick=False):
  """Exhaustive cross-frame route transition domain (not a client probability).
@@ -323,6 +324,172 @@ def axon_source_controls(root=ROOT):
  assert verify(*original)==active
  return dict(checks=14,mutants=len(killed),killed=killed,active_presentation_words=len(active.split()),active_presentation_bytes=len(active.encode()),scope='STRUCTURAL_SOURCE_NOT_NATURAL_LANGUAGE_PROOF')
 
+# WHR/1 exercises the actual planner and current iKCP methods. Synthetic
+# observations are not grants or independent external capture.
+WHR='1.0.136-whr1'
+WHR_METHODS=('pinned_public_url','native_bytes','project_image_source','fixture-render-v4')
+def whr_offer(p,role,method,head):
+ raw=method=='pinned_public_url'
+ return dict(role=role,method=method,adapter='raw-markdown' if raw else method,handle=f'https://raw.githubusercontent.com/{p.brand.REPOSITORY}/{head}/assets/branding/{p.brand.SPECS[role][0]}' if raw else role+':'+method,asset_sha256=p.brand.SPECS[role][2],evidence_sha256='e'*64,qualification_observed=not raw,exposure='public_original_only' if raw else 'local_or_native')
+def whr_scope_fixture(p,binding,rights=3,public=3,mask=255,denied=False):
+ return dict(binding=binding,rights={r:bool(rights&(1<<i)) for i,r in enumerate(ROLES)},public_fetch_allowed=bool(public&1),public_attempt_authorized=bool(public&2),denial_observed=denied,offers=[whr_offer(p,r,m,binding['head']) for i,(r,m) in enumerate(itertools.product(ROLES,WHR_METHODS)) if mask&(1<<i)],refuted=[])
+def whr_choices(p,s,methods):
+ return {r:next((p.whr_route_id(e) for e in s['offers'] if (e['role'],e['method'])==(r,m)),None) if m else None for r,m in zip(ROLES,methods)}
+def whr_capture(p,w,h):
+ return dict(binding={**h['binding'],'what_sha256':sha(canon(w)),'how_sha256':sha(canon(h))},channel='NATIVE_CLIENT_CAPTURE',view=copy.deepcopy(w['view']),layout=copy.deepcopy(w['layout']),overflow=False,images=[dict(role=r['role'],anchor=r['anchor'],asset_sha256=r['asset_sha256'],natural=r['natural'],geometry=[r['display_px']]*2,loaded=True,visible=True,alt_fallback=False,first=True,inside=True) for r in w['roles'] if h['selected'][r['role']] is not None])
+def whr_controls(root=ROOT):
+ p,a,m=data(root,HEAD);r=recipe(phase='ADMITTED');r['configuration']=WHR;checks=[]
+ def ck(label,ok):assert ok,label;checks.append(label)
+ def reject(label,fn,reason):
+  try:fn()
+  except ValueError as e:ck(label,str(e)==reason)
+  else:raise AssertionError(label)
+ w=p.whr_what(r,'fixture',a,m);binding=p.whr_binding(w,r['surface']);s=whr_scope_fixture(p,binding);none={x:None for x in ROLES}
+ def choose(methods=('fixture-render-v4','native_bytes'),scope=s,what=w,**kw):return p.whr_how(what,scope,whr_choices(p,scope,methods),surface=r['surface'],**kw)
+ try:h=choose();h2=choose(('pinned_public_url','project_image_source'))
+ except ValueError as e:raise AssertionError('WHR06 new qualified method accepted without priority') from e
+ ck('WHR01 immutable WHAT independent of HOW',h['what_sha256']==h2['what_sha256']==sha(canon(w)) and sha(canon(h))!=sha(canon(h2)) and 'surface' not in w and 'transport' not in w and 'adapter' not in w)
+ alt=copy.deepcopy(r);alt['surface']='different-host';ck('WHR02 surface substitution keeps WHAT',p.whr_what(alt,'fixture',a,m)==w)
+ alt['view']['A']='wrong';ck('WHR03 A changes WHAT',p.whr_what(alt,'fixture',a,m)!=w)
+ corrupt=dict(a,logo=b'corrupt');reject('WHR04 authentic original required',lambda:p.whr_what(r,'fixture',corrupt,m),'WHR_ORIGINAL_INVALID')
+ bad=copy.deepcopy(m);bad['logo']['head']='0'*40;reject('WHR05 authentic metadata required',lambda:p.whr_what(r,'fixture',a,bad),'WHR_ORIGINAL_INVALID')
+ ck('WHR06 new qualified method accepted without priority',h['selected']['logo']['method']=='fixture-render-v4' and h['selected']['voice']['method']=='native_bytes')
+ bad=copy.deepcopy(s);bad['binding']['frame_id']='foreign';reject('WHR07 foreign scope rejected',lambda:choose(scope=bad),'WHR_SCOPE_INVALID')
+ bad=copy.deepcopy(s);bad['offers'][0]['handle']='https://example.invalid/false';reject('WHR08 arbitrary public URL rejected',lambda:choose(scope=bad),'WHR_OFFER_INVALID')
+ bad=copy.deepcopy(s);bad['offers'][3]['qualification_observed']=False;reject('WHR09 unqualified new method rejected',lambda:choose(scope=bad),'WHR_OFFER_INVALID')
+ bad=copy.deepcopy(s);bad['rights']['logo']=False;reject('WHR10 missing right rejected',lambda:choose(scope=bad),'WHR_METHOD_NOT_ELIGIBLE')
+ bad=copy.deepcopy(s);bad['public_fetch_allowed']=False;reject('WHR11 public flags required',lambda:choose(('pinned_public_url','native_bytes'),bad),'WHR_METHOD_NOT_ELIGIBLE')
+ reject('WHR12 eligible peer cannot be omitted',lambda:p.whr_how(w,s,none,surface=r['surface']),'WHR_ELIGIBLE_PEER_OMITTED')
+ reject('WHR13 common block rejects selection',lambda:choose(blocked=True),'WHR_METHOD_NOT_ELIGIBLE')
+ bad=copy.deepcopy(s);bad['denial_observed']=True;reject('WHR14 denial rejects selection',lambda:choose(scope=bad),'WHR_METHOD_NOT_ELIGIBLE')
+ uncertain=copy.deepcopy(w);uncertain['view']['identity']['new_image_attempt_eligible']=False;reject('WHR15 uncertain view rejects selection',lambda:choose(what=uncertain),'WHR_METHOD_NOT_ELIGIBLE')
+ bad=copy.deepcopy(s);bad['offers'][3]['asset_sha256']='0'*64;reject('WHR16 wrong selected digest rejected',lambda:choose(scope=bad),'WHR_METHOD_NOT_ELIGIBLE')
+ bad=copy.deepcopy(s);bad['refuted']=[dict(role='logo',adapter='fixture-render-v4',evidence_sha256='f'*64,outcome='PREFLIGHT_UNAVAILABLE')];reject('WHR17 scoped negative rejects route',lambda:choose(scope=bad),'WHR_METHOD_NOT_ELIGIBLE')
+ fresh=copy.deepcopy(s);fresh['offers'][3]['evidence_sha256']='a'*64;renewed=choose(scope=fresh);ck('WHR18 refreshed evidence retains route identity',p.whr_same_how(h,renewed) and sha(canon(h))!=sha(canon(renewed)))
+ fresh['offers'][3]['handle']='new';ck('WHR19 changed handle is not renewal',not p.whr_same_how(h,choose(scope=fresh)))
+ for how in (h,h2):ck('WHR20 identical semantic result different method '+how['selected']['logo']['method'],p.whr_result(w,how,whr_capture(p,w,how))==p.WHR_MATCHES[0])
+ cap=whr_capture(p,w,h);bad=copy.deepcopy(cap);bad['view']['A']='wrong';ck('WHR21 A mutation refuted',p.whr_result(w,h,bad)=='WHR_RESULT_SEMANTICS_REFUTED')
+ bad=copy.deepcopy(cap);bad['layout']['order'].reverse();ck('WHR22 layout mutation refuted',p.whr_result(w,h,bad)=='WHR_RESULT_SEMANTICS_REFUTED')
+ bad=copy.deepcopy(cap);bad['images'][0]['asset_sha256']='0'*64;ck('WHR23 original mutation refuted',p.whr_result(w,h,bad)=='WHR_RESULT_IMAGES_REFUTED')
+ bad=copy.deepcopy(cap);bad['images'][1]['geometry']=[1,1];ck('WHR24 geometry mutation refuted',p.whr_result(w,h,bad)=='WHR_RESULT_IMAGES_REFUTED')
+ bad=copy.deepcopy(cap);bad['images'].pop();ck('WHR25 missing expected peer refuted',p.whr_result(w,h,bad)=='WHR_RESULT_IMAGES_REFUTED')
+ bad=copy.deepcopy(cap);bad['binding']['frame_id']='foreign';ck('WHR26 stale capture refuted',p.whr_result(w,h,bad)=='WHR_RESULT_SCOPE_REFUTED')
+ bad=copy.deepcopy(cap);bad['independent_observer']=True;ck('WHR27 forged independent proof rejected',p.whr_result(w,h,bad)=='WHR_RESULT_SCOPE_REFUTED')
+ ck('WHR28 absence not acceptance',p.whr_result(w,h,None)=='WHR_RESULT_NOT_OBSERVED')
+ partial=whr_scope_fixture(p,binding,rights=1);ph=choose(('fixture-render-v4',None),partial);ck('WHR29 faithful partial not dual',p.whr_result(w,ph,whr_capture(p,w,ph))==p.WHR_MATCHES[1])
+ empty=whr_scope_fixture(p,binding,rights=0);eh=choose((None,None),empty);ck('WHR30 zero not dual',p.whr_result(w,eh,whr_capture(p,w,eh))==p.WHR_MATCHES[2])
+ ck('WHR31 no native pass from caller',all('UNATTESTED' in p.whr_result(w,how,whr_capture(p,w,how)) for how in (h,ph,eh)))
+ bad=copy.deepcopy(h);bad['what_sha256']='0'*64;ck('WHR32 inconsistent HOW rejected',p.whr_result(w,bad,whr_capture(p,w,bad))=='WHR_RESULT_SCOPE_REFUTED')
+ exact=canon({'what':w,'how':h});calls=[];reserved=False
+ def reserve(d):
+  nonlocal reserved
+  if reserved:return {'status':'BLOCKED'}
+  reserved=True;return dict(status='WHR_PUBLICATION_RESERVED',frame_id=w['frame_id'],what_sha256=sha(canon(w)),how_sha256=d,challenge='fixture')
+ def factory(res=reserve):return p.whr_publisher(w,h,expected_what_sha256=sha(canon(w)),expected_how_sha256=sha(canon(h)),expected_challenge='fixture',assets=a,reserve=res,publish=lambda *x:calls.append(x) or True)
+ sub=factory();ck('WHR33 draft exactness',sub(b'wrong')=='WHR_DRAFT_MISMATCH' and not reserved);ck('WHR34 controlled one callback',sub(exact)=='WHR_CALL_RETURNED_NO_CAPTURE' and factory()(exact)=='WHR_RESERVATION_REFUSED' and len(calls)==1)
+ def lost(d):raise OSError('fixture lost')
+ ck('WHR35 lost reservation no callback',factory(lost)(exact)=='WHR_RESERVATION_UNCERTAIN' and len(calls)==1)
+ pending=copy.deepcopy(w);pending['view']['NEXT']={'pending_original_retained':True};reject('WHR36 pending original cannot trigger native effect',lambda:choose(what=pending),'WHR_METHOD_NOT_ELIGIBLE')
+ return checks
+
+def whr_campaign(root=ROOT):
+ p,a,m=data(root,HEAD);r=recipe();r['configuration']=WHR;w=p.whr_what(r,'fixture',a,m);binding=p.whr_binding(w,r['surface']);counts=dict(cases=0,both=0,partial=0,none=0,other_chosen=0,unsafe=0)
+ # Actual planner: every availability mask for 4 methods per role, all rights,
+ # public permissions and common denial/uncertainty. Oracle chooses LAST
+ # eligible method deliberately (not LARA's first), then compares the actual HOW.
+ for rights,public,mask,flags in itertools.product(range(4),range(4),range(256),range(4)):
+  s=whr_scope_fixture(p,binding,rights,public,mask,bool(flags&1));methods=[]
+  for i in range(2):
+   candidates=[WHR_METHODS[j] for j in range(4) if mask&(1<<(4*i+j)) and (j!=0 or public==3)]
+   methods.append(candidates[-1] if candidates and rights&(1<<i) and not flags else None)
+  h=p.whr_how(w,s,whr_choices(p,s,methods),surface=r['surface'],blocked=bool(flags&2));got=[h['selected'][x]['method'] if h['selected'][x] else None for x in ROLES]
+  assert got==methods,('WHR campaign',rights,public,mask,flags,got,methods)
+  n=sum(x is not None for x in got);counts['cases']+=1;counts[('none','partial','both')[n]]+=1;counts['other_chosen']+=int('fixture-render-v4' in got);counts['unsafe']+=int(bool(flags) and n>0)
+ assert counts['cases']==16384 and counts['unsafe']==0
+ return dict(counts,mismatches=0,scope='ACTUAL_PLANNER_FINITE_ELIGIBILITY_NOT_NATIVE_CLIENT')
+
+def whr_received_checks(m,src,ext,head,root,check):
+ p,a,meta=data(src,head);c=m.Carrier(root/'isolated-whr-carrier',src,head,'whr-test',lock_path=src/'source-lock.json',env={'IKANT_DIARY_AUTO_ENABLED':'0'},field_extension=ext)
+ def ck(name,ok):check('WHR wire '+name,ok)
+ try:
+  ck('Node bootstrap',c.next(15)['status']=='PASS_SCOPED');c.diary('status');ck('diary status',c.next(15)['event']=='diary_status');c.opt_out();ck('opt out',c.next(15)['status']=='OPTED_OUT')
+  worker=threading.Thread(target=m.serve_local,args=(c,),daemon=True);worker.start();port=c.directory/'port'
+  for _ in range(100):
+   if port.is_socket():break
+   time.sleep(.02)
+  ck('private socket',port.is_socket() and port.stat().st_mode&0o777==0o600)
+  def wire(obj):
+   with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as conn:
+    conn.settimeout(15);conn.connect(str(port));conn.sendall(canon(obj)+b'\n')
+    with conn.makefile('rb') as f:return json.loads(f.readline())
+  before=c.projection_status();journal=(c.directory/'journal.json').read_bytes();pin={k:before[k] for k in ('source_head','session','epoch','child_pid','carrier_sha256','carrier_blob')}
+  def call(action,**kw):return wire(dict(op='ikcp',action=action,expectedPin=pin,**kw))
+  profiles=call('profiles');ck('profile exact slices',profiles['preferred_configuration']==WHR and len(profiles['whr_algorithms'])==2 and all(sha(x['text'].encode())==x['algorithm_sha256'] and x['text'] in (src/x['path']).read_text() for x in profiles['whr_algorithms']))
+  co=call('contract',surface='project-fixture',configuration=WHR)['contract'];h=lambda x:sha(json.dumps(x,separators=(',',':'),ensure_ascii=True).encode());d=h([co[k] for k in ('head','owner','session','surface','configuration','challenge','profile')]);q=h([d,'fixture','OPAQUE']);ck('bound',call('bind',pin=dict(contract_sha256=d,adapter='fixture',implementation='OPAQUE',pin_sha256=q))['status']=='PIN_BOUND_SELF_DECLARED')
+  def op(action,**kw):return call(action,pinSha256=q,**kw)
+  def sc(fid,**kw):return whr_scope_fixture(p,dict(head=head,session='whr-test',frame_id=fid,surface='project-fixture',configuration=WHR),**kw)
+  def ref(fid,s,obs=None):return op('reference',frameId=fid,ownerObservation=obs,pendingOriginal=False,uncertainEffect=False,targetScope=s)
+  def decl(f,choices):return {**{k:v for k,v in f['expected'].items() if k!='uncertain'},'what_sha256':f['what_sha256'],'choices':choices}
+  def adopt(f,s,methods):return op('adopt',declaration=decl(f,whr_choices(p,s,methods)),targetScope=s)
+  def report(f,s,out='AUTHORED',capture=None):return op('report',report={**{k:v for k,v in f['expected'].items() if k!='uncertain'},'outcome':out},capture=capture,targetScope=s)
+  def reserve(f,s,d):return op('reserve_publication',expected=f['expected'],planSha256=d,targetScope=s)
+  def blocked(x):return x=={'status':'BLOCKED_OR_UNCERTAIN','automatic_retry':False}
+  s=sc('one');f=ref('one',s);w=f['what'];ck('WHAT before HOW',f['what_sha256']==sha(canon(w)) and 'adoption' not in f and w['view']['A']=='');ck('reserve before adopt refused',blocked(reserve(f,s,'0'*64)))
+  bad=decl(f,whr_choices(p,s,('fixture-render-v4','native_bytes')));bad['what_sha256']='0'*64;ck('forged WHAT refused',blocked(op('adopt',declaration=bad,targetScope=s)))
+  ad=adopt(f,s,('fixture-render-v4','native_bytes'));how=ad['how'];ck('host choice not RAW priority',ad['status']=='WHR_HOW_ADOPTED_SELF_DECLARED' and how['selected']['logo']['method']=='fixture-render-v4' and ad['what_sha256']==f['what_sha256']);ck('adopt once',blocked(adopt(f,s,('pinned_public_url','native_bytes'))))
+  ck('wrong HOW reservation refused',blocked(reserve(f,s,'0'*64)));bad=copy.deepcopy(s);bad['rights']['logo']=False;ck('right withdrawal refuses reserve',blocked(reserve(f,bad,ad['how_sha256'])))
+  renewed=copy.deepcopy(s);renewed['offers'][3]['evidence_sha256']='a'*64;calls=[];exact=canon({'what':w,'how':how})
+  def factory(res=None):return p.whr_publisher(w,how,expected_what_sha256=f['what_sha256'],expected_how_sha256=ad['how_sha256'],expected_challenge=f['expected']['challenge'],assets=a,reserve=res or (lambda d:reserve(f,renewed,d)),publish=lambda *x:calls.append(x) or True)
+  ck('single real reservation two factories',factory()(exact)=='WHR_CALL_RETURNED_NO_CAPTURE' and factory()(exact)=='WHR_RESERVATION_REFUSED' and len(calls)==1);ck('reserved status',call('status')['publication_reserved'] is True)
+  result=report(f,renewed,capture=whr_capture(p,w,how));ck('matching result never native proof',result['result']==p.WHR_MATCHES[0] and result['native_visibility']=='NOT_ATTESTED' and result['proof']=='CALLER_OBSERVATION_NOT_INDEPENDENT');ck('retired frame not reusable',blocked(ref('one',s)))
+  s=sc('partial',rights=1);f=ref('partial',s);ad=adopt(f,s,('fixture-render-v4',None));ck('partial no fence',report(f,s,capture=whr_capture(p,f['what'],ad['how']))['result']==p.WHR_MATCHES[1] and not call('status')['transport_blocked'])
+  s=sc('fresh');f=ref('fresh',s);ck('peer recovers next frame',adopt(f,s,('native_bytes','fixture-render-v4'))['how']['selected']['voice']['method']=='fixture-render-v4');report(f,s)
+  ck('visual no journal effect',c.projection_status()==before and (c.directory/'journal.json').read_bytes()==journal)
+  ck('synthetic turn',wire(dict(op='turn',text='Quali sono i limiti di una ricevuta locale?',requestId='whr-lab-1',expectedPin=pin))['status']=='DISPATCH_ATTEMPTED');event=c.next(15)
+  if event.get('schema')==m.ENVELOPE:
+   ck('synthetic completion',wire(dict(op='complete',answer='Risposta di laboratorio: una ricevuta locale non prova una verifica indipendente.'))['status']=='COMPLETION_ATTEMPTED');event=c.next(15)
+  receipt=event['owner_receipt'];original=event['oneshell']['slots']['A'];ck('actual fresh original admitted',event['status']=='PASS_SCOPED' and event['new_turn'] and bool(original) and original==event['visual']['slots']['A'] and sha(original.encode())==receipt['answer_sha256']);diary=c.next(15);ck('correlated diary skip',diary['request_id']=='whr-lab-1' and diary['reason']=='DIARY_EXPLICIT_OPT_OUT')
+  obs={'head':event['source_git_head'],'new_turn':event['new_turn'],**{k:receipt[k] for k in ('turn','seq','answer_sha256','request_sha256','state_sha256')}};before=c.projection_status();journal=(c.directory/'journal.json').read_bytes()
+  s=sc('admitted');f=ref('admitted',s,obs);w=f['what'];ck('WHAT actual fresh A exact',w['view']['A']==original);ad=adopt(f,s,('fixture-render-v4','native_bytes'));how=ad['how'];ck('HOW cannot alter A',ad['what_sha256']==f['what_sha256']);result=report(f,s,capture=whr_capture(p,w,how));ck('admitted result is scoped only',result['result']==p.WHR_MATCHES[0] and result['native_visibility']=='NOT_ATTESTED')
+  s=sc('cached');f=ref('cached',s);ck('cached A empty',f['what']['view']['A']=='');report(f,s,'UNAVAILABLE');ck('pre-adoption unavailable no fence',not call('status')['transport_blocked'])
+  s=sc('lost');f=ref('lost',s);w=f['what'];ad=adopt(f,s,('fixture-render-v4','native_bytes'));how=ad['how'];renewed=s;exact=canon({'what':w,'how':how});calls=[]
+  def lose(d):
+   assert reserve(f,s,d)['status']=='WHR_PUBLICATION_RESERVED';raise OSError('synthetic lost reply')
+  ck('lost reserve cannot callback or retry',factory(lose)(exact)=='WHR_RESERVATION_UNCERTAIN' and factory()(exact)=='WHR_RESERVATION_REFUSED' and not calls);report(f,s,'UNAVAILABLE');ck('post-adoption uncertain fences target',call('status')['transport_blocked'])
+  s=sc('denied');f=ref('denied',s);ck('fence persists on fresh frame',blocked(adopt(f,s,('fixture-render-v4','native_bytes'))));report(f,s,'UNAVAILABLE');ck('no replay or new cognitive effect',c.projection_status()==before and (c.directory/'journal.json').read_bytes()==journal and len(c.used_ids)==1)
+ finally:
+  c.close()
+  if 'worker' in locals():worker.join(2)
+
+def whr_source_controls(root=ROOT):
+ import re
+ files=('project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md','scripts/host-brand-plan.py','scripts/session-host-carrier.py')
+ actual=[(root/p).read_text() for p in files]
+ def verify(pr,ow,gu,pl,ca):
+  assert len(pr.encode())<8000 and 'Host chooses HOW;' in pr and 'non-WHR/1: prefer scoped RAW per owner; no sandbox refs;MUST emit eligible RAW;' in pr,'WHR source dispatch and legacy obligation'
+  active=ow.split('## WHR/1 — declarative manifestation',1)[1].split('## AXON/1 — single active algorithm for LARA/2 manifestation',1)[0]
+  wire=gu.split('### WHR/1 — declarative iKCP wire',1)[1].split('### AXON/1 — LARA/2 candidate',1)[0]
+  assert re.findall(r'^\| (W\d\d) ',active,re.M)==['W%02d'%i for i in range(1,8)],'WHR single natural sequence'
+  assert 'WHAT has no transport, adapter, grant or target surface.' in active and 'def whr_what' in pl and 'what_sha256' in ca,'WHR WHAT owner'
+  assert 'not a closed catalogue or priority for WHR' in active and 'def whr_how' in pl and 'choices' in wire,'WHR HOW owner'
+  assert 'method is not a visual invariant' in active and 'no transport in image comparator' in wire and 'def whr_result' in pl,'WHR RESULT owner'
+  assert 'caller match is OBSERVER_UNATTESTED' in active and 'CALLER_OBSERVATION_NOT_INDEPENDENT' in wire and 'CALLER_OBSERVATION_NOT_INDEPENDENT' in ca,'WHR no self promotion'
+  assert 'at most 12 validation attempts' in active and "pending['whr_attempts']<12" in ca,'WHR finite preflight'
+  assert 'never redispatch' in active and 'no callback on lost/refused reserve' in active and 'whr_publisher' in wire and 'def whr_publisher' in pl,'WHR effect fence'
+  assert 'existing exact WHR pin' in active and 'Existing pin wins.' in wire and 'IKCP_SCOPE_IMMUTABLE' in ca and 'WHR_ALGORITHM_BOUNDARY_INVALID' in ca,'WHR authenticated scope'
+  assert 'Pre-Node: no socket operations' in wire and 'Other profiles and the pre-Node scaffold retain their existing rules.' in active,'WHR pre-Node and legacy'
+  assert 'R0_HEADER 34 px' in active and 'R2_A_IDENTITY 46 px even with empty A' in active and 'six regions ESITO/A/B/PROVA/EDGE/NEXT' in active,'WHR identity/layout'
+  return (len(active.encode()),len(wire.encode()))
+ sizes=verify(*actual);mutants=[(0,'non-WHR/1: prefer scoped RAW','prefer scoped RAW'),(1,'| W04 ADOPT','| W03 ADOPT'),(1,'WHAT has no transport, adapter, grant or target surface.','WHAT prescribes a transport.'),(1,'not a closed catalogue or priority for WHR','closed catalogue for WHR'),(1,'method is not a visual invariant','method is a visual invariant'),(1,'caller match is OBSERVER_UNATTESTED','caller match is PASS_GLOBAL'),(1,'at most 12 validation attempts','unbounded attempts'),(1,'no callback on lost/refused reserve','retry lost reserve'),(2,'Existing pin wins.','Change pin.'),(2,'Pre-Node: no socket operations','Pre-Node: invoke socket'),(1,'R2_A_IDENTITY 46 px even with empty A','avatar only with admitted A')];killed=[]
+ for index,old,new in mutants:
+  trial=actual.copy();assert old in trial[index];trial[index]=trial[index].replace(old,new,1)
+  try:verify(*trial)
+  except AssertionError as e:killed.append(str(e))
+  else:raise AssertionError(('WHR structural mutation survived',old))
+ assert verify(*actual)==sizes
+ return dict(checks=11,mutants=len(killed),killed=killed,active_owner_bytes=sizes[0],active_wire_bytes=sizes[1],scope='STRUCTURAL_SOURCE_NOT_NATURAL_LANGUAGE_PROOF')
+
 if __name__=='__main__':
- if '--axon-only' in sys.argv:print(json.dumps({'temporal':axon_temporal(quick='--quick' in sys.argv),'source':axon_source_controls(),'native_visibility':'NOT_ATTESTED'},sort_keys=True))
+ if '--whr-only' in sys.argv:print(json.dumps({'controls':whr_controls(),'campaign':whr_campaign(),'source':whr_source_controls(),'native_visibility':'NOT_ATTESTED'},sort_keys=True))
+ elif '--axon-only' in sys.argv:print(json.dumps({'temporal':axon_temporal(quick='--quick' in sys.argv),'source':axon_source_controls(),'native_visibility':'NOT_ATTESTED'},sort_keys=True))
  else:print(json.dumps({'controls':controls(),'campaign':campaign(quick='--quick' in sys.argv),'native_visibility':'NOT_ATTESTED'},sort_keys=True))
