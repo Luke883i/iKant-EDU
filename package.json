@@ -16,6 +16,11 @@
     "demo": "node src/server.mjs demo",
     "atlas:check": "node src/server.mjs atlas-check",
     "atlas:write": "node src/server.mjs atlas-write",
-    "session-chat": "node src/session-chat.mjs"
+    "session-chat": "node src/session-chat.mjs",
+    "assurance:build": "node scripts/k1-build.mjs",
+    "assurance:verify": "node scripts/k1-verify-build.mjs",
+    "assurance:test": "node --test test/k1-build.test.mjs",
+    "assurance:falsify": "node scripts/k1-build-mutants.mjs",
+    "assurance:evidence": "node scripts/k1-verify-build.mjs --evidence-index"
   }
 }

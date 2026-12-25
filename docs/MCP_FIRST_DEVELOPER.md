@@ -41,6 +41,45 @@ The MCP stdio transport is started via `npm run mcp`. It reads JSON-RPC lines on
 
 The `reader_html` field is **optional operator opt-in** using `IKANT_SESSION_READER_HTML=1 node src/session-chat.mjs`; it is not installed in ChatGPT. The ordinary result includes an accepted answer and local receipt. `ESITO | A | B | PROVA | EDGE | NEXT` are a presentation contract; `A` must not be populated from an unverified Host guess.
 
+## Assurance quick-start
+
+**Build, inspect, verify and challenge.** Use an authorized clean **full Git checkout** (not the runtime tar or Project ZIP), the pinned Node version, npm, Git, Python 3 and the native build tools (GNU tar/gzip). The following POSIX shell commands work from the repository root; the aliases call the existing K1 owners directly. No provider, deployment, release or legal approval is required or granted for local verification.
+
+```sh
+npm ci
+HEAD_SHA=$(git rev-parse HEAD)
+TREE_SHA=$(git rev-parse 'HEAD^{tree}')
+npm run assurance:build -- --expected-head="$HEAD_SHA" --expected-tree="$TREE_SHA"
+npm run assurance:verify -- --expected-head="$HEAD_SHA" --expected-tree="$TREE_SHA"
+```
+
+| Task | Owner and output | Boundary |
+| --- | --- | --- |
+| `npm run assurance:build` | [K1 builder](../scripts/k1-build.mjs): `dist/ikant-edu-runtime.tar.gz`, `ikant-edu-sbom.cdx.json`, `ikant-edu-release-manifest.json`, `ikant-edu-build-evidence.json` | Tracked source/npm only, not installed software. |
+| `npm run assurance:verify` | [K1 verifier](../scripts/k1-verify-build.mjs): requires both exact Git pins as above; success `PASS_SCOPED_LOCAL_DIGEST_NOT_SIGNATURE` | Local integrity, not a trusted signature. Use `--out=...` on both commands for an alternative output directory. |
+| `npm run assurance:test` | [K1 native tests](../test/k1-build.test.mjs): positive, negative and evidence-index cases | Does not replace full CI. |
+| `npm run assurance:falsify` | [K1 physical build mutants](../scripts/k1-build-mutants.mjs): named lesions and survivor result | Existing physical build campaign, not every mutation campaign in the repository. |
+| `npm run assurance:evidence` | [K1 evidence verifier](../scripts/k1-verify-build.mjs): current-main index, live replay and optional capture | Requires authenticated read-only GitHub CLI access, a clean exact official main checkout, current successful hosted witnesses and unexpired artifacts for capture. Not available on a candidate as official evidence. |
+
+For machine-readable output, use npm's silent mode. On an authorized exact **official main** checkout after integration, not on a candidate branch:
+
+```sh
+npm run --silent assurance:evidence -- --head="$(git rev-parse HEAD)" > /tmp/ikant-index.json
+npm run --silent assurance:evidence -- --head="$(git rev-parse HEAD)" --verify=/tmp/ikant-index.json
+```
+
+Use a new authorized destination outside the checkout for `--capture=/absolute/new-directory`; its `evidence/` contains the original K1/FIELD archives, index, capture receipt, attestation JSONL and SHA256SUMS. Exit 2 means the index has unresolved evidence; exit 1 means verification or acquisition failed. Do not treat either as success or retain an unqualified index as an accepted fascicle. See the [K1 dossier](K1_ASSURANCE.md#continuous-evidence-index-post-pr182) for capture, signature verification, expiry and custody. No token, private state or logs containing secrets belong in the repository.
+
+**Continuous SBOM Assurance (CSBOMA / Living SBOM):** use the same verifier to create a fresh, exclusive generation directory (never overwrite an earlier observation):
+
+```sh
+npm run --silent assurance:verify -- --living-sbom --head="$HEAD_SHA" --tree="$TREE_SHA" --out=/absolute/new-generation --previous=/absolute/older-generation/generation
+```
+
+Omit `--previous` on the first observation. Exit 0 = current **local** source generation, exit 2 = alert (including successfully repaired stale evidence) or requalification required, exit 1 = invalid input or unavailable acquisition. Inspect `receipt.json`; a successful rebuild is under `generation/`. A newly declared npm dependency outside the existing zero-NPM policy creates an unqualified lock-only candidate using `npm sbom`, when available, under `unqualified-npm-sbom.cdx.json`; never install or admit it automatically. Do not publish that private file without review. The daily K1 observation checks current-main push evidence, expiry, original signed bytes and npm advisories; it does not sign, deploy or renew legal authority. See [Living SBOM](K1_ASSURANCE.md#living-sbom-continuous-assurance).
+
+**Official evidence:** [K1 workflow](../.github/workflows/k1-provenance.yml), [FIELD workflow](../.github/workflows/session-handoff.yml), [K1 contract](../contracts/k1-global-dod.json), [current GitHub Actions](https://github.com/Luke883i/iKant-EDU/actions). Verify exact SHA/ref, successful steps, subject and signature, not a green icon alone. A CycloneDX source BOM and a scoped npm audit are not complete runtime inventory or legal conformity. The existing independent 15-minute developer benchmark remains NOT_RUN.
+
 ## Repository map
 
 The root separates the running product from the workshop that maintains and qualifies it. Open only the relevant owner; the size of the test or contract inventory does not imply a second runtime. Each row explains why the object remains and what to do with it. The list describes tracked root items, not ignored local state or the Git database.
@@ -111,8 +150,8 @@ The **minimum local entry point**, not a substitute for the voting suite, is `np
 | --- | --- | --- |
 | [`ci.yml`](../.github/workflows/ci.yml) | Push + PR | Main voting native suite, roadmap reconciliation, scientific/historical mutants and official SDK; start here for the first failing oracle. |
 | [`product-delivery.yml`](../.github/workflows/product-delivery.yml) | Push + PR | Delivery-specific native AND and physical falsification; not deployment approval. |
-| [`k1-provenance.yml`](../.github/workflows/k1-provenance.yml) | Push + PR | Deterministic build, denials, OIDC signed artifact and independent downloaded verification. |
-| [`session-handoff.yml`](../.github/workflows/session-handoff.yml) | Selected branch pushes, schedule, manual | Offline ZIP build and received artifact verification; actual Host setup is separate. |
+| [`k1-provenance.yml`](../.github/workflows/k1-provenance.yml) | Push + PR; daily main-only read-only monitor | Deterministic build, CycloneDX schema, bounded npm audit, physical denials, OIDC signed artifact and independent downloaded verification; periodic freshness and custody alerts. |
+| [`session-handoff.yml`](../.github/workflows/session-handoff.yml) | Selected branch pushes, schedule, manual | Offline ZIP build, received artifact verification and K1/FIELD join; actual Host setup is separate. |
 | [`k3-s0-operator-probe.yml`](../.github/workflows/k3-s0-operator-probe.yml) | Manual | Sealed HTTP staging probe; operator-only readiness, no deployment grant. |
 | [`central-cognition.yml`](../.github/workflows/central-cognition.yml) | PR | Native central cognition, duty contrasts and physical lesions; inspect answer changes and witnesses. |
 | [`cognitive-relevance.yml`](../.github/workflows/cognitive-relevance.yml) | PR | Paired decision, memory and revision studies; inspect oracle, shard aggregate and uncertainty. |

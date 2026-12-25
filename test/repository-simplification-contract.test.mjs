@@ -1939,12 +1939,19 @@ test('Engineering source projection restores exact historical data and rejects p
 
  test('Engineering source resolver preserves previous pin, rejects forged successor and restores physical bytes',()=>withIsolatedEngineeringWorktree(root=>{
  const m=loadSourceManifest(root),path='package.json',row=m.engineering_source_transition.files.find(x=>x.path===path),p=join(root,path),bytes=readFileSync(p);
- assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),row.after.sha);
+ // Historical evidence remains immutable; the current answer follows every exact successor.
+ assert.equal(row.after.sha,engineeringGitAt(root,'rev-parse',OS2_BASE+':'+path));
+ const active=engineeringGitAt(root,'rev-parse','HEAD:'+path);
+ assert.equal(successorRows(m,root).get(path)?.after.sha??row.after.sha,active);
+ assert.equal(gitBlob(bytes),active);
+ assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),active);
  assert.equal(resolveEngineeringPin(m,path,'0'.repeat(40),root),'0'.repeat(40));
  const bad=structuredClone(m);bad.engineering_source_transition.files.find(x=>x.path===path).after.sha='0'.repeat(40);
  assert.throws(()=>resolveEngineeringPin(bad,path,row.before.sha,root),/ENGINEERING_PIN_SUCCESSOR/);
+ const current=structuredClone(m),latest=current.successor_transitions.flatMap(t=>t.files).filter(r=>r.path===path).at(-1);
+ if(latest){latest.after.sha='0'.repeat(40);assert.throws(()=>resolveEngineeringPin(current,path,row.before.sha,root),/ENGINEERING_PIN_SUCCESSOR/);}
  try{writeFileSync(p,Buffer.concat([bytes,Buffer.from(' ')]));assert.throws(()=>resolveEngineeringPin(m,path,row.before.sha,root),/ENGINEERING_PIN_SUCCESSOR/);}finally{writeFileSync(p,bytes);}
- assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),row.after.sha);
+ assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),active);
  }));
 
 // The landing page measures one explicitly historical tree, avoiding a live

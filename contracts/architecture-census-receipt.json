@@ -3,11 +3,11 @@
   "proof": "STATIC_CENSUS_DIGEST_NOT_EXTERNAL_AUTHORITY",
   "files": 607,
   "phase_names": 193,
-  "edges": 5209,
-  "named_symbols": 2720,
+  "edges": 5241,
+  "named_symbols": 2730,
   "dynamic_unknowns": 83,
-  "census_sha256": "2a99ae342a9953ac54c30b853b66f3dd3e624358fd381ce1f60ca86e3281745b",
-  "strategy_sha256": "46586611955b100a7ad90b300a57b14d42c17deb0ed4f818b2f2de152d3d8bbd",
+  "census_sha256": "72fcc6c496d702b0abe5e86e613581e3f069fff521171197da75d338a80a7479",
+  "strategy_sha256": "170c831efe0b5102fa179e7c303c8386acc73ba22b905ab8656bb61a25385da1",
   "generation": "node scripts/architecture-census.mjs --check; ARCH_CENSUS_OUTPUT_DIR=/private/output node scripts/architecture-census.mjs --check",
   "external": "BLOCKED_EXTERNAL"
 }

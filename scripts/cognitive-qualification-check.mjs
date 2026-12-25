@@ -25,6 +25,7 @@ export function runOperationalGroups(execute=run){
   const count=Number(/^# pass (\d+)$/m.exec(native)?.[1]);
   assert.ok(Number.isSafeInteger(count)&&count>0,'QUALIFICATION_EMPTY_GROUP:'+path);
   assert.match(native,/^# fail 0$/m,'QUALIFICATION_FAILED_GROUP:'+path);
+  assert.match(native,/^# cancelled 0$/m,'QUALIFICATION_CANCELLED_GROUP:'+path);
   passed+=count;
  }
  assert.ok(passed>=operationalPaths.length);
