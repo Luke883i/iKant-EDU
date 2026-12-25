@@ -9218,6 +9218,136 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "fe806861759bf317a7a23bf84a6bf7b592853359",
+      "source_base_tree": "7d2a4e9405330721aa57b097b415f18855882db9",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "2a638c57ae87bccc272b4a402f15958184ce4b08"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bd94f0b73721a22e098bd3b0c70f1fb08f0d1361"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "b7568f5a68c0dd0dd135da88f449ca81694b1667"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "80558176f5f2ad8c7d41c19e247c07ae026a2a84"
+          }
+        },
+        {
+          "path": "docs/IKCP_CONTRACT_PIN.md",
+          "before": {
+            "mode": "100644",
+            "sha": "579c4ef6c6c267d32ee816c4b4cdd60519c1ad15"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f7e838c42d488cbbde85051cf15a8dfd229a83fe"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "6fb85cb6dfdb3788bf6dab3362b69751c4d99fcc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "05f393e8d5897ac7ed5aa5a83193179b295d1638"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "be48c98ad03e711b12a46842c4c81b58cd3018a9"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "aadd6dfb32888c16b4f0818a441b04aece8eb9b0"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "5bfab52e80c5e525d97b07449653ab1fb281e5f6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4ccde6495922392aebfdd7cc018fb343eb289bba"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "d81e7e99fd5c02e019430b9f4cc7f179da638727"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "afbeb306cbe9ce6bb806caef75f1f2b155f87fdf"
+          }
+        },
+        {
+          "path": "scripts/host-brand-plan.py",
+          "before": {
+            "mode": "100644",
+            "sha": "2d9b27947935dc4a563ad7c9e8f298b695f9f653"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "07a604a097bc41797f80979e6f5b8bafc59b7132"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "ddd37dd2dcb1daada15395108a8cd6ea333ea110"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "863ce36c3b324101722a61927bf1de5c9249dc16"
+          }
+        },
+        {
+          "path": "test/oneshell-lara-adaptive-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "338483b03a519dc7cda246e8bed0172a98f5e710"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4ef1d64039075ba51db2fd8c0339cb0624e17f0c"
+          }
+        },
+        {
+          "path": "test/oneshell-lara.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "de6f367629dbedaa5e8dd8b78494bbb231108dc5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "55b8a303fdd592ea5494e755a0cfabcf08b7a383"
+          }
+        }
+      ]
     }
   ]
 }
