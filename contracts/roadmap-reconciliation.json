@@ -794,12 +794,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 4167996bb82f924d20037e56c4b8a49db18869ed",
-        "after": "100644 blob 3466a5b5aec925f6293589a8c5d26964504d5572"
+        "after": "100644 blob b7568f5a68c0dd0dd135da88f449ca81694b1667"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 98ebb589cadb121372a4ab45652215ddeacbc4a4",
-        "after": "100644 blob 994e32fc709608b89931ffba8503bbfa69baa3dc"
+        "after": "100644 blob a8e04dcd6a6cadf7a4399338f952fa017b4e8013"
       },
       {
         "path": "docs/IKCP_CONTRACT_PIN.md",
@@ -872,7 +872,7 @@
     "decision": "KEEP",
     "intent": "Install LARA/2 with three independently eligible routes and recurrent bounded prepublication correction; preserve exact original A, PNGs, historical oracles and no cognitive authority.",
     "before_assessment": "MNA and iKCP preserve eligible RAW anchors but cannot recover alternative transport when scope is missing or refuted. LARA/1 limited repair to one RAW recomputation.",
-    "after_assessment": "Exact ten pre-PR blobs and reader bindings transferred to Git; pre-PR records 131072 finite cases, 69 named controls and 16 new physical lesions, synthetic native adapters. Exact candidate native CI and actual client remain unobserved. Native R0 source counterexample identified during review: the exact original pre-PR omitted the required render-it-beside and before-ESITO clauses. Restored in 7996-byte prompt; native check still pending. AXON incremental transplant: eight exact candidate postimages; isolated laboratory records 131072 temporal cases, zero mismatches, 27 physical lesions rejected including inherited, 96 runtime controls, 3 Node wrappers. Corrected F01 reservation per carrier frame for cooperating adapters, F02 evidence renewal, F03 partial capture. Native CI of this successor not yet run; independent Project client still open. Prior exact-HEAD CI diagnostic identifies stale measured anatomy and stale generated census; README and developer guide now derive from authentic ancestor tree 78a60b4696214b1aef7539822cf71531f5c98cb6 (607 tracked files, 7819.067 decimal kB; K1 39, legacy handoff 26, FIELD/3 35 tracked inputs); preserve all measurement and mutation oracles. Exact new census still required. Exact native anatomy fix validated: 17/20 runs successful at 5b0e2cdb. Native census proposal and independent matching diagnostics installed at 65383ddd. Qualification native gate hit ETIMEDOUT after shared 300s; peer successful exact source successor step took 316s for repository-simplification and decision-control. Disaggregate eight unchanged native groups into sequential individually bounded subprocesses; require each positive count and zero failure; keep all GOLD positives/negatives and physical mutation step. Dedicated 480s provenance group and 20-minute job envelope. Additive orchestrator oracle locally passes with synthetic execution (24 negative cases and four physical helper lesions killed, restored). No native result claimed for successor; regenerate its census.",
+    "after_assessment": "Exact ten pre-PR blobs and reader bindings transferred to Git; pre-PR records 131072 finite cases, 69 named controls and 16 new physical lesions, synthetic native adapters. Exact candidate native CI and actual client remain unobserved. Native R0 source counterexample identified during review: the exact original pre-PR omitted the required render-it-beside and before-ESITO clauses. Restored in 7996-byte prompt; native check still pending. AXON incremental transplant: eight exact candidate postimages; isolated laboratory records 131072 temporal cases, zero mismatches, 27 physical lesions rejected including inherited, 96 runtime controls, 3 Node wrappers. Corrected F01 reservation per carrier frame for cooperating adapters, F02 evidence renewal, F03 partial capture. Native CI of this successor not yet run; independent Project client still open. Prior exact-HEAD CI diagnostic identifies stale measured anatomy and stale generated census; README and developer guide now derive from authentic ancestor tree 78a60b4696214b1aef7539822cf71531f5c98cb6 (607 tracked files, 7819.067 decimal kB; K1 39, legacy handoff 26, FIELD/3 35 tracked inputs); preserve all measurement and mutation oracles. Exact new census still required. Exact native anatomy fix validated: 17/20 runs successful at 5b0e2cdb. Native census proposal and independent matching diagnostics installed at 65383ddd. Qualification native gate hit ETIMEDOUT after shared 300s; peer successful exact source successor step took 316s for repository-simplification and decision-control. Disaggregate eight unchanged native groups into sequential individually bounded subprocesses; require each positive count and zero failure; keep all GOLD positives/negatives and physical mutation step. Dedicated 480s provenance group and 20-minute job envelope. Additive orchestrator oracle locally passes with synthetic execution (24 negative cases and four physical helper lesions killed, restored). No native result claimed for successor; regenerate its census. Native d1b42632: 19/21 workflow successes; both Product Integrity runs first fail DOC semantic governance. Source readback refutes compression binding equality: previous README blob 53e6b6fac21be43aa221e2721f046cf81b57628f differs from current verified 2a638c57ae87bccc272b4a402f15958184ce4b08. Current README 1498 whitespace words, all 38 baseline destinations retained. Reconcile only the derived compression candidate pin and dependent source trace. Preserve historical original pin, compression ceiling and all oracles; exact native census must requalify.",
     "next_action": "Acquire the native candidate census from the existing read-only proposal job, commit the generated receipt, reconcile all voting oracles and exact received package. Actual native manifestation remains external.",
     "rollback": "Reviewed inverse source successor and native regeneration of receipts; do not replay, restart or modify the live cognitive session.",
     "falsifiers": [
@@ -916,6 +916,12 @@
         "hypothesis": "One 300-second deadline can safely cover all eight independent native groups under current source/history cost.",
         "counterexample": "Run 51679116612 qualification ETIMEDOUT; peer run 51679116571 exact source successor step succeeded in 316 seconds. New helper test rejects omission, empty result, failing group and timeout in each position; four physical helper lesions killed in isolated local test.",
         "oracle": "test/cognitive-qualification.test.mjs additive orchestration oracle; all existing native groups and physical falsifiers retained",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Updating the general documentation binding alone preserves README compression provenance.",
+        "counterexample": "Both native Product Integrity runs 51767685077 and 51767676638 fail DOC semantic governance; compression candidate pin differs from the current README binding, despite unchanged 1500-word ceiling and retained historical links.",
+        "oracle": "test/documentation-reticulum.test.mjs inspectSemanticDocumentation SEMANTIC_COMPRESSION; exact source predicate readback",
         "status": "REFUTED"
       }
     ],
