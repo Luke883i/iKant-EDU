@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING / E2:H2-H6 / IAP4 frozen F4",
-  "next_action": "Regenerate exact native census after the iKCP oracle correction, install receipt if changed, verify all voting runs on the final HEAD. Preserve F4 and no merge.",
+  "next_action": "Regenerate exact native census after the scoped OS/2 oracle correction, install receipt if changed and verify all voting runs on the final HEAD. Preserve F4 and no merge.",
   "session": {
     "global": [],
     "reticulum": [],
@@ -464,7 +464,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 69e8cd1989873b2612f1677162d2125659c2d749",
-        "after": "100644 blob afe3f08a3ae38feddf73b0f6a5dab2fae35ad3fe"
+        "after": "100644 blob c6b4a2ac275178821c7919c04ae543e465c530b0"
       },
       {
         "path": "project/PROMPT.md",
@@ -514,7 +514,7 @@
       {
         "path": "test/oneshell-presentation-owner.test.mjs",
         "before": "100644 blob 91e7f95e5634f4190460c5763580fd17378838f0",
-        "after": "100644 blob 615f5b705029ade87e1544b332b9c44ee812aa65"
+        "after": "100644 blob 7e06cd94e6c29dc578247a5be8b3bd012382428e"
       },
       {
         "path": "test/oneshell-r0-project-source.test.mjs",
@@ -553,8 +553,8 @@
     "decision": "KEEP",
     "intent": "Transplant frozen IAP4 F4 and reconcile its known lexical consumers against exact main; retain historical source obligations, authenticated guide, WHR/1 and all global gates.",
     "before_assessment": "Main 0c8f54de and exact tree 5286bc33; V0 7997 bytes. IAP4 archive manifest verified locally; F4 7672 bytes. Main CI is not candidate evidence.",
-    "after_assessment": "Exact F4 blob 628d5a71121e2bd70373a8df2bc1387a4244a1ff. Fifteen historical test consumers migrated with exact pre/postimage checks; active reader binding and append-only successor prepared from actual tree. Add scoped positional and authenticated guide tests; full native checks and census NOT_RUN. No runtime owner change. Native exact HEAD 358c6dd5: 19/21 workflow successes; Product Integrity push 51834845225 and PR 51834850331 fail first DOC semantic governance. Exact tree comparison isolates two stale active reverse bindings for test/e2e.test.mjs and test/session-host-ingress.test.mjs; update only these pins, retain all existing semantic and hash oracles. Native census generation and witness on 358c6dd5 succeeded and matched installed receipt. Restore complete frozen IAP3/IAP4 test appendices, Git blobs e9a96e76dd5aa0816382269df108d9c8e0cb558c and 284c34af248b4fe55a516c1ffe6336409ee570e0, replacing the provisional subset. Exact appendix tests on authenticated guide and frozen F4 locally pass 3/3 with 22+44+198 negative lesions, 4+33 explicit neutral controls. No prompt, guide, core, workflow or global gate change. Regenerate native census on successor. Native HEAD 9aa61565: 19/21 workflow successes, both Product Integrity votes fail the same iKCP documentary oracle. Old fixed +100 ASCII mutation remains 7772 bytes, so expects rejection of a valid in-budget source. Preserve F4 and all existing controls; target exact 7999/8000/8001 byte boundaries, include multibyte UTF-8 and neutral padding, explicitly distinguish legacy RAW from WHR independence, add three WHR source lesions. Scoped guard predicates evaluated on exact fetched sources; native successor tests and census pending.",
-    "next_action": "Regenerate exact native census after the iKCP oracle correction, install receipt if changed, verify all voting runs on the final HEAD. Preserve F4 and no merge.",
+    "after_assessment": "Exact F4 blob 628d5a71121e2bd70373a8df2bc1387a4244a1ff. Fifteen historical test consumers migrated with exact pre/postimage checks; active reader binding and append-only successor prepared from actual tree. Add scoped positional and authenticated guide tests; full native checks and census NOT_RUN. No runtime owner change. Native exact HEAD 358c6dd5: 19/21 workflow successes; Product Integrity push 51834845225 and PR 51834850331 fail first DOC semantic governance. Exact tree comparison isolates two stale active reverse bindings for test/e2e.test.mjs and test/session-host-ingress.test.mjs; update only these pins, retain all existing semantic and hash oracles. Native census generation and witness on 358c6dd5 succeeded and matched installed receipt. Restore complete frozen IAP3/IAP4 test appendices, Git blobs e9a96e76dd5aa0816382269df108d9c8e0cb558c and 284c34af248b4fe55a516c1ffe6336409ee570e0, replacing the provisional subset. Exact appendix tests on authenticated guide and frozen F4 locally pass 3/3 with 22+44+198 negative lesions, 4+33 explicit neutral controls. No prompt, guide, core, workflow or global gate change. Regenerate native census on successor. Native HEAD 9aa61565: 19/21 workflow successes, both Product Integrity votes fail the same iKCP documentary oracle. Old fixed +100 ASCII mutation remains 7772 bytes, so expects rejection of a valid in-budget source. Preserve F4 and all existing controls; target exact 7999/8000/8001 byte boundaries, include multibyte UTF-8 and neutral padding, explicitly distinguish legacy RAW from WHR independence, add three WHR source lesions. Scoped guard predicates evaluated on exact fetched sources; native successor tests and census pending. Native e16776ee: 19/21 workflow successes, exact census witness and governance succeeded. Both Product Integrity runs expose the same first failing OS/2 documentary predicate for the historical Display ESITO sentence, absent in F4 although the ordered six regions and machine/receipt invariants remain explicit. Verified source guard on exact prompt and owner, 13 targeted negative cases rejected and neutral editorial note accepted; existing 26 documentary clauses retained. Migrate the scoped order predicate into the existing physical mutation comparator, preserve owner visual and machine order, exact A and receipts, and all historical controls. Native successor tests and census pending.",
+    "next_action": "Regenerate exact native census after the scoped OS/2 oracle correction, install receipt if changed and verify all voting runs on the final HEAD. Preserve F4 and no merge.",
     "rollback": "Reviewed inverse delta to exact V0 and historical consumer sources; regenerate native census and source provenance, never replay a live session.",
     "falsifiers": [
       {
@@ -597,6 +597,12 @@
         "hypothesis": "An over-budget mutation must cross the actual byte boundary independent of contraction, while valid padding remains neutral.",
         "counterexample": "F4 7672 bytes plus 100 spaces is 7772 bytes, so the former fixed mutation is a valid source, not a budget violation. The old expectation is refuted.",
         "oracle": "test/ikcp.test.mjs exact ASCII and UTF-8 byte boundary, scoped RAW and WHR negative controls",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Ordered OneShell regions and exact machine slots can be preserved without the historical Display ESITO wording.",
+        "counterexample": "Frozen F4 explicitly declares six regions, machine order, exact ESITO/A/machine B/receipts, while the old regex rejects it. A new comparator rejects reordered, duplicate, hidden, negated, moved and deleted order clauses and owner order lesions.",
+        "oracle": "test/oneshell-presentation-owner.test.mjs OS/2 physical policy counterexamples",
         "status": "REFUTED"
       }
     ],

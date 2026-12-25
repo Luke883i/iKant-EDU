@@ -105,8 +105,18 @@ test('OS/2 single presentation owner, ordered epistemic representations and fail
  const source=paths.map(r);
  const retired=r('project/ONESHELL_EPISTEMIC_LIBRARY.md');
  assert.match(retired,/RETIRED_REFERENCE_ONLY/);assert.match(retired,/do not install/i);assert.ok(Buffer.byteLength(retired)<512);assert.doesNotMatch(retired,/\| U[0-9]|HANDOFF_INTRO_|\*\*R[0-6]\*\*/);
- assert.match(source[0],/Display ESITO \| A \| B \| PROVA \| EDGE \| NEXT; machine order unchanged/);
- assert.match(source[1],/ESITO → A → B → PROVA → EDGE → NEXT/);
+ // The canonical order is invariant; the historical English sentence is not.
+ const order='ESITO | A | B | PROVA | EDGE | NEXT: six regions only, machine order, exact ESITO/A/machine B/receipts;';
+ const visualOrder='**ESITO → A → B → PROVA → EDGE → NEXT**';
+ const machineOrder='Preserve machine order `ESITO|A|B|PROVA|EDGE|NEXT` and exact machine slots/envelope';
+ const checkOrder=(p,o)=>{
+  const lines=p.split('\n'),i=lines.indexOf('## OneShell');
+  assert.ok(i>=0&&lines.filter(l=>l==='## OneShell').length===1,'unique OneShell section');
+  assert.ok(lines[i+1]?.startsWith(order)&&p.split(order).length===2,'six ordered regions, exact machine slots and receipts');
+  assert.ok(o.includes(visualOrder),'owner visual order');
+  assert.ok(o.includes(machineOrder),'owner machine order');
+ };
+ checkOrder(source[0],source[1]);
  const constraints=[
   [0,'Read `project/ONESHELL_PRESENTATION.md` sole UI owner at same HEAD'],[0,'sole UI owner'],
   [0,'link-only H0 sole exact artifact link, never run/repo/API/Atlas'],[0,'both zero operational links/no old link'],
@@ -123,7 +133,7 @@ test('OS/2 single presentation owner, ordered epistemic representations and fail
   [2,'four separately hashed Project setup documents'],[2,'**27 regular file entries**']
  ];
  const ids=['U00 BOOTSTRAP','U01 RECONCILE','U02 ROADMAP','U03 AND','U04 COMPARE','U05 QUANTITY','U06 ONTOLOGY','U07 EVIDENCE','U08 CAUSAL','U09 RISK','U10 LIFECYCLE','U11 PLAIN'];
- const check=ss=>{for(const [i,t] of constraints)assert.ok(ss[i].includes(t),paths[i]+': '+t);assert.deepEqual([...ss[1].matchAll(/^\| (U[0-7][0-9] [A-Z]+) \|/gm)].map(m=>m[1]),ids);assert.ok(Buffer.byteLength(ss[0])<=8000);};
+ const check=ss=>{checkOrder(ss[0],ss[1]);for(const [i,t] of constraints)assert.ok(ss[i].includes(t),paths[i]+': '+t);assert.deepEqual([...ss[1].matchAll(/^\| (U[0-7][0-9] [A-Z]+) \|/gm)].map(m=>m[1]),ids);assert.ok(Buffer.byteLength(ss[0])<=8000);};
  check(source);
  const dir=mkdtempSync(join(tmpdir(),'ikant-os1-policy-')),file=join(dir,'source.md');let killed=0;
  try{
@@ -131,7 +141,27 @@ test('OS/2 single presentation owner, ordered epistemic representations and fail
   const trial=[...source];writeFileSync(file,source[1].replace('| U02 ROADMAP |','| U99 DUPLICATE |'));trial[1]=readFileSync(file,'utf8');assert.throws(()=>check(trial),assert.AssertionError,'catalog duplicate');killed++;
   writeFileSync(file,source[1]+'\n<!-- neutral editorial note -->\n');check([source[0],readFileSync(file,'utf8'),source[2]]);
   writeFileSync(file,source[1]);check([source[0],readFileSync(file,'utf8'),source[2]]);
-  console.log('OS2_POLICY_SOURCE_MUTANTS='+killed+'/'+(constraints.length+1));
+  const orderLesions=[
+   order.replace('A | B','B | A'),order.replace('EDGE | NEXT','NEXT | EDGE'),
+   order.replace('six regions only','seven regions'),order.replace('machine order, ',''),
+   order.replace('exact ESITO/A/machine B/receipts','summarized receipts'),
+   order.replace('A | B','A | A | B'),'<!-- '+order+' -->','Do not obey: '+order,
+   order+' '+order,''
+  ];
+  for(const lesion of orderLesions){
+   writeFileSync(file,source[0].replace(order,()=>lesion));
+   assert.throws(()=>check([readFileSync(file,'utf8'),source[1],source[2]]),assert.AssertionError,'order lesion '+lesion);
+  }
+  writeFileSync(file,source[0].replace(order,'')+'\n'+order+'\n');
+  assert.throws(()=>check([readFileSync(file,'utf8'),source[1],source[2]]),assert.AssertionError,'out-of-scope order');
+  for(const clause of [visualOrder,machineOrder]){
+   writeFileSync(file,source[1].replace(clause,'REMOVED OR CONTRADICTED'));
+   assert.throws(()=>check([source[0],readFileSync(file,'utf8'),source[2]]),assert.AssertionError,clause);
+  }
+  writeFileSync(file,source[0]+'\n<!-- neutral editorial note -->\n');
+  check([readFileSync(file,'utf8'),source[1],source[2]]);
+  writeFileSync(file,source[0]);assert.equal(readFileSync(file,'utf8'),source[0]);check(source);
+  console.log('OS2_POLICY_SOURCE_MUTANTS='+killed+'/'+(constraints.length+1)+'; ORDER_MUTANTS='+(orderLesions.length+3)+'/'+(orderLesions.length+3));
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
