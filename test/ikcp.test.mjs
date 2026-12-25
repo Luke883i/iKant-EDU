@@ -37,17 +37,44 @@ test('10,000 finite design policies: declared hard constraints, not LLM trials',
  function visit(x){if(x.length===axes.length){total++;const i=x.findIndex((v,j)=>v!==required[j]);if(i<0)survivors.push(x);else rejects[i]++;return;}for(const v of axes[x.length])visit([...x,v]);}
  visit([]);assert.equal(total,10000);assert.deepEqual(rejects,[8000,1600,320,60,15,4]);assert.deepEqual(survivors,[required]);console.log(JSON.stringify({total,rejects,survivors}));
 });
-test('current prompt and operative presentation precedence: inherited RAW clause and negative controls',async()=>{
+test('current prompt and operative presentation precedence: profile-specific RAW, WHR independence and byte boundary',async()=>{
  const {readFileSync}=await import('node:fs');
  const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
  const owner=readFileSync(new URL('../project/ONESHELL_PRESENTATION.md',import.meta.url),'utf8');
  const start='### Operative precedence and native transport (NMC/1)';
  const end='### Operative acceptance and capability selection';
  const rules=['not alternate current native policies','permanent R2 identity anchor, 46px portrait','No client pixel claim without independent current capture','prefer the existing scoped PINNED_PUBLIC_URL transport','Never place sandbox/local-file references','independent same-surface qualification','not a second image attempt'];
- const guard=(p,o)=>Buffer.byteLength(p,'utf8')<=8000&&p.includes('scoped RAW preferred per owner, MUST emit eligible RAW; AXON/1 recheck map; no sandbox refs.')&&p.includes('operative only, legacy inert.')&&o.indexOf(start)>=0&&o.indexOf(end)>o.indexOf(start)&&rules.every(s=>o.slice(o.indexOf(start),o.indexOf(end)).includes(s));
+ const whrStart='## WHR/1 — declarative manifestation',whrEnd='## AXON/1 — single active algorithm for LARA/2 manifestation';
+ const whrRules=['LARA RAW/native bytes/Project: optional, not a closed catalogue or priority for WHR.','Emit each eligible role; absent capture alone is not omission grounds.','do not apply their mandatory transport selection to WHR.'];
+ const raw='non-WHR/1: scoped RAW preferred per owner, MUST emit eligible RAW; AXON/1 recheck map; no sandbox refs.';
+ const legacy='operative only, legacy inert.';
+ const section=(s,a,b)=>s.indexOf(a)>=0&&s.indexOf(b)>s.indexOf(a)?s.slice(s.indexOf(a),s.indexOf(b)):'';
+ const bytes=s=>Buffer.byteLength(s,'utf8');
+ const guard=(p,o)=>bytes(p)<8000&&p.includes(raw)&&p.includes(legacy)&&rules.every(s=>section(o,start,end).includes(s))&&whrRules.every(s=>section(o,whrStart,whrEnd).includes(s));
  assert.ok(guard(prompt,owner));
- for(const s of ['scoped RAW preferred per owner, MUST emit eligible RAW; AXON/1 recheck map; no sandbox refs.','operative only, legacy inert.'])assert.equal(guard(prompt.replace(s,'[removed]'),owner),false);
- for(const s of rules)assert.equal(guard(prompt,owner.replace(s,'[removed]')),false);
- assert.equal(guard(prompt+' '.repeat(100),owner),false);
- console.log('11 documentary controls incl. 10 negative cases');
+ for(const s of [raw,legacy])assert.equal(guard(prompt.replace(s,'[removed]'),owner),false,s);
+ assert.equal(guard(prompt.replace(raw,raw.replace('non-WHR/1: ','')),owner),false,'RAW priority must not leak into WHR');
+ for(const s of rules)assert.equal(guard(prompt,owner.replace(s,'[removed]')),false,s);
+ for(const s of whrRules){
+  const block=section(owner,whrStart,whrEnd);assert.equal(block.split(s).length,2,s);
+  const mutant=owner.slice(0,owner.indexOf(whrStart))+block.replace(s,'[removed]')+owner.slice(owner.indexOf(whrEnd));
+  assert.equal(guard(prompt,mutant),false,s);
+ }
+ // An overflow mutant must exceed the actual byte boundary, not the historical prompt length.
+ // Test both sides and exact boundary in ASCII and UTF-8. Fitting editorial padding is neutral.
+ for(const target of [7999,8000,8001]){
+  const delta=target-bytes(prompt);assert.ok(delta>=0);
+  const ascii=prompt+' '.repeat(delta);
+  assert.equal(bytes(ascii),target);assert.equal(guard(ascii,owner),target<8000);
+  // A two-byte UTF-8 code point prevents character count from masquerading as byte count.
+  const utfBase=delta>=2?prompt:prompt.replace(/ +$/,'');
+  const utfDelta=target-bytes(utfBase);
+  // At a nearly full baseline, use a short synthetic documentary string retaining the same anchors.
+  const utfSource=utfDelta>=2?utfBase:raw+' '+legacy;
+  const utf= utfSource+' '.repeat(target-bytes(utfSource)-2)+'é';
+  assert.equal(bytes(utf),target);assert.equal(guard(utf,owner),target<8000);
+ }
+ const neutral=prompt+' '.repeat(Math.min(100,7999-bytes(prompt)));
+ assert.ok(guard(neutral,owner));
+ console.log('Profile-scoped documentary controls, exact UTF-8 boundary and neutral padding; not native rendering evidence');
 });
