@@ -1767,12 +1767,12 @@
       {
         "path": "README.md",
         "before": "100644 blob 53e6b6fac21be43aa221e2721f046cf81b57628f",
-        "after": "100644 blob ea8ee5d7de4cbf0a5185bf286694299d940b5a64"
+        "after": "100644 blob 6e26083dea82923717afc483b2bd10e2874adf17"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 4167996bb82f924d20037e56c4b8a49db18869ed",
-        "after": "100644 blob 58ee9919a715ed96dc2f623661ad00775d1966f7"
+        "after": "100644 blob d5e91dc3ab52136269b36f54435cfeb0c01224ae"
       },
       {
         "path": "contracts/k1-global-dod.json",
@@ -1782,7 +1782,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 98ebb589cadb121372a4ab45652215ddeacbc4a4",
-        "after": "100644 blob 5e25df1e6766ab71aa9e2e6786275a3474ae806d"
+        "after": "100644 blob 3b2c4c68e07e032d8e6c4e57d6a8c60a5c604887"
       },
       {
         "path": "docs/DOCUMENTATION_REGISTER.md",
@@ -1836,7 +1836,7 @@
     "decision": "KEEP",
     "intent": "Reuse existing K1 verifier, workflow, contract, dossier and native tests for CSBOMA continuous evidence and discoverable developer paths.",
     "before_assessment": "PR182 source assurance and PR184 AEB adapter are inherited; exact current main, periodic inventory and custody require further qualification.",
-    "after_assessment": "Initial candidate 7594e844: 12/20 hosted runs succeeded, K1 schema/signature and FIELD receipt join succeeded; five source successor consumer workflows failed the obsolete package pin oracle, two Product Integrity runs failed stale census, one qualification gate timed out. Scoped local authentic historical Git plus candidate package reproduces expected old/current SHA mismatch; exact repaired test passes including historical and forged current pins and physical drift restoration. Native qualification groups now isolate genealogy-heavy tests with unchanged per-process deadline and preserve all eight files. Exact hosted candidate CI and new census required; no release or operational acceptance.",
+    "after_assessment": "Initial candidate 7594e844: 12/20 hosted runs succeeded, K1 schema/signature and FIELD receipt join succeeded; five source successor consumer workflows failed the obsolete package pin oracle, two Product Integrity runs failed stale census, one qualification gate timed out. Scoped local authentic historical Git plus candidate package reproduces expected old/current SHA mismatch; exact repaired test passes including historical and forged current pins and physical drift restoration. Native qualification groups now isolate genealogy-heavy tests with unchanged per-process deadline and preserve all eight files. Exact hosted candidate CI and new census required; no release or operational acceptance. Exact initial PR186 HEAD 0b7fe8b2: 12/20 workflows succeeded, eight failed. Five diagnostic wrappers explicitly reported ANATOMY_CORE_BYTES; reciprocal source gate failed, and both Product Integrity runs reported identical stale census. The authentic README snapshot tree 7ac438ebbe454555141c86b0bd346b590976bbbd contains core 247827 bytes, 604 blobs, and 7714073 total bytes; the published anatomy table and five module groups and K1 source perimeter agree. Restore the exact inherited wording '247.827 kB cognitive core' in README, preserving numbers and original oracle. Repin reader bindings, compression and source trace. New exact native census remains required; no acceptance promotion.",
     "next_action": "Run exact candidate native CI, reconcile census, verify scheduled read-only observation and independent evidence replay; retain all external obligations.",
     "rollback": "Discard candidate commits, leave canonical source, release authority, runtime and state unchanged.",
     "falsifiers": [
@@ -1875,6 +1875,12 @@
         "counterexample": "Missing group, nonzero child exit, timeout, failed or cancelled tests must block.",
         "oracle": "scripts/cognitive-qualification-check.mjs; response-assurance-mutations.yml",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "The root reader navigation retains the inherited measured anatomy oracle and exact historical tree",
+        "counterexample": "ANATOMY_CORE_BYTES on 0b7fe8b2: correct 247.827 kB figure but changed 'cognitive core' label",
+        "oracle": "test/repository-simplification-contract.test.mjs verifyMeasuredAnatomy; authentic tree size readback",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

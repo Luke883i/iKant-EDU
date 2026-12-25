@@ -26,7 +26,7 @@
 
 Snapshot tree `7ac438ebbe454555141c86b0bd346b590976bbbd` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 7ac438ebbe454555141c86b0bd346b590976bbbd`.
 
-**Software:** 21 modules, 247.827 kB core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
+**Software:** 21 modules, 247.827 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
 
 [Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) · [register](docs/DOCUMENTATION_REGISTER.md) · [Assurance quick-start](docs/MCP_FIRST_DEVELOPER.md#assurance-quick-start) · [Living SBOM/CSBOMA](docs/K1_ASSURANCE.md). Historical assurance requires archive and authentic Git. [Earlier anatomy](https://github.com/Luke883i/iKant-EDU/blob/569d44b2e2c5def3ecdf134bb3b72f4bcda33e0d/README.md): reported, NOT_ATTESTED.
 
