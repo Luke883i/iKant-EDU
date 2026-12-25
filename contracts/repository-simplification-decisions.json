@@ -9031,6 +9031,193 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "2832da6305cdfd515ea9014adeccac8a1d3132d8",
+      "source_base_tree": "8434a83cba8f4207eb972761447fdb82ece2d58c",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": ".github/workflows/response-assurance-mutations.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "7d0de4a437718540ebbc4d53a2e9b4e634f51483"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d45aff1cd82a80ccd8051eee64aef545bc84fbb9"
+          }
+        },
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "53e6b6fac21be43aa221e2721f046cf81b57628f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2a638c57ae87bccc272b4a402f15958184ce4b08"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "4167996bb82f924d20037e56c4b8a49db18869ed"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b7568f5a68c0dd0dd135da88f449ca81694b1667"
+          }
+        },
+        {
+          "path": "docs/IKCP_CONTRACT_PIN.md",
+          "before": {
+            "mode": "100644",
+            "sha": "8cbc3cca577c5b6951e4f749bb8f8e61e8b355f0"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "579c4ef6c6c267d32ee816c4b4cdd60519c1ad15"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "13f777b36225b8cf486cbf28e7bb7a64e81331f4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6fb85cb6dfdb3788bf6dab3362b69751c4d99fcc"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "9fd976a0ae07e24ebe888839a91d58151aa3f388"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "be48c98ad03e711b12a46842c4c81b58cd3018a9"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4bf389491748da90aa052b7a2f878b60b1c3d5d7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5bfab52e80c5e525d97b07449653ab1fb281e5f6"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "7901ab578318b8c96bb9344729cd3d5bd32dd575"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d81e7e99fd5c02e019430b9f4cc7f179da638727"
+          }
+        },
+        {
+          "path": "scripts/cognitive-qualification-check.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "cd2569fcde0edb621ccecfc64dbc3fc66092e8bb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5faf55366b806d88229559bc031efb6e07db43e6"
+          }
+        },
+        {
+          "path": "scripts/host-brand-plan.py",
+          "before": {
+            "mode": "100644",
+            "sha": "ee160a1a8550bc73c5457a6e54b2da86b4d7d3e2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2d9b27947935dc4a563ad7c9e8f298b695f9f653"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "288d659401f6ba199790b631bbf244a2cd8ed18d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ddd37dd2dcb1daada15395108a8cd6ea333ea110"
+          }
+        },
+        {
+          "path": "test/cognitive-qualification.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b6171430e95aafbefaa504918573912d284cdd4c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0c6db6153ceaec534c726fb0bd9ed6a3e821269b"
+          }
+        },
+        {
+          "path": "test/oneshell-133-distribution-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "ddb4849c24e3d6f96421ac396c28cd7a88a9fbaa"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ebff242b78934dfdd63c502a21a83ae42fb6960d"
+          }
+        },
+        {
+          "path": "test/oneshell-lara-adaptive-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "338483b03a519dc7cda246e8bed0172a98f5e710"
+          }
+        },
+        {
+          "path": "test/oneshell-lara-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "8335de378e685b292092824040faa6542a23f371"
+          }
+        },
+        {
+          "path": "test/oneshell-lara.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "de6f367629dbedaa5e8dd8b78494bbb231108dc5"
+          }
+        },
+        {
+          "path": "test/oneshell-mna-ikcp-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "6b5d0c2d6cc55d31071f30cfbabc4fe0949a9adc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cb147e8be75807acd7ba5c8592a16035a314c95a"
+          }
+        }
+      ]
     }
   ]
 }

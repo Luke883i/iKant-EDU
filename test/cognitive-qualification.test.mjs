@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as core from '../src/core.mjs';
+import {operationalPaths,runOperationalGroups} from '../scripts/cognitive-qualification-check.mjs';
 const P='qualification',S='one',NOW='2026-11-30T12:00:00.000Z';
 const query='Ricorda Servizio nimbus è operativo';
 function fixture(){
@@ -72,4 +73,19 @@ test('Qualification global contract: all operational AND leaves and all ontology
  assert.equal(actual.find(x=>x.id==='x_causal_control').implementation,'LAB_ONLY_WORLD_UNAVAILABLE');
  assert.equal(c.open_generalization,'NOT_ATTESTED');
  assert.equal(c.independent_benefit,'NOT_MEASURED');
+});
+
+test('Qualification orchestration: each inherited native group votes independently and failures cannot be compensated',()=>{
+ const expected=['test/structured-cognitive-voice.test.mjs','test/semantic-generalization.test.mjs','test/cognitive-coordination.test.mjs','test/cognitive-qualification.test.mjs','test/session-transaction-recovery.test.mjs','test/repository-simplification-contract.test.mjs','test/decision-control-contract.test.mjs','test/w2-bounded-fallback.test.mjs'];
+ assert.deepEqual(operationalPaths,expected);
+ const calls=[];
+ const good=(args,budget)=>{calls.push({args,budget});return '# pass 2\n# fail 0\n';};
+ assert.equal(runOperationalGroups(good),16);
+ assert.deepEqual(calls.map(x=>x.args),expected.map(p=>['--test','--test-reporter=tap',p]));
+ assert.deepEqual(calls.map(x=>x.budget),expected.map(p=>p.includes('repository-simplification')?480000:300000));
+ for(const path of expected){
+  assert.throws(()=>runOperationalGroups(args=>args[2]===path?'# pass 0\n# fail 0\n':'# pass 2\n# fail 0\n'),/QUALIFICATION_EMPTY_GROUP/);
+  assert.throws(()=>runOperationalGroups(args=>args[2]===path?'# pass 2\n# fail 1\n':'# pass 2\n# fail 0\n'),/QUALIFICATION_FAILED_GROUP/);
+  assert.throws(()=>runOperationalGroups(args=>{if(args[2]===path)throw Error('ETIMEDOUT');return '# pass 2\n# fail 0\n';}),/ETIMEDOUT/);
+ }
 });
