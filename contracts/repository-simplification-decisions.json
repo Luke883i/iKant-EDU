@@ -9945,6 +9945,70 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "58bffaf89c7385f8f106c005df49ad0d61c0f41c",
+      "source_base_tree": "9fc0e1aa082d37a4c9d76cb26f98c610810f0a86",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "b857b07130609f9990d8f5637cf2327d34df18da"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ad56918b89956c76cc2a209a4336a30318cb131d"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "aba926cc68b432bcd5488734453b44cb151ab412"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c6f7dbc69435a97188fd5ad9a1e9abaec11f7842"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "0a795dc5b19a838a5db2a89195a42edfd50da4d7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b24254717fe7391c2dd81c43f33e46a598c7c444"
+          }
+        },
+        {
+          "path": "test/cognitive-documentation-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "0010901aa51e4b933a9bfbc5fe17ff52cffbacdb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b4562dbcbc0047aba13c9981cb1b1bbbde80ec0f"
+          }
+        },
+        {
+          "path": "test/readme-reticular.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5026e2f63a529b5f19f5522d45f0d5c316301251"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cd48a6281005ddca06f5323b30cc7e48dd710fb9"
+          }
+        }
+      ]
     }
   ]
 }

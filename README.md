@@ -6,6 +6,128 @@
 
 **A fluent AI answer is not necessarily a justified one.** iKant-EDU: experimental epistemic-semantic governance, inspectable admission boundary, attributed evidence, challenge and authorized revision. Core governs; people judge.
 
+[Start using iKant](#start-using-ikant) · [Architecture](#two-black-boxes-one-bounded-advance) · [Repository](#anatomy-and-size).
+
+## Product, software, repository
+
+| Object | Engineering definition |
+| --- | --- |
+| **Product** | Experimental user-facing cognition: attributed inputs, bounded answer/verification-request/refusal, contestable reasons and scoped receipt. Utility needs independent evaluation. |
+| **Software** | One Node.js core, 17 functional responsibilities, one StateVault writer, replaceable optional language provider and access adapters; authorized transitions, replay and failure boundaries. |
+| **Repository** | Versioned constitution, source, delivery, native oracles, maintenance and research history: reproduce, challenge, change and recover software, not live state. |
+
+**Ontological identity.** iKant: artificial, non-biological, functionally constituted cognitive system. Its [constitution](ontology.json) and operative rules define it—not model, Host or interface; continuity requires authorized state lineage. Functional self and bounded adaptation do not establish subjective experience; phenomenology UNKNOWN. **Cognitive sovereignty:** Session Chat and MCP expose one core; substitution and migration require proof. Persistence is opt-in; material authority is zero. [Identity/instance boundaries](docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries). [Source-bound identity/bounded constitutional replay](docs/COGNITIVE_RESPONSIBILITIES.md#v95-candidate-bounded-constitutional-answer).
+
+[AS-IS maintenance guide](docs/MCP_FIRST_DEVELOPER.md#maintain-the-as-is).
+
+## Start using iKant
+
+**Recommended: Session Chat · ChatGPT Project.** Authorized Host runner required. [Authorized Project handoff](project/INSTALL_SESSION_CHAT.md); Source-led welcome, expandable engineering, optional image Project Source, verified storyboard.
+
+> `iKant-EDU/` → [`project/`](project/) → [`PROMPT.md`](project/PROMPT.md) **← copy Raw**
+>
+> ↳ [`INSTALL_SESSION_CHAT.md`](project/INSTALL_SESSION_CHAT.md) · [`ONESHELL_PRESENTATION.md`](project/ONESHELL_PRESENTATION.md) — references, not uploads.
+
+1. Open prompt on official `main`; press `y` (pin), select **Raw**, copy all.
+2. [ChatGPT](https://chatgpt.com/) → New Project (iKant-EDU) → `⋯` → **Project settings** → **Instructions** → paste → save. Not chat text/file upload.
+3. New Project chat; send this canonical startup:
+
+```text
+Initialize the designated product in this Host through its authenticated bootstrap and handoff.
+
+Before every reply, including pre-runtime: resolve canonical product assets → render the prescribed interface with every eligible logo and avatar in its assigned position → check the actual draft → correct omissions within the contract or report blockers.
+
+Use only authenticated product assets for its presentation. Respect all gates. Startup only; no cognitive turn.
+```
+
+Startup-only (no pending turn); `iniziamo` works too. Any first input starts orientation; substantive questions await permitted dispatch unchanged.
+
+```mermaid
+flowchart TD
+ H0["H0: qualify main artifact metadata"] --> U["Handoff: human transfers one unchanged ZIP"]
+ U --> H1["H1: independent digest before extraction"]
+ H1 --> H2["H2: Node probe, diary consent/opt-out, authorized bootstrap"]
+ H2 --> R["READY: invite/dispatch retained original once"]
+ H0 -->|unavailable| E["EDGE / NEXT: stop and recover"]
+ H1 -->|blocked| E
+ H2 -->|blocked| E
+```
+
+**Text path:** Host links ZIP (PROVA); download/upload unchanged; Host: digest before extraction, Node probe, diary choice, bootstrap; READY or EDGE/NEXT. Focus SHADOW default. [`bootstrap`](src/session-bootstrap.mjs) → [`session-chat`](src/session-chat.mjs): Host-local Node, not PC.
+
+**OneShell:** ESITO (status), A (verified original iKant answer), B (ChatGPT/Host), PROVA (evidence), EDGE (limits), NEXT (safe steps). A stays empty without fresh admission. Ready: questions address iKant; `host: Show session status.` addresses Host for one message only.
+
+**iKCP/0 prototype:** [local carrier](scripts/session-host-carrier.py) if supported; no native ChatGPT hook. WHAT/software → HOW/Host → RESULT/observation. MF/2: discover, choose, check, trace, recover per frame; visibility not guaranteed. ZIP does not install Project instructions.
+
+## MCP staging on Render Free
+
+**Experimental, testable, not guaranteed.** Same core, separate authorized MCP client/state; gated `/mcp` → `ikant_turn`; not Project installation. **Operator-reported staging; live operation not independently attested:** [staging endpoint](https://ikant-edu-mcp-staging.onrender.com/). It does **not** prove which Git SHA is running. [Render Free limitations](https://render.com/docs/free): after 15 minutes without inbound traffic, sleep possible; wake takes about one minute. A first MCP call may time out. Ephemeral storage can disappear; cross-restart state and replay are **not guaranteed**. Check `/healthz`; readiness does not unlock sealed ingress (503 `MCP_NOT_ADMITTED`). Gated operation needs independently verified OAuth, client evidence and explicit operator approval. [Runbook](docs/MCP_RENDER_GATES.md), [Blueprint](render.yaml).
+
+## Two black boxes, one bounded advance
+
+**The neural black box remains.** iKant does not expose model weights, latent representations, microscopic causal pathways or faithful internal reasoning; it keeps internal representations opaque. Explanations do not prove neural causality. **The admission black box can shrink.** Inspectable local admission rules: beyond logging, short of complete semantic explainability. The 17 Gold in [ontology.json](ontology.json) are functional responsibilities, not autonomous minds. [Architecture/owner map](docs/COGNITIVE_RESPONSIBILITIES.md).
+
+**LLM without external epistemic controls:** question → candidate. **LLM governed by iKant:**
+
+```mermaid
+flowchart LR
+    Q["Request / attributed event"] --> F["Interpret, retrieve, compose"]
+    S["Scoped evidence, memory, self"] --> F
+    F --> C["Integrate, regulate, choose"]
+    C --> L["Optional provider"]
+    C --> V["Admit / observe"]
+    L --> V
+    V -. "one permitted repair" .-> L
+    V -->|proposal + receipt| W["Transport check / StateVault"]
+    W --> R["Accepted response"]
+    W -. "permitted state" .-> S
+    R -. "attributed feedback" .-> Q
+```
+
+Read without the diagram: intent, bounded perception, affect, semantic/social reasoning, memory and planning inform self-observation/control; precommit rejection blocks writes. Attributed feedback revises choices; conflicts stay attributed; auditor authenticates and decides. [Whole-mind map: action/observation/revision](docs/COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision). [Prediction cases](docs/COGNITIVE_RESPONSIBILITIES.md#predictive-readback).
+
+**Neuroscience-informed analogies, not equivalences:** perception: bounded input; memory: attributed episodes/retrieval; attention/executive control: integration/inhibition; metacognition: self-monitoring; prediction error/plasticity: attributed outcomes/state revision. No neural emulation or subjective experience is established. [Scientific limits and falsifiers](docs/S2_NEUROSCIENCE_TRANSLATION.md).
+
+## The value proposition — and its price
+
+Compared with the **same unwrapped LLM** on the same requests, the historical qualified claim of local epistemic-semantic superiority concerns explicit executable admission rules, provenance, refusal and revision—not measured general answer quality or truth. A net benefit has **not** been measured independently. Control incurs latency, compute, audit storage, maintenance and false refusals; flexibility may decrease. An independent evaluation must compare competent memory/RAG, unsupported claims, missed contradictions, quality and total cost, then ablate each control. Another system with equivalent orchestration and enforcement could achieve similar benefits.
+
+## Run the actual software
+
+Requires **Node.js 22.13+**; maintenance CI pins [22.24.0](.node-version). Authorized matching source, ephemeral state, no external provider or third-party npm dependencies:
+
+```sh
+npm ci
+npm run demo
+npm run session-chat
+```
+
+Send one JSON line; repeat request ID to test replay:
+
+```json
+{"text":"Which evidence is contested?","requestId":"example-001","session":"local"}
+```
+
+MCP stdio: `npm run mcp`. [Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. [MCP integration](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) needs separate client/deployment evidence. Fallback without provider is narrow.
+
+Full Git checkout: `npm test` and `npm run falsify`.
+
+Current: `npm run test:current`; history: `npm run test:history`. Neither replaces full CI. [CI inventory/minimum local checks](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) and [developer/change guide](docs/MCP_FIRST_DEVELOPER.md): verify, build, rollback.
+
+## Candidate uses
+
+**Bank ICT audit**: challenge duplicated/withdrawn evidence. **Healthcare document governance**: compare superseded guidelines, not diagnose. **Public procurement review**: identify missing annexes, not award contracts. Also financial statement audit, enterprise risk/accounting, regulated systems, critical infrastructure, cyber and national security (unclassified documentary review only). [30 sector hypotheses, falsifiers, external gates](docs/INDUSTRIAL_ASSURANCE.md). No sector certification, autonomous decision authority or deployed vertical product.
+
+**Enterprise epistemic debt.** Unsupported/stale/contested assumptions propagate into estimates, forecasts and controls. Attributed register: management-accounting research hypothesis, not implemented ledger, balance-sheet item, valuation or demonstrated ROI. [Accounting/other candidate pilots](docs/INDUSTRIAL_ASSURANCE.md#enterprise-epistemic-debt). Professionals own authentication, accounting policy and decisions.
+
+## How iKant changes a later choice
+
+Memory alone is not learning. **Attribute** (`addEvidence`), **commit** a forecast (`precommitClaimForecast`), **compare** a later attributed outcome (`reconcileClaimOutcome`), **revise** permitted state (`deriveCognitiveDelta` / `applyCognitiveDelta`), **test the effect** against unmodified state (`evaluateCognitiveDeltaAblation`). A reported outcome may be false. Later choices can change without retraining the LLM: bounded state adaptation, not a neural-weight update. [Current capability map](docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map).
+
+## What is guaranteed — and what is not
+
+**SOURCE**: inspectable rules, not execution. **TARGET_RUNTIME**: bounded tests and physical falsifiers on exact commit SHA. **EXTERNAL**: independent utility, sector acceptance, secure portability and deployment are **NOT_ATTESTED**. An accepted response is **not automatically *correct***. Local hashes are not trusted signatures or source truth. No phenomenal consciousness, universal AI superiority or autonomous material authority established. Full assurance is separate.
+
 ## Anatomy and size
 
 | Open | Files | Size (kB) | Purpose |
@@ -26,84 +148,9 @@
 
 Snapshot tree `3ee18796c7560c290ca797f2cd8787fc0489af30` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 3ee18796c7560c290ca797f2cd8787fc0489af30`.
 
-**Software:** 21 modules, 247.827 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
+**Software:** 21 modules, 247.827 kB cognitive core; [Modules/distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
 
-[Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) · [register](docs/DOCUMENTATION_REGISTER.md) · [Assurance quick-start](docs/MCP_FIRST_DEVELOPER.md#assurance-quick-start) · [Living SBOM/CSBOMA](docs/K1_ASSURANCE.md). Historical assurance requires archive and authentic Git. [Earlier anatomy](https://github.com/Luke883i/iKant-EDU/blob/569d44b2e2c5def3ecdf134bb3b72f4bcda33e0d/README.md): reported, NOT_ATTESTED.
-
-## Two black boxes, one bounded advance
-
-**The neural black box remains.** iKant does not expose model weights, latent representations, microscopic causal pathways or faithful internal reasoning; it keeps internal representations opaque. Explanations do not prove neural causality. **The admission black box can shrink.** Local admission rules are inspectable, more than logging, less than complete semantic explainability. The 17 Gold in [ontology.json](ontology.json) are functional responsibilities, not autonomous minds. [Architecture and owner map](docs/COGNITIVE_RESPONSIBILITIES.md).
-
-**LLM without external epistemic controls:** question → candidate. **LLM governed by iKant:**
-
-```mermaid
-flowchart LR
-    Q["Request / attributed event"] --> F["Interpret, retrieve, compose"]
-    S["Scoped evidence, memory, self"] --> F
-    F --> C["Integrate, regulate, choose"]
-    C --> L["Optional provider"]
-    C --> V["Admit / observe"]
-    L --> V
-    V -. "one permitted repair" .-> L
-    V -->|proposal + receipt| W["Transport check / StateVault"]
-    W --> R["Accepted response"]
-    W -. "permitted state" .-> S
-    R -. "attributed feedback" .-> Q
-```
-
-Read without the diagram: intent, bounded perception, affect, semantic/social reasoning, memory and planning feed self-observation and control; precommit rejection blocks writes. Attributed feedback revises later choices. Conflicts remain attributed; the auditor authenticates and decides. [Whole-mind map: action, observation and revision](docs/COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision). [Prediction cases](docs/COGNITIVE_RESPONSIBILITIES.md#predictive-readback).
-
-## The value proposition — and its price
-
-Compared with the **same unwrapped LLM** on the same requests, the historical qualified claim of local epistemic-semantic superiority concerns explicit executable admission rules, provenance, refusal and revision—not measured general answer quality or truth. A net benefit has **not** been measured independently. Control incurs latency, compute, audit storage, maintenance and false refusals; flexibility may decrease. An independent evaluation must compare competent memory/RAG, unsupported claims, missed contradictions, quality and total cost, then ablate each control. Another system with equivalent orchestration and enforcement could achieve similar benefits.
-
-## Product, software, repository
-
-| Object | Engineering definition |
-| --- | --- |
-| **Product** | An experimental, user-facing cognitive product: attributed inputs and a bounded answer, verification request or refusal, with contestable reasons and scoped receipt. Utility needs independent evaluation. |
-| **Software** | Executable realization: one Node.js core, 17 functional responsibilities, one StateVault writer, replaceable optional language provider and access adapters; authorized transitions, replay and failure boundaries. |
-| **Repository** | Versioned engineering system: constitution, source, delivery, native oracles, maintenance and research history; the means to reproduce, challenge, change and recover software, not its live state. |
-
-**Ontological identity.** iKant is an artificial, non-biological, functionally constituted cognitive system, defined by its [constitution](ontology.json) and operative rules, not model, Host or interface; instance continuity requires authorized state lineage. Its functional self and bounded adaptation do not establish subjective experience; phenomenology is UNKNOWN. **Cognitive sovereignty:** Session Chat and MCP expose one core; substitution and migration require proof. Persistence is opt-in; material authority is zero. [Formal identity and instance boundaries](docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries). [Source-bound identity and bounded constitutional replay](docs/COGNITIVE_RESPONSIBILITIES.md#v95-candidate-bounded-constitutional-answer).
-
-[AS-IS maintenance guide](docs/MCP_FIRST_DEVELOPER.md#maintain-the-as-is).
-
-## Run the actual software
-
-Requires **Node.js 22.13+**; maintenance CI pins [22.24.0](.node-version). Authorized matching source, ephemeral local state, no external provider or third-party npm dependencies:
-
-```sh
-npm ci
-npm run demo
-npm run session-chat
-```
-
-Send one JSON line; repeat its request ID to test replay:
-
-```json
-{"text":"Which evidence is contested?","requestId":"example-001","session":"local"}
-```
-
-MCP stdio: `npm run mcp`. ChatGPT: [authorized Project handoff](project/INSTALL_SESSION_CHAT.md), [ChatGPT Project instructions](project/PROMPT.md); source-led welcome, expandable engineering details, optional image Project Source, verified storyboard. [Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. [MCP integration](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) needs separate client/deployment evidence. Fallback without provider is narrow.
-
-Full Git checkout required: `npm test` and `npm run falsify`.
-
-Current: `npm run test:current`; history: `npm run test:history`. Neither replaces full CI. [CI inventory and minimum local checks](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) and [developer/change guide](docs/MCP_FIRST_DEVELOPER.md): verification, build, rollback.
-
-## Candidate uses
-
-**Bank ICT audit**: challenge duplicated or withdrawn evidence. **Healthcare document governance**: compare superseded guidelines, not diagnose. **Public procurement review**: identify missing annexes, not award contracts. Also financial statement audit, enterprise risk/accounting, regulated systems, critical infrastructure, cyber and national security (unclassified documentary review only). [Thirty sector hypotheses, falsifiers and external gates](docs/INDUSTRIAL_ASSURANCE.md). No sector certification, autonomous decision authority or deployed vertical product.
-
-**Enterprise epistemic debt.** Unsupported, stale or contested assumptions propagate into estimates, forecasts and controls. Their attributed register is a management-accounting research hypothesis, not an implemented ledger, balance-sheet item, valuation or demonstrated ROI. [Accounting and other candidate pilots](docs/INDUSTRIAL_ASSURANCE.md#enterprise-epistemic-debt). Professionals own authentication, accounting policy and decisions.
-
-## How iKant changes a later choice
-
-Memory alone is not learning. **Attribute** (`addEvidence`), **commit** a forecast (`precommitClaimForecast`), **compare** a later attributed outcome (`reconcileClaimOutcome`), **revise** permitted state (`deriveCognitiveDelta` / `applyCognitiveDelta`), **test the effect** against the unmodified state (`evaluateCognitiveDeltaAblation`). A reported outcome may be false. Later choices can change without retraining the LLM: bounded state adaptation, not a neural-weight update. [Current capability map](docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map).
-
-## What is guaranteed — and what is not
-
-**SOURCE**: inspectable rules, not execution. **TARGET_RUNTIME**: bounded tests and physical falsifiers on an exact commit SHA. **EXTERNAL**: independent utility, sector acceptance, secure portability and deployment are **NOT_ATTESTED**. An accepted response is **not automatically *correct***. Local hashes are not trusted signatures or source truth. No phenomenal consciousness, universal AI superiority or autonomous material authority established. Full assurance is separate.
+[Root inventory](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI workflows](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) · [register](docs/DOCUMENTATION_REGISTER.md) · [Assurance quick-start](docs/MCP_FIRST_DEVELOPER.md#assurance-quick-start) · [Living SBOM/CSBOMA](docs/K1_ASSURANCE.md). Historical assurance requires archive and authentic Git. [Earlier anatomy](https://github.com/Luke883i/iKant-EDU/blob/569d44b2e2c5def3ecdf134bb3b72f4bcda33e0d/README.md): reported, NOT_ATTESTED.
 
 ## Scientific record and convergence
 
@@ -113,15 +160,11 @@ Memory alone is not learning. **Attribute** (`addEvidence`), **commit** a foreca
 
 **Convergence:** local = scoped oracle closure; intermediate = preserved consumers and inherited duties; global = independent product acceptance AND all required gates. Missing evidence blocks closure; the observer cannot guarantee success, truth or termination. **Open cognition:** transfer, marginal/joint value and cost, qualified recurrence, independent utility and phenomenology. F05/F06 remain open; see [research memory](archive/research/README.md#reopening-rules).
 
-## MCP staging on Render Free
-
-**Operator-reported staging; live operation not independently attested:** [staging endpoint](https://ikant-edu-mcp-staging.onrender.com/). It does **not** prove which Git SHA is running. [Render Free limitations](https://render.com/docs/free): after 15 minutes without inbound traffic the service may sleep; wake can take about one minute. A first MCP call may time out. Ephemeral storage can disappear; cross-restart state and replay are **not guaranteed**. Check `/healthz`; readiness does not unlock sealed ingress (503 `MCP_NOT_ADMITTED`). Gated operation needs independently verified OAuth, client evidence and explicit operator approval. [Runbook](docs/MCP_RENDER_GATES.md), [Blueprint](render.yaml).
-
 ## Evidence, limitations and further reading
 
-[Developer/change guide](docs/MCP_FIRST_DEVELOPER.md) · [maintenance](AGENTS.md) · [documentation index](docs/INDEX.md) · [OneShell presentation](project/ONESHELL_PRESENTATION.md). Local research — not product admission. [Research memory](archive/research/README.md) is not active authority; [historical archive index](archive/research/README.md#recovery): recovery and replay.
+[Developer/change guide](docs/MCP_FIRST_DEVELOPER.md) · [maintenance](AGENTS.md) · [documentation index](docs/INDEX.md) · [OneShell presentation](project/ONESHELL_PRESENTATION.md). Local research — not product admission. [Research memory](archive/research/README.md) is not active authority; [historical archive](archive/research/README.md#recovery): recovery/replay.
 
-**Help and contributions:** [repository owner](https://github.com/Luke883i), [issues](https://github.com/Luke883i/iKant-EDU/issues). **License:** no `LICENSE` is committed; do not assume permission to redistribute.
+**Help and contributions:** [repository owner](https://github.com/Luke883i), [issues](https://github.com/Luke883i/iKant-EDU/issues). **License:** no `LICENSE` is committed; do not assume redistribution permission.
 
 <details>
 <summary>Specialist references and historical verification</summary>
