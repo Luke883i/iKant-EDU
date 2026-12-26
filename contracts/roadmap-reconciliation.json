@@ -78,7 +78,7 @@
         ],
         "status": "PROPOSED",
         "owner": "README.md; project/PROMPT.md",
-        "scope": "Exact GOLD source candidate; 1792 whitespace tokens, 7995 UTF-8 prompt bytes; no parser, grant or native hook",
+        "scope": "Exact GOLD source candidate; 1798 whitespace tokens, 7995 UTF-8 prompt bytes; no parser, grant or native hook; identity clarity restored, reader and successor repinned.",
         "positive": "Copyable exact startup, real paths, distinct surfaces, startup-only exception, scientific limits and evidence retained",
         "negative": "Wrong trigger, appended substantive question, pre-runtime omission, wrong field, bypass or false admission",
         "oracle": "test/readme-reticular.test.mjs; test/cognitive-documentation-contract.test.mjs",
@@ -626,17 +626,17 @@
       {
         "path": "README.md",
         "before": "100644 blob b857b07130609f9990d8f5637cf2327d34df18da",
-        "after": "100644 blob ad56918b89956c76cc2a209a4336a30318cb131d"
+        "after": "100644 blob d9154cca5817af8f5fec1a0c96446acf8f217bb6"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob aba926cc68b432bcd5488734453b44cb151ab412",
-        "after": "100644 blob c6f7dbc69435a97188fd5ad9a1e9abaec11f7842"
+        "after": "100644 blob 0d369505b115743a5e1b333d9cc88b8580ec7f07"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 8d1b83f440c7f491543674a4c17721228e4da037",
-        "after": "100644 blob 0b65aa6563f655ad224b7f415ee7dde1cc629712"
+        "after": "100644 blob 6d5c3da1d1f38af62dde1f6d52f3c0595f00f46d"
       },
       {
         "path": "project/PROMPT.md",
@@ -665,7 +665,7 @@
     "decision": "KEEP",
     "intent": "Product-first onboarding and exact canonical startup, preserving scientific claims, MF/2, F4 and all global obligations.",
     "before_assessment": "Merged PR190 provides MF/2, but the README opening and historical layout oracles obstruct a direct beginner journey; the long startup phrase needs an explicit non-turn exception.",
-    "after_assessment": "All six GOLD source blobs and the projected Git tree match exactly. Prior isolated 9/9 Node subtests, 69120 inherited bootstrap model cases and 120 routing cases are scoped. Source-derived roadmap pure function replay, native checkout/census/CI remain pending. Native predecessor roadmap and handoff ZIP replay succeeded. Native K1 and delivery report DX_README_BUDGET because historical 1500 contradicts active 1800. Full DX source test replay with pinned inputs: legacy baseline pass, legacy candidate rejected, revised baseline and candidate pass, over-budget, missing navigation and altered active limit rejected. New native census and full CI pending.",
+    "after_assessment": "All six GOLD source blobs and the projected Git tree match exactly. Prior isolated 9/9 Node subtests, 69120 inherited bootstrap model cases and 120 routing cases are scoped. Source-derived roadmap pure function replay, native checkout/census/CI remain pending. Native predecessor roadmap and handoff ZIP replay succeeded. Native K1 and delivery report DX_README_BUDGET because historical 1500 contradicts active 1800. Full DX source test replay with pinned inputs: legacy baseline pass, legacy candidate rejected, revised baseline and candidate pass, over-budget, missing navigation and altered active limit rejected. New native census and full CI pending. Surface Unification native first failure IDENTITY_THREE_OBJECTS resolved by restoring three explicit identity phrases, not changing the constitutional oracle. README now 1798 words. Exact formal identity function passes base and new candidate; two root identity lesions rejected. Native successor replay required.",
     "next_action": "Reverify exact successor roadmap, generate its native census, replay all CI including K1 and delivery; independent reader/FIELD remains open.",
     "rollback": "Review inverse seven-object source delta plus regenerated roadmap and census on actual base; do not mutate a live session or replay effects.",
     "falsifiers": [
@@ -692,6 +692,12 @@
         "counterexample": "The active reader contract and neutral controls admit 1500 through 1799; original DX passes original main and rejects R2 only on historical length. Revised DX accepts both and still rejects 1800+, missing visible K1 link and forged limit.",
         "oracle": "DX01-DX04 source replay and test/documentation-reticulum.test.mjs neutral budget controls",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Compressed identity phrasing is already compatible with all formal identity consumers.",
+        "counterexample": "Native surface witness rejects IDENTITY_THREE_OBJECTS; restored clear answer alternatives, live-state boundary and UNKNOWN phenomenology without modifying the oracle. Both state and phenomenology counterexamples still rejected.",
+        "oracle": "verifyFormalIdentity source replay; Surface Unification Assurance",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -701,8 +707,8 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Compare 128 README variants and preserve existing owners; change two editorial tests, not global gates or renderer. Reuse the active reader limit in DX, retain all other K1 predicates and add exact boundary controls.",
-      "risk": "Prompt margin is five bytes; Host may misclassify startup or omit images; native consumer replay and independent reader transfer remain open. Historical budget inconsistency corrected without changing the reader contract; new native replay required.",
+      "alternative": "Compare 128 README variants and preserve existing owners; change two editorial tests, not global gates or renderer. Reuse the active reader limit in DX, retain all other K1 predicates and add exact boundary controls. Restore precise identity wording inside current budget rather than weaken constitution oracle.",
+      "risk": "Prompt margin is five bytes; Host may misclassify startup or omit images; native consumer replay and independent reader transfer remain open. Historical budget inconsistency corrected without changing the reader contract; new native replay required. README at 1798 words has two-word headroom to exclusive limit; native full CI pending.",
       "survivors": "All inherited H1-H6/K0-K5/F05/F06 gates, exact A, WHR/AXON, MF/2, G2, CSBOMA, consent and source history.",
       "stop_or_replan_reason": "No promotion without exact native CI and independent reader and FIELD evidence.",
       "affected_acceptance": "OPEN",
