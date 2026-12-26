@@ -999,7 +999,7 @@ class Carrier:
                         if state['transport_blocked'] or any(not scope['rights'][r] or (r,how['selected'][r]['adapter']) in fences or ('all',how['selected'][r]['adapter']) in fences or how['selected'][r]['exposure']=='public_original_only' and not (scope['public_fetch_allowed'] and scope['public_attempt_authorized']) for r in ('logo','voice') if how['selected'][r] is not None):result='WHR_SCOPE_WITHDRAWN'
                         else:result=module.whr_result(what,how,capture)
                     elif not pre:result='WHR_HOST_REPORTED_'+report['outcome']
-                    if not stale and not pre and (report['outcome']!='AUTHORED' or result not in (*module.WHR_MATCHES,'WHR_RESULT_NOT_OBSERVED')):state['transport_blocked']=True
+                    if not stale and not pre and (report['outcome']!='AUTHORED' or result not in (*module.WHR_MATCHES,*module.WHR_G2_MATCHES,'WHR_RESULT_NOT_OBSERVED')):state['transport_blocked']=True
                     receipt=out('WHR_FRAME_RETIRED',frame_id=e['frame_id'],challenge=e['challenge'],pin_sha256=e['pin_sha256'],recipe_sha256=e['recipe_sha256'],what_sha256=pending['what_sha256'],how_sha256=pending.get('how_sha256'),result=result,proof='CALLER_OBSERVATION_NOT_INDEPENDENT',publication_reserved=pending['publication_reserved'])
                     state['last']=receipt;state['pending']=None;return receipt
                 raise GuardError('WHR_OPERATION_INVALID')

@@ -50,6 +50,9 @@ test('LARA/2 adaptive multichannel selection and controlled egress', () => {
   assert.ok(result.controls.includes('WHR06 new qualified method accepted without priority'));
   assert.ok(result.controls.includes('WHR27 forged independent proof rejected'));
   assert.ok(result.controls.includes('WHR34 controlled one callback'));
+  assert.ok(result.controls.includes('G2 exact original geometry'));
+  assert.ok(result.controls.includes('G2 beyond quantum'));
+  assert.ok(result.controls.includes('G2 forged observer'));
 });
 
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -61,7 +64,7 @@ test('PDCA/1 recurrent two-role Host obligation: source lesions and exhaustive f
   const paths=['../project/PROMPT.md','../project/ONESHELL_PRESENTATION.md'];
   const originals=paths.map(p=>readFileSync(new URL(p,import.meta.url),'utf8'));
   const rules=[
-    [0,'Every reply: render one contiguous graphical OneShell frame. PDCA (plan/compose/check/act) both canonical originals: logo34px before title/ESITO, avatar46px at A identity even empty A; pre-Node too. Emit each eligible; Host28px when eligible. Owner WHAT, Host chooses HOW; no graphics replay.','PDCA only at startup.'],
+    [0,'Every reply: render one contiguous graphical OneShell frame. PDCA (plan/compose/check/act) both canonical originals: logo34px before title/ESITO, avatar46px at A identity even empty A; pre-Node too. Discover/offer then emit each eligible (RAW needs no prior capture); bind role widths in capped containers, preserve aspect; check actual draft; Host28px when eligible. Owner WHAT, Host chooses HOW; no graphics replay.','PDCA only at startup.'],
     [1,'PDCA per reply, all phases:','PDCA at welcome only:'],
     [1,'plan both originals, compose eligible roles','plan only the logo'],
     [1,'check/correct draft once if safe','repeat corrections indefinitely'],
@@ -69,9 +72,11 @@ test('PDCA/1 recurrent two-role Host obligation: source lesions and exhaustive f
     [1,'Use the selected profile, including pre-Node scaffold.','Use only after Node.'],
     [1,'PLAN logo and avatar every fresh frame, not only startup; prior success grants nothing.','Reuse previous success as a grant.'],
     [1,'Emit each eligible role; absent capture alone is not omission grounds.','Eligible images may be omitted without capture.'],
-    [1,'DO/CHECK: compose eligible logo and avatar; compare actual semantic/visual draft with WHAT.','Skip checking actual draft.'],
+    [1,'DO/CHECK: compose eligible logo and avatar at their anchors in display containers capped at the prescribed role widths; preserve original aspect ratio. Compare actual draft containment and semantics with WHAT, not declared dimensions or guessed pixels.','Skip checking actual draft.'],
     [1,'Truthful ordered fallback preserves A/H0, eligible peer; explicit role gaps.','Discard A/H0 and peer.'],
     [1,'Repeat PLAN on every next fresh frame.','Stop PLAN after first success.'],
+    [1,'Per role actively discover and offer available, scoped, authorized original-fidelity inline methods','Wait for offers passively'],
+    [1,'Geometry alone cannot establish visible original fidelity, orientation, clipping or occlusion; if not observable, do not invent a capture.','Infer visibility from geometry.'],
     [1,'caller match is OBSERVER_UNATTESTED','caller match is PASS_GLOBAL']
   ];
   function check(v){
@@ -135,11 +140,11 @@ test('PDCA/1 recurrent two-role Host obligation: source lesions and exhaustive f
 // IAP/3: permanent eligible identity and complete reviewed clauses; not native rendering evidence.
 test('IAP/3: permanent eligible canonical identity before authority and routing',()=>{
  const s=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
- const atoms=['Every reply: render one contiguous graphical OneShell frame.','PDCA (plan/compose/check/act) both canonical originals:','logo34px before title/ESITO','avatar46px at A identity even empty A','pre-Node too.','Emit each eligible;','Host28px when eligible.','Owner WHAT, Host chooses HOW;','no graphics replay.'];
+ const atoms=['Every reply: render one contiguous graphical OneShell frame.','PDCA (plan/compose/check/act) both canonical originals:','logo34px before title/ESITO','avatar46px at A identity even empty A','pre-Node too.','Discover/offer then emit each eligible (RAW needs no prior capture);','bind role widths in capped containers, preserve aspect;','check actual draft;','Host28px when eligible.','Owner WHAT, Host chooses HOW;','no graphics replay.'];
  const fences=['Avatar≠admission; fresh A only.','H0 independent.','non-WHR/1: scoped RAW preferred per owner, MUST emit eligible RAW;','uncertain effects block new effects.','no UI/diary replay/restart.','Without verified Node output A is exactly empty.'];
  const valid=p=>{const l=p.split('\n');return Buffer.byteLength(p)<8000&&l[0]==='# iKant-EDU'&&l[2].startsWith('A0. Authority=0;')&&atoms.every(a=>l[1].includes(a)&&p.split(a).length===2)&&fences.every(a=>p.includes(a));};
  assert.ok(valid(s));const dir=mkdtempSync(join(tmpdir(),'iap3-position-')),file=join(dir,'PROMPT.md');
- const mutations=[...atoms.map(a=>[a,'']),...fences.map(a=>[a,'']),['Emit each eligible;','Emit both regardless of rights;'],['avatar46px at A identity even empty A','avatar46px only with admitted A'],['Owner WHAT, Host chooses HOW;','Host WHAT, software HOW;'],['Every reply:','First reply:'],['no graphics replay.','replay for graphics.']];
+ const mutations=[...atoms.map(a=>[a,'']),...fences.map(a=>[a,'']),['Discover/offer then emit each eligible (RAW needs no prior capture);','Emit both regardless of rights;'],['avatar46px at A identity even empty A','avatar46px only with admitted A'],['Owner WHAT, Host chooses HOW;','Host WHAT, software HOW;'],['Every reply:','First reply:'],['no graphics replay.','replay for graphics.']];
  try{for(const [a,b] of mutations){assert.ok(s.includes(a),a);writeFileSync(file,s.replace(a,b));assert.ok(!valid(readFileSync(file,'utf8')),a);writeFileSync(file,s);assert.equal(readFileSync(file,'utf8'),s);}
  const l=s.split('\n');assert.ok(!valid([l[0],...l.slice(2),l[1]].join('\n')));assert.ok(!valid(s.replace(l[1],l[1]+'\n'+l[1])));assert.ok(valid(s.replace('## Proof\n','## Proof\n\n')));
  }finally{rmSync(dir,{recursive:true,force:true});}

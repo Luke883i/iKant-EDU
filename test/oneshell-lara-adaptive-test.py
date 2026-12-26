@@ -337,6 +337,51 @@ def whr_choices(p,s,methods):
  return {r:next((p.whr_route_id(e) for e in s['offers'] if (e['role'],e['method'])==(r,m)),None) if m else None for r,m in zip(ROLES,methods)}
 def whr_capture(p,w,h):
  return dict(binding={**h['binding'],'what_sha256':sha(canon(w)),'how_sha256':sha(canon(h))},channel='NATIVE_CLIENT_CAPTURE',view=copy.deepcopy(w['view']),layout=copy.deepcopy(w['layout']),overflow=False,images=[dict(role=r['role'],anchor=r['anchor'],asset_sha256=r['asset_sha256'],natural=r['natural'],geometry=[r['display_px']]*2,loaded=True,visible=True,alt_fallback=False,first=True,inside=True) for r in w['roles'] if h['selected'][r['role']] is not None])
+def whr_g2_capture(p,w,h):
+ c=whr_capture(p,w,h);c['channel']='NATIVE_CLIENT_CAPTURE_G2'
+ for im in c['images']:
+  px=34 if im['role']=='logo' else 46;ht=33.640625 if im['role']=='logo' else 46
+  im['geometry']=dict(unit='CSS_PX',container=[px,ht],content=[0,0,px,ht])
+ return c
+
+def whr_g2_controls(p,w,h,ph,eh,ck):
+ full='WHR_G2_FULL_MATCH_OBSERVER_UNATTESTED';bad='WHR_RESULT_IMAGES_REFUTED'
+ base=whr_g2_capture(p,w,h)
+ ck('G2 exact original geometry',p.whr_result(w,h,base)==full)
+ for how,label in ((ph,'PARTIAL'),(eh,'NO_SELECTED')):
+  ck('G2 '+label,p.whr_result(w,how,whr_g2_capture(p,w,how))==('WHR_G2_PARTIAL_MATCH_OBSERVER_UNATTESTED' if label=='PARTIAL' else 'WHR_G2_NO_SELECTED_OBSERVER_UNATTESTED'))
+ def check(label,edit,want=bad):
+  c=copy.deepcopy(base);edit(c);ck('G2 '+label,p.whr_result(w,h,c)==want)
+ def g(c):return c['images'][0]['geometry']
+ check('square cell aspect preserved',lambda c:g(c).update(container=[34.0,34.0],content=[0,0.125,34.0,33.640625]),full)
+ check('deformed',lambda c:g(c).update(container=[34,34],content=[0,0,34,34]))
+ check('wide cell',lambda c:g(c).update(container=[35,34]))
+ check('tall cell',lambda c:g(c).update(container=[34,35]))
+ check('narrow content',lambda c:g(c).update(content=[0,0,33.5,33.15]))
+ check('width low with correct aspect',lambda c:g(c).update(container=[34,34],content=[0,0,33.98,33.635]))
+ check('absolute height outside, aspect inside',lambda c:g(c).update(container=[34.015625,34],content=[0,0,34.015625,33.675]))
+ check('aspect outside, absolute inside',lambda c:g(c).update(container=[34,34],content=[0,0,33.984375,33.660]))
+ check('bool offset',lambda c:g(c)['content'].__setitem__(0,False))
+ check('missing image',lambda c:c['images'].pop())
+ check('extra image',lambda c:c['images'].append(copy.deepcopy(c['images'][0])))
+ check('right overflow',lambda c:g(c)['content'].__setitem__(0,0.001))
+ check('bottom overflow',lambda c:g(c)['content'].__setitem__(1,0.001))
+ check('negative offset',lambda c:g(c)['content'].__setitem__(0,-0.001))
+ check('within quantum',lambda c:g(c).update(container=[34.015625,34],content=[0,0,34.015625,33.65625]),full)
+ check('beyond quantum',lambda c:g(c).update(container=[34.015626,34],content=[0,0,34.015626,33.65625]))
+ for n,v in enumerate((True,'34',None,float('nan'),float('inf'),-1,10**400)):
+  check('invalid numeric '+str(n),lambda c,v=v:g(c)['container'].__setitem__(0,v))
+ check('wrong unit',lambda c:g(c).update(unit='DEVICE_PX'))
+ check('legacy shape under G2',lambda c:c['images'][0].update(geometry=[34,34]))
+ check('G2 under legacy channel',lambda c:c.update(channel='NATIVE_CLIENT_CAPTURE'))
+ check('duplicate',lambda c:c['images'].__setitem__(1,copy.deepcopy(c['images'][0])))
+ check('wrong original',lambda c:c['images'][0].update(asset_sha256='0'*64))
+ check('not visible',lambda c:c['images'][0].update(visible=False))
+ check('wrong A',lambda c:c['view'].update(A='wrong'),'WHR_RESULT_SEMANTICS_REFUTED')
+ check('wrong binding',lambda c:c['binding'].update(frame_id='foreign'),'WHR_RESULT_SCOPE_REFUTED')
+ check('forged observer',lambda c:c.update(independent_observer=True),'WHR_RESULT_SCOPE_REFUTED')
+ ck('G2 absence is not evidence',p.whr_result(w,h,None)=='WHR_RESULT_NOT_OBSERVED')
+
 def whr_controls(root=ROOT):
  p,a,m=data(root,HEAD);r=recipe(phase='ADMITTED');r['configuration']=WHR;checks=[]
  def ck(label,ok):assert ok,label;checks.append(label)
@@ -378,6 +423,7 @@ def whr_controls(root=ROOT):
  ck('WHR28 absence not acceptance',p.whr_result(w,h,None)=='WHR_RESULT_NOT_OBSERVED')
  partial=whr_scope_fixture(p,binding,rights=1);ph=choose(('fixture-render-v4',None),partial);ck('WHR29 faithful partial not dual',p.whr_result(w,ph,whr_capture(p,w,ph))==p.WHR_MATCHES[1])
  empty=whr_scope_fixture(p,binding,rights=0);eh=choose((None,None),empty);ck('WHR30 zero not dual',p.whr_result(w,eh,whr_capture(p,w,eh))==p.WHR_MATCHES[2])
+ whr_g2_controls(p,w,h,ph,eh,ck)
  ck('WHR31 no native pass from caller',all('UNATTESTED' in p.whr_result(w,how,whr_capture(p,w,how)) for how in (h,ph,eh)))
  bad=copy.deepcopy(h);bad['what_sha256']='0'*64;ck('WHR32 inconsistent HOW rejected',p.whr_result(w,bad,whr_capture(p,w,bad))=='WHR_RESULT_SCOPE_REFUTED')
  exact=canon({'what':w,'how':h});calls=[];reserved=False
@@ -443,6 +489,7 @@ def whr_received_checks(m,src,ext,head,root,check):
   ck('single real reservation two factories',factory()(exact)=='WHR_CALL_RETURNED_NO_CAPTURE' and factory()(exact)=='WHR_RESERVATION_REFUSED' and len(calls)==1);ck('reserved status',call('status')['publication_reserved'] is True)
   result=report(f,renewed,capture=whr_capture(p,w,how));ck('matching result never native proof',result['result']==p.WHR_MATCHES[0] and result['native_visibility']=='NOT_ATTESTED' and result['proof']=='CALLER_OBSERVATION_NOT_INDEPENDENT');ck('retired frame not reusable',blocked(ref('one',s)))
   s=sc('partial',rights=1);f=ref('partial',s);ad=adopt(f,s,('fixture-render-v4',None));ck('partial no fence',report(f,s,capture=whr_capture(p,f['what'],ad['how']))['result']==p.WHR_MATCHES[1] and not call('status')['transport_blocked'])
+  s=sc('g2-partial',rights=1);f=ref('g2-partial',s);ad=adopt(f,s,('fixture-render-v4',None));ck('G2 partial no fence',report(f,s,capture=whr_g2_capture(p,f['what'],ad['how']))['result']=='WHR_G2_PARTIAL_MATCH_OBSERVER_UNATTESTED' and not call('status')['transport_blocked'])
   s=sc('fresh');f=ref('fresh',s);ck('peer recovers next frame',adopt(f,s,('native_bytes','fixture-render-v4'))['how']['selected']['voice']['method']=='fixture-render-v4');report(f,s)
   ck('visual no journal effect',c.projection_status()==before and (c.directory/'journal.json').read_bytes()==journal)
   ck('synthetic turn',wire(dict(op='turn',text='Quali sono i limiti di una ricevuta locale?',requestId='whr-lab-1',expectedPin=pin))['status']=='DISPATCH_ATTEMPTED');event=c.next(15)
@@ -450,7 +497,7 @@ def whr_received_checks(m,src,ext,head,root,check):
    ck('synthetic completion',wire(dict(op='complete',answer='Risposta di laboratorio: una ricevuta locale non prova una verifica indipendente.'))['status']=='COMPLETION_ATTEMPTED');event=c.next(15)
   receipt=event['owner_receipt'];original=event['oneshell']['slots']['A'];ck('actual fresh original admitted',event['status']=='PASS_SCOPED' and event['new_turn'] and bool(original) and original==event['visual']['slots']['A'] and sha(original.encode())==receipt['answer_sha256']);diary=c.next(15);ck('correlated diary skip',diary['request_id']=='whr-lab-1' and diary['reason']=='DIARY_EXPLICIT_OPT_OUT')
   obs={'head':event['source_git_head'],'new_turn':event['new_turn'],**{k:receipt[k] for k in ('turn','seq','answer_sha256','request_sha256','state_sha256')}};before=c.projection_status();journal=(c.directory/'journal.json').read_bytes()
-  s=sc('admitted');f=ref('admitted',s,obs);w=f['what'];ck('WHAT actual fresh A exact',w['view']['A']==original);ad=adopt(f,s,('fixture-render-v4','native_bytes'));how=ad['how'];ck('HOW cannot alter A',ad['what_sha256']==f['what_sha256']);result=report(f,s,capture=whr_capture(p,w,how));ck('admitted result is scoped only',result['result']==p.WHR_MATCHES[0] and result['native_visibility']=='NOT_ATTESTED')
+  s=sc('admitted');f=ref('admitted',s,obs);w=f['what'];ck('WHAT actual fresh A exact',w['view']['A']==original);ad=adopt(f,s,('fixture-render-v4','native_bytes'));how=ad['how'];ck('HOW cannot alter A',ad['what_sha256']==f['what_sha256']);ck('admitted legacy comparator preserved',p.whr_result(w,how,whr_capture(p,w,how))==p.WHR_MATCHES[0]);result=report(f,s,capture=whr_g2_capture(p,w,how));ck('admitted result is scoped only',result['result']=='WHR_G2_FULL_MATCH_OBSERVER_UNATTESTED' and result['native_visibility']=='NOT_ATTESTED')
   s=sc('cached');f=ref('cached',s);ck('cached A empty',f['what']['view']['A']=='');report(f,s,'UNAVAILABLE');ck('pre-adoption unavailable no fence',not call('status')['transport_blocked'])
   s=sc('lost');f=ref('lost',s);w=f['what'];ad=adopt(f,s,('fixture-render-v4','native_bytes'));how=ad['how'];renewed=s;exact=canon({'what':w,'how':how});calls=[]
   def lose(d):
