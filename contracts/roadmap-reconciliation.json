@@ -4,11 +4,11 @@
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized PR192 reconciliation on the actual post-PR191 main; GOLD 3/6 conditional conflict dispositions and source-derived replay; native preparation not run in this Host.",
+  "origin": "Authorized PR192 reconciliation on actual post-PR191 main, GOLD 3/6 conflict dispositions; native push roadmap verified on f20f37f5; strict merge-ref base resolution candidate; native preparation not run in this Host.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING / E2:H2-H6 / MES GOLD CI contraction reconciled with merged R4",
-  "next_action": "Run native roadmap and all voting oracles on the combined tree; obtain exact generated census, install receipt only and reverify; required-check policy and external review remain open.",
+  "next_action": "Run native merge-ref base resolver and inherited exact roadmap, historical and voting oracles on the new HEAD; install fresh exact census and reverify; required-check policy and external review remain open.",
   "session": {
     "global": [],
     "reticulum": [],
@@ -647,6 +647,11 @@
     "previous_packet": "fa6358b20c7ad9565386f511e379c91386c4d6dc",
     "changes": [
       {
+        "path": ".github/workflows/ci.yml",
+        "before": "100644 blob 66e8da16a42ad1947c0f08e2b0f89195d48963be",
+        "after": "100644 blob ffbf3f32df9057ee450859c35be56bcc72bae8a4"
+      },
+      {
         "path": ".github/workflows/functional-access.yml",
         "before": "100644 blob 227957b9e109d4ae7268856fdddc78487d0d6ab0",
         "after": null
@@ -679,7 +684,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 4fef36b43434890abb6e0a9fa8cf633ab8b10761",
-        "after": "100644 blob 09104603369947165045d7e28bb57ff8ba03bef8"
+        "after": "100644 blob 014f5e945e30e83dc0f76e764ba2c0bccfcf0fd9"
       },
       {
         "path": "docs/K1_ASSURANCE.md",
@@ -707,6 +712,11 @@
         "after": "100644 blob 4ccc380589f527b449e9c1e352372077b6348f1e"
       },
       {
+        "path": "scripts/roadmap-alignment.mjs",
+        "before": "100644 blob 859c1f073659f9cd9deea00a4d878fc18f1cb89e",
+        "after": "100644 blob a4a392d8757d9efc8f366680ddaedee4c861dc0b"
+      },
+      {
         "path": "test/architecture-census.test.mjs",
         "before": "100644 blob 967c0bb1613642de652a9d4a8e4c815de7bbb1c6",
         "after": "100644 blob 48eb807f6c20e77bb76c65dd449d2cc3c198d927"
@@ -720,6 +730,11 @@
         "path": "test/physical-counterexample-laboratory.test.mjs",
         "before": "100644 blob 31cc30b593ddac7c0d5efacd04448128d41c7e66",
         "after": "100644 blob b01a9c47b35df0f21c5cc4a2fe9704c22f2a0879"
+      },
+      {
+        "path": "test/roadmap-alignment.test.mjs",
+        "before": "100644 blob d59ccc3ddde8522853f843ca938710287754d213",
+        "after": "100644 blob f59cbdebff8458de1a81dee168344ff69c814a93"
       }
     ],
     "before_next": "ENGINEERING",
@@ -727,10 +742,10 @@
     "after_next": "ENGINEERING",
     "decision": "KEEP",
     "intent": "Reconcile the qualified MES candidate with merged R4 while preserving the exact README, canonical startup, historical source rows and independent voting assurance.",
-    "before_assessment": "PR191 merged with exact qualified tree; old-base PR192 has 16/16 enumerated native runs successful but seven overlapping paths and mergeability DIRTY.",
-    "after_assessment": "Exact Git tree readback shows 603 tracked files, four retired workflows, unchanged README and R4 setup source, three reconciled source files and one append-only row 52. Historical 607-file measurement preserved by its pinned reference; active inventory points to the authentic MES 603-file predecessor snapshot. K1 insertion inverse exact; current reader contract differs only in the developer guide binding. Combined native verification and census pending.",
-    "next_action": "Run native roadmap and all voting oracles on the combined tree; obtain exact generated census, install receipt only and reverify; required-check policy and external review remain open.",
-    "rollback": "Review inverse fourteen-object source delta against actual main, preserve both branch histories and regenerate roadmap and census. No automatic merge or runtime effect.",
+    "before_assessment": "Reconciled HEAD f20f37f5: census confirmed by matching independent native producers; 13/16 workflows completed successfully at observation, push roadmap passed and PR roadmap failed in actual-base step; event base 58bffaf8 differs from current main and merge-ref first parent 1eeed69c. Exact merge-ref 888de02d has current main and candidate as ordered parents and identical tree to head.",
+    "after_assessment": "Candidate adds a strict read-only merge-ref resolver in existing roadmap owner, native physical Git fixture and existing CI caller. Isolated replay: two positive cases and eleven adverse controls rejected. Existing --verify --base exact equality, full canonical gap and successor checks are unchanged; no packet-selected base, no extra runtime owner, no approval. Native new-HEAD tests and fresh census pending.",
+    "next_action": "Run native merge-ref base resolver and inherited exact roadmap, historical and voting oracles on the new HEAD; install fresh exact census and reverify; required-check policy and external review remain open.",
+    "rollback": "Revert the three base resolver source changes, restore the previous exact successor/packet and regenerate census; the stale event must then fail closed again. No automatic merge or authority.",
     "falsifiers": [
       {
         "hypothesis": "A shared reported receipt proves native execution.",
@@ -767,6 +782,12 @@
         "counterexample": "Four paths retire; actual MES snapshot has exactly the combined path set, verified 8014522 bytes and distribution sizes. Original historical table remains at the pinned merged R4 commit.",
         "oracle": "Engineering measured anatomy native verifier and exact Git snapshot metadata",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "An event base can be replaced merely by the candidate packet or any ancestor.",
+        "counterexample": "Actual GitHub merge-ref first parent is the new main, second is exact candidate; mismatch recovery requires checked merge identity, target ref equality, both ancestry relations and identical candidate tree. Invalid hashes, wrong head/ref, wrong checkout, divergent or octopus merge, wrong target and changed tree rejected in eleven isolated cases.",
+        "oracle": "resolvePullRequestBase native physical Git fixture and unchanged roadmap --verify --base comparator",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -777,9 +798,9 @@
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
       "alternative": "Preserve independent Product Integrity and specialize one common historical job; do not copy native votes across runs.",
-      "risk": "Changed required-check identities, shared cancellation semantics, exact candidate native test and external acceptance remain open.",
+      "risk": "Stale event base can only be reconciled with exact tested merge checkout and actual target ref; missing refs, mismatch, native test failure or required-check policy uncertainty remain fail closed.",
       "survivors": "R4 README and setup, MF/2, F4, WHR, G2, Core and StateVault unchanged; all historical rows preserved, all MES specialist native recipes and independent Product Integrity retained.",
-      "stop_or_replan_reason": "No automatic merge; require exact combined native voting CI, fresh census and repository-owner required-check policy review.",
+      "stop_or_replan_reason": "No automatic merge; require native resolver, historical and voting checks, fresh census, independent review and required-check policy.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {

@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {benchmark,calculateGaps,validateAlignment,buildReport,verifyPacket,referenceInventory,liveNext,operationalNext,historicalOperationalNext,changedObjects,verifyConvergenceTrace,verifyHostConstitution} from '../scripts/roadmap-alignment.mjs';
+import {benchmark,calculateGaps,validateAlignment,buildReport,verifyPacket,referenceInventory,liveNext,operationalNext,historicalOperationalNext,changedObjects,verifyConvergenceTrace,verifyHostConstitution,resolvePullRequestBase} from '../scripts/roadmap-alignment.mjs';
 const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8');
 const candidate=JSON.parse(read('contracts/canonical-roadmap.json'));
 const packet=JSON.parse(read('contracts/roadmap-reconciliation.json'));
@@ -25,6 +25,39 @@ test('Roadmap governance: canonical local plan preserves inherited external AND 
  const cycle=structuredClone(candidate);cycle.roadmap_alignment.local_order[0].needs=[cycle.roadmap_alignment.local_order[0].id];assert.ok(validateAlignment(cycle).includes('ALIGNMENT_DEPENDENCY_CYCLE_OR_FORWARD'));
  const promoted=structuredClone(candidate);promoted.roadmap_alignment.local_order[0].status='PASS_SCOPED';assert.ok(validateAlignment(promoted).includes('ALIGNMENT_UNVERIFIED_PROMOTION'));
 });
+test('PR base resolver binds the exact merge checkout and only recovers a fully integrated stale event',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-pr-base-'));
+ const at=(...args)=>{const r=spawnSync('git',['--no-replace-objects',...args],{cwd:dir,encoding:'utf8',env:{...process.env,GIT_AUTHOR_NAME:'Fixture',GIT_AUTHOR_EMAIL:'fixture@example.invalid',GIT_COMMITTER_NAME:'Fixture',GIT_COMMITTER_EMAIL:'fixture@example.invalid'}});if(r.status!==0)throw Error('GIT_REJECTED '+args.join(' '));return r.stdout.trim();};
+ try{
+  at('init','-q');
+  const tree=at('write-tree');
+  const commit=(label,parents=[])=>at('commit-tree',tree,...parents.flatMap(p=>['-p',p]),'-m',label);
+  const old=commit('old'),actual=commit('actual',[old]),head=commit('head',[actual]),merge=commit('merge',[actual,head]),foreign=commit('foreign');
+  at('update-ref','refs/remotes/origin/main',actual);at('update-ref','HEAD',merge);
+  const ctx={reportedBase:old,reportedHead:head,baseRef:'main',number:'192',ref:'refs/pull/192/merge',sha:merge};
+  assert.equal(resolvePullRequestBase(ctx,at),actual);
+  assert.equal(resolvePullRequestBase({...ctx,reportedBase:actual},at),actual);
+  for(const [delta,error] of [
+   [{reportedBase:'bad'},/PR_BASE_IDENTITY/],
+   [{reportedHead:old},/PR_BASE_MERGE_PARENTS/],
+   [{baseRef:'main^{tree}'},/PR_BASE_REF/],
+   [{number:'193'},/PR_BASE_REF/],
+   [{ref:'refs/heads/main'},/PR_BASE_REF/],
+   [{sha:head},/PR_BASE_CHECKOUT/],
+   [{reportedBase:foreign},/GIT_REJECTED/]
+  ])assert.throws(()=>resolvePullRequestBase({...ctx,...delta},at),error);
+  at('update-ref','refs/remotes/origin/main',foreign);assert.throws(()=>resolvePullRequestBase(ctx,at),/PR_BASE_TARGET_DRIFT/);at('update-ref','refs/remotes/origin/main',actual);
+  const divergent=commit('divergent',[old]),nonintegrated=commit('merge divergent',[actual,divergent]);at('update-ref','HEAD',nonintegrated);
+  assert.throws(()=>resolvePullRequestBase({...ctx,reportedHead:divergent,sha:nonintegrated},at),/GIT_REJECTED/);
+  const octopus=commit('octopus',[actual,head,foreign]);at('update-ref','HEAD',octopus);assert.throws(()=>resolvePullRequestBase({...ctx,sha:octopus},at),/PR_BASE_MERGE_PARENTS/);
+  // A merge result with extra bytes cannot be treated as the tested head.
+  writeFileSync(join(dir,'extra'),'not the head tree');at('add','extra');const otherTree=at('write-tree');
+  const changed=at('commit-tree',otherTree,'-p',actual,'-p',head,'-m','different tree');at('update-ref','HEAD',changed);
+  assert.throws(()=>resolvePullRequestBase({...ctx,sha:changed},at),/PR_BASE_TREE_DIVERGENCE/);
+  at('update-ref','HEAD',merge);assert.equal(resolvePullRequestBase(ctx,at),actual);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
 test('Roadmap governance: both directions, field changes, ordering and duplicate IDs',()=>{
  const plan=benchmark(candidate);assert.deepEqual(calculateGaps(candidate,plan),[]);
  const changed=structuredClone(plan);const removed=changed.local.shift();changed.local[0].negative='different falsifier';changed.local.push({...removed,id:'NEW_PROPOSAL'});changed.local.reverse();changed.global=[];

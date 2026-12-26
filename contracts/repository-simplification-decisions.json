@@ -10238,6 +10238,17 @@
       "external_release": "BLOCKED_EXTERNAL",
       "files": [
         {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "66e8da16a42ad1947c0f08e2b0f89195d48963be"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ffbf3f32df9057ee450859c35be56bcc72bae8a4"
+          }
+        },
+        {
           "path": ".github/workflows/functional-access.yml",
           "before": {
             "mode": "100644",
@@ -10347,6 +10358,17 @@
           }
         },
         {
+          "path": "scripts/roadmap-alignment.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "859c1f073659f9cd9deea00a4d878fc18f1cb89e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a4a392d8757d9efc8f366680ddaedee4c861dc0b"
+          }
+        },
+        {
           "path": "test/architecture-census.test.mjs",
           "before": {
             "mode": "100644",
@@ -10377,6 +10399,17 @@
           "after": {
             "mode": "100644",
             "sha": "b01a9c47b35df0f21c5cc4a2fe9704c22f2a0879"
+          }
+        },
+        {
+          "path": "test/roadmap-alignment.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "d59ccc3ddde8522853f843ca938710287754d213"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f59cbdebff8458de1a81dee168344ff69c814a93"
           }
         }
       ]

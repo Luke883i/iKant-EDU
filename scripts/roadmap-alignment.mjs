@@ -283,6 +283,29 @@ function convergenceIdentity(b,baseHead,head){
  return {base_head:baseHead,previous_packet:git('rev-parse',baseHead+':'+PACKET),before_next:b.roadmap_alignment?.convergence?.active_route?operationalNext(b):(b.roadmap_alignment?.convergence?.next??liveNext(b)),changes:changedObjects(treeObjects(baseHead),treeObjects(head)),requireEnterprise:!!enterpriseOf(b),verifiedAdvance,priorTrace};
 }
 
+// Resolve the actual tested PR base without trusting the packet. A stale event
+// is recoverable only for a fully integrated head and an exact two-parent
+// merge checkout, bound to the target ref and both source commits.
+export function resolvePullRequestBase(ctx,at){
+ const {reportedBase,reportedHead,baseRef,number,ref,sha}=ctx;
+ const hex=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
+ must([reportedBase,reportedHead,sha].every(hex)&&typeof number==='string'&&/^[1-9][0-9]*$/.test(number),'PR_BASE_IDENTITY');
+ must(typeof baseRef==='string'&&/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(baseRef)&&ref==='refs/pull/'+number+'/merge','PR_BASE_REF');
+ at('check-ref-format','refs/heads/'+baseRef);
+ const checkout=at('rev-parse','HEAD');
+ must(checkout===sha,'PR_BASE_CHECKOUT');
+ const [commit,...parents]=at('rev-list','--parents','-n','1',checkout).split(/\s+/);
+ must(commit===checkout&&parents.length===2&&parents.every(hex)&&parents[1]===reportedHead,'PR_BASE_MERGE_PARENTS');
+ const actual=parents[0];
+ if(actual===reportedBase)return actual;
+ must(at('rev-parse','--verify','refs/remotes/origin/'+baseRef+'^{commit}')===actual,'PR_BASE_TARGET_DRIFT');
+ // No fallback to a guessed, divergent, or merely packet-declared base.
+ at('merge-base','--is-ancestor',reportedBase,actual);
+ at('merge-base','--is-ancestor',actual,reportedHead);
+ must(at('rev-parse',checkout+'^{tree}')===at('rev-parse',reportedHead+'^{tree}'),'PR_BASE_TREE_DIVERGENCE');
+ return actual;
+}
+
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  try{
   const args=process.argv.slice(2),c=readJSON(resolve(ROOT,CANONICAL)),head=git('rev-parse','HEAD');
@@ -292,7 +315,13 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(closed){must(git('rev-parse',closed.merge+'^{tree}')===closed.tree&&git('rev-parse',closed.candidate+'^{tree}')===closed.tree&&git('rev-parse',closed.merge+'^1')===closed.source&&git('rev-parse',closed.merge+'^2')===closed.candidate,'F04_MERGE_TREE_BINDING');git('merge-base','--is-ancestor',closed.merge,head);}
   const anchor=c.roadmap_alignment.anchor;must(git('rev-parse',anchor.main_head+'^{tree}')===anchor.main_tree,'ANCHOR_TREE_MISMATCH');
   git('merge-base','--is-ancestor',anchor.main_head,head);
-  if(args[0]==='--snapshot'){console.log(JSON.stringify({head,benchmark_blob:git('hash-object',CANONICAL),plan:benchmark(c),next_local:operationalNext(c),historical_next:liveNext(c),global_first_open:c.refactor_hypothesis.current_first_open,authority:'PROPOSAL_ONLY'},null,2));}
+  if(args[0]==='--resolve-pr-base'){
+   const e=process.env;must(e.GITHUB_EVENT_NAME==='pull_request','PR_BASE_EVENT');
+   const actual=resolvePullRequestBase({reportedBase:e.PR_BASE,reportedHead:e.PR_HEAD,baseRef:e.PR_BASE_REF,number:e.PR_NUMBER,ref:e.GITHUB_REF,sha:e.GITHUB_SHA},(...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd:ROOT,encoding:'utf8',maxBuffer:24*1024*1024}).trim());
+   if(actual!==e.PR_BASE)console.error('PR_BASE_EVENT_STALE_RECONCILED '+e.PR_BASE+' -> '+actual);
+   console.log(actual);
+  }
+  else if(args[0]==='--snapshot'){console.log(JSON.stringify({head,benchmark_blob:git('hash-object',CANONICAL),plan:benchmark(c),next_local:operationalNext(c),historical_next:liveNext(c),global_first_open:c.refactor_hypothesis.current_first_open,authority:'PROPOSAL_ONLY'},null,2));}
   else if(args[0]==='--inventory'){const paths=git('ls-files','-z').split('\0').filter(Boolean),inventory=referenceInventory(c,paths,p=>readFileSync(resolve(ROOT,p)));if(c.roadmap_alignment?.schema==='ikant-roadmap-alignment/2')must(inventory.unknown_active_consumers.length===0,'ACTIVE_CONSUMER_UNKNOWN:'+inventory.unknown_active_consumers.join(','));console.log(JSON.stringify({...inventory,head},null,2));}
   else if(args[0]==='--prepare'||args[0]==='--verify'){
    const preparing=args[0]==='--prepare';const p=preparing?null:readJSON(resolve(ROOT,PACKET));const baseHead=preparing?args[1]:p.base_head;
