@@ -4,7 +4,7 @@
 
 *Cognition beyond the model.*
 
-**A fluent AI answer is not necessarily a justified one.** iKant-EDU: experimental epistemic-semantic governance, inspectable admission boundary, attributed evidence, challenge and authorized revision. Core governs; people judge.
+**A fluent AI answer is not necessarily a justified one.** iKant-EDU is an experimental cognitive system for epistemic-semantic governance: what a response means, what supports it, whether it may be admitted and how it can be challenged or revised. Core governs; people judge.
 
 [Start using iKant](#start-using-ikant) · [Architecture](#two-black-boxes-one-bounded-advance) · [Repository](#anatomy-and-size).
 
@@ -16,20 +16,29 @@
 | **Software** | One Node.js core, 17 functional responsibilities, one StateVault writer, replaceable optional language provider and access adapters; authorized transitions, replay and failure boundaries. |
 | **Repository** | Versioned constitution, source, delivery, native oracles, maintenance and research history: reproduce, challenge, change and recover software, not its live state. |
 
-**Ontological identity.** iKant: artificial, non-biological, functionally constituted cognitive system. Its [constitution](ontology.json) and operative rules define it—not model, Host or interface; continuity requires authorized state lineage. Functional self and bounded adaptation do not establish subjective experience; phenomenology is UNKNOWN. **Cognitive sovereignty:** Session Chat and MCP expose one core; substitution and migration require proof. Persistence is opt-in; material authority is zero. [Identity/instance boundaries](docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries). [Source-bound identity/bounded constitutional replay](docs/COGNITIVE_RESPONSIBILITIES.md#v95-candidate-bounded-constitutional-answer).
+**Engineering model.** Bounded transitions integrate intent, attributed evidence, memory, functional affect, self/world modelling, decomposition, reticular synthesis and candidate choice. A replaceable language provider proposes wording; admission can reject, request verification or permit bounded repair. Only StateVault commits admitted state. Request IDs and receipts support scoped replay, not assumed cross-restart continuity.
+
+**Ontological identity.** iKant: artificial, non-biological, functionally constituted cognitive system. Its [constitution](ontology.json) and operative rules define it—not model, Host or interface; continuity requires authorized state lineage. Of the 17 responsibilities, 11 are required-design, one required-bounded, five parked policies; designation is not demonstrated capability. Functional self and bounded adaptation do not establish subjective experience; phenomenology is UNKNOWN. **Cognitive sovereignty:** Session Chat and MCP expose one core; substitution and migration require proof. Persistence is opt-in; material authority is zero. [Identity/instance boundaries](docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries). [Source-bound identity/bounded constitutional replay](docs/COGNITIVE_RESPONSIBILITIES.md#v95-candidate-bounded-constitutional-answer).
 
 [AS-IS maintenance guide](docs/MCP_FIRST_DEVELOPER.md#maintain-the-as-is).
 
 ## Start using iKant
 
-**Recommended: Session Chat · ChatGPT Project.** Authorized Host runner required. [Authorized Project handoff](project/INSTALL_SESSION_CHAT.md); Source-led welcome, expandable engineering, optional image Project Source, verified storyboard.
+| Surface | User action | Runtime |
+| --- | --- | --- |
+| **Session Chat · ChatGPT Project (recommended)** | Install instructions, transfer ZIP, talk in Project | Authorized Host Node runner |
+| [**MCP staging (experimental)**](#mcp-staging-on-render-free) | Connect an admitted private client | Separately authorized remote service |
+
+### Session Chat: install once, start each session
+
+[Authorized Project handoff](project/INSTALL_SESSION_CHAT.md): source-led welcome, expandable engineering, optional image Project Source, verified storyboard. No terminal on your PC if Host runner is compatible.
 
 > `iKant-EDU/` → [`project/`](project/) → [`PROMPT.md`](project/PROMPT.md) **← copy Raw**
 >
 > ↳ [`INSTALL_SESSION_CHAT.md`](project/INSTALL_SESSION_CHAT.md) · [`ONESHELL_PRESENTATION.md`](project/ONESHELL_PRESENTATION.md) — references, not uploads.
 
-1. Open prompt on official `main`; press `y` (pin), select **Raw**, copy all.
-2. [ChatGPT](https://chatgpt.com/) → New Project (iKant-EDU) → `⋯` → **Project settings** → **Instructions** → paste → save. Not chat text/file upload.
+1. Open **PROMPT.md** above on official `main`; press `y` (pin), select **Raw**, copy all. Save the commit reference; not this README or just a URL.
+2. [ChatGPT](https://chatgpt.com/) → New Project (iKant-EDU) → `⋯` → **Project settings** → **Instructions** → paste → save. Not chat text/file upload. If the field is unavailable, stop.
 3. New Project chat; send this canonical startup:
 
 ```text
@@ -55,13 +64,27 @@ flowchart TD
 
 **Text path:** Host links ZIP (PROVA); download/upload unchanged; Host: digest before extraction, Node probe, diary choice, bootstrap; READY or EDGE/NEXT. Focus SHADOW default. [`bootstrap`](src/session-bootstrap.mjs) → [`session-chat`](src/session-chat.mjs): Host-local Node, not PC.
 
+### Complete the handoff
+
+4. Find the exact SHA-named ZIP link in PROVA. Sign into GitHub if required; download it, then attach it unchanged in the same chat. Do not unzip or upload the whole repository. If expired, request a fresh verified link.
+5. The Host checks the independently obtained digest before extracting or executing. Opt out explicitly (no diary), or request a scoped grant if available. Focus SHADOW is observation, not diary permission. Never send passwords or tokens.
+6. Only after READY, send a question such as "What evidence supports this conclusion?" If EDGE reports a missing runner or failed check, follow recovery. Never repeat an uncertain request.
+
 **OneShell:** ESITO (status), A (verified original iKant answer), B (ChatGPT/Host), PROVA (evidence), EDGE (limits), NEXT (safe steps). A stays empty without fresh admission. Ready: questions address iKant; `host: Show session status.` addresses Host for one message only.
 
-**iKCP/0 prototype:** [local carrier](scripts/session-host-carrier.py) if supported; no native ChatGPT hook. WHAT/software → HOW/Host → RESULT/observation. MF/2: discover, choose, check, trace, recover per frame; visibility not guaranteed. ZIP does not install Project instructions.
+**iKCP/0 prototype:** [local carrier](scripts/session-host-carrier.py) if supported; no native ChatGPT hook. WHAT/software → HOW/Host → RESULT/observation. MF/2: discover, choose, check, trace, recover per frame; visibility not guaranteed. ZIP does not install Project instructions. You authorize choices and transfer the archive; Host mediates and renders; verified Node owns A. Host checks both canonical originals even before Node, emits eligible images at their anchors and reports blockers. Draft review is not independent rendering proof.
 
 ## MCP staging on Render Free
 
 **Experimental, testable, not guaranteed.** Same core, separate authorized MCP client/state; gated `/mcp` → `ikant_turn`; not Project installation. **Operator-reported staging; live operation not independently attested:** [staging endpoint](https://ikant-edu-mcp-staging.onrender.com/). It does **not** prove which Git SHA is running. [Render Free limitations](https://render.com/docs/free): after 15 minutes without inbound traffic, sleep possible; wake takes about one minute. A first MCP call may time out. Ephemeral storage can disappear; cross-restart state and replay are **not guaranteed**. Check `/healthz`; readiness does not unlock sealed ingress (503 `MCP_NOT_ADMITTED`). Gated operation needs independently verified OAuth, client evidence and explicit operator approval. [Runbook](docs/MCP_RENDER_GATES.md), [Blueprint](render.yaml).
+
+### MCP: check first, connect only when admitted
+
+1. Open [healthz](https://ikant-edu-mcp-staging.onrender.com/healthz). Timeout is inconclusive; 200 means readiness, not access. If sealed, stop and ask the service owner.
+2. In an authorized MCP client (e.g. compatible ChatGPT workspace with private plugin creation), connect privately to `https://ikant-edu-mcp-staging.onrender.com/mcp` only after the owner confirms live source, gated service and OAuth setup. Follow [client setup and parity](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md). Do not use the website root as the MCP endpoint.
+3. Complete the real provider's consent screen, check that only `ikant_turn` is exposed, and invoke a harmless question. The owner must witness two real turns and a replay for acceptance. Never paste credentials into chat or bypass sealed ingress.
+
+MCP does not use Project instructions or ZIP. Source, client access and consent are separate observations. If gates are absent, use Session Chat; do not infer shared state.
 
 ## Two black boxes, one bounded advance
 
@@ -86,7 +109,7 @@ flowchart LR
 
 Read without the diagram: intent, bounded perception, affect, semantic/social reasoning, memory and planning inform self-observation/control; precommit rejection blocks writes. Attributed feedback revises choices; conflicts stay attributed; auditor authenticates and decides. [Whole-mind map: action/observation/revision](docs/COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision). [Prediction cases](docs/COGNITIVE_RESPONSIBILITIES.md#predictive-readback).
 
-**Neuroscience-informed analogies, not equivalences:** perception: bounded input; memory: attributed episodes/retrieval; attention/executive control: integration/inhibition; metacognition: self-monitoring; prediction error/plasticity: attributed outcomes/state revision. No neural emulation or subjective experience is established. [Scientific limits and falsifiers](docs/S2_NEUROSCIENCE_TRANSLATION.md).
+**Neuroscience-informed analogies, not equivalences:** perception → bounded input; memory → attributed episodes/retrieval; attention/executive control → integration/inhibition; metacognition → self-monitoring; prediction error/plasticity → attributed outcomes/state revision. Functional mappings, not hippocampus, cortex or synapses. No neural emulation or subjective experience is established. [Scientific limits and falsifiers](docs/S2_NEUROSCIENCE_TRANSLATION.md).
 
 ## The value proposition — and its price
 
