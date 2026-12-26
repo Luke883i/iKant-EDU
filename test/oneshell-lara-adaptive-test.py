@@ -382,6 +382,35 @@ def whr_g2_controls(p,w,h,ph,eh,ck):
  check('forged observer',lambda c:c.update(independent_observer=True),'WHR_RESULT_SCOPE_REFUTED')
  ck('G2 absence is not evidence',p.whr_result(w,h,None)=='WHR_RESULT_NOT_OBSERVED')
 
+
+def mf_review_controls(p,w,s,surface,ck):
+ for bits in itertools.product((False,True),repeat=7):
+  lr,vr,fetch,auth,deny,lo,vo=bits
+  scope=whr_scope_fixture(p,p.whr_binding(w,surface),rights=int(lr)+2*int(vr),public=int(fetch)+2*int(auth),mask=int(lo)+16*int(vo),denied=deny)
+  choices={};discovery={};draft=[]
+  for r,b in zip(ROLES,(lo,vo)):
+   eligible=b and scope['rights'][r] and fetch and auth and not deny
+   raw='OFFERED' if b else 'FENCED' if deny else 'SCOPE_MISSING' if not(scope['rights'][r] and fetch and auth) else 'UNSUPPORTED'
+   reason='DRAFT_READY' if eligible else 'DENIED_OR_FENCED' if deny else 'SCOPE_MISSING' if not scope['rights'][r] or raw=='SCOPE_MISSING' or (b and not(fetch and auth)) else 'NO_SUPPORTED_METHOD'
+   offer=next((x for x in scope['offers'] if x['role']==r),None)
+   choices[r]=p.whr_route_id(offer) if eligible else None
+   discovery[r]=dict(raw=raw,evidence_sha256='e'*64,disposition=reason)
+   if eligible:
+    role=next(x for x in w['roles'] if x['role']==r)
+    draft.append(dict(role=r,anchor=role['anchor'],container_px=role['display_px'],asset_sha256=role['asset_sha256'],method=offer['method'],handle=offer['handle'],markdown='!['+r+']('+offer['handle']+')',aspect_preserved=True))
+  result=p.whr_review(w,scope,choices,discovery,draft,surface=surface)
+  ck('MF matrix '+str(bits),result['native_visibility']=='NOT_ATTESTED' and result['roles']=={r:discovery[r]['disposition'] for r in ROLES})
+  if all((lr,vr,fetch,auth,lo,vo)) and not deny:positive=(scope,choices,discovery,draft)
+ for name,edit in [('missing discovery',lambda a:a[2].clear()),('missing choice',lambda a:a[1].pop('voice')),('omitted peer',lambda a:a[1].update(voice=None)),('duplicate',lambda a:a[3].append(a[3][0])),('wrong anchor',lambda a:a[3][0].update(anchor='R2_A_IDENTITY')),('wrong width',lambda a:a[3][0].update(container_px=46)),('wrong digest',lambda a:a[3][0].update(asset_sha256='0'*64)),('link not image',lambda a:a[3][0].update(markdown='link')),('aspect',lambda a:a[3][0].update(aspect_preserved=False)),('fake witness',lambda a:a[2]['logo'].update(disposition='WITNESSED_SCOPED')),('revocation',lambda a:a[0]['rights'].update(logo=False)),('deny',lambda a:a[0].update(denial_observed=True))]:
+  a=copy.deepcopy(positive);edit(a)
+  try:p.whr_review(w,*a,surface=surface)
+  except (ValueError,TypeError,KeyError):ck('MF rejects '+name,True)
+  else:raise AssertionError('MF accepted '+name)
+ choices=whr_choices(p,s,('fixture-render-v4','native_bytes'));h=p.whr_how(w,s,choices,surface=surface)
+ d={r:dict(raw='OFFERED',evidence_sha256='e'*64,disposition='DRAFT_READY') for r in ROLES}
+ v=[dict(role=r['role'],anchor=r['anchor'],container_px=r['display_px'],asset_sha256=r['asset_sha256'],method=h['selected'][r['role']]['method'],handle=h['selected'][r['role']]['handle'],markdown=None,aspect_preserved=True) for r in w['roles']]
+ ck('MF open HOW',p.whr_review(w,s,choices,d,v,surface=surface)['native_visibility']=='NOT_ATTESTED')
+
 def whr_controls(root=ROOT):
  p,a,m=data(root,HEAD);r=recipe(phase='ADMITTED');r['configuration']=WHR;checks=[]
  def ck(label,ok):assert ok,label;checks.append(label)
@@ -390,6 +419,7 @@ def whr_controls(root=ROOT):
   except ValueError as e:ck(label,str(e)==reason)
   else:raise AssertionError(label)
  w=p.whr_what(r,'fixture',a,m);binding=p.whr_binding(w,r['surface']);s=whr_scope_fixture(p,binding);none={x:None for x in ROLES}
+ mf_review_controls(p,w,s,r['surface'],ck)
  def choose(methods=('fixture-render-v4','native_bytes'),scope=s,what=w,**kw):return p.whr_how(what,scope,whr_choices(p,scope,methods),surface=r['surface'],**kw)
  try:h=choose();h2=choose(('pinned_public_url','project_image_source'))
  except ValueError as e:raise AssertionError('WHR06 new qualified method accepted without priority') from e
