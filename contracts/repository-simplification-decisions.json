@@ -9961,7 +9961,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "97620a1c066481aa1e07c222803bfa3e60147d0c"
+            "sha": "43f2e83d16d6b0ac764f59ede8c5d2749abd5a81"
           }
         },
         {
@@ -9972,7 +9972,117 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "cec11f93e8b3d0be7464bb9eb9388f8698bf8308"
+            "sha": "96ba6d5903c6a5e02cc665a37fa2e854324b9ae7"
+          }
+        },
+        {
+          "path": "docs/CENTRAL_SELF_INTEGRATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "55400f60a12dd9755c97b5d08412e887b4b3b141"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "46413b86b41b94571837ea5ceee79100d6d317b4"
+          }
+        },
+        {
+          "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+          "before": {
+            "mode": "100644",
+            "sha": "764e385df16fa97a012168e1fdc97557b9aea2c9"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "372dea4a559560f502760b7acc9228612599f2aa"
+          }
+        },
+        {
+          "path": "docs/DOCUMENTATION_REGISTER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "2a2c5c643d28d4ec1052ae6d614e76986cf986da"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0a2bdcb6f76999f498ab0e5844555bb52106db18"
+          }
+        },
+        {
+          "path": "docs/IKCP_CONTRACT_PIN.md",
+          "before": {
+            "mode": "100644",
+            "sha": "f7e838c42d488cbbde85051cf15a8dfd229a83fe"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7f313703af6fcdbf4b0b5884a4f2a51dd51e314d"
+          }
+        },
+        {
+          "path": "docs/INDEX.md",
+          "before": {
+            "mode": "100644",
+            "sha": "20fb73ec45b58773a8f7cc5cfa6f474cbff801ec"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8cf2b094e79c23ff0c9f1206589435765547df21"
+          }
+        },
+        {
+          "path": "docs/INDUSTRIAL_ASSURANCE.md",
+          "before": {
+            "mode": "100644",
+            "sha": "df941cb11c7b4f8a3eae6188c563f0da39f5ca1b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "492db2310b95102a48e90f7ef8295cb8b6a7db01"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "40e9e4fcdaf088dd915a613e60975dec4633b5c0"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "410197fd6827b16ff9f2417458c5fe9c11dfceac"
+          }
+        },
+        {
+          "path": "docs/ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md",
+          "before": {
+            "mode": "100644",
+            "sha": "06e96e9850bcfba1dab57f1accae0e722f814ae8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "108d5e110edaf52ba870a3350181128844091c42"
+          }
+        },
+        {
+          "path": "docs/V6_SAME_LLM_COORDINATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "15de98dfeffa3e5feab941fedf75881873d41279"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b2c585f9ac3e2def3e82fe9850e81fbf1dd9bd6f"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "0d50b46591b6a6c82c8acc41fbecc487102668fc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8e680eccc1390ab6929a378821d838c79697fec0"
           }
         },
         {
@@ -9983,7 +10093,18 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "b24254717fe7391c2dd81c43f33e46a598c7c444"
+            "sha": "9d80621317a6b277748e8aac50d86adb2b100fb4"
+          }
+        },
+        {
+          "path": "scripts/readme-reticular-mutants.py",
+          "before": {
+            "mode": "100644",
+            "sha": "3e02814486b0acf4e8c3acd308f80c582206cf22"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4dda2a0c897c1e2bfa0c050cd38bc0604ba4259b"
           }
         },
         {
@@ -9994,7 +10115,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "670a085c8b88a08f59d28d3f823c8443233ac4fe"
+            "sha": "dd295f18822b3302cbaaff9aa74dd63cc733c3ec"
           }
         },
         {
@@ -10005,7 +10126,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "dda3aa385774d4e16bf1890f7dfa31c268d6005d"
+            "sha": "d2c9f35949efec602b0543d0d4c9f169f8c31121"
           }
         },
         {
@@ -10016,7 +10137,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "a92f04d02c199228640ca2f6473c8de2f707d55e"
+            "sha": "a87f3150cc61fd78c4c185f87f0fbb64211f6d9d"
           }
         },
         {
@@ -10027,7 +10148,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "34d8416d856c635e312a813837068d05748f23d6"
+            "sha": "4b11de7ab01f62d6bbcab8886195b3e3d3173844"
           }
         },
         {
@@ -10042,6 +10163,17 @@
           }
         },
         {
+          "path": "test/mcp-r10-release-gate.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "dba24fa526440c98347eb79071b12dbee34c3a19"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6e59de498b0d0cd74200fa00d50a6834bc194257"
+          }
+        },
+        {
           "path": "test/readme-reticular.test.mjs",
           "before": {
             "mode": "100644",
@@ -10049,7 +10181,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "b313ee6247c61eac67a874b41c90fd1a4023431b"
+            "sha": "ab8579f86b59600d0a4758ab11d4df32489310de"
           }
         },
         {
@@ -10060,7 +10192,29 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "2246b4d9ba78463f83ede6dd9e78761400fabda2"
+            "sha": "088a19506f4187a2b929cb1831aea000ac21135d"
+          }
+        },
+        {
+          "path": "test/repository-simplification-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "bb6c4fea324155b180e6cf51806cc999a32e2dec"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f20b566f6316b176b8bbcb7ed820ae7880ff16ba"
+          }
+        },
+        {
+          "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "db04a7d1168247f6217641aba7cf34add4861657"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1268a632aa88f197e127ab6126fb906a1d9a20df"
           }
         }
       ]

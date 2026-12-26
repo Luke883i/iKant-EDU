@@ -24,20 +24,18 @@ export function inspectCognitiveDocs(d){
  const {readme,model,sectors,index,register,v6,contract}=d;
  check(readme.split(/\s+/).length<2400,'EPI_ROOT_BUDGET');
  check(readme.indexOf('A fluent AI answer is not necessarily a justified one')>0&&readme.indexOf('A fluent AI answer')<400,'EPI_ROOT_FIRST_SCREEN');
- // Scope accessibility to each actual reader journey; layout is not cognition.
- const cognition=readme.split('## Two black boxes, one bounded advance\n')[1]?.split('\n## ')[0]??'';
- const journey=readme.split('## Start using iKant\n')[1]?.split('\n## ')[0]??'';
- const charts=x=>[...x.matchAll(/```mermaid\n([\s\S]*?)\n```/g)].map(m=>m[1]);
- const cg=charts(cognition),jg=charts(journey);
- check(cg.length===1&&jg.length===1&&/Read without the diagram:[^\n]*precommit rejection blocks writes/i.test(cognition)&&/Text path:[^\n]*digest before extraction[^\n]*EDGE\/NEXT/i.test(journey),'EPI_ROOT_ACCESSIBLE_DIAGRAM');
- check([cg[0],jg[0]].every(g=>typeof g==='string'&&/^flowchart (?:LR|RL|TD|TB|BT)\n/.test(g)),'EPI_ROOT_DIAGRAM_LAYOUT');
- check(readme.includes('## How iKant changes a later choice')&&['addEvidence','precommitClaimForecast','reconcileClaimOutcome','deriveCognitiveDelta','applyCognitiveDelta','evaluateCognitiveDeltaAblation'].every(x=>readme.includes('`'+x+'`')),'EPI_ROOT_CAUSAL_CHAIN');
+ // The owner-backed accessible text, not the presence of a diagram, is the invariant.
+ const cognition=readme.split('## Quick start')[0];
+ const journey=readme.split('## Quick start')[1]?.split('## Architecture')[0]??'';
+ check(cognition.includes('one Node.js core')&&cognition.includes('optional, replaceable language provider')&&cognition.includes('Precommit rejection blocks writes.')&&journey.includes('independent digest before extraction')&&journey.includes('If blocked, follow EDGE and NEXT.'),'EPI_ROOT_ACCESSIBLE_EXPLANATION');
+ check(journey.indexOf('independent digest before extraction')>=0&&journey.indexOf('At READY')>journey.indexOf('independent digest before extraction'),'EPI_ROOT_GATE_ORDER');
+ check(readme.includes('## How iKant changes a later choice')&&readme.includes('COGNITIVE_RESPONSIBILITIES.md#current-capability-map')&&['addEvidence','precommitClaimForecast','reconcileClaimOutcome','deriveCognitiveDelta','applyCognitiveDelta','evaluateCognitiveDeltaAblation'].every(x=>model.includes('`'+x+'`')),'EPI_ROOT_CAUSAL_CHAIN');
  check(readme.includes('## What is guaranteed')&&['**SOURCE**','**TARGET_RUNTIME**','**EXTERNAL**','**NOT_ATTESTED**'].every(x=>readme.includes(x)),'EPI_ROOT_ASSURANCE');
  check(['**Bank ICT audit**','**Healthcare document governance**','**Public procurement review**'].every(x=>readme.includes(x)),'EPI_ROOT_INDUSTRY_SCOPE');
- check(readme.includes('A reported outcome may be false')&&readme.includes('not a neural-weight update'),'EPI_ROOT_LIMITS');
- check(readme.includes('LLM without external epistemic controls')&&readme.includes('LLM governed by iKant'),'EPI_ROOT_COMPARATOR');
- check(readme.includes('without retraining the LLM')&&readme.includes('internal representations opaque'),'EPI_ROOT_NARRATIVE');
- check(readme.includes('qualified claim of local epistemic-semantic superiority')&&readme.includes('A net benefit has **not** been measured independently'),'EPI_ROOT_CALIBRATION');
+ check(readme.includes('A reported outcome may be false')&&model.includes('not through a neural-weight update'),'EPI_ROOT_LIMITS');
+ check(readme.includes('**same unwrapped LLM** on the same requests')&&model.includes('Same LLM with iKant controls'),'EPI_ROOT_COMPARATOR');
+ check(readme.includes('without retraining the LLM')&&/internal representations.*opaque/.test(readme),'EPI_ROOT_NARRATIVE');
+ check(model.includes('qualified claim of local epistemic-semantic superiority')&&model.includes('A net benefit has **not** been measured independently')&&readme.includes('not measured general superiority'),'EPI_ROOT_CALIBRATION');
  check(readme.includes('docs/COGNITIVE_RESPONSIBILITIES.md')&&readme.includes('docs/INDUSTRIAL_ASSURANCE.md'),'EPI_ROOT_ROUTING');
  check((model.match(/```mermaid\n/g)||[]).length===2,'EPI_MODEL_TWO_DIAGRAMS');
  check(model.includes('Text alternative:')&&model.includes('textual')||model.includes('Text alternative:')&&model.includes('human comparison'),'EPI_MODEL_ACCESSIBILITY');
@@ -64,7 +62,7 @@ export function inspectCognitiveDocs(d){
  check(v6.includes('Proposed RAG/memory fairness extension')&&v6.includes('not an executed V6 arm'),'EPI_V6_LIMIT');
  let p=null;
  try {p=JSON.parse(contract).public_value_dod;} catch { /* malformed contract */ }
- check(p?.schema==='ikant-public-cognitive-value-dod/1'&&p?.limits?.readme_max_words_exclusive===2400,'EPI_DOD_BUDGET');
+ check(p?.schema==='ikant-public-cognitive-value-dod/1'&&p?.limits?.readme_max_words_exclusive===2400&&p?.limits?.main_diagrams_min===0,'EPI_DOD_BUDGET');
  check(p?.current_result==='BLOCKED_EXTERNAL'&&p?.leaves?.length===13&&p.leaves.filter(l=>l.layer==='EXTERNAL').every(l=>l.status==='BLOCKED_EXTERNAL'),'EPI_DOD_EXTERNAL');
  if(p?.gates&&p?.leaves){
   const g=p.gates;
@@ -90,7 +88,7 @@ test('EPI local/intermediate/global documentation contract: no source owner or c
 test('EPI physical mutations: explicit counterexamples fail; neutral restoration survives',()=>{
  const base=original(),dir=mkdtempSync(join(tmpdir(),'ikant-epi-mutant-'));
  const cases=[
-  ['readme','LLM governed by iKant','uncontrolled model','EPI_ROOT_COMPARATOR'],
+  ['readme','**same unwrapped LLM** on the same requests','uncontrolled model','EPI_ROOT_COMPARATOR'],
   ['readme','without retraining the LLM','without evidence','EPI_ROOT_NARRATIVE'],
   ['readme','docs/INDUSTRIAL_ASSURANCE.md','docs/absent.md','EPI_ROOT_ROUTING'],
   ['model','```mermaid\n','```text\n','EPI_MODEL_TWO_DIAGRAMS'],
@@ -102,10 +100,10 @@ test('EPI physical mutations: explicit counterexamples fail; neutral restoration
   ['index','](INDUSTRIAL_ASSURANCE.md)','](missing.md)','EPI_INDEX:INDUSTRIAL_ASSURANCE.md'],
   ['register','](INDUSTRIAL_ASSURANCE.md)','](missing.md)','EPI_REGISTER:INDUSTRIAL_ASSURANCE.md'],
   ['readme','A fluent AI answer is not necessarily a justified one','An AI system knows the truth','EPI_ROOT_FIRST_SCREEN'],
-  ['readme','```mermaid\n','```text\n','EPI_ROOT_ACCESSIBLE_DIAGRAM'],
-  ['readme','flowchart LR\n','flowchart XX\n','EPI_ROOT_DIAGRAM_LAYOUT'],
-  ['readme','Read without the diagram:','Visual only:','EPI_ROOT_ACCESSIBLE_DIAGRAM'],
-  ['readme','**Text path:**','**Visual only:**','EPI_ROOT_ACCESSIBLE_DIAGRAM'],
+  ['readme','optional, replaceable language provider','mandatory language provider','EPI_ROOT_ACCESSIBLE_EXPLANATION'],
+  ['readme','At READY','Before bootstrap','EPI_ROOT_GATE_ORDER'],
+  ['readme','Precommit rejection blocks writes.','Precommit rejection permits writes.','EPI_ROOT_ACCESSIBLE_EXPLANATION'],
+  ['readme','If blocked, follow EDGE and NEXT.','If blocked, bypass the gate.','EPI_ROOT_ACCESSIBLE_EXPLANATION'],
   ['readme','## How iKant changes a later choice','## Repetition of claims','EPI_ROOT_CAUSAL_CHAIN'],
   ['readme','**EXTERNAL**','**SELF_ATTESTED**','EPI_ROOT_ASSURANCE'],
   ['readme','**Healthcare document governance**','**Healthcare deployment approved**','EPI_ROOT_INDUSTRY_SCOPE'],
@@ -118,9 +116,9 @@ test('EPI physical mutations: explicit counterexamples fail; neutral restoration
  ];
  try{
   // The graph orientation is a semiotic choice, not a proof or admission gate.
-  const neutralOrientation=base.readme.replace('flowchart LR\n','flowchart TD\n');
+  const neutralOrientation=base.readme.replace('Copy the Project instructions.','Get the Project instructions.');
   assert.notEqual(neutralOrientation,base.readme);
-  assert.deepEqual(inspectCognitiveDocs({...base,readme:neutralOrientation}),[],'neutral diagram orientation');
+  assert.deepEqual(inspectCognitiveDocs({...base,readme:neutralOrientation}),[],'neutral instructional wording');
   for(const [key,from,to,witness] of cases){
    assert.ok(base[key].includes(from),'mutation target missing '+key+':'+from);
    const p=join(dir,key+'.md');

@@ -6,14 +6,14 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 
 | Reader's question | Minimum authoritative destination |
 | --- | --- |
-| What is the product, what is it **not**? | [Root README](../README.md) |
-| Why can a correction change a later choice without retraining? | [Five-step cognitive cycle](../README.md#how-ikant-changes-a-later-choice), [source and falsifiers](COGNITIVE_RESPONSIBILITIES.md) |
-| What is actually guaranteed and independently unproven? | [README assurance boundary](../README.md#what-is-guaranteed--and-what-is-not), [V6 study](V6_SAME_LLM_COORDINATION.md) |
+| What is iKant and how does it work? | [Root README](../README.md) |
+| Why can a correction change a later choice without retraining? | [Five-step cognitive cycle](COGNITIVE_RESPONSIBILITIES.md#reading-the-five-step-cycle-observation-is-not-omniscience), [source and falsifiers](COGNITIVE_RESPONSIBILITIES.md) |
+| What is actually guaranteed and independently unproven? | [README assurance boundary](../README.md#evidence-and-limitations), [V6 study](V6_SAME_LLM_COORDINATION.md) |
 | Could a bank auditor or another regulated practitioner use it? | [Proposed sector scenarios](INDUSTRIAL_ASSURANCE.md) — **not a certification or deployment** |
-| How did it evolve and why these boundaries? | [PR1–46 trajectory](DEVELOPMENT_TRAJECTORY.md) — history, not a second roadmap |
+| How did it evolve and why these boundaries? | [Historical trajectory through PR132](DEVELOPMENT_TRAJECTORY.md) — history, not a second roadmap |
 | How do I run or change code? | [First developer](MCP_FIRST_DEVELOPER.md) |
 | How do I use the ChatGPT Project route? | [Project bootstrap and manual handoff](../project/INSTALL_SESSION_CHAT.md) |
-| Has iKant MCP been deployed, and why might its first call fail? | [Operator-reported Render staging](../README.md#mcp-staging-on-render-free), [cold-start and security boundaries](MCP_RENDER_GATES.md) — **not a connected client** |
+| Has iKant MCP been deployed, and why might its first call fail? | [Operator-reported Render staging](MCP_RENDER_GATES.md#current-operator-reported-staging-30-november-2026), [cold-start and security boundaries](MCP_RENDER_GATES.md) — **not a connected client** |
 | What does the private MCP plugin implement today? | [Two-route/one-core contract](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) — not yet connected |
 | Where is **every** Markdown document? | [Complete classified register](DOCUMENTATION_REGISTER.md) |
 
@@ -27,7 +27,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 
 ## Tutorials — first successful local turn
 
-- [Bootstrap and one verified offline handoff](../project/INSTALL_SESSION_CHAT.md)
+- [Copyable canonical startup and first session](../README.md#quick-start) · [Bootstrap and one verified offline handoff](../project/INSTALL_SESSION_CHAT.md)
 - [K4 EDU Project actual installation and independent field acceptance](EDU_PROJECT_ACCEPTANCE.md) — not an MCP product claim.
 - [Canonical ChatGPT Project instructions](../project/PROMPT.md) — instructions are not execution.
 - [New developer first-turn / code-owner checklist](MCP_FIRST_DEVELOPER.md) — target 15 minutes, not a measured onboarding result.
@@ -48,7 +48,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 - [Slice 2A: signed focus-ticket shadow evaluation](FOCUS_SHADOW_ASSURANCE.md) — 100,000 synthetic cases, 20 physical mutants, simple signed comparator, **no live focus activation**; [formal DoD](../contracts/focus-shadow-dod.json).
 - [S2A+ competitive causal focus experiment](S2APLUS_COMPETITIVE_EVALUATION.md) — 240 assistant-authored fixtures, one million local-gate trials, B+ baseline and a study-only anti-replay ledger; [AND-DoD](../contracts/s2aplus-competitive-dod.json).
 - [M1 shared turn parity, metrics and negative oracles](M1_TURN_PARITY.md)
-- [Development trajectory and proof ladder](DEVELOPMENT_TRAJECTORY.md) — merged milestones PR1–46, with external gaps.
+- [Development trajectory and proof ladder](DEVELOPMENT_TRAJECTORY.md) — historical milestones through PR132, with external gaps.
 - [K2.1–K2.4 cognitive evidence/forecast/delta/consumer chain](K2_LINEAGE_ASSURANCE.md), [precommit](K2_PRECOMMIT_ASSURANCE.md), [delta](K2_COGNITIVE_DELTA_ASSURANCE.md), [consumer](K2_COGNITIVE_CONSUMER_ASSURANCE.md) — source/runner scope.
 - [Engineering self-model and bounded source assurance](SELF_MODEL_ASSURANCE.md)
 - [Architecture and naming census, dependency graph and staged refactoring](ARCHITECTURE_CENSUS_STRATEGY.md) — source-only; external clients still unverified.
@@ -81,5 +81,5 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 
 ## Repository maintenance and cognitive terminology
 
-- [Functional responsibilities](COGNITIVE_RESPONSIBILITIES.md) — human-readable cognitive roles, legacy Gold compatibility.
-- [Repository simplification decisions](REPOSITORY_SIMPLIFICATION.md) — audited archive/rename/keep decisions and evidence boundaries.
+- [Functional responsibilities](COGNITIVE_RESPONSIBILITIES.md) — [formal identity](COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries), [whole-mind map](COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision), [predictive readback](COGNITIVE_RESPONSIBILITIES.md#predictive-readback), [constitutional replay](COGNITIVE_RESPONSIBILITIES.md#v95-candidate-bounded-constitutional-answer), [programme alignment](COGNITIVE_RESPONSIBILITIES.md#programme-alignment).
+- [Repository simplification decisions](REPOSITORY_SIMPLIFICATION.md) — audited archive/rename/keep decisions and evidence boundaries. [Maintain the AS-IS](MCP_FIRST_DEVELOPER.md#maintain-the-as-is) · [Verification by purpose](MCP_FIRST_DEVELOPER.md#verification-by-purpose) · [Historical recovery](../archive/research/README.md#recovery).

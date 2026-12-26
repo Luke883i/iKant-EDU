@@ -24,7 +24,7 @@ flowchart LR
 
 An auditor is reviewing the statement **"ICT access control X was tested successfully."** A first document supports it. A later report disputes its sampling period. The expected **software** behavior is not to invent an audit opinion: attribute both documents, preserve the discrepancy, disclose missing authentication, and choose a bounded **VERIFY** or **ABSTAIN** route when justified by the local rules. A reviewer checks the documents and decides the result. A negative case swaps two apparently independent filenames for copies of one attestation; a second negative case provides a fabricated later result. Both must fail to create an unqualified conclusion. Any successful local demonstration is **SOURCE/TARGET_RUNTIME only**, not a bank audit acceptance.
 
-**Acceptance test for the reader:** after [the root explanation](../README.md#what-is-guaranteed--and-what-is-not), a first-time reader must identify (a) the decisive evidence, (b) the unresolved uncertainty, (c) who can authorize an effect, and (d) what Git/runner proof still cannot show. These outcomes require real independent participants and cannot be self-certified by prose.
+**Acceptance test for the reader:** after [the root explanation](../README.md#evidence-and-limitations), a first-time reader must identify (a) the decisive evidence, (b) the unresolved uncertainty, (c) who can authorize an effect, and (d) what Git/runner proof still cannot show. These outcomes require real independent participants and cannot be self-certified by prose.
 
 ## Banking ICT audit — proposed test contract
 

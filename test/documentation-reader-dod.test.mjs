@@ -81,9 +81,8 @@ export function verifyReaderDod(c){
 export function verifyFirstReader(readme,index,hasLicense=false){
  const errors=[];
  if(readme.split(/\s+/).length>=2400)errors.push('DOC_README_TOO_LONG');
- for(const p of ['## Two black boxes','## The value proposition',
-  '## Product, software, repository','## Run the actual software'])
-  if(!readme.includes(p))errors.push('DOC_README_MISSING_PRODUCT:'+p);
+ for(const p of ['## Quick start','## Architecture','## Why iKant?','## Development'])
+  if(!readme.split('<details>')[0].includes(p))errors.push('DOC_README_MISSING_PRODUCT:'+p);
  if(!/npm ci\s+npm run demo\s+npm run session-chat/.test(readme)||!readme.includes('`npm test`')||!readme.includes('`npm run test:current`'))
   errors.push('DOC_NO_REPRODUCIBLE_QUICKSTART');
  if(!readme.includes('[repository owner](https://github.com/Luke883i)')||

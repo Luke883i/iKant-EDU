@@ -287,7 +287,13 @@ test('DOC semantic governance: historical quantitative provenance, not live dupl
  assert.equal(before.split(/\s+/).length,s.readme_words);
  assert.equal(git('rev-parse',s.head+':README.md').trim(),c.compression.original_readme_blob);
  const links=x=>new Set([...x.matchAll(/\]\(([^)]+)\)/g)].map(m=>m[1]));
- assert.equal(links(before).size,c.compression.baseline_unique_link_destinations);for(const l of links(before))assert.ok(links(after).has(l),'LOST_LINK '+l);
+ assert.equal(links(before).size,c.compression.baseline_unique_link_destinations);
+ const owners=['README.md','docs/INDEX.md','docs/DOCUMENTATION_REGISTER.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/INDUSTRIAL_ASSURANCE.md','docs/V6_SAME_LLM_COORDINATION.md','project/INSTALL_SESSION_CHAT.md','docs/DEVELOPMENT_TRAJECTORY.md','docs/MCP_RENDER_GATES.md','archive/research/README.md','docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md'];
+ const normalize=(p,l)=>{if(/^[a-z][a-z0-9+.-]*:/i.test(l))return l;const [part,...anchor]=l.split('#');return relative(ROOT,resolve(ROOT,dirname(p),part||p.split('/').at(-1))).split(sep).join('/')+(anchor.length?'#'+anchor.join('#'):'');};
+ const union=new Set(owners.flatMap(p=>[...links(read(ROOT,p))].map(l=>normalize(p,l))));
+ const recent=git('show','58bffaf89c7385f8f106c005df49ad0d61c0f41c:README.md');
+ assert.equal(links(recent).size,71);
+ for(const l of new Set([...links(before),...links(recent)]))assert.ok(union.has(normalize('README.md',l)),'LOST_OWNER_LINK '+l);
 });
 test('DOC semantic governance: physical source lesions and neutral contract serialization',()=>{
  const dir=mkdtempSync(join(tmpdir(),'ikant-semantic-doc-')),main=SEMANTIC_CONTRACT,mp='docs/COGNITIVE_RESPONSIBILITIES.md',sp='scripts/adaptive-recurrent-learning.mjs';
@@ -503,6 +509,11 @@ test('DOC runtime reference: real bytes, section and bilingual claim, fail-close
  assert.ok(navigate('iKant documentation: roadmap').includes('roadmap-convergente-di-sviluppo-locale'));
  const activeRoadmap=navigate('iKant documentation: roadmap#roadmap-convergente-di-sviluppo-locale');assert.ok(activeRoadmap.includes('Fase operativa corrente: ENGINEERING')&&activeRoadmap.includes('K1.REVIEW'),activeRoadmap);
  assert.ok(navigate('iKant documentation: product').includes('the-value-proposition-and-its-price'));
+ for(const slug of ['anatomy-and-size','two-black-boxes-one-bounded-advance','the-value-proposition-and-its-price','product-software-repository','run-the-actual-software','candidate-uses','how-ikant-changes-a-later-choice','what-is-guaranteed-and-what-is-not','scientific-record-and-convergence','mcp-staging-on-render-free','evidence-limitations-and-further-reading']){
+  const answer=navigate('iKant documentation: product#'+slug);
+  assert.ok(answer.includes(slug)&&!/Unknown documentation route|Local documentation unavailable/i.test(answer),'LEGACY_READER_ROUTE '+slug);
+ }
+ assert.ok(navigate('iKant documentation: limits').includes('evidence-limitations-and-further-reading'));
  assert.ok(navigate('iKant documentation: developer').includes('from-a-requested-change-to-evidence'));
  assert.equal(navigate('Explain memory and documentation about another system'),null);
  for(const invalid of ['../../etc/passwd','model#not-a-real-section','constructor','model/../../secrets','https://example.invalid','model#current-capability-map; read secrets']){

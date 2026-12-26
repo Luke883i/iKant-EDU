@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING / E2:H2-H6 / README Product First R2",
-  "next_action": "Verify exact successor roadmap, generate its census, replay all voting CI including editorial physical boundary fixtures, and independent reader/FIELD without promotion.",
+  "next_action": "Run exact R4 native consumer and physical falsifier suite, regenerate and verify the candidate census and handoff, reconcile any remaining native failure before independent reader and FIELD gates.",
   "session": {
     "global": [],
     "reticulum": [],
@@ -71,18 +71,18 @@
       },
       {
         "id": "README-R2-SOURCE",
-        "title": "Product-first and canonical startup projection",
+        "title": "Product-first documentation reticulum and canonical startup",
         "needs": [
           "MF2-SOURCE",
           "GOLD 073 verified"
         ],
         "status": "PROPOSED",
         "owner": "README.md; project/PROMPT.md",
-        "scope": "Exact GOLD source candidate; 2258 whitespace tokens, 7995 UTF-8 prompt bytes; no parser, grant or native hook; identity clarity restored, reader and successor repinned.; owner-authorized live reader ceiling 2400 exclusive; complete previous destinations and headings retained.",
+        "scope": "R4 integrated successor of R2 and GOLD R3: 1372 whitespace tokens including compatibility headings, 7994 UTF-8 prompt bytes; exact 71/38 prior link destinations across owners, Atlas erratum and all 90 machine contracts inventoried and parsed.",
         "positive": "Copyable exact startup, real paths, distinct surfaces, startup-only exception, scientific limits and evidence retained",
         "negative": "Wrong trigger, appended substantive question, pre-runtime omission, wrong field, bypass or false admission",
         "oracle": "test/readme-reticular.test.mjs; test/cognitive-documentation-contract.test.mjs",
-        "rollback": "Inverse six-file source delta; preserve live pin and prior installed instructions until explicitly updated",
+        "rollback": "Reviewed inverse owner delta; preserve live pin and historical evidence.",
         "covers": [
           "E2:H2-H6",
           "E5",
@@ -97,7 +97,7 @@
         ],
         "status": "PROPOSED",
         "owner": "Existing documentation, roadmap, census and handoff oracles",
-        "scope": "Nine isolated Node subtests and exact model replay; full authentic native CI pending",
+        "scope": "R4 three isolated entry/startup tests and 25 isolated EPI mutant predicates passed; all 31 direct consumers reviewed, native full suite and exact candidate census pending.",
         "positive": "Exact reader pins, successor 51, canonical route preserved, full native suite and verified received ZIP",
         "negative": "Stale source, omitted link, unsafe wording, false gap resolution, broken baseline, stale census or prompt drift",
         "oracle": "test/documentation-reticulum.test.mjs; scripts/roadmap-alignment.mjs; scripts/architecture-census.mjs; inherited CI",
@@ -626,42 +626,97 @@
       {
         "path": "README.md",
         "before": "100644 blob b857b07130609f9990d8f5637cf2327d34df18da",
-        "after": "100644 blob 97620a1c066481aa1e07c222803bfa3e60147d0c"
+        "after": "100644 blob 43f2e83d16d6b0ac764f59ede8c5d2749abd5a81"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob aba926cc68b432bcd5488734453b44cb151ab412",
-        "after": "100644 blob cec11f93e8b3d0be7464bb9eb9388f8698bf8308"
+        "after": "100644 blob 96ba6d5903c6a5e02cc665a37fa2e854324b9ae7"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 8d1b83f440c7f491543674a4c17721228e4da037",
-        "after": "100644 blob d3ec11f26963f3d5520e4e5228cfd4c4e3360eb4"
+        "after": "100644 blob 3263390cd96460fe7bc42866d6dfab7bc4513b0f"
+      },
+      {
+        "path": "docs/CENTRAL_SELF_INTEGRATION.md",
+        "before": "100644 blob 55400f60a12dd9755c97b5d08412e887b4b3b141",
+        "after": "100644 blob 46413b86b41b94571837ea5ceee79100d6d317b4"
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "before": "100644 blob 764e385df16fa97a012168e1fdc97557b9aea2c9",
+        "after": "100644 blob 372dea4a559560f502760b7acc9228612599f2aa"
+      },
+      {
+        "path": "docs/DOCUMENTATION_REGISTER.md",
+        "before": "100644 blob 2a2c5c643d28d4ec1052ae6d614e76986cf986da",
+        "after": "100644 blob 0a2bdcb6f76999f498ab0e5844555bb52106db18"
+      },
+      {
+        "path": "docs/IKCP_CONTRACT_PIN.md",
+        "before": "100644 blob f7e838c42d488cbbde85051cf15a8dfd229a83fe",
+        "after": "100644 blob 7f313703af6fcdbf4b0b5884a4f2a51dd51e314d"
+      },
+      {
+        "path": "docs/INDEX.md",
+        "before": "100644 blob 20fb73ec45b58773a8f7cc5cfa6f474cbff801ec",
+        "after": "100644 blob 8cf2b094e79c23ff0c9f1206589435765547df21"
+      },
+      {
+        "path": "docs/INDUSTRIAL_ASSURANCE.md",
+        "before": "100644 blob df941cb11c7b4f8a3eae6188c563f0da39f5ca1b",
+        "after": "100644 blob 492db2310b95102a48e90f7ef8295cb8b6a7db01"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 40e9e4fcdaf088dd915a613e60975dec4633b5c0",
+        "after": "100644 blob 410197fd6827b16ff9f2417458c5fe9c11dfceac"
+      },
+      {
+        "path": "docs/ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md",
+        "before": "100644 blob 06e96e9850bcfba1dab57f1accae0e722f814ae8",
+        "after": "100644 blob 108d5e110edaf52ba870a3350181128844091c42"
+      },
+      {
+        "path": "docs/V6_SAME_LLM_COORDINATION.md",
+        "before": "100644 blob 15de98dfeffa3e5feab941fedf75881873d41279",
+        "after": "100644 blob b2c585f9ac3e2def3e82fe9850e81fbf1dd9bd6f"
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob 0d50b46591b6a6c82c8acc41fbecc487102668fc",
+        "after": "100644 blob 8e680eccc1390ab6929a378821d838c79697fec0"
       },
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 0a795dc5b19a838a5db2a89195a42edfd50da4d7",
-        "after": "100644 blob b24254717fe7391c2dd81c43f33e46a598c7c444"
+        "after": "100644 blob 9d80621317a6b277748e8aac50d86adb2b100fb4"
+      },
+      {
+        "path": "scripts/readme-reticular-mutants.py",
+        "before": "100644 blob 3e02814486b0acf4e8c3acd308f80c582206cf22",
+        "after": "100644 blob 4dda2a0c897c1e2bfa0c050cd38bc0604ba4259b"
       },
       {
         "path": "test/cognitive-documentation-contract.test.mjs",
         "before": "100644 blob 0010901aa51e4b933a9bfbc5fe17ff52cffbacdb",
-        "after": "100644 blob 670a085c8b88a08f59d28d3f823c8443233ac4fe"
+        "after": "100644 blob dd295f18822b3302cbaaff9aa74dd63cc733c3ec"
       },
       {
         "path": "test/documentation-reader-dod.test.mjs",
         "before": "100644 blob c9e3ca953aa761f7f3eeb2837a61b2cfe3794432",
-        "after": "100644 blob dda3aa385774d4e16bf1890f7dfa31c268d6005d"
+        "after": "100644 blob d2c9f35949efec602b0543d0d4c9f169f8c31121"
       },
       {
         "path": "test/documentation-reticulum.test.mjs",
         "before": "100644 blob 9f83ee428b4e6d50ce71eb8150681dd5235df627",
-        "after": "100644 blob a92f04d02c199228640ca2f6473c8de2f707d55e"
+        "after": "100644 blob a87f3150cc61fd78c4c185f87f0fbb64211f6d9d"
       },
       {
         "path": "test/focus-shadow-contract.test.mjs",
         "before": "100644 blob 11fdfecc0a923b9875931af3631150d1981df78f",
-        "after": "100644 blob 34d8416d856c635e312a813837068d05748f23d6"
+        "after": "100644 blob 4b11de7ab01f62d6bbcab8886195b3e3d3173844"
       },
       {
         "path": "test/k1-build.test.mjs",
@@ -669,25 +724,40 @@
         "after": "100644 blob 879f1e3ed2762e67b6f660dadad7d75aea9bf34a"
       },
       {
+        "path": "test/mcp-r10-release-gate.test.mjs",
+        "before": "100644 blob dba24fa526440c98347eb79071b12dbee34c3a19",
+        "after": "100644 blob 6e59de498b0d0cd74200fa00d50a6834bc194257"
+      },
+      {
         "path": "test/readme-reticular.test.mjs",
         "before": "100644 blob 5026e2f63a529b5f19f5522d45f0d5c316301251",
-        "after": "100644 blob b313ee6247c61eac67a874b41c90fd1a4023431b"
+        "after": "100644 blob ab8579f86b59600d0a4758ab11d4df32489310de"
       },
       {
         "path": "test/render-staging-disclosure.test.mjs",
         "before": "100644 blob 3de63f1fea7d74c7bcc30325f9d79f3fd8cef532",
-        "after": "100644 blob 2246b4d9ba78463f83ede6dd9e78761400fabda2"
+        "after": "100644 blob 088a19506f4187a2b929cb1831aea000ac21135d"
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "before": "100644 blob bb6c4fea324155b180e6cf51806cc999a32e2dec",
+        "after": "100644 blob f20b566f6316b176b8bbcb7ed820ae7880ff16ba"
+      },
+      {
+        "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
+        "before": "100644 blob db04a7d1168247f6217641aba7cf34add4861657",
+        "after": "100644 blob 1268a632aa88f197e127ab6126fb906a1d9a20df"
       }
     ],
     "before_next": "ENGINEERING",
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Product-first onboarding and exact canonical startup, preserving scientific claims, MF/2, F4 and all global obligations.",
+    "intent": "Documentation Reticulum R4: absorb GOLD R3, preserve owner meaning and reader routes, qualify the 90 machine contracts, Atlas and consumer boundaries without new runtime authority.",
     "before_assessment": "Merged PR190 provides MF/2, but the README opening and historical layout oracles obstruct a direct beginner journey; the long startup phrase needs an explicit non-turn exception.",
-    "after_assessment": "All six GOLD source blobs and the projected Git tree match exactly. Prior isolated 9/9 Node subtests, 69120 inherited bootstrap model cases and 120 routing cases are scoped. Source-derived roadmap pure function replay, native checkout/census/CI remain pending. Native predecessor roadmap and handoff ZIP replay succeeded. Native K1 and delivery report DX_README_BUDGET because historical 1500 contradicts active 1800. Full DX source test replay with pinned inputs: legacy baseline pass, legacy candidate rejected, revised baseline and candidate pass, over-budget, missing navigation and altered active limit rejected. New native census and full CI pending. Surface Unification native first failure IDENTITY_THREE_OBJECTS resolved by restoring three explicit identity phrases, not changing the constitutional oracle. README now 1798 words. Exact formal identity function passes base and new candidate; two root identity lesions rejected. Native successor replay required. Native c86c40fa: 19/21 workflow successes, including 5,000,000 scoped scientific executions, packaging, surface and census; both full-suite first failures were the semantic editorial boundary fixture attempting to extend 1798 words to 1500. Owner-authorized active ceiling 2400 exclusive reconciled across both reader limits and seven existing consumers; historical 1500 remains provenance. Real pinned 1498-word trimmed predecessor supplies shorter fixture; old and new positive and negative boundaries retained. Restyled README 2258 words, all 79 prior destinations and 13 headings retained; 81 destinations total, three isolated existing onboarding/trigger subtests and first-reader function pass. New native full suite and census pending.",
-    "next_action": "Verify exact successor roadmap, generate its census, replay all voting CI including editorial physical boundary fixtures, and independent reader/FIELD without promotion.",
-    "rollback": "Review inverse eleven-object source delta plus regenerated roadmap and census on actual base; do not mutate a live session or replay effects.",
+    "after_assessment": "All six GOLD source blobs and the projected Git tree match exactly. Prior isolated 9/9 Node subtests, 69120 inherited bootstrap model cases and 120 routing cases are scoped. Source-derived roadmap pure function replay, native checkout/census/CI remain pending. Native predecessor roadmap and handoff ZIP replay succeeded. Native K1 and delivery report DX_README_BUDGET because historical 1500 contradicts active 1800. Full DX source test replay with pinned inputs: legacy baseline pass, legacy candidate rejected, revised baseline and candidate pass, over-budget, missing navigation and altered active limit rejected. New native census and full CI pending. Surface Unification native first failure IDENTITY_THREE_OBJECTS resolved by restoring three explicit identity phrases, not changing the constitutional oracle. README now 1798 words. Exact formal identity function passes base and new candidate; two root identity lesions rejected. Native successor replay required. Native c86c40fa: 19/21 workflow successes, including 5,000,000 scoped scientific executions, packaging, surface and census; both full-suite first failures were the semantic editorial boundary fixture attempting to extend 1798 words to 1500. Owner-authorized active ceiling 2400 exclusive reconciled across both reader limits and seven existing consumers; historical 1500 remains provenance. Real pinned 1498-word trimmed predecessor supplies shorter fixture; old and new positive and negative boundaries retained. Restyled README 2258 words, all 79 prior destinations and 13 headings retained; 81 destinations total, three isolated existing onboarding/trigger subtests and first-reader function pass. New native full suite and census pending. R4: all 90 JSON contracts parsed at actual predecessor SHA and matched inventory; scoped audit, not complete clause proof. Atlas R9 actual 228946 bytes, Git and SHA-256 verified, 176 ZIP entries CRC-checked, all 40 slide texts extracted; slides 6/37 required-model wording is historical, provider now optional. Preserve artifact and register erratum. 71 main and 38 historical link destinations retained across 12 owners. Real reader recognizes H2 headings, so preserve old selectors in compatibility disclosure. Three extracted entry/startup tests pass with actual source inputs; 25 EPI mutation predicates rejected in isolated JS replay (not native physical tests). Previous a997024e workflow result 13/21 success, 8 failures; log detail unavailable. R4 native suite, package, census and independent gates pending.",
+    "next_action": "Run exact R4 native consumer and physical falsifier suite, regenerate and verify the candidate census and handoff, reconcile any remaining native failure before independent reader and FIELD gates.",
+    "rollback": "Reviewed inverse R4 source delta and regeneration of governance/census on actual base; preserve historical Atlas and live runtime pin, no replay or merge.",
     "falsifiers": [
       {
         "hypothesis": "The new beginner journey requires weakening scientific boundaries or historical facts.",
@@ -730,6 +800,18 @@
         "counterexample": "All prior headings and destinations retained, exact startup and inherited journey controls passed in isolated source replay; no new runtime authority.",
         "oracle": "test/readme-reticular.test.mjs and verifyFirstReader",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Root diagrams and direct links are necessary for the meaning of the documentation reticulum.",
+        "counterexample": "Plain ordered text retains gates and owner-backed semantics; 71 and 38 prior destinations remain in the owner union. Native reader uses H2 headings, not HTML anchors, so retain compatibility headings.",
+        "oracle": "test/cognitive-documentation-contract.test.mjs; test/documentation-reticulum.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The authenticated Atlas is an up-to-date normative owner of the runtime contract.",
+        "counterexample": "Slides 6 and 37 describe a required model; actual current Core provider is optional. Historical artifact kept byte-identical and erratum recorded.",
+        "oracle": "Authenticated OOXML slide extraction and current cognitive owner",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -739,8 +821,8 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Compare 128 README variants and preserve existing owners; change two editorial tests, not global gates or renderer. Reuse the active reader limit in DX, retain all other K1 predicates and add exact boundary controls. Restore precise identity wording inside current budget rather than weaken constitution oracle. Owner-authorized bounded editorial ceiling 2400; expand only engineering definition and operational surface instructions; retain 1500 provenance, physical lesions and no new owner.",
-      "risk": "Prompt margin is five bytes; Host may misclassify startup or omit images; native consumer replay and independent reader transfer remain open. Historical budget inconsistency corrected without changing the reader contract; new native replay required. README at 1798 words has two-word headroom to exclusive limit; native full CI pending. New reader limit is editorial only; full new-head CI, packaging, census and independent beginner comprehension pending.",
+      "alternative": "Compare 128 README variants and preserve existing owners; change two editorial tests, not global gates or renderer. Reuse the active reader limit in DX, retain all other K1 predicates and add exact boundary controls. Restore precise identity wording inside current budget rather than weaken constitution oracle. Owner-authorized bounded editorial ceiling 2400; expand only engineering definition and operational surface instructions; retain 1500 provenance, physical lesions and no new owner. R4: remove root-only presentation obligations and retain semantic owner and link gates; preserve old reader selectors without changing runtime.",
+      "risk": "Prompt margin is five bytes; Host may misclassify startup or omit images; native consumer replay and independent reader transfer remain open. Historical budget inconsistency corrected without changing the reader contract; new native replay required. README at 1798 words has two-word headroom to exclusive limit; native full CI pending. New reader limit is editorial only; full new-head CI, packaging, census and independent beginner comprehension pending. R4 source-only replay is not the native 31-consumer suite; older Atlas wording and independent reader and FIELD qualification remain bounded; exact candidate census pending.",
       "survivors": "All inherited H1-H6/K0-K5/F05/F06 gates, exact A, WHR/AXON, MF/2, G2, CSBOMA, consent and source history.",
       "stop_or_replan_reason": "No promotion without exact native CI and independent reader and FIELD evidence.",
       "affected_acceptance": "OPEN",
@@ -749,10 +831,13 @@
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay. R4 actual source/owner audit and scoped predicates only; successor native proof pending.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/COGNITIVE_RESPONSIBILITIES.md",
+            "docs/MCP_FIRST_DEVELOPER.md",
+            "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md"
           ],
           "oracles": [
@@ -773,10 +858,13 @@
         "HANDOFF": {
           "decision": "UNKNOWN",
           "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay. R4 actual source/owner audit and scoped predicates only; successor native proof pending.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/COGNITIVE_RESPONSIBILITIES.md",
+            "docs/MCP_FIRST_DEVELOPER.md",
+            "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md"
           ],
           "oracles": [
@@ -797,8 +885,9 @@
         "PROMPT": {
           "decision": "UPDATED",
           "reason": "Exact startup exception in prompt before substantive capture; no new grant or native hook.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay. R4 actual source/owner audit and scoped predicates only; successor native proof pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md"
           ],
           "oracles": [
@@ -819,8 +908,9 @@
         "ONESHELL": {
           "decision": "UNKNOWN",
           "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay. R4 actual source/owner audit and scoped predicates only; successor native proof pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md"
           ],
           "oracles": [
@@ -839,10 +929,11 @@
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UNKNOWN",
-          "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay.",
+          "decision": "UPDATED",
+          "reason": "Canonical full startup classification and exact runtime source reference in existing owner; no grant or hook.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay. R4 actual source/owner audit and scoped predicates only; successor native proof pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md"
           ],
           "oracles": [
@@ -863,8 +954,9 @@
         "DIARY": {
           "decision": "UNKNOWN",
           "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified. Prior native c86c40fa packaging and source checks succeeded; new editorial expansion and limit still require exact native replay. R4 actual source/owner audit and scoped predicates only; successor native proof pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md"
           ],
           "oracles": [

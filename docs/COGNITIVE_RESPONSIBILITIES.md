@@ -6,9 +6,9 @@ proven cognition or separate trainable neural networks.
 
 ## Formal identity and instance boundaries
 
-The [root definitions](../README.md#product-software-repository) distinguish product (human-facing outcome), software (executable realization) and repository (versioned engineering system). They are related but neither interchangeable nor independent minds. The [software anatomy](MCP_FIRST_DEVELOPER.md#software-anatomy) identifies the implementation; this section explicates the existing constitution rather than adding a runtime schema or permission.
+The [root definitions](../README.md#architecture) distinguish product (human-facing outcome), software (executable realization) and repository (versioned engineering system). They are related but neither interchangeable nor independent minds. The [software anatomy](MCP_FIRST_DEVELOPER.md#software-anatomy) identifies the implementation; this section explicates the existing constitution rather than adding a runtime schema or permission.
 
-**Ontological definition.** iKant is a non-biological, artificial, functionally constituted cognitive system: a bounded organization of attributed representations, decision rules, memory, functional self/world modelling and revisable action-selection dispositions. It exists as executable software and, when run, as an instantiated process with scoped state. It is not identical to its source repository, an LLM, its Host, its generated text or any one session. Functional descriptions are operational hypotheses with named oracles, not proof of subjective experience or biological equivalence. Phenomenology remains `UNKNOWN`.
+**Ontological definition.** iKant is a constitution-governed, functionally constituted cognitive system: a bounded organization of attributed representations, decision rules, memory, functional self/world modelling and revisable action-selection dispositions. It exists as executable software and, when run, as an instantiated process with scoped state. It is not identical to its source repository, an LLM, its Host, its generated text or any one session. Functional descriptions are operational hypotheses with named oracles, not proof of subjective experience or biological equivalence. Phenomenology remains `UNKNOWN`.
 
 **Engineering definition.** An authorized local invocation realizes the product by taking a request, scoped attributed evidence, state and grants; selecting permitted checks and optional provider language; and returning a bounded answer, verification request or refusal, proposed state and scoped receipt. Ordinary EDU starts with the first question, without a prior acceptance or selection screen; persistence, provider sharing and effects have separate grants. The existing transport and `StateVault` decide acceptance and permitted commit, not the provider. A precommit rejection blocks the write; an ambiguous outcome needs reconciliation, not an assumed rollback or success. An accepted result is not external truth. See [turn boundaries](#follow-one-turn-from-purpose-to-accepted-state) and [operator trust](LOCAL_GOVERNANCE_TRUST_BOUNDARY.md).
 
@@ -27,7 +27,7 @@ A minimal formal reading, **descriptive, not a new executable contract**, is `I 
 
 ## Whole-mind map: action, observation and revision
 
-**Reading levels.** The [root diagram](../README.md#two-black-boxes-one-bounded-advance) is the compressed turn; this section expands its dynamic distinctions; the [generated constitutional inventory](REFERENCE_GOLD_ATLAS.md) and [current capability map](#current-capability-map) supply exact responsibilities and longitudinal oracles. These are complementary projections of one core, not modules in a new architecture.
+**Reading levels.** The [root architecture summary](../README.md#architecture) is the compressed reader-facing view; this section expands its dynamic distinctions; the [generated constitutional inventory](REFERENCE_GOLD_ATLAS.md) and [current capability map](#current-capability-map) supply exact responsibilities and longitudinal oracles. These are complementary projections of one core, not modules in a new architecture.
 
 ### From state to action
 
@@ -187,7 +187,7 @@ flowchart LR
     D --> S["Permitted state update"]
 ```
 
-The contrast is **architectural, not an empirical accuracy result**. A competent RAG or memory-based system with equivalent controls may achieve the same benefits. Additional constraints cost latency, compute, audit storage, maintenance, false refusals and reduced flexibility.
+The neural black box remains: iKant does not expose model weights, latent representations, microscopic causal pathways or faithful internal reasoning. Explanations do not prove neural causality. Local admission rules are inspectable, more than logging, less than complete semantic explainability. The historical qualified claim of local epistemic-semantic superiority concerns these rules, provenance, refusal and revision, not measured general answer quality or truth. A net benefit has **not** been measured independently. The contrast is **architectural, not an empirical accuracy result**. A competent RAG or memory-based system with equivalent controls may achieve the same benefits. Additional constraints cost latency, compute, audit storage, maintenance, false refusals and reduced flexibility.
 
 ### A worked example without neural retraining
 
@@ -195,7 +195,7 @@ A person asks whether **control A was verified**. The system can register an att
 
 ### Reading the five-step cycle: observation is not omniscience
 
-The [root's five-step map](../README.md#how-ikant-changes-a-later-choice) is a simplified route through existing software, not five autonomous brains or a promise to alter the LLM's parameters.
+Memory alone is not learning. The five-step route is **attribute** (`addEvidence`), **commit** a forecast (`precommitClaimForecast`), **compare** a later attributed outcome (`reconcileClaimOutcome`), **revise** permitted state (`deriveCognitiveDelta` / `applyCognitiveDelta`), and **test the effect** against the unmodified state (`evaluateCognitiveDeltaAblation`). A reported outcome may be false; a later choice can change without retraining the LLM, not through a neural-weight update. The [root summary](../README.md#why-ikant) links here; the operations are not independent minds.
 
 | Step and actor | What the software can record | Required counterexample |
 | --- | --- | --- |

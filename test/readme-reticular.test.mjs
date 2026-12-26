@@ -14,7 +14,7 @@ const eng=()=>read('docs/SELF_MODEL_ASSURANCE.md');
 const contract=()=>JSON.parse(read('contracts/readme-reticular-dod.json'));
 // Repository links are validated against the actual checkout, not a frozen allow-list.
 function slugSet(markdown){
- const out=new Set(), seen=new Map();
+ const out=new Set([...markdown.matchAll(/^<a id="([a-z0-9-]+)"><\/a>$/gm)].map(m=>m[1])), seen=new Map();
  for(const m of markdown.matchAll(/^#{1,6}\s+(.+?)(?:\s+#+)?\s*$/gm)){
   const base=m[1].replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
     .replace(/<[^>]*>/g,'').replace(/[*~\x60+"']/g,'').toLowerCase()
@@ -190,93 +190,87 @@ test('DOD provenance: merged predecessor observed, candidate and external accept
 // Preserve the reason for the old order gate, not its historical section order.
 // A neutral architectural mention of MCP is not a release claim.
 function verifyProductOpening(s){
- const product=s.indexOf('## Product, software, repository'),start=s.indexOf('## Start using iKant'),mcp=s.indexOf('## MCP staging on Render Free');
- assert.ok(product>0&&start>product&&mcp>start,'PRODUCT_BEFORE_ACCESS');
- const introduction=s.slice(0,start);
+ const start=s.indexOf('## Quick start\n'),product=s.indexOf('## Architecture\n'),mcp=s.indexOf('### MCP — experimental\n');
+ assert.ok(start>0&&mcp>start&&product>mcp,'PRODUCT_BEFORE_ACCESS');
+ const introduction=s.slice(0,start),architecture=s.slice(product,s.indexOf('## Development\n'));
  assert.match(introduction,/^# iKant-EDU\n\n\*\*Make the governance of generated answers/m);
- for(const role of ['Product','Software','Repository'])assert.ok(introduction.includes('**'+role+'**'),'PRODUCT_IDENTITY:'+role);
- assert.match(s,/## Two black boxes, one bounded advance/);
- assert.match(s,/## The value proposition/);
+ for(const atom of ['cognitive runtime','one Node.js core','17 functional responsibilities','one StateVault writer','optional, replaceable language provider','answer, verification request or refusal','scoped receipt'])
+  assert.ok(introduction.includes(atom),'PRODUCT_DEFINITION:'+atom);
+ for(const role of ['Product','Software','Repository'])assert.ok(architecture.includes('**'+role+'**'),'PRODUCT_IDENTITY:'+role);
  assert.doesNotMatch(introduction,/\bRender\b|\brelease checkpoint\b|\/mcp\b|\bMCP\b[^.\n]{0,80}\b(?:released|production.ready|connected|available|guaranteed|operational)\b/i);
  assert.doesNotMatch(s,/^## MCP connection and release status\s*$/m);
- assert.ok(s.indexOf('docs/MCP_R10_RELEASE_GATE.md') > s.indexOf('## Evidence, limitations'),'MCP release gate remains a technical reference');
+ assert.ok(s.includes('](docs/DOCUMENTATION_REGISTER.md)')&&read('docs/DOCUMENTATION_REGISTER.md').includes('](MCP_R10_RELEASE_GATE.md)'),'MCP release gate remains a technical reference');
 }
 test('S2 reader-first value proposition: no MCP release status in the product opening',()=>verifyProductOpening(readme()));
 
 // Canonical startup is a documentation/Host contract, not an installed parser.
 const STARTUP_EXAMPLE = "Initialize the designated product in this Host through its authenticated bootstrap and handoff.\n\nBefore every reply, including pre-runtime: resolve canonical product assets → render the prescribed interface with every eligible logo and avatar in its assigned position → check the actual draft → correct omissions within the contract or report blockers.\n\nUse only authenticated product assets for its presentation. Respect all gates. Startup only; no cognitive turn.";
-const STARTUP_RULE = "First input: exact README startup example (\"Initialize the designated product...\", \"Startup only; no cognitive turn.\"): non-turn.";
-function verifyStartupContract(s,p){
- const quick=s.split('## Start using iKant\n')[1]?.split('\n## ')[0]??'';
- const blocks=[...quick.matchAll(/```text\n([\s\S]*?)\n```/g)];
+const STARTUP_RULE = "First input: exact authenticated README startup block = non-turn; if unresolved retain input verbatim, classify before dispatch.";
+const projectJourney=s=>s.split('### ChatGPT Project — recommended\n')[1]?.split('\n### MCP — experimental')[0]??'';
+function verifyStartupContract(s,p,g=read('project/INSTALL_SESSION_CHAT.md')){
+ const quick=projectJourney(s);
+ const blocks=[...quick.matchAll(/\x60{3}text\n([\s\S]*?)\n\x60{3}/g)];
  assert.equal(blocks.length,1,'STARTUP_EXAMPLE_COUNT');
  assert.equal(blocks[0][1],STARTUP_EXAMPLE,'STARTUP_EXAMPLE_BYTES');
- assert.match(quick,/Startup-only[^\n]*no pending turn[^\n]*`iniziamo`/i);
+ assert.ok(quick.includes('> [!IMPORTANT]')&&quick.includes('Copy the entire canonical startup message below and paste it into the new chat.')&&quick.includes('Send it as one message'),'STARTUP_COPY_CUE');
+ assert.match(quick,/startup only: no pending cognitive turn[^\n]*\x60iniziamo\x60/i);
  assert.ok(Buffer.byteLength(p)<8000,'STARTUP_F4_BUDGET');
  const route=p.split('## P0/P0B\n')[1]?.split('\n## ')[0]??'';
  assert.equal(route.split(STARTUP_RULE).length,2,'STARTUP_HOST_EXCEPTION');
  assert.ok(route.indexOf(STARTUP_RULE)<route.indexOf('Substantive first input = EDU turn now'),'STARTUP_BEFORE_CAPTURE');
  for(const a of ['retain exact pending text across ZIP/consent','Before routing at char0','uncertain effects block new effects','Consent requires operator grant','Pre-ready greetings: startup; ready: dialogue.'])assert.ok(route.includes(a),'STARTUP_PRESERVES:'+a);
  assert.ok(p.includes('FIRST execute authenticated MF/2 checklist: choose, trace, recover.')&&p.includes('A0. Authority=0;'),'STARTUP_AUTHORITY');
+ for(const a of ['Authenticate the full example at the matching source pin before classification','exact whole input is startup/non-turn','appended substantive questions are not exact matches','preserve the original input verbatim','no startup grant, no overwrite of a pending question','no redispatch or new effects under uncertainty'])assert.ok(g.includes(a),'STARTUP_GUIDE:'+a);
 }
 
-// Read the actual Markdown and semantic labels; internal Mermaid IDs are immaterial.
+// The visible, ordered text is the journey; a drawing is neither necessary nor evidence.
 function verifyBeginnerJourney(s){
- const quick=s.split('## Start using iKant\n')[1]?.split('\n## ')[0]??'';
- for(const path of ['project/PROMPT.md','project/INSTALL_SESSION_CHAT.md','project/ONESHELL_PRESENTATION.md','src/session-bootstrap.mjs','src/session-chat.mjs','scripts/session-host-carrier.py'])assert.ok(quick.includes(']('+path+')'),'JOURNEY_LINK:'+path);
- assert.match(quick,/\bmain\b[^\n]*`y`[^\n]*\*\*Raw\*\*[^\n]*copy/i);
- assert.match(quick,/New Project[^\n]*Project settings[^\n]*Instructions[^\n]*paste[^\n]*save/i);
- assert.ok(quick.includes("```text\n"+STARTUP_EXAMPLE+"\n```"),"JOURNEY_STARTUP_EXAMPLE");
- assert.match(quick,/\b(?:any|every) first (?:input|message) starts (?:orientation|bootstrap)/i);
- assert.match(quick,/\b(?:substantive questions|original requests)[^\n.]*unchanged/i);
+ const quick=projectJourney(s),heads=[...quick.matchAll(/^\*\*([1-9]\d*)\. ([^*\n]+)\*\*/gm)];
+ assert.deepEqual(heads.map(x=>Number(x[1])),[1,2,3,4,5,6],'JOURNEY_STEP_COVERAGE');
+ const steps=heads.map((h,i)=>quick.slice(h.index,heads[i+1]?.index??quick.length));
+ for(const path of ['project/PROMPT.md','project/INSTALL_SESSION_CHAT.md','project/ONESHELL_PRESENTATION.md','scripts/session-host-carrier.py'])assert.ok(quick.includes(']('+path+')'),'JOURNEY_LINK:'+path);
+ const guide=read('project/INSTALL_SESSION_CHAT.md');
+ for(const path of ['src/session-bootstrap.mjs','src/session-chat.mjs'])assert.ok(guide.includes(path),'JOURNEY_OWNER:'+path);
+ assert.match(steps[0],/\bmain\b[^\n]*\x60y\x60[^\n]*\*\*Raw\*\*[^\n]*copy/i);
+ assert.match(steps[1],/create a Project[^\n]*Project settings → Instructions[^\n]*paste and save/i);
+ assert.match(steps[1],/Do not send the prompt as a message or upload it as a file/);
+ assert.ok(steps[2].includes(STARTUP_EXAMPLE),'JOURNEY_STARTUP_EXAMPLE');
+ assert.match(steps[2],/\b(?:any|every) first (?:input|message) starts (?:orientation|bootstrap)/i);
+ assert.match(steps[2],/substantive first question is retained unchanged/i);
+ for(const a of ['current main and artifact metadata','download the exact SHA-named ZIP','attach it unchanged in the same chat','Do not unzip it','missing or expired, request a fresh verified link'])assert.ok(steps[3].includes(a),'JOURNEY_HANDOFF:'+a);
+ for(const a of ['independent digest before extraction','authenticates the source','probes Node','opt out of the private diary','scoped grant','Focus SHADOW','A ZIP is neither prompt installation nor a grant'])assert.ok(steps[4].includes(a),'JOURNEY_BOOTSTRAP:'+a);
+ for(const a of ['At READY','retained substantive request is dispatched once','If blocked, follow EDGE and NEXT','Reconcile uncertain requests rather than repeating them'])assert.ok(steps[5].includes(a),'JOURNEY_READY:'+a);
  assert.match(quick,/\bA (?:stays|remains|is) (?:empty|blank) (?:without|until|before) (?:a )?(?:fresh )?(?:admission|admitted turn)/i);
- assert.match(quick,/host:[^`]+`[^\n]*one message only/i);
+ assert.match(quick,/host:[^\x60]+\x60[^\n]*one message only/i);
  assert.match(quick,/(?:not a|no) native ChatGPT hook/i);
- assert.match(quick,/WHAT\/software\s*→\s*HOW\/Host\s*→\s*RESULT\/observation/i);
- assert.match(quick,/discover, choose, check, trace, recover per frame; visibility (?:is )?not guaranteed/i);
- assert.match(quick,/Text path:[^\n]*download\/upload[^\n]*digest before extraction[^\n]*Node probe[^\n]*EDGE\/NEXT/i);
- assert.match(quick,/ZIP does not install Project instructions/i);
- const graph=quick.match(/```mermaid\n([\s\S]*?)\n```/)?.[1]??'';
- const byId=new Map(),roles=new Set();
- const classifiers=[['lookup',/^H0:.*main.*artifact.*metadata/i],['handoff',/^Handoff:.*human.*one unchanged ZIP/i],['verify',/^H1:.*independent digest before extraction/i],['bootstrap',/^H2:.*Node probe.*diary consent\/opt-out.*authorized bootstrap/i],['ready',/^READY:.*retained original once/i],['stop',/^EDGE\s*\/\s*NEXT:.*stop.*recover/i]];
- for(const [,id,label] of graph.matchAll(/([A-Za-z][\w]*)\["([^"\n]+)"\]/g)){
-  const role=classifiers.find(([,re])=>re.test(label))?.[0];
-  assert.ok(role&&!byId.has(id)&&!roles.has(role),'JOURNEY_NODE:'+label);byId.set(id,role);roles.add(role);
- }
- assert.equal(roles.size,6,'JOURNEY_NODE_COVERAGE');
- const edges=[];
- for(const line of graph.split('\n').slice(1).filter(x=>x.trim())){
-  const m=line.match(/^\s*([A-Za-z][\w]*)(?:\["[^"\n]+"\])?\s*-->\s*(?:\|([^|]+)\|\s*)?([A-Za-z][\w]*)(?:\["[^"\n]+"\])?\s*$/);
-  assert.ok(m,'JOURNEY_EDGE_SYNTAX');const a=byId.get(m[1]),b=byId.get(m[3]);assert.ok(a&&b,'JOURNEY_EDGE_UNKNOWN');
-  assert.equal(Boolean(m[2]),b==='stop','JOURNEY_FAILURE_LABEL');edges.push(a+'>'+b);
- }
- assert.deepEqual(edges.sort(),['lookup>handoff','handoff>verify','verify>bootstrap','bootstrap>ready','lookup>stop','verify>stop','bootstrap>stop'].sort(),'JOURNEY_GATE_OR_BYPASS');
- const mcp=s.split('## MCP staging on Render Free\n')[1]?.split('\n## ')[0]??'';
- for(const atom of ['not guaranteed','ikant_turn','MCP_NOT_ADMITTED','explicit operator approval','OAuth','not Project installation'])assert.ok(mcp.includes(atom),'MCP_BOUNDARY:'+atom);
- assert.match(s,/Neuroscience-informed analogies, not equivalences/);
- assert.match(s,/No neural emulation or subjective experience is established/);
+ assert.match(quick,/software WHAT, Host HOW and observed RESULT/);
+ assert.match(quick,/discover, choose, check, trace and recover per frame[^\n]*visibility (?:is )?not guaranteed/i);
+ const mcp=s.split('### MCP — experimental\n')[1]?.split('\n## ')[0]??'';
+ for(const a of ['not guaranteed','ikant_turn','MCP_NOT_ADMITTED','explicit operator approval','OAuth','No Project prompt or ZIP'])assert.ok(mcp.includes(a),'MCP_BOUNDARY:'+a);
+ assert.match(s,/Neuroscience informs functional analogies, not equivalences/);
+ assert.match(s,/does not establish subjective experience; phenomenology is UNKNOWN/);
 }
 test('README Product First: actual beginner paths, gated handoff, separation and scientific analogy',()=>{
  const s=readme();verifyProductOpening(s);verifyBeginnerJourney(s);verifyStartupContract(s,read('project/PROMPT.md'));
- // Neutral ID renaming must not be a false kill.
- const neutral=s.replace(/```mermaid\nflowchart TD\n([\s\S]*?)\n```/,(_,g)=>'```mermaid\nflowchart TD\n'+g.replace(/\bH0(?=\[|\s+-->)/g,'LOOKUP').replace(/(?<=-->\s)H0\b/g,'LOOKUP')+'\n```');
+ const neutral=s.replace('Copy the Project instructions.','Get the Project instructions.');
  assert.notEqual(neutral,s);verifyBeginnerJourney(neutral);
- const paraphrase=s.replace('Any first input starts orientation; substantive questions await permitted dispatch unchanged.','Every first message starts bootstrap; original requests wait for authorized dispatch unchanged.').replace('A stays empty without fresh admission.','A remains blank until fresh admission.').replace('no native ChatGPT hook','not a native ChatGPT hook').replace('visibility not guaranteed','visibility is not guaranteed');
+ const paraphrase=s.replace('Any first input starts orientation','Every first message starts bootstrap').replace('A stays empty without fresh admission.','A remains blank until fresh admission.').replace('visibility is not guaranteed','visibility not guaranteed');
  assert.notEqual(paraphrase,s);verifyBeginnerJourney(paraphrase);
  const mutants=[
   ['release-first',x=>x.replace('**Make the governance','**MCP R10 release checkpoint**\n\n**Make the governance'),verifyProductOpening],
   ['prompt path',x=>x.replace('](project/PROMPT.md)','](project/NO_PROMPT.md)'),verifyBeginnerJourney],
-  ['wrong install field',x=>x.replace('**Instructions**','**Sources**'),verifyBeginnerJourney],
+  ['wrong install field',x=>x.replace('Project settings → Instructions','Project settings → Sources'),verifyBeginnerJourney],
   ['wrong trigger',x=>x.replace(STARTUP_EXAMPLE,'/install'),verifyBeginnerJourney],
   ['unverified extraction',x=>x.replace('independent digest before extraction','digest after extraction'),verifyBeginnerJourney],
-  ['bootstrap bypass',x=>x.replace('H1 --> H2','H1 --> R'),verifyBeginnerJourney],
-  ['missing failure path',x=>x.replace(' H2 -->|blocked| E\n',''),verifyBeginnerJourney],
-  ['missing text path',x=>x.replace(/^\*\*Text path:\*\*.*$/m,''),verifyBeginnerJourney],
+  ['bootstrap bypass',x=>x.replace(/^\*\*5\. Complete bootstrap\.\*\*[^\n]*\n/m,''),verifyBeginnerJourney],
+  ['missing failure path',x=>x.replace('If blocked, follow EDGE and NEXT.',''),verifyBeginnerJourney],
+  ['missing handoff text',x=>x.replace('attach it unchanged in the same chat','unzip it elsewhere'),verifyBeginnerJourney],
   ['forged A',x=>x.replace('A stays empty without fresh admission.','A is generated before admission.'),verifyBeginnerJourney],
   ['native hook spoof',x=>x.replace('no native ChatGPT hook','a native ChatGPT hook'),verifyBeginnerJourney],
-  ['visibility guarantee',x=>x.replace('visibility not guaranteed','visibility guaranteed'),verifyBeginnerJourney],
+  ['visibility guarantee',x=>x.replace('visibility is not guaranteed','visibility is guaranteed'),verifyBeginnerJourney],
   ['MCP authorization erased',x=>x.replace('explicit operator approval','automatic approval'),verifyBeginnerJourney],
-  ['biological equivalence',x=>x.replace('No neural emulation or subjective experience is established','Biological equivalence is established'),verifyBeginnerJourney]
+  ['biological equivalence',x=>x.replace('functional analogies, not equivalences','biological equivalences'),verifyBeginnerJourney],
+  ['missing copy cue',x=>x.replace('Copy the entire canonical startup message below and paste it into the new chat.','Read the example.'),x=>verifyStartupContract(x,read('project/PROMPT.md'))]
  ];
  for(const [name,mutate,check] of mutants){const changed=mutate(s);assert.notEqual(changed,s,name);assert.throws(()=>check(changed),undefined,name);}
 });
@@ -299,19 +293,21 @@ test('README canonical startup: exact example, non-turn routing and preserved MF
   ['scope removed',x=>x.replace('Consent requires operator grant','Consent implied')]
  ]){const m=mutate(p);assert.notEqual(m,p,name);assert.throws(()=>verifyStartupContract(s,m),undefined,name);}
  // Neutral editorial text outside the canonical example and route may change.
- verifyStartupContract(s.replace('New Project chat; send this canonical startup:','Open a fresh Project conversation and send:'),p);
+ verifyStartupContract(s.replace('Start a new chat inside that Project.','Open a fresh Project conversation.'),p);
+ const guide=read('project/INSTALL_SESSION_CHAT.md');const forged=guide.replace('appended substantive questions are not exact matches','appended substantive questions are exact matches');assert.notEqual(forged,guide);assert.throws(()=>verifyStartupContract(s,p,forged));
 });
 test('S2 calibrated local advantage: structural scope, neural limit, replaceability, cost and external gate',()=>{
- const s=readme(),d=contract(),claim=d.product.local_advantage;
- assert.match(s,/does not expose model weights/i);
- assert.match(s,/internal representations opaque/);
- assert.match(s,/qualified claim of local epistemic-semantic superiority/i);
+ const s=readme(),model=read('docs/COGNITIVE_RESPONSIBILITIES.md'),v6=read('docs/V6_SAME_LLM_COORDINATION.md'),d=contract(),claim=d.product.local_advantage;
+ assert.match(model,/does not expose model weights/i);
+ assert.match(s,/internal representations.*opaque/);
+ assert.match(model,/qualified claim of local epistemic-semantic superiority/i);
  assert.match(s,/same unwrapped LLM/i);
- assert.match(s,/Another system with equivalent orchestration and enforcement could achieve similar benefits\./);
- assert.match(s,/A net benefit has \*\*not\*\* been measured independently\./);
- assert.match(s,/Control incurs latency, compute, audit storage, maintenance and false refusals/);
- assert.match(s,/independent evaluation/);
- assert.match(s,/then ablate each control/);
+ assert.match(s,/Equivalent enforcement may match it/);
+ assert.match(model,/A competent RAG or memory-based system with equivalent controls may achieve the same benefits/);
+ assert.match(model,/A net benefit has \*\*not\*\* been measured independently\./);
+ assert.match(s,/Control adds latency, compute, audit storage, maintenance and possible false refusals/);
+ assert.match(s,/net benefit needs independent evaluation/);
+ assert.match(v6,/ablat/i);
  assert.equal(claim.class,'SOURCE_SCOPED_STRUCTURAL_ADVANTAGE_NOT_GENERAL_COGNITIVE_SUPERIORITY');
  assert.equal(claim.baseline,'SAME_UNWRAPPED_LLM_NO_EQUIVALENT_CONTROLS');
  assert.equal(claim.opacity_reduced,'LOCAL_ADMISSION_AND_STATE_GOVERNANCE_PARTIAL');
