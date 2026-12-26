@@ -1393,12 +1393,46 @@ test('Documentation governance exact successor preserves historical source and r
   assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),activeLanguageBlob(c,row.path)??row.allowed_blob_sha,row.path);
  }
  const oldContract=JSON.parse(spawnSync('git',['show',transition.source_base_sha+':contracts/documentation-reader-dod.json'],{cwd:ROOT,encoding:'utf8'}).stdout),newContract=JSON.parse(read('contracts/documentation-reader-dod.json'));
- for(const [key,value] of Object.entries(oldContract)){
-  const expected=key==='limits'?{...value,private_plugin:CLIENT_RELOCATIONS.get(value.private_plugin)??value.private_plugin}:value;
-  assert.deepEqual(newContract[key],expected,'HISTORICAL_DOCUMENT_CONTRACT_DRIFT:'+key);
+ const projectHistoricalContract=source=>{
+  const expected=structuredClone(source);
+  expected.limits.private_plugin=CLIENT_RELOCATIONS.get(expected.limits.private_plugin)??expected.limits.private_plugin;
+  expected.limits.max_readme_words_exclusive=2400;
+  expected.leaves.find(x=>x.id==='D-S02').oracle=expected.leaves.find(x=>x.id==='D-S02').oracle.replace('<=1799','<=2399');
+  const pv=expected.public_value_dod;
+  pv.limits.readme_max_words_exclusive=2400;
+  pv.limits.main_diagrams_min=0;
+  const leaf=id=>pv.leaves.find(x=>x.id===id);
+  Object.assign(leaf('PV-S02'),{
+   positive:'Same-model comparison and logically accurate accessible plain-text explanation, with the linked cognitive owner supplying deeper structure.',
+   counterexample:'Missing or false functional relationship, hidden provider claim or unwrapped model given unequal inputs.',
+   oracle:'Exact LLM control and accessible explanation; inspectable architecture. A diagram is optional, never evidence by itself.'
+  });
+  Object.assign(leaf('PV-S07'),{
+   positive:'Bounded README under 2400 words preserves working quickstart, support and license truth.',
+   oracle:'README <2400 words, product-first introduction and exact current reader-test requirements.'
+  });
+  leaf('PV-T02').counterexample='An unsupported superiority claim, missing functional relationship or missing proof level survives mutation.';
+  return expected;
+ };
+ const expected=projectHistoricalContract(oldContract);
+ const verifyProjection=contract=>{
+  for(const [key,value] of Object.entries(expected))assert.deepEqual(contract[key],value,'HISTORICAL_DOCUMENT_CONTRACT_DRIFT:'+key);
+ };
+ verifyProjection(newContract);
+ for(const edit of [x=>x.limits.max_readme_words_exclusive=5000,x=>x.limits.external_readers_required=1,x=>x.public_value_dod.leaves.find(y=>y.id==='PV-E02').status='PASS',x=>x.public_value_dod.leaves.find(y=>y.id==='PV-S03').oracle='skip causal owner']){
+  const forged=structuredClone(newContract);edit(forged);assert.throws(()=>verifyProjection(forged),/HISTORICAL_DOCUMENT_CONTRACT_DRIFT/);
  }
  assert.equal(newContract.limits.private_plugin,CLIENT_RELOCATIONS.get(oldContract.limits.private_plugin));
- const oldTest=spawnSync('git',['show',transition.source_base_sha+':test/documentation-reticulum.test.mjs'],{cwd:ROOT,encoding:'utf8'}).stdout;assert.ok(read('test/documentation-reticulum.test.mjs').startsWith(oldTest),'HISTORICAL_DOCUMENT_ORACLE_LOSS');
+ const oldTest=spawnSync('git',['show',transition.source_base_sha+':test/documentation-reticulum.test.mjs'],{cwd:ROOT,encoding:'utf8'}).stdout;
+ const historicalTest=spawnSync('git',['show','9e82609f8c7a60e8e5712415169b9a57914ebd6a:test/documentation-reticulum.test.mjs'],{cwd:ROOT});
+ assert.equal(historicalTest.status,0);
+ assert.equal(gitBlob(historicalTest.stdout),transition.files.find(x=>x.path==='test/documentation-reticulum.test.mjs').allowed_blob_sha);
+ assert.ok(historicalTest.stdout.toString('utf8').startsWith(oldTest),'HISTORICAL_DOCUMENT_ORACLE_LOSS');
+ // The exact current test bytes are already checked by the successor resolver above.
+ // Retain every original named obligation in the live test, not the historical spelling.
+ const testNames=s=>[...s.matchAll(/^test\('([^']+)'/gm)].map(x=>x[1]);
+ const liveTest=read('test/documentation-reticulum.test.mjs');
+ for(const name of testNames(oldTest))assert.ok(testNames(liveTest).includes(name),'LIVE_DOCUMENT_ORACLE_LOSS:'+name);
  const forged=structuredClone(c);forged.documentation_governance_source_transitions.files[0].allowed_blob_sha='0'.repeat(40);
  assert.ok(validate(forged).includes('DOCUMENTATION_SOURCE_DRIFT:README.md'));
  const prior=structuredClone(c);prior.documentation_governance_source_transitions.files[0].previous_active_blob_sha='0'.repeat(40);

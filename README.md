@@ -97,7 +97,7 @@ Local demo: no external provider or third-party npm dependencies; fallback witho
 
 Candidate uses: **Bank ICT audit**, **Healthcare document governance**, **Public procurement review**. Enterprise epistemic debt is a research hypothesis, not a ledger or measured ROI. Humans retain decision authority. [Industrial assurance](docs/INDUSTRIAL_ASSURANCE.md).
 
-[CORA](https://github.com/Luke883i/cora) guides development through backward AND obligations, competing hypotheses, falsification and rollback, not a second core. [Roadmap](docs/ROADMAP.md) · [Scientific record](docs/DEVELOPMENT_TRAJECTORY.md) · [Build/SBOM assurance](docs/K1_ASSURANCE.md). Local research — not product admission.
+[CORA](https://github.com/Luke883i/cora) guides development through backward AND obligations, competing hypotheses, falsification and rollback, not a second core. [Roadmap](docs/ROADMAP.md) · [Canonical plan](contracts/canonical-roadmap.json) · [Scientific record](docs/DEVELOPMENT_TRAJECTORY.md) · [Build/SBOM assurance](docs/K1_ASSURANCE.md). Local research — not product admission.
 
 ## Documentation
 
