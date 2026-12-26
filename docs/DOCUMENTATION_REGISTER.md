@@ -2,11 +2,11 @@
 
 > **Discovery, not approval or a second execution plan.** This register inventories every repository Markdown file, including historical dossiers and plugin instructions. The short [task-oriented index](INDEX.md) is the entrypoint; the [development trajectory](DEVELOPMENT_TRAJECTORY.md) explains chronology; only [contracts/canonical-roadmap.json](../contracts/canonical-roadmap.json) owns operational F phases and independent K0–K5 acceptance states. `HISTORICAL` means evidence at the document's original source SHA, not current implementation status. `GENERATED` files have their own machine owners and must not be hand-edited.
 
-**Navigation rule:** begin with [README](../README.md) → [index](INDEX.md). Open a specialist document only when the question, owner or test requires it. Every Markdown source appears **once** below; the registry is a link inventory, not a summary of all contracts.
+**Navigation rule:** begin with [README](../README.md) → [index](INDEX.md). Open a specialist document only when the question, owner or test requires it. Every Markdown source appears **once** below; the registry is a link inventory, not a summary of all contracts. Active owners prescribe only their declared concern; research dossiers retain dated hypotheses and proof, compatibility addresses have no authority, and generated views defer to their generators. A dated result does not become stale merely because its source is older; a statement presented as current needs current evidence.
 
 ## Start here · orientation and authority
 
-- [README.md](../README.md) — primary landing: product / software / repository and epistemic limits.
+- [README.md](../README.md) — primary landing: engineering definition, two user surfaces, canonical startup and evidence boundaries.
 - [AGENTS.md](../AGENTS.md) — ACTIVE agent and session roadmap reconciliation instructions; not a second plan.
 - [docs/INDEX.md](INDEX.md) — curated routes by reader task; not an independent roadmap.
 - [docs/DEVELOPMENT_TRAJECTORY.md](DEVELOPMENT_TRAJECTORY.md) — dated history, architectural turning points and proof ladder.
@@ -50,11 +50,11 @@
 
 ## ChatGPT Project, handoff and user-visible presentation
 
-- [docs/IKCP_CONTRACT_PIN.md](IKCP_CONTRACT_PIN.md) — candidate public iKCP/0 protocol, reproducibility, scope and DoDs.
-- [docs/ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md](ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md) — NMC candidate evidence and native capture limits.
+- [docs/IKCP_CONTRACT_PIN.md](IKCP_CONTRACT_PIN.md) — historical iKCP/0 design succession and scoped evidence; live profile and wire come only from the authenticated Project owners.
+- [docs/ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md](ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md) — historical NMC first-slice evidence and native capture limits; current manifestation contract is the Project owner.
 - [project/PROMPT.md](../project/PROMPT.md) — CANONICAL Host/Project instruction algorithm; not an execution hook.
 - [project/INSTALL_SESSION_CHAT.md](../project/INSTALL_SESSION_CHAT.md) — actual manual ZIP handoff and local Node bootstrap procedure.
-- [project/ONESHELL_PRESENTATION.md](../project/ONESHELL_PRESENTATION.md) — single six-region presentation owner.
+- [project/ONESHELL_PRESENTATION.md](../project/ONESHELL_PRESENTATION.md) — single six-region presentation owner, MF/2 checklist and selected profile; earlier profiles are compatibility records unless selected.
 - [project/ONESHELL_EPISTEMIC_LIBRARY.md](../project/ONESHELL_EPISTEMIC_LIBRARY.md) — retired compatibility reference only; not a Project Source or owner.
 - [project/COGNITIVE_BACKLOG_PRESENTATION.md](../project/COGNITIVE_BACKLOG_PRESENTATION.md) — bounded diary and backlog delivery.
 - [docs/EDU_HOST_LANGUAGE_BRIDGE.md](EDU_HOST_LANGUAGE_BRIDGE.md) — authorized local Host-language relay and transport.
@@ -91,6 +91,11 @@
 - [archive/research/rci/README.md](../archive/research/rci/README.md) — Scoped RCI research, negative results and replay; not production admission.
 - [archive/research/README.md](../archive/research/README.md) — Non-authoritative research memory transcribed from PR131; original archives are not verified by this successor.
 - [archive/research/oneshell-reconvergence-r2.md](../archive/research/oneshell-reconvergence-r2.md) — HISTORICAL OneShell R1/R2 scoped laboratory findings, counterexamples and open acceptance obligations; not a new roadmap or approval.
+
+## Other reader-facing artifacts
+
+- **Onboarding Atlas:** [ATLAS-iKant-EDU-CORA.pptx](ATLAS-iKant-EDU-CORA.pptx) — R9, pinned illustrative snapshot (40 slides, historical archive e75689c1…); not normative or independent evidence. R4 audit: slides 6/37 describe the language model as required in the earlier product framing; the current Core supports an optional replaceable provider, with a narrow provider-free fallback. Slide 13 counts 503 archive files, not current main. Slides 16–17/28–29 report earlier scoped experiments, not current CI or external acceptance. For current operation use the README and authenticated owners. Preserve the snapshot bytes and descriptor; visual and independent reader validation remain separate.
+- **Cognitive backlog template:** [HTML asset](../assets/cognitive-backlog-template.html) — executable presentation asset, not a second diary or grant owner; private output follows the Project diary contract.
 
 ## Evidence and maintenance
 

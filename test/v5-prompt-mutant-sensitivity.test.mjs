@@ -166,9 +166,9 @@ test('V5 docs: one canonical dossier, short legacy redirects, full machine evide
   assert.ok(redirect.includes('V5_CORA_SCIENTIFIC_HARDENING.md'));
   assert.ok(redirect.length<1000,'Old documents must stay redirects');
  }
- assert.ok(readme.includes('docs/V5_CORA_SCIENTIFIC_HARDENING.md'));
+ assert.ok(readme.includes('docs/INDEX.md'));
  const docIndex=readFileSync(new URL('../docs/INDEX.md',import.meta.url),'utf8');
- assert.ok(docIndex.includes('checks/v5-reviewed-30.json'));
+ assert.ok(docIndex.includes('checks/v5-reviewed-30.json')&&docIndex.includes('V5_CORA_SCIENTIFIC_HARDENING.md'));
 });
 
 test('AEB exact source registry, exclusive capture and 10000 adverse contexts', {timeout:30000},()=>{

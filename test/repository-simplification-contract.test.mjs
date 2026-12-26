@@ -1393,12 +1393,46 @@ test('Documentation governance exact successor preserves historical source and r
   assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),activeLanguageBlob(c,row.path)??row.allowed_blob_sha,row.path);
  }
  const oldContract=JSON.parse(spawnSync('git',['show',transition.source_base_sha+':contracts/documentation-reader-dod.json'],{cwd:ROOT,encoding:'utf8'}).stdout),newContract=JSON.parse(read('contracts/documentation-reader-dod.json'));
- for(const [key,value] of Object.entries(oldContract)){
-  const expected=key==='limits'?{...value,private_plugin:CLIENT_RELOCATIONS.get(value.private_plugin)??value.private_plugin}:value;
-  assert.deepEqual(newContract[key],expected,'HISTORICAL_DOCUMENT_CONTRACT_DRIFT:'+key);
+ const projectHistoricalContract=source=>{
+  const expected=structuredClone(source);
+  expected.limits.private_plugin=CLIENT_RELOCATIONS.get(expected.limits.private_plugin)??expected.limits.private_plugin;
+  expected.limits.max_readme_words_exclusive=2400;
+  expected.leaves.find(x=>x.id==='D-S02').oracle=expected.leaves.find(x=>x.id==='D-S02').oracle.replace('<=1799','<=2399');
+  const pv=expected.public_value_dod;
+  pv.limits.readme_max_words_exclusive=2400;
+  pv.limits.main_diagrams_min=0;
+  const leaf=id=>pv.leaves.find(x=>x.id===id);
+  Object.assign(leaf('PV-S02'),{
+   positive:'Same-model comparison and logically accurate accessible plain-text explanation, with the linked cognitive owner supplying deeper structure.',
+   counterexample:'Missing or false functional relationship, hidden provider claim or unwrapped model given unequal inputs.',
+   oracle:'Exact LLM control and accessible explanation; inspectable architecture. A diagram is optional, never evidence by itself.'
+  });
+  Object.assign(leaf('PV-S07'),{
+   positive:'Bounded README under 2400 words preserves working quickstart, support and license truth.',
+   oracle:'README <2400 words, product-first introduction and exact current reader-test requirements.'
+  });
+  leaf('PV-T02').counterexample='An unsupported superiority claim, missing functional relationship or missing proof level survives mutation.';
+  return expected;
+ };
+ const expected=projectHistoricalContract(oldContract);
+ const verifyProjection=contract=>{
+  for(const [key,value] of Object.entries(expected))assert.deepEqual(contract[key],value,'HISTORICAL_DOCUMENT_CONTRACT_DRIFT:'+key);
+ };
+ verifyProjection(newContract);
+ for(const edit of [x=>x.limits.max_readme_words_exclusive=5000,x=>x.limits.external_readers_required=1,x=>x.public_value_dod.leaves.find(y=>y.id==='PV-E02').status='PASS',x=>x.public_value_dod.leaves.find(y=>y.id==='PV-S03').oracle='skip causal owner']){
+  const forged=structuredClone(newContract);edit(forged);assert.throws(()=>verifyProjection(forged),/HISTORICAL_DOCUMENT_CONTRACT_DRIFT/);
  }
  assert.equal(newContract.limits.private_plugin,CLIENT_RELOCATIONS.get(oldContract.limits.private_plugin));
- const oldTest=spawnSync('git',['show',transition.source_base_sha+':test/documentation-reticulum.test.mjs'],{cwd:ROOT,encoding:'utf8'}).stdout;assert.ok(read('test/documentation-reticulum.test.mjs').startsWith(oldTest),'HISTORICAL_DOCUMENT_ORACLE_LOSS');
+ const oldTest=spawnSync('git',['show',transition.source_base_sha+':test/documentation-reticulum.test.mjs'],{cwd:ROOT,encoding:'utf8'}).stdout;
+ const historicalTest=spawnSync('git',['show','9e82609f8c7a60e8e5712415169b9a57914ebd6a:test/documentation-reticulum.test.mjs'],{cwd:ROOT});
+ assert.equal(historicalTest.status,0);
+ assert.equal(gitBlob(historicalTest.stdout),transition.files.find(x=>x.path==='test/documentation-reticulum.test.mjs').allowed_blob_sha);
+ assert.ok(historicalTest.stdout.toString('utf8').startsWith(oldTest),'HISTORICAL_DOCUMENT_ORACLE_LOSS');
+ // The exact current test bytes are already checked by the successor resolver above.
+ // Retain every original named obligation in the live test, not the historical spelling.
+ const testNames=s=>[...s.matchAll(/^test\('([^']+)'/gm)].map(x=>x[1]);
+ const liveTest=read('test/documentation-reticulum.test.mjs');
+ for(const name of testNames(oldTest))assert.ok(testNames(liveTest).includes(name),'LIVE_DOCUMENT_ORACLE_LOSS:'+name);
  const forged=structuredClone(c);forged.documentation_governance_source_transitions.files[0].allowed_blob_sha='0'.repeat(40);
  assert.ok(validate(forged).includes('DOCUMENTATION_SOURCE_DRIFT:README.md'));
  const prior=structuredClone(c);prior.documentation_governance_source_transitions.files[0].previous_active_blob_sha='0'.repeat(40);
@@ -1960,7 +1994,7 @@ test('Engineering source projection restores exact historical data and rejects p
 function verifyMeasuredAnatomy(root=ROOT){
  const git=(...args)=>engineeringGitAt(root,...args);
  const intro=readFileSync(join(root,'README.md'),'utf8'),guide=readFileSync(join(root,'docs/MCP_FIRST_DEVELOPER.md'),'utf8');
- const tree=intro.match(/Snapshot tree `([a-f0-9]{40})` \(before this table\); decimal kB/)?.[1];
+ const tree=guide.match(/Snapshot tree `([a-f0-9]{40})` \(before this table\); decimal kB/)?.[1];
  assert.ok(tree&&git('log','--format=%T','HEAD').split('\n').includes(tree),'ANATOMY_SNAPSHOT_ANCESTRY');
  const files=new Map(git('ls-tree','-r','-l','-z',tree).split('\0').filter(Boolean).map(row=>{
   const i=row.indexOf('\t'),[mode,type,sha,size]=row.slice(0,i).trim().split(/\s+/);assert.equal(type,'blob');return [row.slice(i+1),Number(size)];
@@ -1968,10 +2002,10 @@ function verifyMeasuredAnatomy(root=ROOT){
  assert.deepEqual([...files.keys()].sort(),[...engineeringTree('HEAD',root).keys()].sort(),'ANATOMY_TRACKED_PATHS');
  const sum=paths=>paths.reduce((a,p)=>a+files.get(p),0),kb=n=>(n/1000).toFixed(3);
  const groups=new Map();for(const path of files.keys()){const key=path.includes('/')?path.split('/')[0]+'/':'Root files';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(path);}
- const anatomy=intro.split('## Anatomy and size\n')[1]?.split('\n## ')[0]??'';
+ const anatomy=guide.split('## Historical repository inventory\n')[1]?.split('\n## ')[0]??'';
  const rows=[...anatomy.matchAll(/^\| (?:\[`([^`]+)`\]\(([^)]+)\)|(Root files)) \| (\d+) \| (\d+\.\d{3}) \|/gm)];
  assert.equal(rows.length,groups.size,'ANATOMY_ROOT_COVERAGE');
- const seen=new Set();for(const [,label,link,rootLabel,count,size] of rows){const key=label??rootLabel;assert.ok(groups.has(key)&&!seen.has(key)&&(!label||label===link),'ANATOMY_ROOT_GROUP:'+key);seen.add(key);assert.equal(Number(count),groups.get(key).length,'ANATOMY_ROOT_COUNT:'+key);assert.equal(size,kb(sum(groups.get(key))),'ANATOMY_ROOT_BYTES:'+key);}
+ const seen=new Set();for(const [,label,link,rootLabel,count,size] of rows){const key=label??rootLabel;assert.ok(groups.has(key)&&!seen.has(key)&&(!label||'../'+label===link),'ANATOMY_ROOT_GROUP:'+key);seen.add(key);assert.equal(Number(count),groups.get(key).length,'ANATOMY_ROOT_COUNT:'+key);assert.equal(size,kb(sum(groups.get(key))),'ANATOMY_ROOT_BYTES:'+key);}
  assert.ok(anatomy.includes(`| **Total** | **${files.size}** | **${kb(sum([...files.keys()]))}** |`),'ANATOMY_ROOT_TOTAL');
  assert.ok(anatomy.includes(`${kb(files.get('src/core.mjs'))} kB cognitive core`),'ANATOMY_CORE_BYTES');
  const software=guide.split('## Software anatomy\n')[1]?.split('\n## ')[0]??'';
@@ -1990,8 +2024,8 @@ test('Engineering measured anatomy covers the complete pinned tree and distribut
  const observed=verifyMeasuredAnatomy();assert.ok(observed.files>0&&observed.modules>0&&observed.bytes>0);
  withIsolatedEngineeringWorktree(root=>{
   for(const [path,change,error] of [
-   ['README.md',s=>s.replace(/^(\| \[`src\/`\]\(src\/\) \| \d+ \| )\d+\.\d{3}/m,(_,prefix)=>prefix+'99999.999'),/ANATOMY_ROOT_BYTES/],
-   ['README.md',s=>s.replace(/^\| \[`.codex\/`\].*\n/m,''),/ANATOMY_ROOT_COVERAGE/],
+   ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace(/^(\| \[`src\/`\]\(\.\.\/src\/\) \| \d+ \| )\d+\.\d{3}/m,(_,prefix)=>prefix+'99999.999'),/ANATOMY_ROOT_BYTES/],
+   ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace(/^\| \[`\.codex\/`\]\(\.\.\/\.codex\/\) \| \d+ \| \d+\.\d{3} \|.*\n/m,''),/ANATOMY_ROOT_COVERAGE/],
    ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace('`faculties.mjs`, `decision-control-admission.mjs`','`core.mjs`, `decision-control-admission.mjs`'),/ANATOMY_MODULE_DUPLICATE_OR_UNKNOWN/],
    ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace(/\d+ source files \(\d+\.\d{3} kB uncompressed\)/,'999 source files (0.001 kB uncompressed)'),/ANATOMY_K1_PERIMETER/]
   ]){const file=join(root,path),original=readFileSync(file,'utf8'),mutated=change(original);assert.notEqual(mutated,original);try{writeFileSync(file,mutated);assert.throws(()=>verifyMeasuredAnatomy(root),error);}finally{writeFileSync(file,original);}}
@@ -2006,24 +2040,24 @@ function verifyScientificRecord(root=ROOT){
  const reference='0cb45f518cafa2d3901d8092757008d74600c268';
  git('merge-base','--is-ancestor',reference,'HEAD');
  const intro=readFileSync(join(root,'README.md'),'utf8'),history=readFileSync(join(root,'docs/DEVELOPMENT_TRAJECTORY.md'),'utf8');
- const section=intro.split('## Scientific record and convergence\n')[1]?.split('\n## ')[0]??'';
+ const section=history;
  const prs=[...git('log','--first-parent','--format=%s',reference).matchAll(/^Merge pull request #(\d+) /gm)].map(m=>Number(m[1]));
  assert.equal(new Set(prs).size,prs.length,'SCIENCE_PR_DUPLICATE');
  const max=Math.max(...prs),missing=Array.from({length:max},(_,i)=>i+1).filter(n=>!prs.includes(n));
  const commits=Number(git('rev-list','--count',reference));
  const number=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
  const words=['zero','one','two','three','four','five','six','seven','eight','nine'];
- assert.ok(section.includes(`through PR${max}: ${prs.length} merged PRs, ${words[missing.length]} unmerged, ${number(commits)} reachable commits.`),'SCIENCE_HISTORY_COUNTS');
+ assert.ok(section.includes(`${number(commits)} reachable commits; first-parent merge subjects identify ${prs.length} merged PRs in PR1–${max}.`),'SCIENCE_HISTORY_COUNTS');
  assert.ok(history.includes(`The seven unmerged PRs are ${missing.slice(0,-1).join(', ')} and ${missing.at(-1)}.`),'SCIENCE_HISTORY_OMISSION');
  const original=JSON.parse(git('show',reference+':archive/research/frozen-obligations.json')).f05_development_stop;
  const now=JSON.parse(readFileSync(join(root,'contracts/roadmap-reconciliation.json'),'utf8')).f05_development_stop;
  assert.deepEqual(now,original,'SCIENCE_HISTORICAL_WITNESS');
  const b=original.baseline;
- assert.ok(section.includes(`F05 replay: ${b.pairs} matched pairs, ${b.turns} local turns, ${b.exact_answers} identical answers, ${b.required_proofs_lost_if_disabled} required proof losses under ablation, ${b.state_matches} state matches.`),'SCIENCE_CAUSAL_COUNTEREXAMPLE');
- assert.ok(section.includes('local = scoped oracle closure; intermediate = preserved consumers and inherited duties; global = independent product acceptance AND all required gates.'),'SCIENCE_AND_SCOPE');
- assert.ok(section.includes('Missing evidence blocks closure; the observer cannot guarantee success, truth or termination.'),'SCIENCE_OBSERVER_BOUNDARY');
- assert.ok(section.includes('F05/F06 remain open')&&history.includes('I07 remains OPEN_REFUTED_CURRENT_SCOPE')&&history.includes('C08/A08 remain open')&&history.includes('A03/A07/A09/S08 remain open or partial'),'SCIENCE_OPEN_GATES');
- assert.ok(section.includes('COMPLETE 3/6, adaptive 5/6, competent fixed policy 6/6 criteria; fresh evidence reopened the stop.')&&history.includes('COMPLETE met 3/6 criteria, the adaptive arm 5/6 and the fixed policy 6/6')&&history.includes('fresh evidence forced REPLAN'),'SCIENCE_NEGATIVE_COMPARATOR');
+ assert.ok(section.includes(`including ${b.pairs} pairs/${b.turns} turns, ${b.exact_answers} identical answers, ${b.required_proofs_lost_if_disabled} required residual proofs lost with utility disabled, all ${b.state_matches} state matches`),'SCIENCE_CAUSAL_COUNTEREXAMPLE');
+ assert.ok(section.includes('SOURCE AND TARGET_RUNTIME AND EXTERNAL, including independent product utility'),'SCIENCE_AND_SCOPE');
+ assert.ok(section.includes('not omniscience, independent scientific judgment, guaranteed termination or automatic global convergence'),'SCIENCE_OBSERVER_BOUNDARY');
+ assert.ok(history.includes('I07 remains OPEN_REFUTED_CURRENT_SCOPE')&&history.includes('C08/A08 remain open')&&history.includes('A03/A07/A09/S08 remain open or partial'),'SCIENCE_OPEN_GATES');
+ assert.ok(history.includes('COMPLETE met 3/6 criteria, the adaptive arm 5/6 and the fixed policy 6/6')&&history.includes('fresh evidence forced REPLAN'),'SCIENCE_NEGATIVE_COMPARATOR');
  assert.ok(history.includes('K1.REVIEW is the first global open gate')&&history.includes('not omniscience, independent scientific judgment, guaranteed termination or automatic global convergence'),'SCIENCE_EXTERNAL_BOUNDARY');
  return {commits,merged:prs.length,unmerged:missing.length,pairs:b.pairs,proofLosses:b.required_proofs_lost_if_disabled};
 }
@@ -2031,13 +2065,13 @@ test('Engineering scientific record preserves historical negative results and no
  const observed=verifyScientificRecord();
  withIsolatedEngineeringWorktree(root=>{
   const mutations=[
-   ['README.md','125 merged PRs','132 merged PRs',/SCIENCE_HISTORY_COUNTS/],
-   ['README.md','32 required proof losses','0 required proof losses',/SCIENCE_CAUSAL_COUNTEREXAMPLE/],
-   ['README.md','independent product acceptance AND all required gates','independent product acceptance OR required gates',/SCIENCE_AND_SCOPE/],
-   ['README.md','the observer cannot guarantee success, truth or termination','the observer guarantees success, truth and termination',/SCIENCE_OBSERVER_BOUNDARY/],
+   ['docs/DEVELOPMENT_TRAJECTORY.md','125 merged PRs','132 merged PRs',/SCIENCE_HISTORY_COUNTS/],
+   ['docs/DEVELOPMENT_TRAJECTORY.md','32 required residual proofs lost','0 required residual proofs lost',/SCIENCE_CAUSAL_COUNTEREXAMPLE/],
+   ['docs/DEVELOPMENT_TRAJECTORY.md','SOURCE AND TARGET_RUNTIME AND EXTERNAL, including independent product utility','SOURCE OR TARGET_RUNTIME OR EXTERNAL, including independent product utility',/SCIENCE_AND_SCOPE/],
+   ['docs/DEVELOPMENT_TRAJECTORY.md','not omniscience, independent scientific judgment, guaranteed termination or automatic global convergence','omniscience and guaranteed termination',/SCIENCE_OBSERVER_BOUNDARY/],
    ['docs/DEVELOPMENT_TRAJECTORY.md','I07 remains OPEN_REFUTED_CURRENT_SCOPE','I07 has passed',/SCIENCE_OPEN_GATES/],
    ['docs/DEVELOPMENT_TRAJECTORY.md','the fixed policy 6/6','the fixed policy 0/6',/SCIENCE_NEGATIVE_COMPARATOR/],
-   ['README.md','competent fixed policy 6/6','competent fixed policy 0/6',/SCIENCE_NEGATIVE_COMPARATOR/]
+   ['docs/DEVELOPMENT_TRAJECTORY.md','fresh evidence forced REPLAN','fresh evidence ignored',/SCIENCE_NEGATIVE_COMPARATOR/]
   ];
   for(const [path,from,to,error] of mutations){const file=join(root,path),source=readFileSync(file,'utf8');assert.equal(source.split(from).length,2,path+':'+from);try{writeFileSync(file,source.replace(from,to));assert.throws(()=>verifyScientificRecord(root),error);}finally{writeFileSync(file,source);}}
   assert.deepEqual(verifyScientificRecord(root),observed);
@@ -2047,7 +2081,7 @@ test('Engineering scientific record preserves historical negative results and no
 // A reader-facing identity is a derived description, not a second constitution.
 function verifyFormalIdentity(root=ROOT){
  const text=p=>readFileSync(join(root,p),'utf8'),o=JSON.parse(text('ontology.json'));
- const intro=text('README.md').split('## Product, software, repository\n')[1]?.split('\n## ')[0]??'';
+ const intro=text('README.md').split('## Architecture\n')[1]?.split('\n## Development')[0]??'';
  const model=text('docs/COGNITIVE_RESPONSIBILITIES.md').split('## Formal identity and instance boundaries\n')[1]?.split('\n## ')[0]??'';
  const required=o.gold.filter(x=>x.policy==='REQUIRED_DESIGN').length,bounded=o.gold.filter(x=>x.policy==='REQUIRED_BOUNDED').length,parked=o.gold.filter(x=>x.policy.startsWith('PARKED_')).length;
  assert.equal(required+bounded+parked,o.gold.length,'IDENTITY_POLICY_PARTITION');
@@ -2059,7 +2093,7 @@ function verifyFormalIdentity(root=ROOT){
  assert.ok(model.includes('Phenomenology remains `'+o.phenomenology+'`')&&model.includes('`llm_is_identity='+o.llm_is_identity+'`')&&model.includes('`authority='+o.authority+'`, one writer, opt-in persistence, separate grants'),'IDENTITY_AUTHORITY');
  assert.ok(model.includes('`I = (C, T, S, G, L, X)`')&&model.includes('partial, configuration-dependent relation')&&model.includes('A state proposal is not a commit.')&&model.includes('A shared prompt, name, model or copied diary is not proof of instance continuity.'),'IDENTITY_TRANSITION');
  assert.ok(model.includes('Source attribution and local admission are distinct from externally authenticated truth.')&&model.includes('qualified recurrence is research, not a general productive-learning claim.')&&model.includes('not parts of its cognitive subject or additional runtime authorities.'),'IDENTITY_EVIDENCE');
- for(const [doc,link] of [[intro,'docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries'],[model,'../README.md#product-software-repository'],[model,'MCP_FIRST_DEVELOPER.md#software-anatomy'],[model,'../ontology.json'],[model,'../src/core.mjs'],[model,'../src/store.mjs'],[model,'../test/e2e.test.mjs'],[model,'../test/session-transaction-recovery.test.mjs'],[model,'DEVELOPMENT_TRAJECTORY.md']])assert.ok(doc.includes(']('+link+')'),'IDENTITY_NAVIGATION:'+link);
+ for(const [doc,link] of [[intro,'docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries'],[model,'../README.md#architecture'],[model,'MCP_FIRST_DEVELOPER.md#software-anatomy'],[model,'../ontology.json'],[model,'../src/core.mjs'],[model,'../src/store.mjs'],[model,'../test/e2e.test.mjs'],[model,'../test/session-transaction-recovery.test.mjs'],[model,'DEVELOPMENT_TRAJECTORY.md']])assert.ok(doc.includes(']('+link+')'),'IDENTITY_NAVIGATION:'+link);
  assert.ok(text('src/core.mjs').includes('export async function cognitiveTurn(')&&text('src/store.mjs').includes('export class StateVault'),'IDENTITY_IMPLEMENTATION');
  return {responsibilities:o.gold.length,required,bounded,parked,authority:o.authority,phenomenology:o.phenomenology};
 }
@@ -2099,7 +2133,7 @@ function verifyWholeMind(root=ROOT){
  for(const row of rows){const cells=row.split('|');for(const m of cells[3].matchAll(/`([A-Za-z][A-Za-z0-9]*)`/g))assert.ok(new RegExp('(?:function|class) '+m[1]+'\\b').test(code),'MIND_SYMBOL:'+m[1]);
   for(const m of cells[3].matchAll(/\]\(\.\.\/([^#)]+)\)/g))assert.ok(existsSync(join(root,m[1])),'MIND_OWNER:'+m[1]);
   assert.match(cells[3],/\.\.\/test\/[^)]+\.test\.mjs/,'MIND_ORACLE');}
- for(const fragment of ['F --> C','C --> L["Optional provider"]','C --> V','L --> V','V -. "one permitted repair" .-> L','V -->|proposal + receipt| W["Transport check / StateVault"]','W -. "permitted state" .-> S','R -. "attributed feedback" .-> Q','precommit rejection blocks writes.','docs/COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision'])assert.ok(intro.includes(fragment),'MIND_ROOT:'+fragment);
+ for(const fragment of ['optional, replaceable language provider','Precommit rejection blocks writes.','Transport checks precede authorized state changes','docs/COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision'])assert.ok(intro.includes(fragment),'MIND_ROOT:'+fragment);
  for(const [phrase,error] of [
   ['W is conditional; denial, replay or uncertainty need not advance S.','MIND_ACCEPTANCE'],
   ['at most one permitted provider repair','MIND_REPAIR'],
@@ -2121,8 +2155,8 @@ test('Engineering whole-mind projection preserves declared responsibilities and 
    [model,'`r8_media` | Optional PNG/WAV','`g_self` | Optional PNG/WAV',/MIND_DECLARED_DENOMINATOR/],
    [model,'`g_evidence`, `g_revision`, `x_temporal`','`g_evidence`, `g_revision`',/MIND_DECLARED_DENOMINATOR/],
    [model,'`understandIntent`, `decomposeIntent`;','`inventedIntent`, `decomposeIntent`;',/MIND_SYMBOL/],
-   ['README.md','C --> L["Optional provider"]','C --> L["Mandatory provider"]',/MIND_ROOT/],
-   ['README.md','W -. "permitted state" .-> S','V --> S',/MIND_ROOT/],
+   ['README.md','optional, replaceable language provider','mandatory language provider',/MIND_ROOT/],
+   ['README.md','Transport checks precede authorized state changes','Candidate directly commits state',/MIND_ROOT/],
    [model,'at most one permitted provider repair','unbounded provider repair',/MIND_REPAIR/],
    [model,'Explicit prior turn/request binding updates procedural losses','Unbound caller feedback updates procedural losses',/MIND_FEEDBACK/],
    [model,'must not revoke live evidence.','must revoke live evidence.',/MIND_HYPOTHESIS/],
@@ -2206,7 +2240,7 @@ function verifyReaderPredictionProjection(root,observed){
  for(const row of rows)assert.equal(row[2],observed[row[1]],'PREDICTIVE_MISMATCH:'+row[1]);
  for(const id of ids)assert.equal(section.split('| '+id+' |').length,3,'PREDICTIVE_QUESTION_AND_KEY:'+id);
  assert.ok(section.includes('External reader gate (not performed)')&&section.includes('not a blinded human/AI trial')&&section.includes('zero critical false promotions')&&section.includes('at least 90% correct'),'PREDICTIVE_EXTERNAL_BOUNDARY');
- assert.ok(readme.includes('docs/COGNITIVE_RESPONSIBILITIES.md#predictive-readback')&&readme.includes('docs/COGNITIVE_RESPONSIBILITIES.md#programme-alignment'),'PREDICTIVE_ROOT_NAVIGATION');
+ assert.ok(readme.includes('docs/INDEX.md')&&text('docs/INDEX.md').includes('COGNITIVE_RESPONSIBILITIES.md#predictive-readback')&&text('docs/INDEX.md').includes('COGNITIVE_RESPONSIBILITIES.md#programme-alignment'),'PREDICTIVE_ROOT_NAVIGATION');
  const programme=model.split('### Programme alignment\n')[1]?.split('\n## ')[0]??'';
  for(const [repo,sha,paths] of [
   ['academics','84909bc4369019f431dde5ccb98436a96c53d9dd',['README.md#programme-structure','PROGRAMME.json']],

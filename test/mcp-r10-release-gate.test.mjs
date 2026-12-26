@@ -35,7 +35,7 @@ test('R10 localhost-only HTTP refuses public bind, including Render shortcut',()
 });
 test('R10 README entry exists, and declared owners are in-source',()=>{
  const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
- assert.match(readme,/docs\/MCP_R10_RELEASE_GATE\.md/);
+ assert.match(readme,/docs\/DOCUMENTATION_REGISTER\.md/);assert.match(readFileSync(new URL('../docs/DOCUMENTATION_REGISTER.md',import.meta.url),'utf8'),/MCP_R10_RELEASE_GATE\.md/);
  assert.match(doc,/`src\/core\.mjs#cognitiveTurn`/);
  assert.match(doc,/`src\/store\.mjs#StateVault`/);
  assert.match(doc,/W4 external UX/);

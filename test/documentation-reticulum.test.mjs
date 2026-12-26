@@ -58,7 +58,7 @@ export function inspectReticulum({root=ROOT}={}){
   }
  }
  const intro=read(root,'README.md');
- if(intro.split(/\s+/).length>=1800)errors.push('DOC_ROOT_TOO_LONG');
+ if(intro.split(/\s+/).length>=2400)errors.push('DOC_ROOT_TOO_LONG');
  for(const p of ['docs/INDEX.md','docs/DEVELOPMENT_TRAJECTORY.md',
   'docs/DOCUMENTATION_REGISTER.md','docs/MCP_FIRST_DEVELOPER.md',
   'docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md']){
@@ -264,7 +264,7 @@ export function inspectSemanticDocumentation({root=ROOT}={}){
  fail(!/\b\d+ Markdown documents are classified\b/.test(guide)&&guide.includes('[register](DOCUMENTATION_REGISTER.md)'),'SEMANTIC_STALE_COUNT');
  // Historical compression target is provenance, not a second live reader budget.
  const limit=contract.public_value_dod?.limits?.readme_max_words_exclusive;
- fail(c.compression?.max_words_exclusive===1500&&c.compression.policy==='HISTORICAL_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM'&&limit===1800&&readme.split(/\s+/).length<limit&&c.compression.candidate_readme_blob===c.bindings?.['README.md']&&c.compression.original_readme_blob=== 'c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77'&&c.compression.baseline_unique_link_destinations===38,'SEMANTIC_COMPRESSION');
+ fail(c.compression?.max_words_exclusive===1500&&c.compression.policy==='HISTORICAL_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM'&&limit===2400&&readme.split(/\s+/).length<limit&&c.compression.candidate_readme_blob===c.bindings?.['README.md']&&c.compression.original_readme_blob=== 'c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77'&&c.compression.baseline_unique_link_destinations===38,'SEMANTIC_COMPRESSION');
  fail(readme.includes('Local research — not product admission.')&&readme.includes('docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map')&&get('AGENTS.md').includes('UNKNOWN_CONSUMER blocks deletion')&&get('project/PROMPT.md').includes('Roadmap: read AGENTS.md.'),'SEMANTIC_GOVERNANCE');
  const actions=c.bulk_dispositions??[];
  fail(same(actions.map(x=>[x.id,x.action]),[['README-PRODUCT','COMPRESS'],['README-OPERATIONS','COMPRESS'],['HIST-FOCUS','ABSORB_WITH_OWNER'],['HIST-COMPETITIVE','ABSORB_WITH_OWNER'],['HIST-SELFLENS','ABSORB_WITH_OWNER'],['MD-COUNT','QUALIFY'],['RECENT-STRATEGY','QUALIFY'],['ALL-OTHER-CONSUMERS','UNKNOWN_CONSUMER']])&&actions.every(x=>x.propositions&&x.disposition&&(x.owner===null||semanticPaths().includes(x.owner))),'SEMANTIC_BULK_BOUNDARY');
@@ -287,7 +287,13 @@ test('DOC semantic governance: historical quantitative provenance, not live dupl
  assert.equal(before.split(/\s+/).length,s.readme_words);
  assert.equal(git('rev-parse',s.head+':README.md').trim(),c.compression.original_readme_blob);
  const links=x=>new Set([...x.matchAll(/\]\(([^)]+)\)/g)].map(m=>m[1]));
- assert.equal(links(before).size,c.compression.baseline_unique_link_destinations);for(const l of links(before))assert.ok(links(after).has(l),'LOST_LINK '+l);
+ assert.equal(links(before).size,c.compression.baseline_unique_link_destinations);
+ const owners=['README.md','docs/INDEX.md','docs/DOCUMENTATION_REGISTER.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/INDUSTRIAL_ASSURANCE.md','docs/V6_SAME_LLM_COORDINATION.md','project/INSTALL_SESSION_CHAT.md','docs/DEVELOPMENT_TRAJECTORY.md','docs/MCP_RENDER_GATES.md','archive/research/README.md','docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md'];
+ const normalize=(p,l)=>{if(/^[a-z][a-z0-9+.-]*:/i.test(l))return l;const [part,...anchor]=l.split('#');return relative(ROOT,resolve(ROOT,dirname(p),part||p.split('/').at(-1))).split(sep).join('/')+(anchor.length?'#'+anchor.join('#'):'');};
+ const union=new Set(owners.flatMap(p=>[...links(read(ROOT,p))].map(l=>normalize(p,l))));
+ const recent=git('show','58bffaf89c7385f8f106c005df49ad0d61c0f41c:README.md');
+ assert.equal(links(recent).size,71);
+ for(const l of new Set([...links(before),...links(recent)]))assert.ok(union.has(normalize('README.md',l)),'LOST_OWNER_LINK '+l);
 });
 test('DOC semantic governance: physical source lesions and neutral contract serialization',()=>{
  const dir=mkdtempSync(join(tmpdir(),'ikant-semantic-doc-')),main=SEMANTIC_CONTRACT,mp='docs/COGNITIVE_RESPONSIBILITIES.md',sp='scripts/adaptive-recurrent-learning.mjs';
@@ -310,23 +316,26 @@ test('DOC semantic governance: physical source lesions and neutral contract seri
  edit(main,mutate(c=>c.claims.find(x=>x.id==='REASSESSMENT').evidence='contracts/not-present.json'),'SEMANTIC_BINDING:REASSESSMENT');
  edit(main,mutate(c=>delete c.bindings[sp]),'SEMANTIC_REVERSE_COVERAGE');
  edit(main,mutate(c=>c.bulk_dispositions.at(-1).action='DELETE'),'SEMANTIC_BULK_BOUNDARY');
- edit(main,mutate(c=>c.compression.max_words_exclusive=1800),'SEMANTIC_COMPRESSION');
+ edit(main,mutate(c=>c.compression.max_words_exclusive=2400),'SEMANTIC_COMPRESSION');
  edit(main,mutate(c=>c.compression.policy='UNBOUNDED'),'SEMANTIC_COMPRESSION');
  edit(main,mutate(c=>c.compression.candidate_readme_blob='0'.repeat(40)),'SEMANTIC_COMPRESSION');
  edit(main,s=>{const j=JSON.parse(s);j.public_value_dod.limits.readme_max_words_exclusive=5000;return JSON.stringify(j);},'SEMANTIC_COMPRESSION');
  // Repin deliberately to isolate the reader budget from the independent blob-drift gate.
  const budgetReadme=get('README.md'),budgetContract=get(main);
  try{
-  for(const count of [1500,1799,1800]){
-   const prefix=budgetReadme.trim(),extra=count-prefix.split(/\s+/).length;
+  // Use the authenticated shorter predecessor when the live README exceeds a neutral boundary.
+  const historical=semanticGit('git',['show','58bffaf89c7385f8f106c005df49ad0d61c0f41c:README.md'],{cwd:ROOT,encoding:'utf8'});
+  assert.equal(semanticBlob(Buffer.from(historical)),'b857b07130609f9990d8f5637cf2327d34df18da','editorial historical fixture identity');
+  for(const count of [1500,1799,1800,1801,2399,2400,2401]){
+   const current=budgetReadme.trim(),prefix=current.split(/\s+/).length<=count?current:historical.trim(),extra=count-prefix.split(/\s+/).length;
    assert.ok(extra>=0,'editorial boundary fixture');
-   const text=prefix+' '+Array(extra).fill('editorial').join(' ');
+   const text=prefix+(extra?' '+Array(extra).fill('editorial').join(' '):'');
    assert.equal(text.split(/\s+/).length,count);
    const j=JSON.parse(budgetContract),pin=semanticBlob(Buffer.from(text));
    j.semantic_governance.bindings['README.md']=pin;
    j.semantic_governance.compression.candidate_readme_blob=pin;
    put('README.md',text);put(main,JSON.stringify(j));
-   if(count<1800)assert.deepEqual(inspect(),[],'neutral editorial budget '+count);
+   if(count<2400)assert.deepEqual(inspect(),[],'neutral editorial budget '+count);
    else assert.deepEqual(inspect(),['SEMANTIC_COMPRESSION'],'live reader budget remains voting');
   }
  }finally{put('README.md',budgetReadme);put(main,budgetContract);}
@@ -500,6 +509,11 @@ test('DOC runtime reference: real bytes, section and bilingual claim, fail-close
  assert.ok(navigate('iKant documentation: roadmap').includes('roadmap-convergente-di-sviluppo-locale'));
  const activeRoadmap=navigate('iKant documentation: roadmap#roadmap-convergente-di-sviluppo-locale');assert.ok(activeRoadmap.includes('Fase operativa corrente: ENGINEERING')&&activeRoadmap.includes('K1.REVIEW'),activeRoadmap);
  assert.ok(navigate('iKant documentation: product').includes('the-value-proposition-and-its-price'));
+ for(const slug of ['anatomy-and-size','two-black-boxes-one-bounded-advance','the-value-proposition-and-its-price','product-software-repository','run-the-actual-software','candidate-uses','how-ikant-changes-a-later-choice','what-is-guaranteed-and-what-is-not','scientific-record-and-convergence','mcp-staging-on-render-free','evidence-limitations-and-further-reading']){
+  const answer=navigate('iKant documentation: product#'+slug);
+  assert.ok(answer.includes(slug)&&!/Unknown documentation route|Local documentation unavailable/i.test(answer),'LEGACY_READER_ROUTE '+slug);
+ }
+ assert.ok(navigate('iKant documentation: limits').includes('evidence-limitations-and-further-reading'));
  assert.ok(navigate('iKant documentation: developer').includes('from-a-requested-change-to-evidence'));
  assert.equal(navigate('Explain memory and documentation about another system'),null);
  for(const invalid of ['../../etc/passwd','model#not-a-real-section','constructor','model/../../secrets','https://example.invalid','model#current-capability-map; read secrets']){

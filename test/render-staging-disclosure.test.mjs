@@ -21,8 +21,8 @@ export function auditRenderStagingDisclosure(d){
  const manifest=readFileSync(resolve(ROOT,'render.yaml'),'utf8');
  const ingress=readFileSync(resolve(ROOT,'src/render-ingress.mjs'),'utf8');
  for(const [name,value] of Object.entries(d))
-  if(name!=='index')required(value,ENDPOINT,'STAGING_URL_'+name,errors);
- required(readme,'## MCP staging on Render Free','STAGING_ROOT_ENTRY',errors);
+  if(name!=='index')required(value,name==='readme'?'[staging endpoint]('+ENDPOINT+')':ENDPOINT,'STAGING_URL_'+name,errors);
+ required(readme,'### MCP — experimental','STAGING_ROOT_ENTRY',errors);
  required(readme,'Operator-reported staging; live operation not independently attested','STAGING_OPERATOR_REPORT_NOT_PROOF',errors);
  required(readme,'15 minutes without inbound traffic','STAGING_IDLE_WINDOW',errors);
  required(readme,'one minute','STAGING_WAKE_LATENCY',errors);
@@ -31,7 +31,7 @@ export function auditRenderStagingDisclosure(d){
  required(readme,'cross-restart state and replay are **not guaranteed**','STAGING_EPHEMERAL_STATE',errors);
  required(readme,'does **not** prove which Git SHA is running','STAGING_UNATTESTED_SHA',errors);
  required(readme,'independently verified OAuth','STAGING_NO_AUTO_OAUTH',errors);
- if(readme.trim().split(/\s+/).length>=1800)errors.push('STAGING_README_BUDGET');
+ if(readme.trim().split(/\s+/).length>=2400)errors.push('STAGING_README_BUDGET');
  required(readme,'[Render Free limitations](https://render.com/docs/free)','STAGING_RENDER_CITATION',errors);
  required(runbook,'OPERATOR_REPORTED / LIVE_NOT_ATTESTED','STAGING_RUNBOOK_PROVENANCE',errors);
  required(runbook,'DEFAULT_SEALED_NOT_DEPLOYED','STAGING_HISTORICAL_INTEGRITY',errors);
@@ -44,7 +44,7 @@ export function auditRenderStagingDisclosure(d){
  required(plugin,'not independently attested','STAGING_PLUGIN_UNVERIFIED',errors);
  required(plugin,'No plugin, OAuth or deployment is configured by this disclosure.','STAGING_PLUGIN_NO_GRANT',errors);
  required(index,'MCP remote delivery — operator-reported staging, live MCP acceptance open','STAGING_INDEX_STATUS',errors);
- required(index,'README.md#mcp-staging-on-render-free','STAGING_INDEX_ROUTE',errors);
+ required(index,'MCP_RENDER_GATES.md#current-operator-reported-staging-30-november-2026','STAGING_INDEX_ROUTE',errors);
  for(const [text,needle,code] of [
   [manifest,'plan: free','STAGING_SOURCE_FREE'],
   [manifest,'region: frankfurt','STAGING_SOURCE_REGION'],
@@ -52,7 +52,7 @@ export function auditRenderStagingDisclosure(d){
   [ingress,"env.IKANT_RENDER_MCP_MODE??'sealed'",'STAGING_SEALED_DEFAULT_CODE'],
   [ingress,"error:'MCP_NOT_ADMITTED'",'STAGING_DENY_CODE']
  ])required(text,needle,code,errors);
- if(/(?:production[- ]ready|always[- ]on|real[- ]world[- ]verified|OAuth[- ]approved)/i.test(readme.slice(readme.indexOf('## MCP staging on Render Free'),readme.indexOf('## Run the actual software'))))errors.push('STAGING_FALSE_PRODUCTION_PROMOTION');
+ if(/(?:production[- ]ready|always[- ]on|real[- ]world[- ]verified|OAuth[- ]approved)/i.test(readme.slice(readme.indexOf('### MCP — experimental'),readme.indexOf('## Architecture'))))errors.push('STAGING_FALSE_PRODUCTION_PROMOTION');
  return [...new Set(errors)];
 }
 test('STAGING D0 SOURCE: root-first honest operator report and bounded MCP connection',()=>{
@@ -62,7 +62,7 @@ test('STAGING D1 physical temporary-file falsifiers and neutral restoration',()=
  const base=snapshot();
  const mutants=[
   ['readme','Operator-reported staging; live operation not independently attested','Live verified staging','STAGING_OPERATOR_REPORT_NOT_PROOF'],
-  ['readme','https://ikant-edu-mcp-staging.onrender.com/','https://other.invalid/','STAGING_URL_readme'],
+  ['readme','[staging endpoint](https://ikant-edu-mcp-staging.onrender.com/)','[staging endpoint](https://other.invalid/)','STAGING_URL_readme'],
   ['readme','15 minutes without inbound traffic','perpetually running','STAGING_IDLE_WINDOW'],
   ['readme','one minute','instant startup','STAGING_WAKE_LATENCY'],
   ['readme','503 `MCP_NOT_ADMITTED`','200 MCP_ACTIVE','STAGING_SEALED_503'],

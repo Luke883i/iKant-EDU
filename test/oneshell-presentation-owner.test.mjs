@@ -158,8 +158,16 @@ test('OS/2 single presentation owner, ordered epistemic representations and fail
    writeFileSync(file,source[1].replace(clause,'REMOVED OR CONTRADICTED'));
    assert.throws(()=>check([source[0],readFileSync(file,'utf8'),source[2]]),assert.AssertionError,clause);
   }
-  writeFileSync(file,source[0]+'\n<!-- neutral editorial note -->\n');
+  // Neutral syntax and the byte ceiling are independent obligations.
+  const neutral=source[0].endsWith('\n')?source[0].slice(0,-1):source[0]+'\n';
+  assert.ok(neutral!==source[0]&&Buffer.byteLength(neutral)<=8000);
+  writeFileSync(file,neutral);
   check([readFileSync(file,'utf8'),source[1],source[2]]);
+  const boundary=source[0]+' '.repeat(8000-Buffer.byteLength(source[0]));
+  assert.equal(Buffer.byteLength(boundary),8000);
+  writeFileSync(file,boundary);check([readFileSync(file,'utf8'),source[1],source[2]]);
+  writeFileSync(file,boundary+' ');
+  assert.throws(()=>check([readFileSync(file,'utf8'),source[1],source[2]]),assert.AssertionError,'8001 UTF-8 bytes');
   writeFileSync(file,source[0]);assert.equal(readFileSync(file,'utf8'),source[0]);check(source);
   console.log('OS2_POLICY_SOURCE_MUTANTS='+killed+'/'+(constraints.length+1)+'; ORDER_MUTANTS='+(orderLesions.length+3)+'/'+(orderLesions.length+3));
  }finally{rmSync(dir,{recursive:true,force:true});}
