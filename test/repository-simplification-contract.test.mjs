@@ -2025,7 +2025,7 @@ test('Engineering measured anatomy covers the complete pinned tree and distribut
  withIsolatedEngineeringWorktree(root=>{
   for(const [path,change,error] of [
    ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace(/^(\| \[`src\/`\]\(\.\.\/src\/\) \| \d+ \| )\d+\.\d{3}/m,(_,prefix)=>prefix+'99999.999'),/ANATOMY_ROOT_BYTES/],
-   ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace(/^\| \[`.codex\/`\].*\n/m,''),/ANATOMY_ROOT_COVERAGE/],
+   ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace(/^\| \[`\.codex\/`\]\(\.\.\/\.codex\/\) \| \d+ \| \d+\.\d{3} \|.*\n/m,''),/ANATOMY_ROOT_COVERAGE/],
    ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace('`faculties.mjs`, `decision-control-admission.mjs`','`core.mjs`, `decision-control-admission.mjs`'),/ANATOMY_MODULE_DUPLICATE_OR_UNKNOWN/],
    ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace(/\d+ source files \(\d+\.\d{3} kB uncompressed\)/,'999 source files (0.001 kB uncompressed)'),/ANATOMY_K1_PERIMETER/]
   ]){const file=join(root,path),original=readFileSync(file,'utf8'),mutated=change(original);assert.notEqual(mutated,original);try{writeFileSync(file,mutated);assert.throws(()=>verifyMeasuredAnatomy(root),error);}finally{writeFileSync(file,original);}}
