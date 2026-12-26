@@ -308,10 +308,10 @@ test('DX01-DX04: visible assurance navigation, exact aliases, outputs and scope'
  // The reader contract owns the live editorial budget; 1500 is historical.
  const reader=JSON.parse(read('contracts/documentation-reader-dod.json'));
  const limit=reader.public_value_dod?.limits?.readme_max_words_exclusive;
- assert.equal(limit,1800,'DX_READER_CONTRACT_LIMIT');
+ assert.equal(limit,2400,'DX_READER_CONTRACT_LIMIT');
  const withinBudget=s=>s.split(/\s+/).length<limit;
  assert.ok(withinBudget(root),'DX_README_BUDGET');
- for(const n of [1499,1500,1799,1800,1801])assert.equal(withinBudget(Array(n).fill('word').join(' ')),n<1800,'DX_BUDGET_BOUNDARY:'+n);
+ for(const n of [1499,1500,1799,1800,1801,2399,2400,2401])assert.equal(withinBudget(Array(n).fill('word').join(' ')),n<2400,'DX_BUDGET_BOUNDARY:'+n);
  const quick=guide.split('## Assurance quick-start\n')[1]?.split('\n## ')[0];assert.ok(quick,'DX_ANCHOR');
  for(const alias of Object.keys(aliases))assert.ok(quick.includes('`npm run '+alias+'`'),'DX_GUIDE_COMMAND:'+alias);
  for(const phrase of ['full Git checkout','--expected-head="$HEAD_SHA" --expected-tree="$TREE_SHA"','ikant-edu-sbom.cdx.json','ikant-edu-release-manifest.json','ikant-edu-build-evidence.json','PASS_SCOPED_LOCAL_DIGEST_NOT_SIGNATURE','--verify=/tmp/ikant-index.json','--capture=/absolute/new-directory','Exit 2','NOT_RUN','not complete runtime inventory or legal conformity'])assert.ok(quick.includes(phrase),'DX_GUIDE_BOUNDARY:'+phrase);

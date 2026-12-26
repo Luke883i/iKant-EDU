@@ -9972,7 +9972,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "0d369505b115743a5e1b333d9cc88b8580ec7f07"
+            "sha": "ab5bfb493fd275ffab2214191bbe575099c7f0ef"
           }
         },
         {
@@ -9994,7 +9994,40 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "b4562dbcbc0047aba13c9981cb1b1bbbde80ec0f"
+            "sha": "670a085c8b88a08f59d28d3f823c8443233ac4fe"
+          }
+        },
+        {
+          "path": "test/documentation-reader-dod.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "c9e3ca953aa761f7f3eeb2837a61b2cfe3794432"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "dda3aa385774d4e16bf1890f7dfa31c268d6005d"
+          }
+        },
+        {
+          "path": "test/documentation-reticulum.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "9f83ee428b4e6d50ce71eb8150681dd5235df627"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a92f04d02c199228640ca2f6473c8de2f707d55e"
+          }
+        },
+        {
+          "path": "test/focus-shadow-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "11fdfecc0a923b9875931af3631150d1981df78f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "34d8416d856c635e312a813837068d05748f23d6"
           }
         },
         {
@@ -10005,7 +10038,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "65c7b41f3d957cf87575eb2551e3d5a70affac82"
+            "sha": "879f1e3ed2762e67b6f660dadad7d75aea9bf34a"
           }
         },
         {
@@ -10016,7 +10049,18 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "cd48a6281005ddca06f5323b30cc7e48dd710fb9"
+            "sha": "b313ee6247c61eac67a874b41c90fd1a4023431b"
+          }
+        },
+        {
+          "path": "test/render-staging-disclosure.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "3de63f1fea7d74c7bcc30325f9d79f3fd8cef532"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2246b4d9ba78463f83ede6dd9e78761400fabda2"
           }
         }
       ]

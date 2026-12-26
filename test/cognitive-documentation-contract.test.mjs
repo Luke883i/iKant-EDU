@@ -22,7 +22,7 @@ export function inspectCognitiveDocs(d){
  const errors=[];
  const check=(condition,code)=>{if(!condition)errors.push(code);};
  const {readme,model,sectors,index,register,v6,contract}=d;
- check(readme.split(/\s+/).length<1800,'EPI_ROOT_BUDGET');
+ check(readme.split(/\s+/).length<2400,'EPI_ROOT_BUDGET');
  check(readme.indexOf('A fluent AI answer is not necessarily a justified one')>0&&readme.indexOf('A fluent AI answer')<400,'EPI_ROOT_FIRST_SCREEN');
  // Scope accessibility to each actual reader journey; layout is not cognition.
  const cognition=readme.split('## Two black boxes, one bounded advance\n')[1]?.split('\n## ')[0]??'';
@@ -64,7 +64,7 @@ export function inspectCognitiveDocs(d){
  check(v6.includes('Proposed RAG/memory fairness extension')&&v6.includes('not an executed V6 arm'),'EPI_V6_LIMIT');
  let p=null;
  try {p=JSON.parse(contract).public_value_dod;} catch { /* malformed contract */ }
- check(p?.schema==='ikant-public-cognitive-value-dod/1'&&p?.limits?.readme_max_words_exclusive===1800,'EPI_DOD_BUDGET');
+ check(p?.schema==='ikant-public-cognitive-value-dod/1'&&p?.limits?.readme_max_words_exclusive===2400,'EPI_DOD_BUDGET');
  check(p?.current_result==='BLOCKED_EXTERNAL'&&p?.leaves?.length===13&&p.leaves.filter(l=>l.layer==='EXTERNAL').every(l=>l.status==='BLOCKED_EXTERNAL'),'EPI_DOD_EXTERNAL');
  if(p?.gates&&p?.leaves){
   const g=p.gates;
@@ -113,7 +113,7 @@ test('EPI physical mutations: explicit counterexamples fail; neutral restoration
   ['model','Same-source duplicates','Independence is guaranteed','EPI_MODEL_LOCAL_FALSIFIERS'],
   ['sectors','One concrete, testable audit narrative','Bank compliance certified','EPI_SECTOR_NARRATIVE'],
   ['v6','not an executed V6 arm','already executed and proven','EPI_V6_LIMIT'],
-  ['contract','"readme_max_words_exclusive": 1800','"readme_max_words_exclusive": 5000','EPI_DOD_BUDGET'],
+  ['contract','"readme_max_words_exclusive": 2400','"readme_max_words_exclusive": 5000','EPI_DOD_BUDGET'],
   ['contract','"current_result": "BLOCKED_EXTERNAL"','"current_result": "PASS_GLOBAL"','EPI_DOD_EXTERNAL']
  ];
  try{

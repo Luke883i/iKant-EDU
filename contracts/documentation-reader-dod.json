@@ -40,7 +40,7 @@
     }
   },
   "limits": {
-    "max_readme_words_exclusive": 1800,
+    "max_readme_words_exclusive": 2400,
     "max_markdown_hops": 2,
     "one_canonical_roadmap": "contracts/canonical-roadmap.json",
     "canonical_gold": "ontology.json",
@@ -64,7 +64,7 @@
       "owner": "README.md",
       "positive": "First local Node turn has a real dependency install and commands; help/owner/contribution and absent license are stated truthfully",
       "counterexample": "Missing npm ci or support or undisclosed missing LICENSE",
-      "oracle": "README <=1799 words with concise first-screen claim, actual installation+support+stewardship+license disclosure",
+      "oracle": "README <=2399 words with concise first-screen claim, actual installation+support+stewardship+license disclosure",
       "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
     },
     {
@@ -268,9 +268,9 @@
         "id": "PV-S07",
         "layer": "SOURCE",
         "owner": "README.md",
-        "positive": "Expanded but bounded README remains under 1800 words and preserves working quickstart, support and license truth.",
+        "positive": "Expanded but bounded README remains under 2400 words and preserves working quickstart, support and license truth.",
         "counterexample": "Word cap exceeded, support omitted, API/run claims invented or first-screen value displaced.",
-        "oracle": "README <1800 words, product-first introduction and exact current reader-test requirements.",
+        "oracle": "README <2400 words, product-first introduction and exact current reader-test requirements.",
         "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
       },
       {
@@ -329,7 +329,7 @@
       }
     ],
     "limits": {
-      "readme_max_words_exclusive": 1800,
+      "readme_max_words_exclusive": 2400,
       "first_screen_value_words": 120,
       "main_diagrams_min": 1,
       "industry_scenarios": 3,

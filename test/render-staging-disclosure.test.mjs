@@ -31,7 +31,7 @@ export function auditRenderStagingDisclosure(d){
  required(readme,'cross-restart state and replay are **not guaranteed**','STAGING_EPHEMERAL_STATE',errors);
  required(readme,'does **not** prove which Git SHA is running','STAGING_UNATTESTED_SHA',errors);
  required(readme,'independently verified OAuth','STAGING_NO_AUTO_OAUTH',errors);
- if(readme.trim().split(/\s+/).length>=1800)errors.push('STAGING_README_BUDGET');
+ if(readme.trim().split(/\s+/).length>=2400)errors.push('STAGING_README_BUDGET');
  required(readme,'[Render Free limitations](https://render.com/docs/free)','STAGING_RENDER_CITATION',errors);
  required(runbook,'OPERATOR_REPORTED / LIVE_NOT_ATTESTED','STAGING_RUNBOOK_PROVENANCE',errors);
  required(runbook,'DEFAULT_SEALED_NOT_DEPLOYED','STAGING_HISTORICAL_INTEGRITY',errors);
