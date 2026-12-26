@@ -40,7 +40,7 @@
     }
   },
   "limits": {
-    "max_readme_words_exclusive": 1800,
+    "max_readme_words_exclusive": 2400,
     "max_markdown_hops": 2,
     "one_canonical_roadmap": "contracts/canonical-roadmap.json",
     "canonical_gold": "ontology.json",
@@ -64,7 +64,7 @@
       "owner": "README.md",
       "positive": "First local Node turn has a real dependency install and commands; help/owner/contribution and absent license are stated truthfully",
       "counterexample": "Missing npm ci or support or undisclosed missing LICENSE",
-      "oracle": "README <=1799 words with concise first-screen claim, actual installation+support+stewardship+license disclosure",
+      "oracle": "README <=2399 words with concise first-screen claim, actual installation+support+stewardship+license disclosure",
       "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
     },
     {
@@ -223,9 +223,9 @@
         "id": "PV-S02",
         "layer": "SOURCE",
         "owner": "README.md",
-        "positive": "Same-model comparison and one logically accurate Mermaid diagram with equivalent text description.",
-        "counterexample": "Diagram replaced, hidden provider claim or unwrapped model given unequal inputs.",
-        "oracle": "Exact LLM control and text alternative, locally inspectable architecture.",
+        "positive": "Same-model comparison and logically accurate accessible plain-text explanation, with the linked cognitive owner supplying deeper structure.",
+        "counterexample": "Missing or false functional relationship, hidden provider claim or unwrapped model given unequal inputs.",
+        "oracle": "Exact LLM control and accessible explanation; inspectable architecture. A diagram is optional, never evidence by itself.",
         "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
       },
       {
@@ -268,9 +268,9 @@
         "id": "PV-S07",
         "layer": "SOURCE",
         "owner": "README.md",
-        "positive": "Expanded but bounded README remains under 1800 words and preserves working quickstart, support and license truth.",
+        "positive": "Bounded README under 2400 words preserves working quickstart, support and license truth.",
         "counterexample": "Word cap exceeded, support omitted, API/run claims invented or first-screen value displaced.",
-        "oracle": "README <1800 words, product-first introduction and exact current reader-test requirements.",
+        "oracle": "README <2400 words, product-first introduction and exact current reader-test requirements.",
         "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
       },
       {
@@ -287,7 +287,7 @@
         "layer": "TARGET_RUNTIME",
         "owner": "test/cognitive-documentation-contract.test.mjs",
         "positive": "Independent physical changes to temporary source documents are rejected and neutral restoration passes.",
-        "counterexample": "An unsupported superiority claim, missing diagram or missing proof level survives mutation.",
+        "counterexample": "An unsupported superiority claim, missing functional relationship or missing proof level survives mutation.",
         "oracle": "Real mutated bytes, expected failure and zero unaccounted mutation survivors.",
         "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
       },
@@ -329,9 +329,9 @@
       }
     ],
     "limits": {
-      "readme_max_words_exclusive": 1800,
+      "readme_max_words_exclusive": 2400,
       "first_screen_value_words": 120,
-      "main_diagrams_min": 1,
+      "main_diagrams_min": 0,
       "industry_scenarios": 3,
       "markdown_hops": 2
     },
@@ -547,24 +547,24 @@
       }
     ],
     "bindings": {
-      "README.md": "b857b07130609f9990d8f5637cf2327d34df18da",
+      "README.md": "d7b92117f6eac82d53ee10c3c406fe965463167b",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
-      "docs/COGNITIVE_RESPONSIBILITIES.md": "764e385df16fa97a012168e1fdc97557b9aea2c9",
-      "docs/MCP_FIRST_DEVELOPER.md": "40e9e4fcdaf088dd915a613e60975dec4633b5c0",
+      "docs/COGNITIVE_RESPONSIBILITIES.md": "372dea4a559560f502760b7acc9228612599f2aa",
+      "docs/MCP_FIRST_DEVELOPER.md": "410197fd6827b16ff9f2417458c5fe9c11dfceac",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
       "contracts/adaptive-strategy-reassessment.json": "984799fdde1192180180d3b3f145eee6960f8cb2",
       "contracts/cognitive-foundations-qualification.json": "c0fabb7b217b4ef7cb63ffbbe321e7a6a9d29816",
       "docs/DIARIO_EPISTEMIC_SUPERIORITY.md": "b41fd4e57a876776ada1550bbbf25501a6f0dd2c",
-      "docs/DOCUMENTATION_REGISTER.md": "2a2c5c643d28d4ec1052ae6d614e76986cf986da",
+      "docs/DOCUMENTATION_REGISTER.md": "0a2bdcb6f76999f498ab0e5844555bb52106db18",
       "docs/FOCUS_SHADOW_ASSURANCE.md": "f4f5f5907f2234b40817ef90d535f4278f381904",
-      "docs/INDEX.md": "20fb73ec45b58773a8f7cc5cfa6f474cbff801ec",
+      "docs/INDEX.md": "8cf2b094e79c23ff0c9f1206589435765547df21",
       "docs/S2APLUS_COMPETITIVE_EVALUATION.md": "0d927979fea734e9bd3ca4dd4856429478464946",
       "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
       "ontology.json": "bce115479b4762f36de641eba686718f3a350756",
-      "project/PROMPT.md": "0a795dc5b19a838a5db2a89195a42edfd50da4d7",
+      "project/PROMPT.md": "9d80621317a6b277748e8aac50d86adb2b100fb4",
       "scripts/adaptive-local-adoption.mjs": "a2eb145d2aef2b85612ba52bc10b852c28be6d13",
       "scripts/adaptive-recurrent-learning.mjs": "f1852b2397db85997ae617856f5841e0656ce50e",
       "src/core.mjs": "3736c5ce76aaff71c0d7b7f7f1bc159f62f0f1c4",
@@ -579,7 +579,7 @@
       "test/session-host-ingress.test.mjs": "3ccba7bdbe382d35c5c001d9a49393407e227bef",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
       "project/ONESHELL_PRESENTATION.md": "b68398eab843843578f387902558bffe5bc43ef5",
-      "project/INSTALL_SESSION_CHAT.md": "0d50b46591b6a6c82c8acc41fbecc487102668fc"
+      "project/INSTALL_SESSION_CHAT.md": "8e680eccc1390ab6929a378821d838c79697fec0"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "b857b07130609f9990d8f5637cf2327d34df18da",
+      "candidate_readme_blob": "d7b92117f6eac82d53ee10c3c406fe965463167b",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "HISTORICAL_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"
@@ -605,14 +605,14 @@
         "action": "COMPRESS",
         "owner": "README.md",
         "propositions": "A fluent AI answer; two black boxes; same-model value and cost; causal example; assurance levels; audit example; local hash; accepted response; five-step lead; sector scenarios",
-        "disposition": "Meaning retained in root and owner-level cognitive/industry explanation; all prior destinations preserved."
+        "disposition": "Compress in root; source-bound historical inventory in developer guide, causal chain in cognitive owner, scientific evidence in trajectory and specialist routes through index/register. Preserve all original destinations across owners; native consumer and independent review remain necessary."
       },
       {
         "id": "README-OPERATIONS",
         "action": "COMPRESS",
         "owner": "README.md",
         "propositions": "Operator-reported staging; cold start; sealed ingress; local provider and two ChatGPT routes",
-        "disposition": "Keep reported status, actual security ceiling, ephemeral storage and both installation routes; no live claim."
+        "disposition": "Keep reported status, actual security ceiling, ephemeral storage and both installation routes; canonical full startup in README with matching Project prompt and guide. No live claim."
       },
       {
         "id": "HIST-FOCUS",

@@ -4,7 +4,7 @@
 
 ## Provenance and genealogy
 
-Source baseline: `Luke883i/iKant-EDU`, PR64 merged as `fb6a9b6b5d813976199f5d47d0cb8464fa337ccc`; PR63 merged as `8c4d86ec26e5938da3a91b02b77b6847d0869d49`. PR65 is an open draft with integrated runtime source, checked on candidate `5938469176ba0904ecbb252c93ac07d7f4881d28`. Its final document-only changes must be reverified against a new exact Git SHA. Earlier local pre-PR65 analysis remains historical, not the current runtime acceptance oracle.
+Source baseline: `Luke883i/iKant-EDU`, PR64 merged as `fb6a9b6b5d813976199f5d47d0cb8464fa337ccc`; PR63 merged as `8c4d86ec26e5938da3a91b02b77b6847d0869d49`. At the original review PR65 was an open draft with integrated runtime source, checked on candidate `5938469176ba0904ecbb252c93ac07d7f4881d28`. PR65 subsequently merged as `4f81199e40f3dd727e1c204ece6f44cc648e33a4`; the earlier evidence remains bound to its original candidate, not a fresh main replay. Earlier local pre-PR65 analysis remains historical, not the current runtime acceptance oracle.
 
 | Origin | Research / implementation | Ownership and limitation |
 |---|---|---|

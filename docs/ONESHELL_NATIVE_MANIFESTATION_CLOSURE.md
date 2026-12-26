@@ -1,5 +1,7 @@
 # OneShell native manifestation closure — evidence boundary, first slice
 
+> Historical first-slice design and evidence, not the live presentation procedure. The current MF/2 checklist and selected profile are owned by [ONESHELL_PRESENTATION.md](../project/ONESHELL_PRESENTATION.md); the [installation guide](../project/INSTALL_SESSION_CHAT.md) owns the actual wire. No native renderer guarantee follows from source integration.
+
 Status: DRAFT / ENGINEERING E2:H2-H6 / K1.REVIEW open. Base 4859e49c589a462f41bd8dec7d2c306f011d0fe7 (main, PR180). CORA-METHOD scoped; CORA-ENGINE NOT_RUN. No version promotion, authority, grant, live runtime or renderer installation.
 
 ## Counterexample and non-compensatory goal

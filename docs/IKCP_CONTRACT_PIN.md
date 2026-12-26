@@ -1,5 +1,7 @@
 # iKCP/0 — setup and bounded reference negotiation (PR181)
 
+**Historical design succession.** The following statements preserve the status at their original experiments, not the current installation or profile. For actual iKCP/0 and MF/2 selection use the authenticated [presentation owner](../project/ONESHELL_PRESENTATION.md) and [operational guide](../project/INSTALL_SESSION_CHAT.md). No historical result grants rights, proves native delivery or changes a live session.
+
 Development experiment only. No change of installed protocol, product version, authority, grants, handoff ABI or live session. BASE 4859e49c589a462f41bd8dec7d2c306f011d0fe7; predecessor 0898adbf2a28be26f9a959440b77c8c5820cd391. Canonical ENGINEERING / E2:H2-H6 and K1.REVIEW remain open. CORA-METHOD scoped, CORA-ENGINE NOT_RUN.
 
 ## Field evidence and current contradiction
