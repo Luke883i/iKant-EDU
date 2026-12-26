@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING / E2:H2-H6 / README Product First R2",
-  "next_action": "Run native roadmap verification, census generation and voting CI on exact successor, qualify received ZIP and independent reader/FIELD without promotion.",
+  "next_action": "Reverify exact successor roadmap, generate its native census, replay all CI including K1 and delivery; independent reader/FIELD remains open.",
   "session": {
     "global": [],
     "reticulum": [],
@@ -636,7 +636,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 8d1b83f440c7f491543674a4c17721228e4da037",
-        "after": "100644 blob fad9c24f6a60a0cc926b2544d5d6199cfeb2a62c"
+        "after": "100644 blob 0b65aa6563f655ad224b7f415ee7dde1cc629712"
       },
       {
         "path": "project/PROMPT.md",
@@ -647,6 +647,11 @@
         "path": "test/cognitive-documentation-contract.test.mjs",
         "before": "100644 blob 0010901aa51e4b933a9bfbc5fe17ff52cffbacdb",
         "after": "100644 blob b4562dbcbc0047aba13c9981cb1b1bbbde80ec0f"
+      },
+      {
+        "path": "test/k1-build.test.mjs",
+        "before": "100644 blob 2f5be16864020f5b9ace554d902b811ec9392a03",
+        "after": "100644 blob 65c7b41f3d957cf87575eb2551e3d5a70affac82"
       },
       {
         "path": "test/readme-reticular.test.mjs",
@@ -660,9 +665,9 @@
     "decision": "KEEP",
     "intent": "Product-first onboarding and exact canonical startup, preserving scientific claims, MF/2, F4 and all global obligations.",
     "before_assessment": "Merged PR190 provides MF/2, but the README opening and historical layout oracles obstruct a direct beginner journey; the long startup phrase needs an explicit non-turn exception.",
-    "after_assessment": "All six GOLD source blobs and the projected Git tree match exactly. Prior isolated 9/9 Node subtests, 69120 inherited bootstrap model cases and 120 routing cases are scoped. Source-derived roadmap pure function replay, native checkout/census/CI remain pending.",
-    "next_action": "Run native roadmap verification, census generation and voting CI on exact successor, qualify received ZIP and independent reader/FIELD without promotion.",
-    "rollback": "Review inverse six-file delta plus regenerated roadmap and census on actual base; do not mutate any live session or replay effects.",
+    "after_assessment": "All six GOLD source blobs and the projected Git tree match exactly. Prior isolated 9/9 Node subtests, 69120 inherited bootstrap model cases and 120 routing cases are scoped. Source-derived roadmap pure function replay, native checkout/census/CI remain pending. Native predecessor roadmap and handoff ZIP replay succeeded. Native K1 and delivery report DX_README_BUDGET because historical 1500 contradicts active 1800. Full DX source test replay with pinned inputs: legacy baseline pass, legacy candidate rejected, revised baseline and candidate pass, over-budget, missing navigation and altered active limit rejected. New native census and full CI pending.",
+    "next_action": "Reverify exact successor roadmap, generate its native census, replay all CI including K1 and delivery; independent reader/FIELD remains open.",
+    "rollback": "Review inverse seven-object source delta plus regenerated roadmap and census on actual base; do not mutate a live session or replay effects.",
     "falsifiers": [
       {
         "hypothesis": "The new beginner journey requires weakening scientific boundaries or historical facts.",
@@ -681,6 +686,12 @@
         "counterexample": "No native parser or hook exists, no new independent FIELD is observed; authorization and rendering are separate.",
         "oracle": "Fresh independent FIELD, K1.REVIEW",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "K1's historical 1500-word threshold is a currently binding semantic assurance obligation.",
+        "counterexample": "The active reader contract and neutral controls admit 1500 through 1799; original DX passes original main and rejects R2 only on historical length. Revised DX accepts both and still rejects 1800+, missing visible K1 link and forged limit.",
+        "oracle": "DX01-DX04 source replay and test/documentation-reticulum.test.mjs neutral budget controls",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -690,8 +701,8 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Compare 128 README variants and preserve existing owners; change two editorial tests, not global gates or renderer.",
-      "risk": "Prompt margin is five bytes; Host may misclassify startup or omit images; native consumer replay and independent reader transfer remain open.",
+      "alternative": "Compare 128 README variants and preserve existing owners; change two editorial tests, not global gates or renderer. Reuse the active reader limit in DX, retain all other K1 predicates and add exact boundary controls.",
+      "risk": "Prompt margin is five bytes; Host may misclassify startup or omit images; native consumer replay and independent reader transfer remain open. Historical budget inconsistency corrected without changing the reader contract; new native replay required.",
       "survivors": "All inherited H1-H6/K0-K5/F05/F06 gates, exact A, WHR/AXON, MF/2, G2, CSBOMA, consent and source history.",
       "stop_or_replan_reason": "No promotion without exact native CI and independent reader and FIELD evidence.",
       "affected_acceptance": "OPEN",
@@ -700,7 +711,7 @@
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
@@ -714,13 +725,14 @@
             "test/repository-simplification-contract.test.mjs",
             "test/readme-reticular.test.mjs",
             "test/cognitive-documentation-contract.test.mjs",
-            "test/progressive-bootstrap.test.mjs"
+            "test/progressive-bootstrap.test.mjs",
+            "test/k1-build.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
           "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
@@ -734,13 +746,14 @@
             "test/repository-simplification-contract.test.mjs",
             "test/readme-reticular.test.mjs",
             "test/cognitive-documentation-contract.test.mjs",
-            "test/progressive-bootstrap.test.mjs"
+            "test/progressive-bootstrap.test.mjs",
+            "test/k1-build.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UPDATED",
           "reason": "Exact startup exception in prompt before substantive capture; no new grant or native hook.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified.",
           "changed_paths": [
             "project/PROMPT.md"
           ],
@@ -752,13 +765,14 @@
             "test/repository-simplification-contract.test.mjs",
             "test/readme-reticular.test.mjs",
             "test/cognitive-documentation-contract.test.mjs",
-            "test/progressive-bootstrap.test.mjs"
+            "test/progressive-bootstrap.test.mjs",
+            "test/k1-build.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UNKNOWN",
           "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified.",
           "changed_paths": [
             "project/PROMPT.md"
           ],
@@ -770,13 +784,14 @@
             "test/repository-simplification-contract.test.mjs",
             "test/readme-reticular.test.mjs",
             "test/cognitive-documentation-contract.test.mjs",
-            "test/progressive-bootstrap.test.mjs"
+            "test/progressive-bootstrap.test.mjs",
+            "test/k1-build.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UNKNOWN",
           "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified.",
           "changed_paths": [
             "project/PROMPT.md"
           ],
@@ -788,13 +803,14 @@
             "test/repository-simplification-contract.test.mjs",
             "test/readme-reticular.test.mjs",
             "test/cognitive-documentation-contract.test.mjs",
-            "test/progressive-bootstrap.test.mjs"
+            "test/progressive-bootstrap.test.mjs",
+            "test/k1-build.test.mjs"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
           "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
-          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending. Predecessor handoff build and verified received ZIP local-session replay passed; changed successor remains unqualified.",
           "changed_paths": [
             "project/PROMPT.md"
           ],
@@ -806,7 +822,8 @@
             "test/repository-simplification-contract.test.mjs",
             "test/readme-reticular.test.mjs",
             "test/cognitive-documentation-contract.test.mjs",
-            "test/progressive-bootstrap.test.mjs"
+            "test/progressive-bootstrap.test.mjs",
+            "test/k1-build.test.mjs"
           ]
         }
       }
