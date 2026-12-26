@@ -53,6 +53,9 @@ test('LARA/2 adaptive multichannel selection and controlled egress', () => {
   assert.ok(result.controls.includes('G2 exact original geometry'));
   assert.ok(result.controls.includes('G2 beyond quantum'));
   assert.ok(result.controls.includes('G2 forged observer'));
+  assert.equal(result.controls.filter(x=>x.startsWith('MF matrix ')).length,128);
+  assert.equal(result.controls.filter(x=>x.startsWith('MF rejects ')).length,12);
+  assert.ok(result.controls.includes('MF open HOW'));
 });
 
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -261,4 +264,15 @@ test('IAP/4: factored launch obligations remain in the operative owner and fail 
   }
  }finally{rmSync(dir,{recursive:true,force:true});}
  console.log(JSON.stringify({scope:'OPERATIVE_SOURCE_NOT_LLM',rules:rules.length,killed,neutral,restored:true}));
+});
+
+test('MF/2 mandatory discovery, review, recovery and trace clauses survive in active source',()=>{
+ const p=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
+ const o=readFileSync(new URL('../project/ONESHELL_PRESENTATION.md',import.meta.url),'utf8');
+ const a=o.split('## MF/2 — Manifestation Closure (all fresh frames)')[1]?.split('## WHR/1 — declarative manifestation')[0];
+ const rules=['per role choose one eligible route or explicit evidenced impediment','call local planner `whr_review` before adoption','Keep private ephemeral per-frame trace','retry only with actual progress within existing bound','a structured caller projection is not native interception','never infer platform allowance'];
+ const check=(p,a)=>Buffer.byteLength(p)<8000&&p.split('\n')[1].includes('FIRST execute authenticated MF/2 checklist: choose, trace, recover.')&&!!a&&rules.every(r=>a.split(r).length===2);
+ assert.ok(check(p,a));
+ for(const r of rules)assert.ok(!check(p,a.replace(r,'')),r);
+ assert.ok(!check(p.replace('FIRST execute authenticated MF/2 checklist: choose, trace, recover.',''),a));
 });

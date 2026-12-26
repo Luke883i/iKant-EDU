@@ -1,32 +1,31 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "bd9e503d572ca9a9b1cc8cf4efe44309d35dc244",
+  "base_head": "4cee35d50600d6eaad631cd2ab663eab7aaedbc2",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized MF/1.5 frozen GOLD transplant and exact-source verification in PR189; no merge or external promotion.",
+  "origin": "Authorized MF/2.3 semantic draft, cumulative GOLD 0897 and 007, local exact planner replay; native preparation not run.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / MF1.5 Manifestation First",
-  "next_action": "Execute native prepare, verify and census; run exact-head voting CI and received package, resolve concrete failures while preserving F4-MF and G2.",
+  "selected": "ENGINEERING / E2:H2-H6 / MF2 Manifestation Closure",
+  "next_action": "Run authentic native roadmap prepare/verify and census on exact candidate; replay voting CI and received archive; independent fresh-handoff FIELD remains open.",
   "session": {
     "global": [],
     "reticulum": [],
     "local": [
       {
-        "id": "MF1.5-SOURCE",
-        "title": "Frozen Manifestation First source transplant",
+        "id": "MF2-SOURCE",
+        "title": "Canonical per-frame discovery, choice and trace",
         "needs": [
-          "authenticated main",
-          "exact GOLD postimages"
+          "authenticated main"
         ],
         "status": "PROPOSED",
-        "owner": "project/PROMPT.md; project/ONESHELL_PRESENTATION.md; project/INSTALL_SESSION_CHAT.md",
-        "scope": "Exact source and bounded local evidence; no native FIELD promotion",
-        "positive": "F4-MF 7797 UTF-8 bytes; proactive eligible offers and capped role containers; exact reader pins and append-only successor",
-        "negative": "Reject omitted eligible role, unqualified alternate, wrong geometry, false proof, or stale source",
-        "oracle": "test/oneshell-lara.test.mjs and documentation-reticulum",
-        "rollback": "Reviewed inverse delta and regenerated governance; no live replay",
+        "owner": "project/PROMPT.md; project/ONESHELL_PRESENTATION.md",
+        "scope": "Exact source proposal, no native installation claim",
+        "positive": "First-reply and recurring checklist, canonical RAW example, scoped rights and one eligible anchor per role",
+        "negative": "Missing choice, unsupported unreasoned omission, duplicated image, scope inference",
+        "oracle": "test/oneshell-lara.test.mjs",
+        "rollback": "Reviewed inverse delta; preserve live pin",
         "covers": [
           "E2:H2-H6",
           "E5",
@@ -34,18 +33,18 @@
         ]
       },
       {
-        "id": "MF1.5-RUNTIME",
-        "title": "Relational geometry and original A qualification",
+        "id": "MF2-RUNTIME",
+        "title": "Local WHR review and bounded recovery",
         "needs": [
-          "MF1.5-SOURCE"
+          "MF2-SOURCE"
         ],
         "status": "PROPOSED",
-        "owner": "scripts/host-brand-plan.py; scripts/session-host-carrier.py",
-        "scope": "Laboratory PASS_SCOPED; exact GitHub candidate full native voting required",
-        "positive": "G2 separate capture and historic comparison, actual isolated carrier, exact A, 12 physical lesions and safe reservation",
-        "negative": "Reject geometry, A, scope, cardinality, digest and observer forgery; preserve adverse fence",
-        "oracle": "test/oneshell-lara-adaptive-test.py; existing received package and CI",
-        "rollback": "Reviewed inverse, preserve existing pin and no redispatch",
+        "owner": "scripts/host-brand-plan.py",
+        "scope": "Exact planner local replay: 128 synthetic configurations, 17 negative controls, 1 alternate HOW, 2 CLI checks; native suite pending",
+        "positive": "Digest-bound local caller projection, no new wire",
+        "negative": "Reject missing discovery, eligible omission, duplicate, wrong markup, revoked scope and forged witness",
+        "oracle": "test/oneshell-lara-adaptive-test.py; test/oneshell-lara.test.mjs",
+        "rollback": "Reviewed inverse; no replay",
         "covers": [
           "E2:H2-H6",
           "E3",
@@ -53,18 +52,18 @@
         ]
       },
       {
-        "id": "MF1.5-EXTERNAL",
-        "title": "Independent manifestation and longitudinal acceptance",
+        "id": "MF2-EXTERNAL",
+        "title": "Independent fresh-handoff FIELD and recurrence",
         "needs": [
-          "MF1.5-RUNTIME"
+          "MF2-RUNTIME"
         ],
         "status": "BLOCKED_EXTERNAL",
         "owner": "Independent client observer and owner reviewer",
-        "scope": "Cross-engine tolerance, visual fidelity and recurrence not implied by source or CI",
-        "positive": "Independent actual native frames and owner review with exact source and client scope",
-        "negative": "Geometry-only, forged observer, alt-text or occlusion cannot establish manifestation",
+        "scope": "Human scoped positive on old main; successor native capture and longitudinal evidence open",
+        "positive": "Actual dual manifestation after fresh manual handoffs across all supported phases",
+        "negative": "Self-declaration, geometry-only and unsupported method do not establish native visibility",
         "oracle": "Independent FIELD and K1.REVIEW",
-        "rollback": "Retain explicit EDGE; no release or replay",
+        "rollback": "Retain explicit EDGE, no promotion or replay",
         "covers": [
           "K1.REVIEW",
           "E2:H2-H6"
@@ -139,15 +138,15 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MF1.5-EXTERNAL",
+        "id": "SESSION_ONLY:LOCAL:MF2-EXTERNAL",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MF1.5-RUNTIME",
+        "id": "SESSION_ONLY:LOCAL:MF2-RUNTIME",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MF1.5-SOURCE",
+        "id": "SESSION_ONLY:LOCAL:MF2-SOURCE",
         "fields": []
       },
       {
@@ -225,15 +224,15 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MF1.5-EXTERNAL",
+        "id": "SESSION_ONLY:LOCAL:MF2-EXTERNAL",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MF1.5-RUNTIME",
+        "id": "SESSION_ONLY:LOCAL:MF2-RUNTIME",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MF1.5-SOURCE",
+        "id": "SESSION_ONLY:LOCAL:MF2-SOURCE",
         "fields": []
       },
       {
@@ -357,22 +356,22 @@
       "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:MF1.5-EXTERNAL",
+      "id": "SESSION_ONLY:LOCAL:MF2-EXTERNAL",
       "action": "KEEP_GAP",
-      "reason": "Retain explicit bounded MF proposal; not a new canonical route or externally accepted gate.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Retain bounded MF2 proposal; no canonical route change or external acceptance.",
+      "evidence": "Exact source proposal and scoped local replay; native preparation pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:MF1.5-RUNTIME",
+      "id": "SESSION_ONLY:LOCAL:MF2-RUNTIME",
       "action": "KEEP_GAP",
-      "reason": "Retain explicit bounded MF proposal; not a new canonical route or externally accepted gate.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Retain bounded MF2 proposal; no canonical route change or external acceptance.",
+      "evidence": "Exact source proposal and scoped local replay; native preparation pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:MF1.5-SOURCE",
+      "id": "SESSION_ONLY:LOCAL:MF2-SOURCE",
       "action": "KEEP_GAP",
-      "reason": "Retain explicit bounded MF proposal; not a new canonical route or externally accepted gate.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Retain bounded MF2 proposal; no canonical route change or external acceptance.",
+      "evidence": "Exact source proposal and scoped local replay; native preparation pending."
     }
   ],
   "source_decisions": [],
@@ -520,87 +519,71 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "bd9e503d572ca9a9b1cc8cf4efe44309d35dc244",
-    "previous_packet": "8012ac4f4bd3f5d638341540d95795880cc11b86",
+    "base_head": "4cee35d50600d6eaad631cd2ab663eab7aaedbc2",
+    "previous_packet": "259491ab8bf05d3bc96c3a38c2d27384e9b1c800",
     "changes": [
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob aebaf45978533fe4f2f210e31d3701232f404eb0",
-        "after": "100644 blob 422736e995cf1343fa7604a8fe559fd399020b3d"
+        "before": "100644 blob 422736e995cf1343fa7604a8fe559fd399020b3d",
+        "after": "100644 blob aba926cc68b432bcd5488734453b44cb151ab412"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob c6b4a2ac275178821c7919c04ae543e465c530b0",
-        "after": "100644 blob d4832dc890caac3fc21d5350baccf9f4cf4e94d9"
-      },
-      {
-        "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob aadd6dfb32888c16b4f0818a441b04aece8eb9b0",
-        "after": "100644 blob 0d50b46591b6a6c82c8acc41fbecc487102668fc"
+        "before": "100644 blob d4832dc890caac3fc21d5350baccf9f4cf4e94d9",
+        "after": "100644 blob 8d1b83f440c7f491543674a4c17721228e4da037"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob cc9a06e7fd8ccadfdb3c55c21994ade042a18e9a",
-        "after": "100644 blob 4d9b1dcbcadf7acd38de381eacb90e7522690dcf"
+        "before": "100644 blob 4d9b1dcbcadf7acd38de381eacb90e7522690dcf",
+        "after": "100644 blob b68398eab843843578f387902558bffe5bc43ef5"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob 628d5a71121e2bd70373a8df2bc1387a4244a1ff",
-        "after": "100644 blob 89ea57cd3d27b89d5fa713872dbc1a55e48aad11"
+        "before": "100644 blob 89ea57cd3d27b89d5fa713872dbc1a55e48aad11",
+        "after": "100644 blob 0a795dc5b19a838a5db2a89195a42edfd50da4d7"
       },
       {
         "path": "scripts/host-brand-plan.py",
-        "before": "100644 blob 07a604a097bc41797f80979e6f5b8bafc59b7132",
-        "after": "100644 blob 04bcf1af6c670a213cce6cdaab026994c5aefa09"
-      },
-      {
-        "path": "scripts/session-host-carrier.py",
-        "before": "100644 blob 863ce36c3b324101722a61927bf1de5c9249dc16",
-        "after": "100644 blob 406779319a7831b1a9c23bde8ae1376503887240"
+        "before": "100644 blob 04bcf1af6c670a213cce6cdaab026994c5aefa09",
+        "after": "100644 blob 86770ab0ceff22754e3cff76c43e05f0e2869129"
       },
       {
         "path": "test/oneshell-lara-adaptive-test.py",
-        "before": "100644 blob bc8d8fd04b7bb11560a00c5332346e6ea04835dd",
-        "after": "100644 blob 57fe542bba03a38221941d515e50a51fa67ad837"
+        "before": "100644 blob 57fe542bba03a38221941d515e50a51fa67ad837",
+        "after": "100644 blob 4b0367b26aee8574ff490bdfd0c4c6fff6f04f8b"
       },
       {
         "path": "test/oneshell-lara.test.mjs",
-        "before": "100644 blob aeb8a876a5e4d3ad42f87da0f476df615d591a98",
-        "after": "100644 blob b98c1af8e2d293d1817ef376c99553f0bd79f2bb"
+        "before": "100644 blob b98c1af8e2d293d1817ef376c99553f0bd79f2bb",
+        "after": "100644 blob 34a31ebb5cde1c8004a805fba85c9bde69f87f1a"
       }
     ],
     "before_next": "ENGINEERING",
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Exercise eligible Host manifestation before result, bind geometry, preserve exact A, scope and historic evidence with the smallest frozen reversible successor.",
-    "before_assessment": "Main post-PR188 has successful historical RAW field report but active WHR can accept an empty offered-method list; legacy geometry compares a square instead of content and container.",
-    "after_assessment": "Eight exact GOLD postimages match Git object IDs; append successor 49. F4-MF 7797 bytes, G2 relational capture and original A tested in isolated carrier. Native prepare, census and exact-head CI pending.",
-    "next_action": "Execute native prepare, verify and census; run exact-head voting CI and received package, resolve concrete failures while preserving F4-MF and G2.",
-    "rollback": "Reviewed inverse of exact eight-file delta and regenerated governance against authorized base; never replay a live effect.",
+    "intent": "Close the Host discovery/choice/trace loop with existing owners and no wire change.",
+    "before_assessment": "MF/1.5 has scoped human positive RAW witnesses but a later control omitted both originals; local review of discovery and draft was absent.",
+    "after_assessment": "Exact new planner blob locally executed: 128 matrix, 17 negative, 1 alternate, 2 CLI checks. Source and reader pins proposed; authentic native prepare/census and full CI NOT_RUN. Corrected affected-path sets against the exact knownImpact relation; the native roadmap verify step on the original head failed. Native rerun required.",
+    "next_action": "Run authentic native roadmap prepare/verify and census on exact candidate; replay voting CI and received archive; independent fresh-handoff FIELD remains open.",
+    "rollback": "Reviewed inverse of exact delta, regenerate governance; never alter live pin or replay.",
     "falsifiers": [
       {
-        "hypothesis": "Missing capture requires omission of an eligible RAW offer.",
-        "counterexample": "Historical PR171 positive and MF1.1 user report; WHR admits public RAW with no prior capture; passive offer list gives zero selection.",
-        "oracle": "test/oneshell-lara.test.mjs and MF1.5 scoped model",
+        "hypothesis": "Caller projection can silently omit an offered eligible peer.",
+        "counterexample": "Missing choice, omitted peer, duplicate and wrong anchor rejected.",
+        "oracle": "Exact planner blob local fixture replay; inherited WHR tests extended",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Relational geometry preserves original aspect and rejects invalid containment.",
-        "counterexample": "Wrong dimensions, aspect, type, unit, containment, selected peer, binding or A must be rejected.",
-        "oracle": "test/oneshell-lara-adaptive-test.py; MF1.5 isolated 12 physical lesions",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "An isolated geometry match proves independent native visibility.",
-        "counterexample": "Occlusion and reflection can have equal geometry; caller capture cannot certify itself.",
-        "oracle": "Independent FIELD and existing WHR observer boundary",
+        "hypothesis": "Local review proves actual native rendering.",
+        "counterexample": "Caller may omit checker or supply false observations; no native interception.",
+        "oracle": "Independent FIELD",
         "status": "BLOCKED_EXTERNAL"
       },
       {
-        "hypothesis": "Exact source and local evidence suffice for full candidate voting qualification.",
-        "counterexample": "Full candidate CI, native census and received package remain required.",
-        "oracle": "Existing voting CI, source successor, roadmap and census",
+        "hypothesis": "Exact source local evidence is full candidate CI.",
+        "counterexample": "Authentic prepare/census and voting suite still pending.",
+        "oracle": "Native roadmap and CI",
         "status": "NOT_RUN"
       }
     ],
@@ -611,20 +594,19 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep historical WHR and F4 unchanged or add a new renderer; bounded reuse of existing owners selected after finite policy and geometry falsification.",
-      "risk": "Indirect consumers, cross-engine precision and independent native capture remain open; no authority or permission added.",
+      "alternative": "Compare 0897/007 and avoid new wire, renderer or state owner.",
+      "risk": "Self-declared discovery and draft can be bypassed by native Host; native source consumer qualification pending.",
       "survivors": "All inherited H1-H6/K0-K5/F05/F06 gates, exact A, WHR/AXON, CSBOMA, consent and source history.",
-      "stop_or_replan_reason": "Keep engineering open; exact native evidence and independent review remain required before promotion.",
+      "stop_or_replan_reason": "No promotion without exact native CI and independent FIELD.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Delivered prompt and setup source change; requalify verified bootstrap.",
-          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
+          "reason": "Requalify inherited consumer on received archive; no direct state or diary change.",
+          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
@@ -638,11 +620,10 @@
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Delivered source lock and reader pins must be requalified in received archive.",
-          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
+          "reason": "Requalify inherited consumer on received archive; no direct state or diary change.",
+          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
@@ -656,10 +637,9 @@
         },
         "PROMPT": {
           "decision": "UPDATED",
-          "reason": "Prompt activates discovery and bounded composition while preserving other F4 clauses.",
-          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
+          "reason": "Mandatory MF/2 entry, original F4 atoms preserved.",
+          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
@@ -673,10 +653,9 @@
         },
         "ONESHELL": {
           "decision": "UPDATED",
-          "reason": "Existing presentation owner clarifies geometry and observed result.",
-          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
+          "reason": "Canonical examples and local review, unchanged wire.",
+          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
@@ -689,11 +668,10 @@
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UPDATED",
-          "reason": "Existing guide explains G2 capture and geometry scope.",
-          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
+          "decision": "UNKNOWN",
+          "reason": "Indirect dependency on the changed coupled Host setup documents; exact native consumer qualification pending, no direct guide edit.",
+          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
@@ -707,10 +685,9 @@
         },
         "DIARY": {
           "decision": "UNKNOWN",
-          "reason": "Coupled setup documents change; no direct diary behavior change, preserve opt-out and revocation tests.",
-          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
+          "reason": "Indirect dependency on coupled Host setup documents; no direct diary state or authority change; native checks pending.",
+          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],

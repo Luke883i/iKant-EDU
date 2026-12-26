@@ -1254,3 +1254,54 @@ def whr_publisher(what,how,*,expected_what_sha256,expected_how_sha256,expected_c
         try:return 'WHR_CALL_RETURNED_NO_CAPTURE' if publish(draft,tuple(originals)) is True else 'WHR_CALL_UNCERTAIN'
         except Exception:return 'WHR_CALL_UNCERTAIN'
     return submit
+
+def whr_review(what,scope,choices,discovery,draft,*,surface,blocked=False,fences=()):
+    """Local pre-emission projection check. Caller observations, never grants or pixels."""
+    import re
+    if type(blocked) is not bool:raise ValueError('MF_BLOCKED_INVALID')
+    if type(fences) not in (list,tuple,set) or any(type(x) not in (list,tuple) or len(x)!=2 or not all(type(v) is str for v in x) for x in fences):raise ValueError('MF_FENCES_INVALID')
+    fences=tuple(tuple(x) for x in fences)
+    how=whr_how(what,scope,choices,surface=surface,blocked=blocked,fences=fences)
+    roles=ADAPTIVE_ROLES
+    if type(discovery) is not dict or set(discovery)!=set(roles):raise ValueError('DISCOVERY_INCOMPLETE')
+    if type(draft) is not list or any(type(v) is not dict for v in draft) or [v.get('role') for v in draft]!=[r for r in roles if how['selected'][r] is not None]:raise ValueError('MF_DRAFT_CARDINALITY_OR_ORDER')
+    _,negative=whr_scope(scope,how['binding']);negative.update(fences)
+    fenced=blocked or scope['denial_observed'] or what['view']['identity']['new_image_attempt_eligible'] is not True or what['view'].get('NEXT',{}).get('pending_original_retained',False)
+    results={}
+    for r in roles:
+        d=discovery[r];selected=how['selected'][r];role=next(x for x in what['roles'] if x['role']==r)
+        if type(d) is not dict or set(d)!={'raw','evidence_sha256','disposition'} or type(d['evidence_sha256']) is not str or not re.fullmatch('[0-9a-f]{64}',d['evidence_sha256']):raise ValueError('DISCOVERY_INCOMPLETE')
+        raw=d['raw'];offers=[e for e in scope['offers'] if e['role']==r];raws=[e for e in offers if e['method']=='pinned_public_url']
+        if raw not in ('OFFERED','SCOPE_MISSING','UNSUPPORTED','PREFLIGHT_UNAVAILABLE','FENCED') or bool(raws)!=(raw=='OFFERED'):raise ValueError('MF_RAW_OFFER_MISMATCH')
+        if raw=='FENCED' and not fenced:raise ValueError('MF_FENCE_NOT_OBSERVED')
+        if raw=='PREFLIGHT_UNAVAILABLE' and not any(e['role'] in (r,'all') and e['evidence_sha256']==d['evidence_sha256'] for e in scope['refuted']):raise ValueError('MF_PREFLIGHT_NOT_OBSERVED')
+        if selected is not None:
+            expected='DRAFT_READY';v=next(x for x in draft if x['role']==r)
+            if set(v)!={'role','anchor','container_px','asset_sha256','method','handle','markdown','aspect_preserved'} or type(v['container_px']) is not int or v['aspect_preserved'] is not True or (v['anchor'],v['container_px'],v['asset_sha256'],v['method'],v['handle'])!=(role['anchor'],role['display_px'],role['asset_sha256'],selected['method'],selected['handle']):raise ValueError('MF_DRAFT_MISMATCH')
+            if selected['method']=='pinned_public_url':
+                if type(v['markdown']) is not str or not re.fullmatch(r'!\[[^\]\n]+\]\('+re.escape(selected['handle'])+r'\)',v['markdown']):raise ValueError('MF_RAW_MARKUP_MISMATCH')
+            elif v['markdown'] is not None:raise ValueError('MF_NONRAW_MARKUP')
+        else:
+            if fenced:expected='DENIED_OR_FENCED'
+            elif not scope['rights'][r] or raw=='SCOPE_MISSING' or (raws and not (scope['public_fetch_allowed'] and scope['public_attempt_authorized'])):expected='SCOPE_MISSING'
+            elif offers and all((r,e['adapter']) in negative or ('all',e['adapter']) in negative for e in offers):expected='DENIED_OR_FENCED'
+            elif offers:expected='NO_ELIGIBLE_METHOD'
+            elif raw in ('UNSUPPORTED','PREFLIGHT_UNAVAILABLE'):expected='NO_SUPPORTED_METHOD'
+            else:raise ValueError('DISCOVERY_INCOMPLETE')
+        if d['disposition']!=expected:raise ValueError('MF_DISPOSITION_MISMATCH')
+        results[r]=expected
+    return dict(status='DRAFT_REVIEW_SELF_DECLARED',binding=how['binding'],what_sha256=how['what_sha256'],how_sha256=_bridge_hash(how),scope_sha256=_bridge_hash(scope),discovery_sha256=_bridge_hash(discovery),draft_sha256=_bridge_hash(draft),roles=results,native_visibility='NOT_ATTESTED')
+
+
+if __name__=='__main__':
+    import sys
+    if sys.argv[1:]!=['--mf-review']:raise SystemExit('usage: host-brand-plan.py --mf-review')
+    data=sys.stdin.buffer.read(1048577)
+    if len(data)>1048576:raise SystemExit('MF_INPUT_LIMIT')
+    try:
+        request=json.loads(data)
+        if type(request) is not dict or set(request)!={'what','scope','choices','discovery','draft','surface','blocked','fences'}:raise ValueError('MF_INPUT_SHAPE')
+        print(json.dumps(whr_review(**request),sort_keys=True,allow_nan=False))
+    except (ValueError,TypeError,KeyError,StopIteration,OverflowError) as e:
+        print(json.dumps({'status':'MF_REVIEW_REJECTED','reason':str(e) if isinstance(e,ValueError) and str(e).startswith(('MF_','WHR_','DISCOVERY_')) else 'INVALID_INPUT'}))
+        raise SystemExit(1)

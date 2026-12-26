@@ -9870,6 +9870,81 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "4cee35d50600d6eaad631cd2ab663eab7aaedbc2",
+      "source_base_tree": "f464f13c7340819412bc0750829f1b68b3b8b3c7",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "422736e995cf1343fa7604a8fe559fd399020b3d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "aba926cc68b432bcd5488734453b44cb151ab412"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4d9b1dcbcadf7acd38de381eacb90e7522690dcf"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b68398eab843843578f387902558bffe5bc43ef5"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "89ea57cd3d27b89d5fa713872dbc1a55e48aad11"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0a795dc5b19a838a5db2a89195a42edfd50da4d7"
+          }
+        },
+        {
+          "path": "scripts/host-brand-plan.py",
+          "before": {
+            "mode": "100644",
+            "sha": "04bcf1af6c670a213cce6cdaab026994c5aefa09"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "86770ab0ceff22754e3cff76c43e05f0e2869129"
+          }
+        },
+        {
+          "path": "test/oneshell-lara-adaptive-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "57fe542bba03a38221941d515e50a51fa67ad837"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4b0367b26aee8574ff490bdfd0c4c6fff6f04f8b"
+          }
+        },
+        {
+          "path": "test/oneshell-lara.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b98c1af8e2d293d1817ef376c99553f0bd79f2bb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "34a31ebb5cde1c8004a805fba85c9bde69f87f1a"
+          }
+        }
+      ]
     }
   ]
 }
