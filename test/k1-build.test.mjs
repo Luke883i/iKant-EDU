@@ -262,6 +262,29 @@ test('01 scoped positive, external AND preserved, no metadata promoted to byte o
 test('02 exact main ref and tree required',()=>{let f=fixture();f.refHead='c'.repeat(40);assert.throws(()=>read(f),/MAIN_PIN/);f=fixture();let orig=f.api;f.api=(p,q)=>{if(p.endsWith('git/ref/heads/main')&&f.refs===0){f.refs++;return {ref:'refs/heads/main',object:{type:'commit',sha:'c'.repeat(40)}}}return orig(p,q)};assert.throws(()=>read(f),/MAIN_PIN/);f=fixture();const a=f.api;f.api=(p,q)=>p.includes('git/commits/')?{sha:head,tree:{sha:'wrong'}}:a(p,q);assert.throws(()=>read(f),/TREE_PIN/)});
 test('03 missing, duplicate and unexpected workflow cannot pass',()=>{let f=fixture();f.runs.pop();gap(f,'RUN_CARDINALITY');f=fixture();f.runs.push({...f.runs[0],id:777});gap(f,'RUN_CARDINALITY');f=fixture();f.runs.push({...f.runs[0],id:777,path:'.github/workflows/unknown.yml'});gap(f,'UNQUALIFIED_PUSH_WORKFLOW')});
 test('04 candidate, foreign repository or mismatching run source is rejected',()=>{for(const change of [r=>r.head_branch='candidate',r=>r.event='pull_request',r=>r.head_sha='c'.repeat(40),r=>r.head_repository.id=99,r=>r.repository.full_name='other/iKant-EDU']){let f=fixture();change(f.runs[0]);assert.throws(()=>read(f),/RUN_IDENTITY/)}});
+test('15 same-SHA candidate push is outside the main evidence query, not main evidence',()=>{
+ const f=fixture(), original=f.api;
+ // A branch created at main's SHA produces push runs for the same SHA.
+ const unrelated={...f.runs[0],id:777,head_branch:'feat/mf-next',status:'in_progress',conclusion:null};
+ f.api=(p,q)=>{
+  const result=original(p,q);
+  if(!p.includes('actions/runs?'))return result;
+  const query=new URLSearchParams(p.split('?')[1]);
+  const candidates=[...result[0].workflow_runs,unrelated];
+  const selected=query.has('branch')?candidates.filter(r=>r.head_branch===query.get('branch')):candidates;
+  return page('workflow_runs',structuredClone(selected));
+ };
+ const receipt=read(f);assert.equal(receipt.status,'PASS_SCOPED_HOST_READBACK');
+ assert.equal(receipt.runs.length,4);assert.equal(f.lists,2);assert.ok(receipt.runs.every(r=>r.id!==777));
+ // Filtering a request is not permission to trust a malformed response.
+ const inconsistent=fixture(),api=inconsistent.api;
+ inconsistent.api=(p,q)=>{const a=api(p,q);if(p.includes('actions/runs?')){a[0].workflow_runs.push(unrelated);a[0].total_count++;}return a;};
+ assert.throws(()=>read(inconsistent),/RUN_IDENTITY/);
+ // A candidate run cannot substitute for a missing main run.
+ const absent=fixture(),api2=absent.api;absent.runs.shift();
+ absent.api=(p,q)=>{const a=api2(p,q);if(p.includes('actions/runs?')&&!new URLSearchParams(p.split('?')[1]).has('branch')){a[0].workflow_runs.push(unrelated);a[0].total_count++;}return a;};
+ gap(absent,'RUN_CARDINALITY');
+});
 test('05 failed, queued or skipped voting step cannot pass',()=>{let f=fixture();f.runs[0].conclusion='failure';gap(f,'RUN_NOT_SUCCESS');f=fixture();f.runs[0].status='queued';f.runs[0].conclusion=null;gap(f,'RUN_NOT_SUCCESS');f=fixture();f.jobs[101][0].steps[1].conclusion='skipped';gap(f,'STEP_NOT_SUCCESS');f=fixture();f.jobs[103][0].steps.splice(2,1);gap(f,'STEP_NOT_SUCCESS')});
 test('06 stale run attempt and wrong job identity rejected',()=>{let f=fixture();f.runs[0].run_attempt=2;assert.throws(()=>read(f),/JOB_IDENTITY/);f=fixture();f.jobs[100][0].head_sha='c'.repeat(40);assert.throws(()=>read(f),/JOB_IDENTITY/)});
 test('07 duplicate jobs, duplicate steps, failed extra job',()=>{let f=fixture();f.jobs[100].push(structuredClone(f.jobs[100][0]));assert.throws(()=>read(f),/DUPLICATE/);f=fixture();f.jobs[100][0].steps.push(structuredClone(f.jobs[100][0].steps[0]));gap(f,'STEP_NOT_SUCCESS');f=fixture();f.jobs[100].push({...f.jobs[100][0],id:789,name:'extra',conclusion:'failure'});gap(f,'OTHER_JOB_NOT_SUCCESS')});

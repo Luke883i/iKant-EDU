@@ -1,73 +1,26 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "4cee35d50600d6eaad631cd2ab663eab7aaedbc2",
+  "base_head": "58bffaf89c7385f8f106c005df49ad0d61c0f41c",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized MF/2.3 semantic draft, cumulative GOLD 0897 and 007, local exact planner replay; native preparation not run.",
+  "origin": "MES GOLD bounded product convergence; actual local candidate, not owner approval",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / MF2 Manifestation Closure",
-  "next_action": "Run authentic native roadmap prepare/verify and census on exact candidate; replay voting CI and received archive; independent fresh-handoff FIELD remains open.",
+  "selected": "ENGINEERING / E2:H2-H6 (unchanged); bounded CI contraction",
+  "next_action": "Qualify full native candidate and effective required checks before authorized PR; no remote effect.",
   "session": {
     "global": [],
     "reticulum": [],
     "local": [
       {
-        "id": "MF2-SOURCE",
-        "title": "Canonical per-frame discovery, choice and trace",
-        "needs": [
-          "authenticated main"
-        ],
-        "status": "PROPOSED",
-        "owner": "project/PROMPT.md; project/ONESHELL_PRESENTATION.md",
-        "scope": "Exact source proposal, no native installation claim",
-        "positive": "First-reply and recurring checklist, canonical RAW example, scoped rights and one eligible anchor per role",
-        "negative": "Missing choice, unsupported unreasoned omission, duplicated image, scope inference",
-        "oracle": "test/oneshell-lara.test.mjs",
-        "rollback": "Reviewed inverse delta; preserve live pin",
-        "covers": [
-          "E2:H2-H6",
-          "E5",
-          "E6"
-        ]
-      },
-      {
-        "id": "MF2-RUNTIME",
-        "title": "Local WHR review and bounded recovery",
-        "needs": [
-          "MF2-SOURCE"
-        ],
-        "status": "PROPOSED",
-        "owner": "scripts/host-brand-plan.py",
-        "scope": "Exact planner local replay: 128 synthetic configurations, 17 negative controls, 1 alternate HOW, 2 CLI checks; native suite pending",
-        "positive": "Digest-bound local caller projection, no new wire",
-        "negative": "Reject missing discovery, eligible omission, duplicate, wrong markup, revoked scope and forged witness",
-        "oracle": "test/oneshell-lara-adaptive-test.py; test/oneshell-lara.test.mjs",
-        "rollback": "Reviewed inverse; no replay",
-        "covers": [
-          "E2:H2-H6",
-          "E3",
-          "E6"
-        ]
-      },
-      {
-        "id": "MF2-EXTERNAL",
-        "title": "Independent fresh-handoff FIELD and recurrence",
-        "needs": [
-          "MF2-RUNTIME"
-        ],
-        "status": "BLOCKED_EXTERNAL",
-        "owner": "Independent client observer and owner reviewer",
-        "scope": "Human scoped positive on old main; successor native capture and longitudinal evidence open",
-        "positive": "Actual dual manifestation after fresh manual handoffs across all supported phases",
-        "negative": "Self-declaration, geometry-only and unsupported method do not establish native visibility",
-        "oracle": "Independent FIELD and K1.REVIEW",
-        "rollback": "Retain explicit EDGE, no promotion or replay",
-        "covers": [
-          "K1.REVIEW",
-          "E2:H2-H6"
-        ]
+        "id": "MES.GOLD.CI",
+        "title": "Bounded native PR assurance contraction",
+        "status": "OPEN",
+        "owner": "Existing Product Integrity and knowledge-triangle workflow owners",
+        "positive": "One exact historical pair per grouped PR run, preserved specialist oracles, independent full voting CI, all eleven actual native producer outcomes, exact source succession and census",
+        "negative": "Lost oracle, skipped producer, forged receipt, changed check identity without policy migration, lost historical source or unverified cost",
+        "rollback": "Restore official BASE or inherited R2.7 without altering canonical roadmap"
       }
     ]
   },
@@ -138,15 +91,7 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MF2-EXTERNAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:MF2-RUNTIME",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:MF2-SOURCE",
+        "id": "SESSION_ONLY:LOCAL:MES.GOLD.CI",
         "fields": []
       },
       {
@@ -224,15 +169,7 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MF2-EXTERNAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:MF2-RUNTIME",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:MF2-SOURCE",
+        "id": "SESSION_ONLY:LOCAL:MES.GOLD.CI",
         "fields": []
       },
       {
@@ -250,128 +187,116 @@
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
-      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+      "reason": "Canonical requirement preserved; this bounded session is not the full product plan.",
+      "evidence": "R2.6.1 and R2.7 native source and local observations; no acceptance promotion."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:MF2-EXTERNAL",
+      "id": "SESSION_ONLY:LOCAL:MES.GOLD.CI",
       "action": "KEEP_GAP",
-      "reason": "Retain bounded MF2 proposal; no canonical route change or external acceptance.",
-      "evidence": "Exact source proposal and scoped local replay; native preparation pending."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:MF2-RUNTIME",
-      "action": "KEEP_GAP",
-      "reason": "Retain bounded MF2 proposal; no canonical route change or external acceptance.",
-      "evidence": "Exact source proposal and scoped local replay; native preparation pending."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:MF2-SOURCE",
-      "action": "KEEP_GAP",
-      "reason": "Retain bounded MF2 proposal; no canonical route change or external acceptance.",
-      "evidence": "Exact source proposal and scoped local replay; native preparation pending."
+      "reason": "Local proposal remains subordinate to canonical route and independent gates.",
+      "evidence": "Exact source delta and selected local checks; no hosted voting or independent acceptance."
     }
   ],
   "source_decisions": [],
@@ -519,72 +444,112 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "4cee35d50600d6eaad631cd2ab663eab7aaedbc2",
-    "previous_packet": "259491ab8bf05d3bc96c3a38c2d27384e9b1c800",
+    "base_head": "58bffaf89c7385f8f106c005df49ad0d61c0f41c",
+    "previous_packet": "8b7d54f3b1ea4f79ff404976323829b0819587cf",
     "changes": [
       {
+        "path": ".github/workflows/functional-access.yml",
+        "before": "100644 blob 227957b9e109d4ae7268856fdddc78487d0d6ab0",
+        "after": null
+      },
+      {
+        "path": ".github/workflows/knowledge-triangle.yml",
+        "before": "100644 blob 3bfb3f21bd7973cabed1d88c8a3cc65b834cbc9e",
+        "after": "100644 blob 0ccb695f12bbe72216d632c5e3517066ddaa3dc1"
+      },
+      {
+        "path": ".github/workflows/memory-ranking.yml",
+        "before": "100644 blob 45387a24f56a830f8d1547292af57a44eb551255",
+        "after": null
+      },
+      {
+        "path": ".github/workflows/proposition-composition.yml",
+        "before": "100644 blob 38c4b52e3d2a2b8365043c02189b9342e195615a",
+        "after": null
+      },
+      {
+        "path": ".github/workflows/surface-unification.yml",
+        "before": "100644 blob 6fed0b542afe3a9140a88873f683d607bced7e14",
+        "after": null
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 422736e995cf1343fa7604a8fe559fd399020b3d",
-        "after": "100644 blob aba926cc68b432bcd5488734453b44cb151ab412"
+        "before": "100644 blob aba926cc68b432bcd5488734453b44cb151ab412",
+        "after": "100644 blob 95fb509a931a68187a4a632be64f70734a0120a2"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob d4832dc890caac3fc21d5350baccf9f4cf4e94d9",
-        "after": "100644 blob 8d1b83f440c7f491543674a4c17721228e4da037"
+        "before": "100644 blob 8d1b83f440c7f491543674a4c17721228e4da037",
+        "after": "100644 blob 9399b4ef70bde99c72edc0fb7662c0ad9ce80633"
       },
       {
-        "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 4d9b1dcbcadf7acd38de381eacb90e7522690dcf",
-        "after": "100644 blob b68398eab843843578f387902558bffe5bc43ef5"
+        "path": "docs/K1_ASSURANCE.md",
+        "before": "100644 blob cda8db87980b825b29fa3ca50bf37fe8fa0c4f04",
+        "after": "100644 blob 35cde4e39c7d83c52d5bb60f10ed0dfcb1fc9699"
       },
       {
-        "path": "project/PROMPT.md",
-        "before": "100644 blob 89ea57cd3d27b89d5fa713872dbc1a55e48aad11",
-        "after": "100644 blob 0a795dc5b19a838a5db2a89195a42edfd50da4d7"
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 40e9e4fcdaf088dd915a613e60975dec4633b5c0",
+        "after": "100644 blob e6186b2ee1fcce247c7e6b790d3cd2051f3a2d0f"
       },
       {
-        "path": "scripts/host-brand-plan.py",
-        "before": "100644 blob 04bcf1af6c670a213cce6cdaab026994c5aefa09",
-        "after": "100644 blob 86770ab0ceff22754e3cff76c43e05f0e2869129"
+        "path": "scripts/k1-verify-build.mjs",
+        "before": "100644 blob 1e0a16249f720197630a33a9295b5b8dea3535ea",
+        "after": "100644 blob aad46f73ea796deb3436b909b8a49bbf030e7fa5"
       },
       {
-        "path": "test/oneshell-lara-adaptive-test.py",
-        "before": "100644 blob 57fe542bba03a38221941d515e50a51fa67ad837",
-        "after": "100644 blob 4b0367b26aee8574ff490bdfd0c4c6fff6f04f8b"
+        "path": "scripts/k3-release-mutants.mjs",
+        "before": "100644 blob 47920b4a01becf5e6674be77ac665fa6b8916051",
+        "after": "100644 blob 15c058c373881204595e38d928f266f2a2e59c3e"
       },
       {
-        "path": "test/oneshell-lara.test.mjs",
-        "before": "100644 blob b98c1af8e2d293d1817ef376c99553f0bd79f2bb",
-        "after": "100644 blob 34a31ebb5cde1c8004a805fba85c9bde69f87f1a"
+        "path": "scripts/physical-counterexample-laboratory.mjs",
+        "before": "100644 blob 6c721e7fd645f8cc059442a979154f4cbc330c63",
+        "after": "100644 blob 4ccc380589f527b449e9c1e352372077b6348f1e"
+      },
+      {
+        "path": "test/architecture-census.test.mjs",
+        "before": "100644 blob 967c0bb1613642de652a9d4a8e4c815de7bbb1c6",
+        "after": "100644 blob 48eb807f6c20e77bb76c65dd449d2cc3c198d927"
+      },
+      {
+        "path": "test/k1-build.test.mjs",
+        "before": "100644 blob 2f5be16864020f5b9ace554d902b811ec9392a03",
+        "after": "100644 blob d53e1fd0f735255fcb84949af1ffbf721e018d80"
+      },
+      {
+        "path": "test/physical-counterexample-laboratory.test.mjs",
+        "before": "100644 blob 31cc30b593ddac7c0d5efacd04448128d41c7e66",
+        "after": "100644 blob b01a9c47b35df0f21c5cc4a2fe9704c22f2a0879"
       }
     ],
     "before_next": "ENGINEERING",
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
-    "decision": "KEEP",
-    "intent": "Close the Host discovery/choice/trace loop with existing owners and no wire change.",
-    "before_assessment": "MF/1.5 has scoped human positive RAW witnesses but a later control omitted both originals; local review of discovery and draft was absent.",
-    "after_assessment": "Exact new planner blob locally executed: 128 matrix, 17 negative, 1 alternate, 2 CLI checks. Source and reader pins proposed; authentic native prepare/census and full CI NOT_RUN. Corrected affected-path sets against the exact knownImpact relation; the native roadmap verify step on the original head failed. Native rerun required.",
-    "next_action": "Run authentic native roadmap prepare/verify and census on exact candidate; replay voting CI and received archive; independent fresh-handoff FIELD remains open.",
-    "rollback": "Reviewed inverse of exact delta, regenerate governance; never alter live pin or replay.",
+    "decision": "REPLAN",
+    "intent": "Stop expanding MES experiments and materialize the smallest economically relevant CI contraction around five existing families.",
+    "before_assessment": "Five specialist jobs repeat the historical test while the unchanged general CI independently votes; identical census diagnostic jobs repeat one current-tree operation.",
+    "after_assessment": "Local candidate groups five families, contracts four repeated history invocations and three duplicate census pairs; full native CI and check migration remain open.",
+    "next_action": "Qualify full native candidate and effective required checks before authorized PR; no remote effect.",
+    "rollback": "Restore official BASE or inherited R2.7 commit; retain all previous evidence and no remote action.",
     "falsifiers": [
       {
-        "hypothesis": "Caller projection can silently omit an offered eligible peer.",
-        "counterexample": "Missing choice, omitted peer, duplicate and wrong anchor rejected.",
-        "oracle": "Exact planner blob local fixture replay; inherited WHR tests extended",
+        "hypothesis": "A shared reported receipt proves native execution.",
+        "counterexample": "R2.5 through R2.7 forged producer and gate accepted omitted native test.",
+        "oracle": "Independent native oracle and actual scheduler job result",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Local review proves actual native rendering.",
-        "counterexample": "Caller may omit checker or supply false observations; no native interception.",
-        "oracle": "Independent FIELD",
-        "status": "BLOCKED_EXTERNAL"
+        "hypothesis": "Every specialist needs an independent identical history replay.",
+        "counterexample": "One common native historical job and independent Product Integrity cover the same declared source oracle, with scheduler AND; runtime/policy equivalence remains open.",
+        "oracle": "Full native candidate and external required-check migration",
+        "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Exact source local evidence is full candidate CI.",
-        "counterexample": "Authentic prepare/census and voting suite still pending.",
-        "oracle": "Native roadmap and CI",
-        "status": "NOT_RUN"
+        "hypothesis": "Grouping itself establishes product acceptance.",
+        "counterexample": "Hosted scheduler and independent review absent on local SHA.",
+        "oracle": "Native candidate CI and independent review",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -594,110 +559,64 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Compare 0897/007 and avoid new wire, renderer or state owner.",
-      "risk": "Self-declared discovery and draft can be bypassed by native Host; native source consumer qualification pending.",
-      "survivors": "All inherited H1-H6/K0-K5/F05/F06 gates, exact A, WHR/AXON, CSBOMA, consent and source history.",
-      "stop_or_replan_reason": "No promotion without exact native CI and independent FIELD.",
+      "alternative": "Preserve independent Product Integrity and specialize one common historical job; do not copy native votes across runs.",
+      "risk": "New check identities and shared-run cancellation semantics need owner migration; no global acceptance claimed.",
+      "survivors": "All original historical test source and independent Product Integrity, K1, FIELD, AEB, MF/2 and global AND remain; grouped check migration not attested.",
+      "stop_or_replan_reason": "Avoid cosmetic grouping of seven unrelated families; stop local expansion at a concrete reversible candidate and qualify native/administrative obligations.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Requalify inherited consumer on received archive; no direct state or diary change.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
+          "reason": "Delivered developer documentation and reader binding change; source/received artifact must be requalified on exact candidate.",
+          "consumer_evidence": "Native knownImpact exact path projection; no hosted FIELD or actual Host observation.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "docs/MCP_FIRST_DEVELOPER.md"
           ],
           "oracles": [
-            "test/oneshell-lara.test.mjs",
-            "test/oneshell-lara-adaptive-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
+            "K1 build and separate verify; FIELD source-lock / received handoff native tests, external visibility separate"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Requalify inherited consumer on received archive; no direct state or diary change.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
+          "reason": "Delivered developer documentation and reader binding change; source/received artifact must be requalified on exact candidate.",
+          "consumer_evidence": "Native knownImpact exact path projection; no hosted FIELD or actual Host observation.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "docs/MCP_FIRST_DEVELOPER.md"
           ],
           "oracles": [
-            "test/oneshell-lara.test.mjs",
-            "test/oneshell-lara-adaptive-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
+            "K1 build and separate verify; FIELD source-lock / received handoff native tests, external visibility separate"
           ]
         },
         "PROMPT": {
-          "decision": "UPDATED",
-          "reason": "Mandatory MF/2 entry, original F4 atoms preserved.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
-          "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
-          ],
-          "oracles": [
-            "test/oneshell-lara.test.mjs",
-            "test/oneshell-lara-adaptive-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
-          ]
+          "decision": "NO_IMPACT",
+          "reason": "No direct or known coupled Host owner path in native knownImpact projection; dynamic closure not asserted.",
+          "consumer_evidence": "Exact source delta; native comparator independently checks changed_paths.",
+          "changed_paths": [],
+          "oracles": []
         },
         "ONESHELL": {
-          "decision": "UPDATED",
-          "reason": "Canonical examples and local review, unchanged wire.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
-          "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
-          ],
-          "oracles": [
-            "test/oneshell-lara.test.mjs",
-            "test/oneshell-lara-adaptive-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
-          ]
+          "decision": "NO_IMPACT",
+          "reason": "No direct or known coupled Host owner path in native knownImpact projection; dynamic closure not asserted.",
+          "consumer_evidence": "Exact source delta; native comparator independently checks changed_paths.",
+          "changed_paths": [],
+          "oracles": []
         },
         "INSTALL_GUIDE": {
-          "decision": "UNKNOWN",
-          "reason": "Indirect dependency on the changed coupled Host setup documents; exact native consumer qualification pending, no direct guide edit.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
-          "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
-          ],
-          "oracles": [
-            "test/oneshell-lara.test.mjs",
-            "test/oneshell-lara-adaptive-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
-          ]
+          "decision": "NO_IMPACT",
+          "reason": "No direct or known coupled Host owner path in native knownImpact projection; dynamic closure not asserted.",
+          "consumer_evidence": "Exact source delta; native comparator independently checks changed_paths.",
+          "changed_paths": [],
+          "oracles": []
         },
         "DIARY": {
-          "decision": "UNKNOWN",
-          "reason": "Indirect dependency on coupled Host setup documents; no direct diary state or authority change; native checks pending.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
-          "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
-          ],
-          "oracles": [
-            "test/oneshell-lara.test.mjs",
-            "test/oneshell-lara-adaptive-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
-          ]
+          "decision": "NO_IMPACT",
+          "reason": "No direct or known coupled Host owner path in native knownImpact projection; dynamic closure not asserted.",
+          "consumer_evidence": "Exact source delta; native comparator independently checks changed_paths.",
+          "changed_paths": [],
+          "oracles": []
         }
       }
     }

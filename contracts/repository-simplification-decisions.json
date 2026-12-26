@@ -9945,6 +9945,157 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "58bffaf89c7385f8f106c005df49ad0d61c0f41c",
+      "source_base_tree": "9fc0e1aa082d37a4c9d76cb26f98c610810f0a86",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": ".github/workflows/functional-access.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "227957b9e109d4ae7268856fdddc78487d0d6ab0"
+          },
+          "after": null
+        },
+        {
+          "path": ".github/workflows/knowledge-triangle.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "3bfb3f21bd7973cabed1d88c8a3cc65b834cbc9e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0ccb695f12bbe72216d632c5e3517066ddaa3dc1"
+          }
+        },
+        {
+          "path": ".github/workflows/memory-ranking.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "45387a24f56a830f8d1547292af57a44eb551255"
+          },
+          "after": null
+        },
+        {
+          "path": ".github/workflows/proposition-composition.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "38c4b52e3d2a2b8365043c02189b9342e195615a"
+          },
+          "after": null
+        },
+        {
+          "path": ".github/workflows/surface-unification.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "6fed0b542afe3a9140a88873f683d607bced7e14"
+          },
+          "after": null
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "aba926cc68b432bcd5488734453b44cb151ab412"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "95fb509a931a68187a4a632be64f70734a0120a2"
+          }
+        },
+        {
+          "path": "docs/K1_ASSURANCE.md",
+          "before": {
+            "mode": "100644",
+            "sha": "cda8db87980b825b29fa3ca50bf37fe8fa0c4f04"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "35cde4e39c7d83c52d5bb60f10ed0dfcb1fc9699"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "40e9e4fcdaf088dd915a613e60975dec4633b5c0"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e6186b2ee1fcce247c7e6b790d3cd2051f3a2d0f"
+          }
+        },
+        {
+          "path": "scripts/k1-verify-build.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "1e0a16249f720197630a33a9295b5b8dea3535ea"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "aad46f73ea796deb3436b909b8a49bbf030e7fa5"
+          }
+        },
+        {
+          "path": "scripts/k3-release-mutants.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "47920b4a01becf5e6674be77ac665fa6b8916051"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "15c058c373881204595e38d928f266f2a2e59c3e"
+          }
+        },
+        {
+          "path": "scripts/physical-counterexample-laboratory.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "6c721e7fd645f8cc059442a979154f4cbc330c63"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4ccc380589f527b449e9c1e352372077b6348f1e"
+          }
+        },
+        {
+          "path": "test/architecture-census.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "967c0bb1613642de652a9d4a8e4c815de7bbb1c6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "48eb807f6c20e77bb76c65dd449d2cc3c198d927"
+          }
+        },
+        {
+          "path": "test/k1-build.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "2f5be16864020f5b9ace554d902b811ec9392a03"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d53e1fd0f735255fcb84949af1ffbf721e018d80"
+          }
+        },
+        {
+          "path": "test/physical-counterexample-laboratory.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "31cc30b593ddac7c0d5efacd04448128d41c7e66"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b01a9c47b35df0f21c5cc4a2fe9704c22f2a0879"
+          }
+        }
+      ]
     }
   ]
 }
