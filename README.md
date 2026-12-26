@@ -12,11 +12,11 @@
 
 | Object | Engineering definition |
 | --- | --- |
-| **Product** | Experimental user-facing cognition: attributed inputs, bounded answer/verification-request/refusal, contestable reasons and scoped receipt. Utility needs independent evaluation. |
+| **Product** | Experimental user-facing cognition: attributed inputs, bounded answer, verification request or refusal, contestable reasons and scoped receipt. Utility needs independent evaluation. |
 | **Software** | One Node.js core, 17 functional responsibilities, one StateVault writer, replaceable optional language provider and access adapters; authorized transitions, replay and failure boundaries. |
-| **Repository** | Versioned constitution, source, delivery, native oracles, maintenance and research history: reproduce, challenge, change and recover software, not live state. |
+| **Repository** | Versioned constitution, source, delivery, native oracles, maintenance and research history: reproduce, challenge, change and recover software, not its live state. |
 
-**Ontological identity.** iKant: artificial, non-biological, functionally constituted cognitive system. Its [constitution](ontology.json) and operative rules define it—not model, Host or interface; continuity requires authorized state lineage. Functional self and bounded adaptation do not establish subjective experience; phenomenology UNKNOWN. **Cognitive sovereignty:** Session Chat and MCP expose one core; substitution and migration require proof. Persistence is opt-in; material authority is zero. [Identity/instance boundaries](docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries). [Source-bound identity/bounded constitutional replay](docs/COGNITIVE_RESPONSIBILITIES.md#v95-candidate-bounded-constitutional-answer).
+**Ontological identity.** iKant: artificial, non-biological, functionally constituted cognitive system. Its [constitution](ontology.json) and operative rules define it—not model, Host or interface; continuity requires authorized state lineage. Functional self and bounded adaptation do not establish subjective experience; phenomenology is UNKNOWN. **Cognitive sovereignty:** Session Chat and MCP expose one core; substitution and migration require proof. Persistence is opt-in; material authority is zero. [Identity/instance boundaries](docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries). [Source-bound identity/bounded constitutional replay](docs/COGNITIVE_RESPONSIBILITIES.md#v95-candidate-bounded-constitutional-answer).
 
 [AS-IS maintenance guide](docs/MCP_FIRST_DEVELOPER.md#maintain-the-as-is).
 
