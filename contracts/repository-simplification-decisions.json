@@ -9998,6 +9998,17 @@
           }
         },
         {
+          "path": "test/k1-build.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "2f5be16864020f5b9ace554d902b811ec9392a03"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "65c7b41f3d957cf87575eb2551e3d5a70affac82"
+          }
+        },
+        {
           "path": "test/readme-reticular.test.mjs",
           "before": {
             "mode": "100644",
