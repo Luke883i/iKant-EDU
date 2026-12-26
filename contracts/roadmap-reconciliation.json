@@ -564,7 +564,7 @@
     "decision": "KEEP",
     "intent": "Close the Host discovery/choice/trace loop with existing owners and no wire change.",
     "before_assessment": "MF/1.5 has scoped human positive RAW witnesses but a later control omitted both originals; local review of discovery and draft was absent.",
-    "after_assessment": "Exact new planner blob locally executed: 128 matrix, 17 negative, 1 alternate, 2 CLI checks. Source and reader pins proposed; authentic native prepare/census and full CI NOT_RUN.",
+    "after_assessment": "Exact new planner blob locally executed: 128 matrix, 17 negative, 1 alternate, 2 CLI checks. Source and reader pins proposed; authentic native prepare/census and full CI NOT_RUN. Corrected affected-path sets against the exact knownImpact relation; the native roadmap verify step on the original head failed. Native rerun required.",
     "next_action": "Run authentic native roadmap prepare/verify and census on exact candidate; replay voting CI and received archive; independent fresh-handoff FIELD remains open.",
     "rollback": "Reviewed inverse of exact delta, regenerate governance; never alter live pin or replay.",
     "falsifiers": [
@@ -606,9 +606,9 @@
           "reason": "Requalify inherited consumer on received archive; no direct state or diary change.",
           "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
           "changed_paths": [
+            "contracts/documentation-reader-dod.json",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/host-brand-plan.py"
+            "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
@@ -623,9 +623,9 @@
           "reason": "Requalify inherited consumer on received archive; no direct state or diary change.",
           "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
           "changed_paths": [
+            "contracts/documentation-reader-dod.json",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/host-brand-plan.py"
+            "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
@@ -641,8 +641,7 @@
           "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
           "changed_paths": [
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/host-brand-plan.py"
+            "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
@@ -658,8 +657,7 @@
           "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
           "changed_paths": [
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/host-brand-plan.py"
+            "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
@@ -670,10 +668,13 @@
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "NO_IMPACT",
-          "reason": "Existing wire unchanged; owner invokes local CLI.",
+          "decision": "UNKNOWN",
+          "reason": "Indirect dependency on the changed coupled Host setup documents; exact native consumer qualification pending, no direct guide edit.",
           "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
-          "changed_paths": [],
+          "changed_paths": [
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md"
+          ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
             "test/oneshell-lara-adaptive-test.py",
@@ -684,9 +685,12 @@
         },
         "DIARY": {
           "decision": "UNKNOWN",
-          "reason": "Requalify inherited consumer on received archive; no direct state or diary change.",
+          "reason": "Indirect dependency on coupled Host setup documents; no direct diary state or authority change; native checks pending.",
           "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
-          "changed_paths": [],
+          "changed_paths": [
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md"
+          ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
             "test/oneshell-lara-adaptive-test.py",
