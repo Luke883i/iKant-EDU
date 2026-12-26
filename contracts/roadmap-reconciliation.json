@@ -1,33 +1,72 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "0c8f54de1ccef1a322de9e110d6bdfc322a37c9b",
+  "base_head": "bd9e503d572ca9a9b1cc8cf4efe44309d35dc244",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Bounded Host IAP4 session proposal: freeze F4 and qualify its real PR; no final merge.",
+  "origin": "Authorized MF/1.5 frozen GOLD transplant and exact-source verification in PR189; no merge or external promotion.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / IAP4 frozen F4",
-  "next_action": "Regenerate exact native census after the scoped OS/2 oracle correction, install receipt if changed and verify all voting runs on the final HEAD. Preserve F4 and no merge.",
+  "selected": "ENGINEERING / E2:H2-H6 / MF1.5 Manifestation First",
+  "next_action": "Execute native prepare, verify and census; run exact-head voting CI and received package, resolve concrete failures while preserving F4-MF and G2.",
   "session": {
     "global": [],
     "reticulum": [],
     "local": [
       {
-        "id": "IAP4-F4",
-        "title": "Frozen F4 transplant",
+        "id": "MF1.5-SOURCE",
+        "title": "Frozen Manifestation First source transplant",
         "needs": [
           "authenticated main",
-          "exact candidate source"
+          "exact GOLD postimages"
         ],
         "status": "PROPOSED",
-        "owner": "project/PROMPT.md",
-        "scope": "Source only; native CI and independent FIELD remain pending",
-        "positive": "F4 7672 bytes, exact consumer migration, append-only pins, native census and all voting CI",
-        "negative": "Reject stale owner, altered admission, scope bypass, false evidence and stale census",
-        "oracle": "existing voting tests and source-bound IAP4 controls",
-        "rollback": "Exact V0 source successor; no live session replay",
+        "owner": "project/PROMPT.md; project/ONESHELL_PRESENTATION.md; project/INSTALL_SESSION_CHAT.md",
+        "scope": "Exact source and bounded local evidence; no native FIELD promotion",
+        "positive": "F4-MF 7797 UTF-8 bytes; proactive eligible offers and capped role containers; exact reader pins and append-only successor",
+        "negative": "Reject omitted eligible role, unqualified alternate, wrong geometry, false proof, or stale source",
+        "oracle": "test/oneshell-lara.test.mjs and documentation-reticulum",
+        "rollback": "Reviewed inverse delta and regenerated governance; no live replay",
         "covers": [
+          "E2:H2-H6",
+          "E5",
+          "E6"
+        ]
+      },
+      {
+        "id": "MF1.5-RUNTIME",
+        "title": "Relational geometry and original A qualification",
+        "needs": [
+          "MF1.5-SOURCE"
+        ],
+        "status": "PROPOSED",
+        "owner": "scripts/host-brand-plan.py; scripts/session-host-carrier.py",
+        "scope": "Laboratory PASS_SCOPED; exact GitHub candidate full native voting required",
+        "positive": "G2 separate capture and historic comparison, actual isolated carrier, exact A, 12 physical lesions and safe reservation",
+        "negative": "Reject geometry, A, scope, cardinality, digest and observer forgery; preserve adverse fence",
+        "oracle": "test/oneshell-lara-adaptive-test.py; existing received package and CI",
+        "rollback": "Reviewed inverse, preserve existing pin and no redispatch",
+        "covers": [
+          "E2:H2-H6",
+          "E3",
+          "E6"
+        ]
+      },
+      {
+        "id": "MF1.5-EXTERNAL",
+        "title": "Independent manifestation and longitudinal acceptance",
+        "needs": [
+          "MF1.5-RUNTIME"
+        ],
+        "status": "BLOCKED_EXTERNAL",
+        "owner": "Independent client observer and owner reviewer",
+        "scope": "Cross-engine tolerance, visual fidelity and recurrence not implied by source or CI",
+        "positive": "Independent actual native frames and owner review with exact source and client scope",
+        "negative": "Geometry-only, forged observer, alt-text or occlusion cannot establish manifestation",
+        "oracle": "Independent FIELD and K1.REVIEW",
+        "rollback": "Retain explicit EDGE; no release or replay",
+        "covers": [
+          "K1.REVIEW",
           "E2:H2-H6"
         ]
       }
@@ -100,7 +139,15 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:IAP4-F4",
+        "id": "SESSION_ONLY:LOCAL:MF1.5-EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:MF1.5-RUNTIME",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:MF1.5-SOURCE",
         "fields": []
       },
       {
@@ -178,7 +225,15 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:IAP4-F4",
+        "id": "SESSION_ONLY:LOCAL:MF1.5-EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:MF1.5-RUNTIME",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:MF1.5-SOURCE",
         "fields": []
       },
       {
@@ -196,116 +251,128 @@
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:AUDIT4",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
     },
     {
       "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:IAP4-F4",
-      "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
     },
     {
       "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Preserve distinct canonical obligation and scoped session proposal without asserting alignment or acceptance.",
-      "evidence": "Exact main canonical source and explicit user-authorized bounded IAP4 proposal; native prepare and verify pending."
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:AUDIT4",
+      "action": "KEEP_GAP",
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
+      "action": "KEEP_GAP",
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
+      "action": "KEEP_GAP",
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
+      "action": "KEEP_GAP",
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
+      "action": "KEEP_GAP",
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+      "action": "KEEP_GAP",
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
+      "action": "KEEP_GAP",
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
+      "action": "KEEP_GAP",
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+      "action": "KEEP_GAP",
+      "reason": "Retain the canonical obligation separately; this bounded session proposal does not close or replace it.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:MF1.5-EXTERNAL",
+      "action": "KEEP_GAP",
+      "reason": "Retain explicit bounded MF proposal; not a new canonical route or externally accepted gate.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:MF1.5-RUNTIME",
+      "action": "KEEP_GAP",
+      "reason": "Retain explicit bounded MF proposal; not a new canonical route or externally accepted gate.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:MF1.5-SOURCE",
+      "action": "KEEP_GAP",
+      "reason": "Retain explicit bounded MF proposal; not a new canonical route or externally accepted gate.",
+      "evidence": "Exact unchanged canonical blob and frozen MF1.5 GOLD with scoped lab evidence; native qualification pending."
     }
   ],
   "source_decisions": [],
@@ -453,157 +520,88 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "0c8f54de1ccef1a322de9e110d6bdfc322a37c9b",
-    "previous_packet": "c5887a0533d48368c0867bca0253f5dce0d3d4d3",
+    "base_head": "bd9e503d572ca9a9b1cc8cf4efe44309d35dc244",
+    "previous_packet": "8012ac4f4bd3f5d638341540d95795880cc11b86",
     "changes": [
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 9d2f3a6ca96e79031c70ff06cd1d80399c00d512",
-        "after": "100644 blob aebaf45978533fe4f2f210e31d3701232f404eb0"
+        "before": "100644 blob aebaf45978533fe4f2f210e31d3701232f404eb0",
+        "after": "100644 blob 422736e995cf1343fa7604a8fe559fd399020b3d"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 69e8cd1989873b2612f1677162d2125659c2d749",
-        "after": "100644 blob c6b4a2ac275178821c7919c04ae543e465c530b0"
+        "before": "100644 blob c6b4a2ac275178821c7919c04ae543e465c530b0",
+        "after": "100644 blob d4832dc890caac3fc21d5350baccf9f4cf4e94d9"
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob aadd6dfb32888c16b4f0818a441b04aece8eb9b0",
+        "after": "100644 blob 0d50b46591b6a6c82c8acc41fbecc487102668fc"
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "before": "100644 blob cc9a06e7fd8ccadfdb3c55c21994ade042a18e9a",
+        "after": "100644 blob 4d9b1dcbcadf7acd38de381eacb90e7522690dcf"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob 99eeedc7153ce8c8347c7232c3de15b803fddb0a",
-        "after": "100644 blob 628d5a71121e2bd70373a8df2bc1387a4244a1ff"
+        "before": "100644 blob 628d5a71121e2bd70373a8df2bc1387a4244a1ff",
+        "after": "100644 blob 89ea57cd3d27b89d5fa713872dbc1a55e48aad11"
       },
       {
-        "path": "test/counterfactual-epistemic-revision.test.mjs",
-        "before": "100644 blob fc0948b59fbb1235398ac460f8aae747012810fd",
-        "after": "100644 blob a26ceaceffbca426d6264718ff7a7da62773cdd0"
+        "path": "scripts/host-brand-plan.py",
+        "before": "100644 blob 07a604a097bc41797f80979e6f5b8bafc59b7132",
+        "after": "100644 blob 04bcf1af6c670a213cce6cdaab026994c5aefa09"
       },
       {
-        "path": "test/e2e.test.mjs",
-        "before": "100644 blob c2b294c83d43ef5040ccce6bb81b8dbb90e00c4e",
-        "after": "100644 blob b64f47d1aed8395e9235fbb791133d94607179c4"
-      },
-      {
-        "path": "test/handoff-link-live-contract.test.mjs",
-        "before": "100644 blob c194c6280f8e73a6ca13619a113dd9e14c8a58f8",
-        "after": "100644 blob d78cdb53fd4659ffa31018ad5df8709f70b1a9bc"
-      },
-      {
-        "path": "test/host-brand-surface.test.mjs",
-        "before": "100644 blob da266e8fb628140dfa4b7e47697600fbb7ad0783",
-        "after": "100644 blob 6895b510914b9ad9aeb2c939e612c7f770f533f8"
-      },
-      {
-        "path": "test/ikcp.test.mjs",
-        "before": "100644 blob 611b9cb2484b7ecbb9a4cd434db91d2ffab24df4",
-        "after": "100644 blob adb205020db2885afca21e2bcf7bb821a59c48ae"
+        "path": "scripts/session-host-carrier.py",
+        "before": "100644 blob 863ce36c3b324101722a61927bf1de5c9249dc16",
+        "after": "100644 blob 406779319a7831b1a9c23bde8ae1376503887240"
       },
       {
         "path": "test/oneshell-lara-adaptive-test.py",
-        "before": "100644 blob 4ef1d64039075ba51db2fd8c0339cb0624e17f0c",
-        "after": "100644 blob bc8d8fd04b7bb11560a00c5332346e6ea04835dd"
+        "before": "100644 blob bc8d8fd04b7bb11560a00c5332346e6ea04835dd",
+        "after": "100644 blob 57fe542bba03a38221941d515e50a51fa67ad837"
       },
       {
         "path": "test/oneshell-lara.test.mjs",
-        "before": "100644 blob 536457b05fe237b03ec42b44a41aa3fa0e7a18ac",
-        "after": "100644 blob aeb8a876a5e4d3ad42f87da0f476df615d591a98"
-      },
-      {
-        "path": "test/oneshell-mna-test.py",
-        "before": "100644 blob b6f7ec6ff2ae68aef3fe435397cb008ae1dd7663",
-        "after": "100644 blob 214d5998b61566ca4992106bda898e470eac32b3"
-      },
-      {
-        "path": "test/oneshell-presentation-owner.test.mjs",
-        "before": "100644 blob 91e7f95e5634f4190460c5763580fd17378838f0",
-        "after": "100644 blob 7e06cd94e6c29dc578247a5be8b3bd012382428e"
-      },
-      {
-        "path": "test/oneshell-r0-project-source.test.mjs",
-        "before": "100644 blob abe24fe3f9384a563e703d9d692a7cbc649b2be2",
-        "after": "100644 blob f197be76d236152176c51530712e8062bb96dda6"
-      },
-      {
-        "path": "test/pr3-contract.test.mjs",
-        "before": "100644 blob 16f5f5d88f4d4b1783d03eb9f8927d9796bf4121",
-        "after": "100644 blob 1796ebe95d3c4af8bb24a7ad40f6e740b8ed1a17"
-      },
-      {
-        "path": "test/progressive-bootstrap.test.mjs",
-        "before": "100644 blob 9fb3f273235ed719ffff58f2b2055e3188991551",
-        "after": "100644 blob 13e471352a2a001ac7b013a1cbe20f579db8447c"
-      },
-      {
-        "path": "test/session-handoff.test.mjs",
-        "before": "100644 blob 3a767983c2e15a972f035763409b64fe61265e2c",
-        "after": "100644 blob 6a4c9df98ea2467a4115de44b7eb266a3440d6f0"
-      },
-      {
-        "path": "test/session-host-ingress.test.mjs",
-        "before": "100644 blob 9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
-        "after": "100644 blob 3ccba7bdbe382d35c5c001d9a49393407e227bef"
-      },
-      {
-        "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
-        "before": "100644 blob ed3bea785dc78e8f1d13dda17d9f6783d586372d",
-        "after": "100644 blob db04a7d1168247f6217641aba7cf34add4861657"
+        "before": "100644 blob aeb8a876a5e4d3ad42f87da0f476df615d591a98",
+        "after": "100644 blob b98c1af8e2d293d1817ef376c99553f0bd79f2bb"
       }
     ],
     "before_next": "ENGINEERING",
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Transplant frozen IAP4 F4 and reconcile its known lexical consumers against exact main; retain historical source obligations, authenticated guide, WHR/1 and all global gates.",
-    "before_assessment": "Main 0c8f54de and exact tree 5286bc33; V0 7997 bytes. IAP4 archive manifest verified locally; F4 7672 bytes. Main CI is not candidate evidence.",
-    "after_assessment": "Exact F4 blob 628d5a71121e2bd70373a8df2bc1387a4244a1ff. Fifteen historical test consumers migrated with exact pre/postimage checks; active reader binding and append-only successor prepared from actual tree. Add scoped positional and authenticated guide tests; full native checks and census NOT_RUN. No runtime owner change. Native exact HEAD 358c6dd5: 19/21 workflow successes; Product Integrity push 51834845225 and PR 51834850331 fail first DOC semantic governance. Exact tree comparison isolates two stale active reverse bindings for test/e2e.test.mjs and test/session-host-ingress.test.mjs; update only these pins, retain all existing semantic and hash oracles. Native census generation and witness on 358c6dd5 succeeded and matched installed receipt. Restore complete frozen IAP3/IAP4 test appendices, Git blobs e9a96e76dd5aa0816382269df108d9c8e0cb558c and 284c34af248b4fe55a516c1ffe6336409ee570e0, replacing the provisional subset. Exact appendix tests on authenticated guide and frozen F4 locally pass 3/3 with 22+44+198 negative lesions, 4+33 explicit neutral controls. No prompt, guide, core, workflow or global gate change. Regenerate native census on successor. Native HEAD 9aa61565: 19/21 workflow successes, both Product Integrity votes fail the same iKCP documentary oracle. Old fixed +100 ASCII mutation remains 7772 bytes, so expects rejection of a valid in-budget source. Preserve F4 and all existing controls; target exact 7999/8000/8001 byte boundaries, include multibyte UTF-8 and neutral padding, explicitly distinguish legacy RAW from WHR independence, add three WHR source lesions. Scoped guard predicates evaluated on exact fetched sources; native successor tests and census pending. Native e16776ee: 19/21 workflow successes, exact census witness and governance succeeded. Both Product Integrity runs expose the same first failing OS/2 documentary predicate for the historical Display ESITO sentence, absent in F4 although the ordered six regions and machine/receipt invariants remain explicit. Verified source guard on exact prompt and owner, 13 targeted negative cases rejected and neutral editorial note accepted; existing 26 documentary clauses retained. Migrate the scoped order predicate into the existing physical mutation comparator, preserve owner visual and machine order, exact A and receipts, and all historical controls. Native successor tests and census pending.",
-    "next_action": "Regenerate exact native census after the scoped OS/2 oracle correction, install receipt if changed and verify all voting runs on the final HEAD. Preserve F4 and no merge.",
-    "rollback": "Reviewed inverse delta to exact V0 and historical consumer sources; regenerate native census and source provenance, never replay a live session.",
+    "intent": "Exercise eligible Host manifestation before result, bind geometry, preserve exact A, scope and historic evidence with the smallest frozen reversible successor.",
+    "before_assessment": "Main post-PR188 has successful historical RAW field report but active WHR can accept an empty offered-method list; legacy geometry compares a square instead of content and container.",
+    "after_assessment": "Eight exact GOLD postimages match Git object IDs; append successor 49. F4-MF 7797 bytes, G2 relational capture and original A tested in isolated carrier. Native prepare, census and exact-head CI pending.",
+    "next_action": "Execute native prepare, verify and census; run exact-head voting CI and received package, resolve concrete failures while preserving F4-MF and G2.",
+    "rollback": "Reviewed inverse of exact eight-file delta and regenerated governance against authorized base; never replay a live effect.",
     "falsifiers": [
       {
-        "hypothesis": "Factored launch obligations remain binding only with authenticated same-HEAD guide.",
-        "counterexample": "Missing, stale, ambiguous guide or changed receipt/route bypass must prevent execution without blocking independent H0.",
-        "oracle": "test/oneshell-lara.test.mjs and test/session-handoff.test.mjs",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "Every eligible canonical original is governed on every frame, even empty A.",
-        "counterexample": "First-only, omitted avatar, wrong anchor, or forced unqualified transport cannot satisfy original policy.",
-        "oracle": "test/oneshell-lara.test.mjs and inherited WHR/AXON tests",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "Exact source successor and native census preserve every inherited source pin.",
-        "counterexample": "Forged, stale or mismatched tree object, census or predecessor must reject.",
-        "oracle": "Native source successor, census and roadmap voting checks",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "Local prompt tests imply independent native client compliance.",
-        "counterexample": "No independent client observation, original A admission or external acceptance follows from documentation.",
-        "oracle": "Independent native FIELD observation",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "The reader contract can repin the prompt alone after changing its selected test consumers.",
-        "counterexample": "Both native Product Integrity runs first fail DOC semantic governance; reverse binding comparisons identify two stale pins, while the actual F4 and the guide remain unchanged.",
-        "oracle": "test/documentation-reticulum.test.mjs SEMANTIC_BLOB_DRIFT, exact Git tree and active reverse bindings",
+        "hypothesis": "Missing capture requires omission of an eligible RAW offer.",
+        "counterexample": "Historical PR171 positive and MF1.1 user report; WHR admits public RAW with no prior capture; passive offer list gives zero selection.",
+        "oracle": "test/oneshell-lara.test.mjs and MF1.5 scoped model",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The complete cumulative IAP appendices reject loss of positional and authenticated guide obligations on frozen F4.",
-        "counterexample": "Physical deletion, duplicate, negation, relocation, wrong owner rule and altered eligibility; neutral controls must preserve valid source.",
-        "oracle": "Exact isolated appendices executed in Node 22.16.0 on frozen F4 and authenticated guide: 264 lesions and 37 explicit neutral controls.",
+        "hypothesis": "Relational geometry preserves original aspect and rejects invalid containment.",
+        "counterexample": "Wrong dimensions, aspect, type, unit, containment, selected peer, binding or A must be rejected.",
+        "oracle": "test/oneshell-lara-adaptive-test.py; MF1.5 isolated 12 physical lesions",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "An over-budget mutation must cross the actual byte boundary independent of contraction, while valid padding remains neutral.",
-        "counterexample": "F4 7672 bytes plus 100 spaces is 7772 bytes, so the former fixed mutation is a valid source, not a budget violation. The old expectation is refuted.",
-        "oracle": "test/ikcp.test.mjs exact ASCII and UTF-8 byte boundary, scoped RAW and WHR negative controls",
-        "status": "REFUTED"
+        "hypothesis": "An isolated geometry match proves independent native visibility.",
+        "counterexample": "Occlusion and reflection can have equal geometry; caller capture cannot certify itself.",
+        "oracle": "Independent FIELD and existing WHR observer boundary",
+        "status": "BLOCKED_EXTERNAL"
       },
       {
-        "hypothesis": "Ordered OneShell regions and exact machine slots can be preserved without the historical Display ESITO wording.",
-        "counterexample": "Frozen F4 explicitly declares six regions, machine order, exact ESITO/A/machine B/receipts, while the old regex rejects it. A new comparator rejects reordered, duplicate, hidden, negated, moved and deleted order clauses and owner order lesions.",
-        "oracle": "test/oneshell-presentation-owner.test.mjs OS/2 physical policy counterexamples",
-        "status": "REFUTED"
+        "hypothesis": "Exact source and local evidence suffice for full candidate voting qualification.",
+        "counterexample": "Full candidate CI, native census and received package remain required.",
+        "oracle": "Existing voting CI, source successor, roadmap and census",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -613,115 +611,115 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep V0, or adopt aggressive F2. F4 is the single frozen bounded candidate retaining explicit authority and receipt fences.",
-      "risk": "Indirect consumers, candidate-native verification, exact delivered ZIP and independent FIELD remain open.",
-      "survivors": "All inherited H1-H6/K0-K5/F05/F06 gates, historical pins, WHR/1/AXON, CSBOMA, consent and original A.",
-      "stop_or_replan_reason": "Keep engineering open; no merge or promotion before exact native evidence and independent review.",
+      "alternative": "Keep historical WHR and F4 unchanged or add a new renderer; bounded reuse of existing owners selected after finite policy and geometry falsification.",
+      "risk": "Indirect consumers, cross-engine precision and independent native capture remain open; no authority or permission added.",
+      "survivors": "All inherited H1-H6/K0-K5/F05/F06 gates, exact A, WHR/AXON, CSBOMA, consent and source history.",
+      "stop_or_replan_reason": "Keep engineering open; exact native evidence and independent review remain required before promotion.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
+          "reason": "Delivered prompt and setup source change; requalify verified bootstrap.",
+          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
+            "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/e2e.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/documentation-reticulum.test.mjs"
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
+          "reason": "Delivered source lock and reader pins must be requalified in received archive.",
+          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
+            "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/e2e.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/documentation-reticulum.test.mjs"
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UPDATED",
-          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
+          "reason": "Prompt activates discovery and bounded composition while preserving other F4 clauses.",
+          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
+            "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/e2e.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/documentation-reticulum.test.mjs"
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs"
           ]
         },
         "ONESHELL": {
-          "decision": "UNKNOWN",
-          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
+          "decision": "UPDATED",
+          "reason": "Existing presentation owner clarifies geometry and observed result.",
+          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
+            "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/e2e.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/documentation-reticulum.test.mjs"
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UNKNOWN",
-          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
+          "decision": "UPDATED",
+          "reason": "Existing guide explains G2 capture and geometry scope.",
+          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
+            "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/e2e.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/documentation-reticulum.test.mjs"
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
-          "reason": "The delivered prompt changes; authenticated guide, presentation and runtime owners remain unchanged. Candidate native requalification required.",
-          "consumer_evidence": "Exact Git object readback and scoped IAP4 laboratory bundle; full candidate checkout and CI not yet executed by Host. Prior native governance and census success; 19/21 prior exact-head workflows, documentation pin failure corrected, full successor CI remains pending.",
+          "reason": "Coupled setup documents change; no direct diary behavior change, preserve opt-out and revocation tests.",
+          "consumer_evidence": "Frozen source readback, scoped laboratory carrier and oracle results; exact native candidate tests still pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
             "test/oneshell-lara.test.mjs",
+            "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/e2e.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/documentation-reticulum.test.mjs"
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs"
           ]
         }
       }
