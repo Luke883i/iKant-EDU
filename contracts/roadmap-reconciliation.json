@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "4cee35d50600d6eaad631cd2ab663eab7aaedbc2",
+  "base_head": "58bffaf89c7385f8f106c005df49ad0d61c0f41c",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized MF/2.3 semantic draft, cumulative GOLD 0897 and 007, local exact planner replay; native preparation not run.",
+  "origin": "Authorized README Product First R2 transplant, cumulative GOLD 073; connector-source replay and exact Git object readback, not native CI.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / MF2 Manifestation Closure",
-  "next_action": "Run authentic native roadmap prepare/verify and census on exact candidate; replay voting CI and received archive; independent fresh-handoff FIELD remains open.",
+  "selected": "ENGINEERING / E2:H2-H6 / README Product First R2",
+  "next_action": "Run native roadmap verification, census generation and voting CI on exact successor, qualify received ZIP and independent reader/FIELD without promotion.",
   "session": {
     "global": [],
     "reticulum": [],
@@ -67,6 +67,65 @@
         "covers": [
           "K1.REVIEW",
           "E2:H2-H6"
+        ]
+      },
+      {
+        "id": "README-R2-SOURCE",
+        "title": "Product-first and canonical startup projection",
+        "needs": [
+          "MF2-SOURCE",
+          "GOLD 073 verified"
+        ],
+        "status": "PROPOSED",
+        "owner": "README.md; project/PROMPT.md",
+        "scope": "Exact GOLD source candidate; 1792 whitespace tokens, 7995 UTF-8 prompt bytes; no parser, grant or native hook",
+        "positive": "Copyable exact startup, real paths, distinct surfaces, startup-only exception, scientific limits and evidence retained",
+        "negative": "Wrong trigger, appended substantive question, pre-runtime omission, wrong field, bypass or false admission",
+        "oracle": "test/readme-reticular.test.mjs; test/cognitive-documentation-contract.test.mjs",
+        "rollback": "Inverse six-file source delta; preserve live pin and prior installed instructions until explicitly updated",
+        "covers": [
+          "E2:H2-H6",
+          "E5",
+          "E6"
+        ]
+      },
+      {
+        "id": "README-R2-NATIVE",
+        "title": "Full consumer, governance and packaging qualification",
+        "needs": [
+          "README-R2-SOURCE"
+        ],
+        "status": "PROPOSED",
+        "owner": "Existing documentation, roadmap, census and handoff oracles",
+        "scope": "Nine isolated Node subtests and exact model replay; full authentic native CI pending",
+        "positive": "Exact reader pins, successor 51, canonical route preserved, full native suite and verified received ZIP",
+        "negative": "Stale source, omitted link, unsafe wording, false gap resolution, broken baseline, stale census or prompt drift",
+        "oracle": "test/documentation-reticulum.test.mjs; scripts/roadmap-alignment.mjs; scripts/architecture-census.mjs; inherited CI",
+        "rollback": "Reviewed inverse source change and regenerated governance on actual BASE",
+        "covers": [
+          "E5",
+          "E6",
+          "E2:H2-H6"
+        ]
+      },
+      {
+        "id": "README-R2-EXTERNAL",
+        "title": "Independent beginner and startup-only FIELD transfer",
+        "needs": [
+          "README-R2-NATIVE",
+          "MF2-EXTERNAL"
+        ],
+        "status": "BLOCKED_EXTERNAL",
+        "owner": "Independent reader/client and owner reviewer",
+        "scope": "No independent beginner study or actual new Host session performed",
+        "positive": "Fresh installed Project, exact trigger, no pending cognitive turn, correct gated ZIP path and native manifestation when eligible",
+        "negative": "Copying README is not installation; startup text wrongly dispatched; unsupported client, missing images or false proof",
+        "oracle": "Independent reader transfer, FIELD and K1.REVIEW",
+        "rollback": "Do not promote; retain recovery path and explicit limits",
+        "covers": [
+          "K1.REVIEW",
+          "E2:H2-H6",
+          "E5"
         ]
       }
     ]
@@ -154,6 +213,18 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:LOCAL:README-R2-EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:README-R2-NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:README-R2-SOURCE",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:LOCAL:VERIFY",
         "fields": []
       }
@@ -237,6 +308,18 @@
       },
       {
         "id": "REPO_ONLY:LOCAL:OPERATE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:README-R2-EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:README-R2-NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:README-R2-SOURCE",
         "fields": []
       },
       {
@@ -372,6 +455,24 @@
       "action": "KEEP_GAP",
       "reason": "Retain bounded MF2 proposal; no canonical route change or external acceptance.",
       "evidence": "Exact source proposal and scoped local replay; native preparation pending."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:README-R2-EXTERNAL",
+      "action": "KEEP_GAP",
+      "reason": "Retain R2 local proposal without changing the canonical obligation or claiming native or independent acceptance.",
+      "evidence": "Exact source GOLD, local isolated falsification and exact Git blob readback; full native CI pending."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:README-R2-NATIVE",
+      "action": "KEEP_GAP",
+      "reason": "Retain R2 local proposal without changing the canonical obligation or claiming native or independent acceptance.",
+      "evidence": "Exact source GOLD, local isolated falsification and exact Git blob readback; full native CI pending."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:README-R2-SOURCE",
+      "action": "KEEP_GAP",
+      "reason": "Retain R2 local proposal without changing the canonical obligation or claiming native or independent acceptance.",
+      "evidence": "Exact source GOLD, local isolated falsification and exact Git blob readback; full native CI pending."
     }
   ],
   "source_decisions": [],
@@ -519,72 +620,67 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "4cee35d50600d6eaad631cd2ab663eab7aaedbc2",
-    "previous_packet": "259491ab8bf05d3bc96c3a38c2d27384e9b1c800",
+    "base_head": "58bffaf89c7385f8f106c005df49ad0d61c0f41c",
+    "previous_packet": "8b7d54f3b1ea4f79ff404976323829b0819587cf",
     "changes": [
       {
+        "path": "README.md",
+        "before": "100644 blob b857b07130609f9990d8f5637cf2327d34df18da",
+        "after": "100644 blob ad56918b89956c76cc2a209a4336a30318cb131d"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 422736e995cf1343fa7604a8fe559fd399020b3d",
-        "after": "100644 blob aba926cc68b432bcd5488734453b44cb151ab412"
+        "before": "100644 blob aba926cc68b432bcd5488734453b44cb151ab412",
+        "after": "100644 blob c6f7dbc69435a97188fd5ad9a1e9abaec11f7842"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob d4832dc890caac3fc21d5350baccf9f4cf4e94d9",
-        "after": "100644 blob 8d1b83f440c7f491543674a4c17721228e4da037"
-      },
-      {
-        "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 4d9b1dcbcadf7acd38de381eacb90e7522690dcf",
-        "after": "100644 blob b68398eab843843578f387902558bffe5bc43ef5"
+        "before": "100644 blob 8d1b83f440c7f491543674a4c17721228e4da037",
+        "after": "100644 blob fad9c24f6a60a0cc926b2544d5d6199cfeb2a62c"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob 89ea57cd3d27b89d5fa713872dbc1a55e48aad11",
-        "after": "100644 blob 0a795dc5b19a838a5db2a89195a42edfd50da4d7"
+        "before": "100644 blob 0a795dc5b19a838a5db2a89195a42edfd50da4d7",
+        "after": "100644 blob b24254717fe7391c2dd81c43f33e46a598c7c444"
       },
       {
-        "path": "scripts/host-brand-plan.py",
-        "before": "100644 blob 04bcf1af6c670a213cce6cdaab026994c5aefa09",
-        "after": "100644 blob 86770ab0ceff22754e3cff76c43e05f0e2869129"
+        "path": "test/cognitive-documentation-contract.test.mjs",
+        "before": "100644 blob 0010901aa51e4b933a9bfbc5fe17ff52cffbacdb",
+        "after": "100644 blob b4562dbcbc0047aba13c9981cb1b1bbbde80ec0f"
       },
       {
-        "path": "test/oneshell-lara-adaptive-test.py",
-        "before": "100644 blob 57fe542bba03a38221941d515e50a51fa67ad837",
-        "after": "100644 blob 4b0367b26aee8574ff490bdfd0c4c6fff6f04f8b"
-      },
-      {
-        "path": "test/oneshell-lara.test.mjs",
-        "before": "100644 blob b98c1af8e2d293d1817ef376c99553f0bd79f2bb",
-        "after": "100644 blob 34a31ebb5cde1c8004a805fba85c9bde69f87f1a"
+        "path": "test/readme-reticular.test.mjs",
+        "before": "100644 blob 5026e2f63a529b5f19f5522d45f0d5c316301251",
+        "after": "100644 blob cd48a6281005ddca06f5323b30cc7e48dd710fb9"
       }
     ],
     "before_next": "ENGINEERING",
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Close the Host discovery/choice/trace loop with existing owners and no wire change.",
-    "before_assessment": "MF/1.5 has scoped human positive RAW witnesses but a later control omitted both originals; local review of discovery and draft was absent.",
-    "after_assessment": "Exact new planner blob locally executed: 128 matrix, 17 negative, 1 alternate, 2 CLI checks. Source and reader pins proposed; authentic native prepare/census and full CI NOT_RUN. Corrected affected-path sets against the exact knownImpact relation; the native roadmap verify step on the original head failed. Native rerun required.",
-    "next_action": "Run authentic native roadmap prepare/verify and census on exact candidate; replay voting CI and received archive; independent fresh-handoff FIELD remains open.",
-    "rollback": "Reviewed inverse of exact delta, regenerate governance; never alter live pin or replay.",
+    "intent": "Product-first onboarding and exact canonical startup, preserving scientific claims, MF/2, F4 and all global obligations.",
+    "before_assessment": "Merged PR190 provides MF/2, but the README opening and historical layout oracles obstruct a direct beginner journey; the long startup phrase needs an explicit non-turn exception.",
+    "after_assessment": "All six GOLD source blobs and the projected Git tree match exactly. Prior isolated 9/9 Node subtests, 69120 inherited bootstrap model cases and 120 routing cases are scoped. Source-derived roadmap pure function replay, native checkout/census/CI remain pending.",
+    "next_action": "Run native roadmap verification, census generation and voting CI on exact successor, qualify received ZIP and independent reader/FIELD without promotion.",
+    "rollback": "Review inverse six-file delta plus regenerated roadmap and census on actual base; do not mutate any live session or replay effects.",
     "falsifiers": [
       {
-        "hypothesis": "Caller projection can silently omit an offered eligible peer.",
-        "counterexample": "Missing choice, omitted peer, duplicate and wrong anchor rejected.",
-        "oracle": "Exact planner blob local fixture replay; inherited WHR tests extended",
+        "hypothesis": "The new beginner journey requires weakening scientific boundaries or historical facts.",
+        "counterexample": "Historical evidence and original destinations retained; source oracles reject false promotion, invalid links and missing gates.",
+        "oracle": "GOLD isolated README oracle and native documentation suite",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Local review proves actual native rendering.",
-        "counterexample": "Caller may omit checker or supply false observations; no native interception.",
-        "oracle": "Independent FIELD",
-        "status": "BLOCKED_EXTERNAL"
+        "hypothesis": "The canonical startup is treated as a cognitive request in the declared Host model.",
+        "counterexample": "Exact example non-turn, appended question ordinary routing, pending text and uncertainty retained in 120 modeled cases.",
+        "oracle": "GOLD routing model and test/readme-reticular.test.mjs",
+        "status": "REFUTED"
       },
       {
-        "hypothesis": "Exact source local evidence is full candidate CI.",
-        "counterexample": "Authentic prepare/census and voting suite still pending.",
-        "oracle": "Native roadmap and CI",
-        "status": "NOT_RUN"
+        "hypothesis": "Native Host manifestation and independent reader transfer are proven by a prompt and a local test.",
+        "counterexample": "No native parser or hook exists, no new independent FIELD is observed; authorization and rendering are separate.",
+        "oracle": "Fresh independent FIELD, K1.REVIEW",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -594,20 +690,20 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Compare 0897/007 and avoid new wire, renderer or state owner.",
-      "risk": "Self-declared discovery and draft can be bypassed by native Host; native source consumer qualification pending.",
-      "survivors": "All inherited H1-H6/K0-K5/F05/F06 gates, exact A, WHR/AXON, CSBOMA, consent and source history.",
-      "stop_or_replan_reason": "No promotion without exact native CI and independent FIELD.",
+      "alternative": "Compare 128 README variants and preserve existing owners; change two editorial tests, not global gates or renderer.",
+      "risk": "Prompt margin is five bytes; Host may misclassify startup or omit images; native consumer replay and independent reader transfer remain open.",
+      "survivors": "All inherited H1-H6/K0-K5/F05/F06 gates, exact A, WHR/AXON, MF/2, G2, CSBOMA, consent and source history.",
+      "stop_or_replan_reason": "No promotion without exact native CI and independent reader and FIELD evidence.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Requalify inherited consumer on received archive; no direct state or diary change.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
+          "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
@@ -615,16 +711,19 @@
             "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
             "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
+            "test/repository-simplification-contract.test.mjs",
+            "test/readme-reticular.test.mjs",
+            "test/cognitive-documentation-contract.test.mjs",
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Requalify inherited consumer on received archive; no direct state or diary change.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
+          "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
@@ -632,15 +731,17 @@
             "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
             "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
+            "test/repository-simplification-contract.test.mjs",
+            "test/readme-reticular.test.mjs",
+            "test/cognitive-documentation-contract.test.mjs",
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UPDATED",
-          "reason": "Mandatory MF/2 entry, original F4 atoms preserved.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
+          "reason": "Exact startup exception in prompt before substantive capture; no new grant or native hook.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
           "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
@@ -648,15 +749,17 @@
             "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
             "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
+            "test/repository-simplification-contract.test.mjs",
+            "test/readme-reticular.test.mjs",
+            "test/cognitive-documentation-contract.test.mjs",
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "ONESHELL": {
-          "decision": "UPDATED",
-          "reason": "Canonical examples and local review, unchanged wire.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
+          "decision": "UNKNOWN",
+          "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
           "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
@@ -664,15 +767,17 @@
             "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
             "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
+            "test/repository-simplification-contract.test.mjs",
+            "test/readme-reticular.test.mjs",
+            "test/cognitive-documentation-contract.test.mjs",
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UNKNOWN",
-          "reason": "Indirect dependency on the changed coupled Host setup documents; exact native consumer qualification pending, no direct guide edit.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
+          "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
           "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
@@ -680,15 +785,17 @@
             "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
             "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
+            "test/repository-simplification-contract.test.mjs",
+            "test/readme-reticular.test.mjs",
+            "test/cognitive-documentation-contract.test.mjs",
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
-          "reason": "Indirect dependency on coupled Host setup documents; no direct diary state or authority change; native checks pending.",
-          "consumer_evidence": "Exact source proposal and isolated planner fixture replay; native check pending.",
+          "reason": "Delivered source or coupled setup dependency changed; no direct owner edit, exact native consumer qualification required.",
+          "consumer_evidence": "Exact GOLD source and isolated scoped tests; native archive and voting CI remain pending.",
           "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
@@ -696,7 +803,10 @@
             "test/oneshell-lara-adaptive-test.py",
             "test/session-handoff.test.mjs",
             "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs"
+            "test/repository-simplification-contract.test.mjs",
+            "test/readme-reticular.test.mjs",
+            "test/cognitive-documentation-contract.test.mjs",
+            "test/progressive-bootstrap.test.mjs"
           ]
         }
       }
