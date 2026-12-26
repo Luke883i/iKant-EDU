@@ -2,6 +2,7 @@
 /** The K3 owner retains its independent physical mutation table. */
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
+import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {runNativePhysicalMutants} from './physical-counterexample-laboratory.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const mutants=[
@@ -29,14 +30,62 @@ const mutants=[
   anchor:'run: node scripts/k3-release-mutants.mjs',change:'run: echo NOT_EXECUTED',expect:'K3R S01'}
 ];
 
-const survivors=runNativePhysicalMutants({root,mutations:mutants,
+const run=(selected,observe)=>runNativePhysicalMutants({root,mutations:selected,observe,
  oracleTest:'test/k3-release-candidate.test.mjs',
  folders:['src','scripts','test','contracts','docs','project','assets','.github','checks'],
  // K1 joined composition also verifies these tracked build materials.
  files:['README.md','ontology.json','package.json','package-lock.json','.node-version','render.yaml'],
  tempPrefix:'ikant-k3-release-mutant-',expectedTests:7,gitFixture:true,
  timeoutMs:40000,maxBuffer:3000000});
-const result={schema:'ikant-k3-release-physical-mutations/1',total:mutants.length,
- killed:mutants.length-survivors.length,survivors};
-console.log(JSON.stringify(result,null,2));
-if(survivors.length)process.exitCode=1;
+// Keep the full native oracle in every isolated fixture. Only the order and
+// concurrency of independent mutations change; default remains serial.
+export function mergeK3Shards(groups,reports,allIds=mutants.map(m=>m.id)){
+ const assigned=groups.flat();
+ if(assigned.length!==allIds.length||new Set(assigned).size!==allIds.length||allIds.some(id=>!assigned.includes(id)))throw Error('K3_SHARD_COVERAGE');
+ if(!Array.isArray(reports)||reports.length!==groups.length)throw Error('K3_SHARD_CARDINALITY');
+ const seen=new Set(),survivors=[];
+ for(let i=0;i<groups.length;i++){
+  const expected=groups[i],r=reports[i];
+  if(!r||!Array.isArray(r.ids)||!Array.isArray(r.survivors)||r.ids.length!==expected.length||
+    r.ids.some((id,j)=>id!==expected[j]||seen.has(id)))throw Error('K3_SHARD_IDENTITY');
+  for(const id of r.ids)seen.add(id);
+  const failures=new Set();
+  for(const x of r.survivors){
+   if(!x||!expected.includes(x.id)||failures.has(x.id)||typeof x.status!=='string')throw Error('K3_SHARD_FAILURE_IDENTITY');
+   failures.add(x.id);survivors.push(x);
+  }
+  if(!Array.isArray(r.observations)||r.observations.length!==expected.length||r.observations.some((o,j)=>
+    !o||o.id!==expected[j]||o.status!==(r.survivors.find(x=>x.id===o.id)?.status??'KILLED')))
+   throw Error('K3_SHARD_NATIVE_OBSERVATION');
+ }
+ return survivors;
+}
+function shard(indices){
+ const selected=indices.map(i=>mutants[i]);
+ if(selected.some(x=>!x)||new Set(indices).size!==indices.length)throw Error('K3_SHARD_SELECTION');
+ const observations=[];
+ return {ids:selected.map(x=>x.id),survivors:run(selected,o=>observations.push(o)),observations};
+}
+function runWorker(indices){
+ return new Promise((resolve,reject)=>{
+  const worker=new Worker(new URL(import.meta.url),{workerData:indices});
+  let report,count=0;
+  worker.on('message',value=>{report=value;count++;});
+  worker.once('error',reject);
+  worker.once('exit',code=>{if(code!==0||count!==1)reject(Error('K3_SHARD_EXECUTION_INVALID'));else resolve(report);});
+ });
+}
+async function main(){
+ const args=process.argv.slice(2);
+ const workers=args.length===0?1:args.length===1&&/^--workers=[1-4]$/.test(args[0])?Number(args[0].at(-1)):0;
+ if(!workers)throw Error('K3_WORKERS_INVALID');
+ const indices=Array.from({length:workers},(_,i)=>mutants.map((_,j)=>j).filter(j=>j%workers===i));
+ const reports=workers===1?[shard(indices[0])]:await Promise.all(indices.map(runWorker));
+ const survivors=mergeK3Shards(indices.map(group=>group.map(i=>mutants[i].id)),reports);
+ const result={schema:'ikant-k3-release-physical-mutations/1',total:mutants.length,
+  killed:mutants.length-survivors.length,survivors};
+ console.log(JSON.stringify(result,null,2));
+ if(survivors.length)process.exitCode=1;
+}
+if(!isMainThread)parentPort.postMessage(shard(workerData));
+else if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();

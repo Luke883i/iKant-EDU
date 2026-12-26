@@ -1,25 +1,24 @@
-name: Reciprocal Knowledge Assurance
-on:
-  pull_request:
+# Five PR-only assurance families; common history executes once, independently of Product Integrity.
+name: Cognitive and Surface Assurance
+'on':
+  pull_request: null
 permissions:
   contents: read
 jobs:
   trajectory:
-    name: Native triangle and source provenance
+    name: Native triangle trajectory
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - name: Native longitudinal answers, scoped memory and provider boundaries
-        run: node --test test/knowledge-triangle.test.mjs
-      - name: Exact source successor oracles
-        run: node --test test/decision-control-contract.test.mjs test/repository-simplification-contract.test.mjs
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
+    - name: Native longitudinal answers, scoped memory and provider boundaries
+      run: node --test test/knowledge-triangle.test.mjs
   campaign:
     name: Three 100000-case native primitive domains
     runs-on: ubuntu-latest
@@ -27,35 +26,35 @@ jobs:
     outputs:
       summary: ${{ steps.run.outputs.summary }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - name: Matched abstraction, epistemology and memory campaign
-        id: run
-        run: |
-          node scripts/knowledge-triangle-campaign.mjs > "$RUNNER_TEMP/knowledge-triangle.json"
-          cat "$RUNNER_TEMP/knowledge-triangle.json"
-          node --input-type=commonjs - "$RUNNER_TEMP/knowledge-triangle.json" <<'NODE'
-          const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
-          const r=JSON.parse(fs.readFileSync(process.argv[2])),c=require('./contracts/knowledge-triangle.json');
-          assert.equal(c.authority,0);assert.equal(c.global_acceptance,false);assert.equal(c.logic,'AND');
-          assert.equal(c.edges.length,6);assert.equal(new Set(c.edges.map(e=>e.from+'>'+e.to)).size,6);
-          assert.ok(c.edges.every(e=>e.status==='NATIVE_ORACLE_PENDING'));
-          assert.equal(r.scenarios,300000);assert.equal(r.authority,0);assert.equal(r.base,c.base);
-          for(const k of ['A','E','M']){assert.equal(r.domains[k].cases,100000);assert.equal(r.domains[k].candidate_correct,100000);assert.equal(r.domains[k].losses,0);}
-          for(const [p,sha] of [['src/core.mjs',c.candidate_core_blob],[c.campaign.script,c.campaign.blob],[c.campaign.native_test.path,c.campaign.native_test.blob]])assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),sha);
-          fs.appendFileSync(process.env.GITHUB_OUTPUT,'summary='+['A','E','M'].map(k=>[k,r.domains[k].candidate_correct,r.domains[k].baseline_correct,r.domains[k].wins,r.domains[k].losses].join('/')).join('-')+'/'+r.digest+'\n');
-          NODE
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: knowledge-triangle-native-campaign
-          path: ${{ runner.temp }}/knowledge-triangle.json
-          retention-days: 7
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
+    - name: Matched abstraction, epistemology and memory campaign
+      id: run
+      run: |
+        node scripts/knowledge-triangle-campaign.mjs > "$RUNNER_TEMP/knowledge-triangle.json"
+        cat "$RUNNER_TEMP/knowledge-triangle.json"
+        node --input-type=commonjs - "$RUNNER_TEMP/knowledge-triangle.json" <<'NODE'
+        const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
+        const r=JSON.parse(fs.readFileSync(process.argv[2])),c=require('./contracts/knowledge-triangle.json');
+        assert.equal(c.authority,0);assert.equal(c.global_acceptance,false);assert.equal(c.logic,'AND');
+        assert.equal(c.edges.length,6);assert.equal(new Set(c.edges.map(e=>e.from+'>'+e.to)).size,6);
+        assert.ok(c.edges.every(e=>e.status==='NATIVE_ORACLE_PENDING'));
+        assert.equal(r.scenarios,300000);assert.equal(r.authority,0);assert.equal(r.base,c.base);
+        for(const k of ['A','E','M']){assert.equal(r.domains[k].cases,100000);assert.equal(r.domains[k].candidate_correct,100000);assert.equal(r.domains[k].losses,0);}
+        for(const [p,sha] of [['src/core.mjs',c.candidate_core_blob],[c.campaign.script,c.campaign.blob],[c.campaign.native_test.path,c.campaign.native_test.blob]])assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),sha);
+        fs.appendFileSync(process.env.GITHUB_OUTPUT,'summary='+['A','E','M'].map(k=>[k,r.domains[k].candidate_correct,r.domains[k].baseline_correct,r.domains[k].wins,r.domains[k].losses].join('/')).join('-')+'/'+r.digest+'\n');
+        NODE
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: knowledge-triangle-native-campaign
+        path: ${{ runner.temp }}/knowledge-triangle.json
+        retention-days: 7
   physical:
     name: Physical core lesions and exact restoration
     runs-on: ubuntu-latest
@@ -63,68 +62,68 @@ jobs:
     outputs:
       summary: ${{ steps.run.outputs.summary }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - name: Mutate native owners with independent expected outputs
-        id: run
-        run: |
-          node scripts/knowledge-triangle-campaign.mjs --falsify > "$RUNNER_TEMP/knowledge-triangle-mutations.json"
-          cat "$RUNNER_TEMP/knowledge-triangle-mutations.json"
-          node --input-type=commonjs -e 'const r=require(process.argv[1]);require("node:assert/strict").equal(r.killed,23);require("node:assert/strict").equal(r.restored,true);console.log("summary="+r.killed+"/"+r.total)' "$RUNNER_TEMP/knowledge-triangle-mutations.json" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: knowledge-triangle-physical-evidence
-          path: ${{ runner.temp }}/knowledge-triangle-mutations.json
-          retention-days: 7
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
+    - name: Mutate native owners with independent expected outputs
+      id: run
+      run: |
+        node scripts/knowledge-triangle-campaign.mjs --falsify > "$RUNNER_TEMP/knowledge-triangle-mutations.json"
+        cat "$RUNNER_TEMP/knowledge-triangle-mutations.json"
+        node --input-type=commonjs -e 'const r=require(process.argv[1]);require("node:assert/strict").equal(r.killed,23);require("node:assert/strict").equal(r.restored,true);console.log("summary="+r.killed+"/"+r.total)' "$RUNNER_TEMP/knowledge-triangle-mutations.json" >> "$GITHUB_OUTPUT"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: knowledge-triangle-physical-evidence
+        path: ${{ runner.temp }}/knowledge-triangle-mutations.json
+        retention-days: 7
   census:
     name: Architecture receipt from authentic checkout
     runs-on: ubuntu-latest
     outputs:
       summary: ${{ steps.census.outputs.summary }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - name: Generate and verify receipt in runner workspace only
-        id: census
-        run: |
-          node scripts/architecture-census.mjs --write
-          node scripts/architecture-census.mjs --check
-          cat contracts/architecture-census-receipt.json
-          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("summary="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns,r.census_sha256,r.strategy_sha256].join("/"))' >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: knowledge-triangle-architecture-receipt
-          path: contracts/architecture-census-receipt.json
-          retention-days: 7
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 1
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
+    - name: Generate and verify receipt in runner workspace only
+      id: census
+      run: |
+        node scripts/architecture-census.mjs --write
+        node scripts/architecture-census.mjs --check
+        cat contracts/architecture-census-receipt.json
+        node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("summary="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns,r.census_sha256,r.strategy_sha256].join("/"))' >> "$GITHUB_OUTPUT"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: knowledge-triangle-architecture-receipt
+        path: contracts/architecture-census-receipt.json
+        retention-days: 7
   census-witness:
     needs: census
-    name: "Architecture receipt ${{ needs.census.outputs.summary }}"
+    name: Architecture receipt ${{ needs.census.outputs.summary }}
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'Generated source receipt only; committed receipt and inherited CI must separately pass.'
+    - run: echo 'Generated source receipt only; committed receipt and inherited CI must separately pass.'
   campaign-witness:
     needs: campaign
-    name: "Native domains candidate/baseline/win/loss ${{ needs.campaign.outputs.summary }}"
+    name: Native domains candidate/baseline/win/loss ${{ needs.campaign.outputs.summary }}
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'Finite generated primitive fixtures, not independent utility.'
+    - run: echo 'Finite generated primitive fixtures, not independent utility.'
   physical-witness:
     needs: physical
-    name: "Core lesions ${{ needs.physical.outputs.summary }}"
+    name: Core lesions ${{ needs.physical.outputs.summary }}
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'Native physical lesions in isolated module copies.'
+    - run: echo 'Native physical lesions in isolated module copies.'
   completion:
     name: CRI evidence lattice and same-input causal alternatives
     runs-on: ubuntu-latest
@@ -133,42 +132,412 @@ jobs:
       summary: ${{ steps.factorial.outputs.summary }}
       lesions: ${{ steps.assurance.outputs.summary }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - name: Native CRI obligation and diagnostic counterexamples
-        run: |
-          node scripts/recurrent-integral-completion.mjs
-          node --test test/cri-completion.test.mjs
-      - name: Physical assurance lesions and restoration
-        id: assurance
-        run: |
-          node scripts/recurrent-integral-completion.mjs --falsify > "$RUNNER_TEMP/cri-assurance.json"
-          cat "$RUNNER_TEMP/cri-assurance.json"
-          node --input-type=commonjs -e 'const r=require(process.argv[1]);require("node:assert/strict").equal(r.killed,9);console.log("summary="+r.killed+"/"+r.total)' "$RUNNER_TEMP/cri-assurance.json" >> "$GITHUB_OUTPUT"
-      - name: Actual eight-arm factorial and recurrent core trajectory
-        id: factorial
-        run: |
-          node scripts/knowledge-triangle-factorial.mjs > "$RUNNER_TEMP/cri-factorial.json"
-          node scripts/recurrent-integral-completion.mjs --factorial "$RUNNER_TEMP/cri-factorial.json" > "$RUNNER_TEMP/cri-completion.json"
-          cat "$RUNNER_TEMP/cri-completion.json"
-          node --input-type=commonjs -e 'const r=require(process.argv[1]);console.log("summary="+[r.factorial_turns,r.longitudinal_turns,r.local_correct.join("-"),r.critical_false_derivation.join("-"),r.interactions.interaction_AEM.sum,r.report_digest].join("/"))' "$RUNNER_TEMP/cri-completion.json" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: cri-native-causal-and-assurance-evidence
-          path: |
-            ${{ runner.temp }}/cri-factorial.json
-            ${{ runner.temp }}/cri-completion.json
-            ${{ runner.temp }}/cri-assurance.json
-          retention-days: 7
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
+    - name: Native CRI obligation and diagnostic counterexamples
+      run: |
+        node scripts/recurrent-integral-completion.mjs
+        node --test test/cri-completion.test.mjs
+    - name: Physical assurance lesions and restoration
+      id: assurance
+      run: |
+        node scripts/recurrent-integral-completion.mjs --falsify > "$RUNNER_TEMP/cri-assurance.json"
+        cat "$RUNNER_TEMP/cri-assurance.json"
+        node --input-type=commonjs -e 'const r=require(process.argv[1]);require("node:assert/strict").equal(r.killed,9);console.log("summary="+r.killed+"/"+r.total)' "$RUNNER_TEMP/cri-assurance.json" >> "$GITHUB_OUTPUT"
+    - name: Actual eight-arm factorial and recurrent core trajectory
+      id: factorial
+      run: |
+        node scripts/knowledge-triangle-factorial.mjs > "$RUNNER_TEMP/cri-factorial.json"
+        node scripts/recurrent-integral-completion.mjs --factorial "$RUNNER_TEMP/cri-factorial.json" > "$RUNNER_TEMP/cri-completion.json"
+        cat "$RUNNER_TEMP/cri-completion.json"
+        node --input-type=commonjs -e 'const r=require(process.argv[1]);console.log("summary="+[r.factorial_turns,r.longitudinal_turns,r.local_correct.join("-"),r.critical_false_derivation.join("-"),r.interactions.interaction_AEM.sum,r.report_digest].join("/"))' "$RUNNER_TEMP/cri-completion.json" >> "$GITHUB_OUTPUT"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: cri-native-causal-and-assurance-evidence
+        path: |
+          ${{ runner.temp }}/cri-factorial.json
+          ${{ runner.temp }}/cri-completion.json
+          ${{ runner.temp }}/cri-assurance.json
+        retention-days: 7
   completion-witness:
     needs: completion
-    name: "CRI local contrasts ${{ needs.completion.outputs.summary }} assurance ${{ needs.completion.outputs.lesions }}"
+    name: CRI local contrasts ${{ needs.completion.outputs.summary }} assurance ${{ needs.completion.outputs.lesions }}
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'Local causal contrasts; independent utility, scientific emergence and release remain blocked.'
+    - run: echo 'Local causal contrasts; independent utility, scientific emergence and release remain blocked.'
+  functional-access--native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    outputs:
+      issue: ${{ steps.oracles.outputs.issue }}
+      mutants: ${{ steps.mutants.outputs.summary }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
+    - run: npm ci --ignore-scripts
+    - name: Paired native access, offline package and authority
+      id: oracles
+      shell: bash
+      run: |
+        set +e
+        node --test test/functional-access.test.mjs test/surface-unification.test.mjs test/central-self-handoff-coherence.test.mjs test/canonical-roadmap.test.mjs test/m1-parity.test.mjs > "$RUNNER_TEMP/access.log" 2>&1
+        rc=$?
+        cat "$RUNNER_TEMP/access.log"
+        issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/access.log" | cut -c 1-140)"
+        detail="$(grep -m1 'error:' "$RUNNER_TEMP/access.log" | tr -cd '[:print:]' | cut -c 1-100)"
+        printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+        exit "$rc"
+    - name: Physical functional access falsification
+      id: mutants
+      shell: bash
+      run: |
+        node --input-type=module <<'NODE'
+        import assert from 'node:assert/strict';
+        import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+        import {spawnSync} from 'node:child_process';
+        const path='src/session-chat.mjs',original=readFileSync(path,'utf8');
+        const attacks=[
+          ['preview',"executed:false,authorization:'TRUSTED_USER_ACTION_REQUIRED'","executed:true,authorization:'TRUSTED_USER_ACTION_REQUIRED'",'Access reads:'],
+          ['ack',"input.ack!=='CALLER_REQUESTED_LOCAL_READ_ONLY'","false",'Access reads:'],
+          ['gate','if(advanced&&!allowAdvanced)','if(false)','Access denial:'],
+          ['feedback','if(a.feedback!=null&&!allowFeedback)','if(false)','Access denial:'],
+          ['memory','if(a.shareMemory===true&&!allowProviderMemory)','if(false)','Access denial:'],
+          ['media','media:a.media??null,shareMediaWithProvider:a.shareMedia===true','media:null,shareMediaWithProvider:a.shareMedia===true','Access advanced:'],
+          ['retry','if(prior.fingerprint!==advancedFingerprint(a))','if(false)','Access advanced:']
+        ];
+        const run=pattern=>spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,'test/functional-access.test.mjs'],{encoding:'utf8',timeout:120000,maxBuffer:2**20});
+        const outcomes=[];
+        try{
+          for(const [id,old,next,pattern] of attacks){
+            const good=run(pattern);assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+            assert.equal(original.split(old).length,2,'MUTANT_ANCHOR:'+id);
+            writeFileSync(path,original.replace(old,next));
+            assert.equal(spawnSync(process.execPath,['--check',path]).status,0,'INVALID_SYNTAX');
+            const bad=run(pattern);
+            const killed=!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes(pattern)&&/# fail [1-9]/.test(bad.stdout);
+            outcomes.push(id+':'+(killed?'KILLED':'SURVIVED'));
+            writeFileSync(path,original);
+          }
+        }finally{writeFileSync(path,original);}
+        appendFileSync(process.env.GITHUB_OUTPUT,'summary='+outcomes.join(' ')+'\n');
+        console.log(outcomes.join(' '));assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+        NODE
+    name: functional-access / native
+  functional-access--witness:
+    needs: functional-access--native
+    if: always()
+    name: Access native / ${{ needs.functional-access--native.outputs.issue }} / ${{ needs.functional-access--native.outputs.mutants
+      }}
+    runs-on: ubuntu-latest
+    steps:
+    - run: echo 'Native job is voting; local access is not external platform acceptance.'
+  memory-ranking--native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      paired: ${{ steps.ranking.outputs.paired }}
+      issue: ${{ steps.ranking.outputs.issue }}
+      mutants: ${{ steps.mutants.outputs.summary }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
+    - run: npm ci --ignore-scripts
+    - name: Pinned predecessor, native turn and paired ranking oracle
+      id: ranking
+      shell: bash
+      run: |
+        set +e
+        node --test test/memory-ranking.test.mjs > "$RUNNER_TEMP/ranking.log" 2>&1
+        rc=$?
+        cat "$RUNNER_TEMP/ranking.log"
+        printf 'paired=%s\n' "$(grep -m1 'RANKING_PAIRED ' "$RUNNER_TEMP/ranking.log" | sed 's/.*RANKING_PAIRED //')" >> "$GITHUB_OUTPUT"
+        printf 'issue=%s\n' "$(grep -m1 '^not ok ' "$RUNNER_TEMP/ranking.log" | tr -cd '[:print:]' | cut -c 1-160)" >> "$GITHUB_OUTPUT"
+        exit "$rc"
+    - name: Physical falsification of ranking, membership and ablation boundaries
+      id: mutants
+      shell: bash
+      run: |
+        node --input-type=module <<'NODE'
+        import assert from 'node:assert/strict';
+        import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+        import {spawnSync} from 'node:child_process';
+        const path='src/core.mjs',original=readFileSync(path,'utf8');
+        const attacks=[
+          ['rank','const ordered=[...equivalent,...contradictory];','const ordered=slots;','Ranking native:'],
+          ['membership','slots.forEach(({index},i)=>{selected[index]=ordered[i].hit;});','selected.splice(0,selected.length,...ordered.map(x=>x.hit));','Ranking native:'],
+          ['ablation','if(!ablateGraph){\n    const slots','if(true){\n    const slots','Ranking preservation:']
+        ];
+        const run=pattern=>spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,'test/memory-ranking.test.mjs'],{encoding:'utf8',timeout:120000,maxBuffer:2**20});
+        const outcomes=[];
+        try{
+          for(const [id,old,next,pattern] of attacks){
+            const good=run(pattern);assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+            assert.equal(original.split(old).length,2,'MUTANT_ANCHOR:'+id);
+            writeFileSync(path,original.replace(old,next));
+            assert.equal(spawnSync(process.execPath,['--check',path]).status,0,'INVALID_SYNTAX');
+            const bad=run(pattern);
+            const killed=!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes(pattern)&&/# fail [1-9]/.test(bad.stdout);
+            outcomes.push(id+':'+(killed?'KILLED':'SURVIVED'));
+            writeFileSync(path,original);
+          }
+        }finally{writeFileSync(path,original);}
+        appendFileSync(process.env.GITHUB_OUTPUT,'summary='+outcomes.join(' ')+'\n');
+        console.log(outcomes.join(' '));assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+        NODE
+    name: memory-ranking / native
+  memory-ranking--native-witness:
+    needs:
+    - memory-ranking--native
+    - historical-source
+    if: always()
+    name: Ranking paired ${{ needs.memory-ranking--native.outputs.paired }} / issue ${{ needs.memory-ranking--native.outputs.issue
+      }} / consumer ${{ needs.historical-source.result }} / mutants ${{ needs.memory-ranking--native.outputs.mutants }}
+    runs-on: ubuntu-latest
+    steps:
+    - run: echo 'Native ranking and common historical job both vote via Cognitive and Surface AND.'
+  memory-ranking--census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      digest: ${{ steps.receipt.outputs.digest }}
+      strategy: ${{ steps.receipt.outputs.strategy }}
+      counts: ${{ steps.receipt.outputs.counts }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 1
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
+    - name: Generate actual checkout census
+      id: receipt
+      run: |
+        node scripts/architecture-census.mjs --write
+        node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("digest="+r.census_sha256+"\nstrategy="+r.strategy_sha256+"\ncounts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
+  memory-ranking--census-witness:
+    needs: memory-ranking--census
+    name: Census ${{ needs.memory-ranking--census.outputs.counts }} ${{ needs.memory-ranking--census.outputs.digest }} ${{
+      needs.memory-ranking--census.outputs.strategy }}
+    runs-on: ubuntu-latest
+    steps:
+    - run: echo 'Source receipt, not external approval.'
+  proposition-composition--native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      propositions: ${{ steps.oracle.outputs.propositions }}
+      runtime: ${{ steps.oracle.outputs.runtime }}
+      issue: ${{ steps.oracle.outputs.issue }}
+      mutants: ${{ steps.mutants.outputs.summary }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
+    - run: npm ci --ignore-scripts
+    - name: Pinned predecessor and frozen native composition oracle
+      id: oracle
+      shell: bash
+      run: |
+        set +e
+        node --test test/proposition-composition.test.mjs > "$RUNNER_TEMP/composition.log" 2>&1
+        rc=$?
+        cat "$RUNNER_TEMP/composition.log"
+        for name in PROPOSITIONS RUNTIME; do
+          printf '%s=%s\n' "${name,,}" "$(grep -m1 "COMPOSITION_${name} " "$RUNNER_TEMP/composition.log" | sed "s/.*COMPOSITION_${name} //")" >> "$GITHUB_OUTPUT"
+        done
+        issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/composition.log" | cut -c 1-140)"
+        detail="$(grep -m1 'error:' "$RUNNER_TEMP/composition.log" | tr -cd '[:print:]' | cut -c 1-100)"
+        printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+        exit "$rc"
+    - name: Physical source falsification
+      id: mutants
+      shell: bash
+      run: |
+        node --input-type=module <<'NODE'
+        import assert from 'node:assert/strict';
+        import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+        import {spawnSync} from 'node:child_process';
+        const path='src/faculties.mjs',original=readFileSync(path,'utf8');
+        const attacks=[
+          ['risk','|faces (?:the )?possibility of a cash shortage|may run short of cash','', 'Composition positive:'],
+          ['revocation','|has (?:removed|cancelled) the (?:previously granted access|access permission)','', 'Composition positive:'],
+          ['polarity',"else if(predicate==='faces no possibility of a cash shortage'){negative=true;","else if(predicate==='faces no possibility of a cash shortage'){negative=false;",'Composition positive:'],
+          ['scope',"if(q.entity!==s.entity)return 'DISTINCT_ENTITY';","if(false)return 'DISTINCT_ENTITY';",'Composition negative:']
+        ];
+        const run=pattern=>spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,'test/proposition-composition.test.mjs'],{encoding:'utf8',timeout:120000,maxBuffer:2**20});
+        const outcomes=[];
+        try{
+          for(const [id,old,next,pattern] of attacks){
+            const good=run(pattern);assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+            assert.equal(original.split(old).length,2,'MUTANT_ANCHOR:'+id);
+            writeFileSync(path,original.replace(old,next));
+            assert.equal(spawnSync(process.execPath,['--check',path]).status,0,'INVALID_SYNTAX');
+            const bad=run(pattern);
+            const killed=!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes(pattern)&&/# fail [1-9]/.test(bad.stdout);
+            outcomes.push(id+':'+(killed?'KILLED':'SURVIVED'));
+            writeFileSync(path,original);
+          }
+        }finally{writeFileSync(path,original);}
+        appendFileSync(process.env.GITHUB_OUTPUT,'summary='+outcomes.join(' ')+'\n');
+        console.log(outcomes.join(' '));assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+        NODE
+    name: proposition-composition / native
+  proposition-composition--witness:
+    needs: proposition-composition--native
+    if: always()
+    name: Composition P ${{ needs.proposition-composition--native.outputs.propositions }} R ${{ needs.proposition-composition--native.outputs.runtime
+      }} / ${{ needs.proposition-composition--native.outputs.issue }} / ${{ needs.proposition-composition--native.outputs.mutants
+      }}
+    runs-on: ubuntu-latest
+    steps:
+    - run: echo 'Paired historical geometry; native job remains voting.'
+  surface-unification--native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      issue: ${{ steps.oracles.outputs.issue }}
+      mutants: ${{ steps.mutants.outputs.summary }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
+    - run: npm ci --ignore-scripts
+    - name: Native paired K2, actual offline ZIP and authority
+      id: oracles
+      shell: bash
+      run: |
+        set +e
+        node --test test/surface-unification.test.mjs test/m1-parity.test.mjs test/k2-session-handoff.test.mjs > "$RUNNER_TEMP/surface.log" 2>&1
+        rc=$?
+        cat "$RUNNER_TEMP/surface.log"
+        issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/surface.log" | cut -c 1-140)"
+        detail="$(grep -m1 'error:' "$RUNNER_TEMP/surface.log" | tr -cd '[:print:]' | cut -c 1-100)"
+        printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+        exit "$rc"
+    - name: Physical falsification of local gate, shared command, provenance and listing
+      id: mutants
+      shell: bash
+      run: |
+        node --input-type=module <<'NODE'
+        import assert from 'node:assert/strict';
+        import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+        import {spawnSync} from 'node:child_process';
+        const path='src/server.mjs',original=readFileSync(path,'utf8');
+        const attacks=[
+          ['gate','allowLocalK2===true?createSessionChatRuntime','true?createSessionChatRuntime','Surface default:'],
+          ['owner','const observed=await localK2(a);','const observed=await localK2({...a,session:"wrong_scope"});','Surface K2:'],
+          ['origin',"// The command owner is reused, not a second transaction or state writer.\n      return Object.freeze({...observed,origin:'LOCAL_MCP_SOFTWARE',mcp_invoked:true});","// The command owner is reused, not a second transaction or state writer.\n      return Object.freeze({...observed,origin:'SESSION_CHAT_LOCAL_NODE',mcp_invoked:false});",'Surface K2:'],
+          ['catalog','const availableTools=localK2?[...TOOLS,LOCAL_K2_TOOL]:TOOLS;','const availableTools=TOOLS;','Surface K2:']
+        ];
+        const run=pattern=>spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,'test/surface-unification.test.mjs'],{encoding:'utf8',timeout:120000,maxBuffer:2**20});
+        const outcomes=[];
+        try{
+          for(const [id,old,next,pattern] of attacks){
+            const good=run(pattern);assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+            assert.equal(original.split(old).length,2,'MUTANT_ANCHOR:'+id);
+            writeFileSync(path,original.replace(old,next));
+            assert.equal(spawnSync(process.execPath,['--check',path]).status,0,'INVALID_SYNTAX');
+            const bad=run(pattern);
+            const killed=!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes(pattern)&&/# fail [1-9]/.test(bad.stdout);
+            outcomes.push(id+':'+(killed?'KILLED':'SURVIVED'));
+            writeFileSync(path,original);
+          }
+        }finally{writeFileSync(path,original);}
+        appendFileSync(process.env.GITHUB_OUTPUT,'summary='+outcomes.join(' ')+'\n');
+        console.log(outcomes.join(' '));assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+        NODE
+    name: surface-unification / native
+  surface-unification--witness:
+    needs: surface-unification--native
+    if: always()
+    name: Surface native / ${{ needs.surface-unification--native.outputs.issue }} / ${{ needs.surface-unification--native.outputs.mutants
+      }}
+    runs-on: ubuntu-latest
+    steps:
+    - run: echo 'Native job is voting; local parity not public acceptance.'
+  historical-source:
+    name: Historical Source Assurance
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version-file: .node-version
+    - run: npm ci --ignore-scripts
+    - name: Exact source successor and decision control oracles
+      run: node --test test/repository-simplification-contract.test.mjs test/decision-control-contract.test.mjs
+  cognitive-surface-and:
+    name: Cognitive and Surface AND
+    needs:
+    - trajectory
+    - campaign
+    - physical
+    - census
+    - completion
+    - functional-access--native
+    - memory-ranking--native
+    - memory-ranking--census
+    - proposition-composition--native
+    - surface-unification--native
+    - historical-source
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+    - name: Require every native producer to succeed
+      shell: bash
+      env:
+        VOTE_0: ${{ needs.trajectory.result }}
+        VOTE_1: ${{ needs.campaign.result }}
+        VOTE_2: ${{ needs.physical.result }}
+        VOTE_3: ${{ needs.census.result }}
+        VOTE_4: ${{ needs.completion.result }}
+        VOTE_5: ${{ needs.functional-access--native.result }}
+        VOTE_6: ${{ needs.memory-ranking--native.result }}
+        VOTE_7: ${{ needs.memory-ranking--census.result }}
+        VOTE_8: ${{ needs.proposition-composition--native.result }}
+        VOTE_9: ${{ needs.surface-unification--native.result }}
+        VOTE_10: ${{ needs.historical-source.result }}
+      run: |
+        set -euo pipefail
+        printf '%s: %s\n' 'trajectory' "${VOTE_0:-missing}"; test "${VOTE_0:-missing}" = success
+        printf '%s: %s\n' 'campaign' "${VOTE_1:-missing}"; test "${VOTE_1:-missing}" = success
+        printf '%s: %s\n' 'physical' "${VOTE_2:-missing}"; test "${VOTE_2:-missing}" = success
+        printf '%s: %s\n' 'census' "${VOTE_3:-missing}"; test "${VOTE_3:-missing}" = success
+        printf '%s: %s\n' 'completion' "${VOTE_4:-missing}"; test "${VOTE_4:-missing}" = success
+        printf '%s: %s\n' 'functional-access--native' "${VOTE_5:-missing}"; test "${VOTE_5:-missing}" = success
+        printf '%s: %s\n' 'memory-ranking--native' "${VOTE_6:-missing}"; test "${VOTE_6:-missing}" = success
+        printf '%s: %s\n' 'memory-ranking--census' "${VOTE_7:-missing}"; test "${VOTE_7:-missing}" = success
+        printf '%s: %s\n' 'proposition-composition--native' "${VOTE_8:-missing}"; test "${VOTE_8:-missing}" = success
+        printf '%s: %s\n' 'surface-unification--native' "${VOTE_9:-missing}"; test "${VOTE_9:-missing}" = success
+        printf '%s: %s\n' 'historical-source' "${VOTE_10:-missing}"; test "${VOTE_10:-missing}" = success

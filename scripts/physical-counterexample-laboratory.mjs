@@ -20,13 +20,15 @@ const namedTap=(stdout,kind,oracle)=>String(stdout??'').split('\n').some(line=>{
  * Git mode creates a synthetic local history for tests that require clean HEAD.
  */
 export function runNativePhysicalMutants({root,mutations,oracleTest,folders,files,
- tempPrefix,expectedTests=null,patterned=false,gitFixture=false,copyCI=false,timeoutMs=40000,maxBuffer=3000000}){
+ tempPrefix,expectedTests=null,patterned=false,gitFixture=false,copyCI=false,timeoutMs=40000,maxBuffer=3000000,observe=null}){
+ if(observe!==null&&typeof observe!=='function')throw Error('MUTATION_OBSERVER_INVALID');
  const survivors=[];
  const env=Object.fromEntries(Object.entries(process.env).filter(([key])=>key!=='NODE_TEST_CONTEXT'));
  const run=(dir,command,args)=>spawnSync(command,args,{cwd:dir,encoding:'utf8',timeout:timeoutMs,maxBuffer,env});
  const git=(dir,...args)=>run(dir,'git',args);
  for(const m of mutations){
   const dir=mkdtempSync(join(tmpdir(),tempPrefix));
+  const before=survivors.length;let detected=false;
   try{
    for(const folder of folders)cpSync(join(root,folder),join(dir,folder),{recursive:true});
    for(const file of files){mkdirSync(dirname(join(dir,file)),{recursive:true});cpSync(join(root,file),join(dir,file));}
@@ -61,8 +63,14 @@ export function runNativePhysicalMutants({root,mutations,oracleTest,folders,file
    if(negative.error||typeof negative.status!=='number'||negative.status===0||!named||
       (expectedTests!==null&&!negative.stdout.includes('# tests '+expectedTests)))
     survivors.push({id:m.id,status:'SURVIVED_OR_WRONG_ORACLE'});
+   else detected=true;
   }catch(e){survivors.push({id:m.id,status:'FIXTURE_ERROR',detail:String(e).slice(0,180)});}
-  finally{rmSync(dir,{recursive:true,force:true});}
+  finally{
+   rmSync(dir,{recursive:true,force:true});
+   // A selected ID is not a native observation. Emit only after the actual
+   // fixture attempt, and never turn a missing outcome into a kill.
+   if(observe)observe({id:m.id,status:detected&&survivors.length===before?'KILLED':survivors.length===before?'INVALID_EXECUTION':survivors.at(-1).status});
+  }
  }
  return survivors;
 }
