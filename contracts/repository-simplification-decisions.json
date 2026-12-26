@@ -10174,6 +10174,17 @@
           }
         },
         {
+          "path": "test/oneshell-presentation-owner.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "7e06cd94e6c29dc578247a5be8b3bd012382428e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f9f133fdb637a0ff7887a603ad888251333ac7be"
+          }
+        },
+        {
           "path": "test/readme-reticular.test.mjs",
           "before": {
             "mode": "100644",
