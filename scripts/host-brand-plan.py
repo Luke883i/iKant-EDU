@@ -1181,6 +1181,29 @@ def whr_how(what,scope,choices,*,surface,blocked=False,fences=()):
 def whr_same_how(old,new):
     return old['what_sha256']==new['what_sha256'] and old['binding']==new['binding'] and old['choices']==new['choices'] and all((a is None and b is None) or (a is not None and b is not None and whr_route_id(a)==whr_route_id(b)) for a,b in ((old['selected'][r],new['selected'][r]) for r in ADAPTIVE_ROLES))
 
+# G2 capture is a measured geometry extension, not a new grant/profile or native observer.
+WHR_G2_MATCHES=('WHR_G2_FULL_MATCH_OBSERVER_UNATTESTED','WHR_G2_PARTIAL_MATCH_OBSERVER_UNATTESTED','WHR_G2_NO_SELECTED_OBSERVER_UNATTESTED')
+WHR_G2_CHANNEL='NATIVE_CLIENT_CAPTURE_G2'
+
+def _whr_g2_geometry(role, geometry):
+    """CSS px; dedicated inner container and painted content relative to it.
+    Only geometry numbers are normalized. One layout quantum (1/64 CSS px)
+    is a candidate dimension budget, not permission to clip or stretch.
+    """
+    from fractions import Fraction
+    if type(geometry) is not dict or set(geometry)!={'unit','container','content'} or geometry['unit']!='CSS_PX':return False
+    cell=geometry['container']; image=geometry['content']
+    if type(cell) is not list or len(cell)!=2 or type(image) is not list or len(image)!=4:return False
+    # Bounds before conversion reject booleans, nonfinite, enormous ints and strings.
+    if any(type(n) not in (int,float) or not 0<=n<=64 for n in cell+image):return False
+    cw,ch,x,y,w,h=map(lambda n:Fraction(str(n)),cell+image)
+    if min(cw,ch,w,h)<=0:return False
+    px=Fraction(role['display_px']);nw,nh=role['natural'];eps=Fraction(1,64)
+    ideal=px*nh/nw
+    return (abs(cw-px)<=eps and ch<=px+eps and abs(w-px)<=eps
+            and abs(h-ideal)<=eps and abs(h-w*nh/nw)<=eps
+            and x+w<=cw and y+h<=ch)
+
 def whr_result(what,how,capture):
     """Normalized result comparator. No caller-supplied observer flag can vote
     for independent client visibility. Method is not a visual invariant.
@@ -1188,9 +1211,19 @@ def whr_result(what,how,capture):
     if type(how) is not dict or how.get('schema')!='ikant-whr-how/1' or how.get('what_sha256')!=_bridge_hash(what):return 'WHR_RESULT_SCOPE_REFUTED'
     if capture is None:return 'WHR_RESULT_NOT_OBSERVED'
     expected_binding={**how['binding'],'what_sha256':_bridge_hash(what),'how_sha256':_bridge_hash(how)}
-    if type(capture) is not dict or set(capture)!={'binding','channel','view','layout','images','overflow'} or capture['binding']!=expected_binding or capture['channel']!='NATIVE_CLIENT_CAPTURE' or capture['overflow'] is not False:return 'WHR_RESULT_SCOPE_REFUTED'
+    if type(capture) is not dict or set(capture)!={'binding','channel','view','layout','images','overflow'} or capture['binding']!=expected_binding or capture['channel'] not in ('NATIVE_CLIENT_CAPTURE',WHR_G2_CHANNEL) or capture['overflow'] is not False:return 'WHR_RESULT_SCOPE_REFUTED'
     if _bridge_hash(capture['view'])!=_bridge_hash(what['view']) or _bridge_hash(capture['layout'])!=_bridge_hash(what['layout']):return 'WHR_RESULT_SEMANTICS_REFUTED'
     expected=[dict(role=r['role'],anchor=r['anchor'],asset_sha256=r['asset_sha256'],natural=r['natural'],geometry=[r['display_px']]*2,loaded=True,visible=True,alt_fallback=False,first=True,inside=True) for r in what['roles'] if how['selected'][r['role']] is not None]
+    if capture['channel']==WHR_G2_CHANNEL:
+        images=capture['images'];roles=[r for r in what['roles'] if how['selected'][r['role']] is not None]
+        if type(images) is not list or len(images)!=len(expected):return 'WHR_RESULT_IMAGES_REFUTED'
+        for observed,reference,role in zip(images,expected,roles):
+            if type(observed) is not dict or set(observed)!=set(reference) or not _whr_g2_geometry(role,observed['geometry']):return 'WHR_RESULT_IMAGES_REFUTED'
+            try:
+                if _bridge_hash({k:v for k,v in observed.items() if k!='geometry'})!=_bridge_hash({k:v for k,v in reference.items() if k!='geometry'}):return 'WHR_RESULT_IMAGES_REFUTED'
+            except (TypeError,ValueError,OverflowError):return 'WHR_RESULT_IMAGES_REFUTED'
+        return WHR_G2_MATCHES[2-len(expected)]
+    # Historical square tuple comparison, not a measured content/aspect claim.
     if type(capture['images']) is not list or _bridge_hash(capture['images'])!=_bridge_hash(expected):return 'WHR_RESULT_IMAGES_REFUTED'
     return WHR_MATCHES[2-len(expected)]
 
