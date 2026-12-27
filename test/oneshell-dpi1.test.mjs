@@ -216,3 +216,23 @@ test('H2 compact path pair resolves only canonical pinned RAW offers', () => {
   assert.ok(result.trigger_bytes.paths < result.trigger_bytes.full_urls);
   console.log(JSON.stringify({ cases: result.cases, counts: result.counts, campaign_sha256: result.campaign_sha256, scope: result.scope, native_visibility: result.native_visibility }));
 });
+
+
+test('Bootstrap identity: direct Atlas offer is independent of ZIP and stays visible outside closed B', () => {
+  const owner=readFileSync(new URL('../project/ONESHELL_PRESENTATION.md',import.meta.url),'utf8');
+  const guide=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
+  const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
+  for(const s of [owner,guide]){
+    assert.ok(s.includes('https://raw.githubusercontent.com/Luke883i/iKant-EDU/<HEAD>/docs/ATLAS-iKant-EDU-CORA.pptx'));
+    assert.match(s,/outside (?:the|its) closed disclosure/);
+    assert.ok(s.includes('UNAVAILABLE'));
+    assert.ok(s.includes('no reservation'));
+  }
+  assert.match(owner,/Host must offer it when metadata qualifies/);
+  assert.match(owner,/link-only refresh has no Atlas/);
+  assert.match(owner,/Never clear a prior fence/);
+  assert.match(guide,/reader's download is optional, the metadata-qualified offer is not/);
+  assert.match(prompt,/Optional illustrated Atlas/);
+  assert.match(prompt,/H2_CONFIG\/1/);
+  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
+});

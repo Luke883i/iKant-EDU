@@ -260,6 +260,45 @@ def run(root, baseline=False):
     reject('reservation denied after cognitive transition',lambda:cc('reserve_publication',expected=ff['expected'],planSha256=aa['how_sha256'],targetScope=sc),'WHR_PUBLICATION_FENCED')
     rr=lab.report(cc,ff,sc);ck('stale adoption fences',rr['result']=='WHR_STALE_NOT_ATTESTED' and cc('status')['transport_blocked'] is True)
     x,ss,cc=lab.fixture();sc=lab.scope('uncertain-report');ff=lab.ref(cc,sc);lab.adopt(cc,ff,sc);lab.report(cc,ff,sc,outcome='UNAVAILABLE');ck('uncertain graphic effect fences',cc('status')['transport_blocked'] is True)
+
+    # A text-only HOW is not a selected graphic effect. Compare with BASE:
+    # the empty/UNAVAILABLE case previously fenced every later graphic frame.
+    for pending in (False, True):
+        for mode in ('pre','empty','authored','adverse','capture','denial','selected-logo','selected-voice','selected-pair'):
+            x,ss,cc=lab.fixture(phase='UNRESOLVED' if pending else 'IDLE')
+            roles={'selected-logo':('logo',),'selected-voice':('voice',),'selected-pair':('logo','voice')}.get(mode,())
+            sc=lab.scope('empty-how-first',public_fetch_allowed=bool(roles),rights={r:r in roles if roles else True for r in ('logo','voice')})
+            ff=lab.ref(cc,sc,uncertain=pending,pending=pending)
+            if mode!='pre':
+                aa=lab.adopt(cc,ff,sc,lab.choices(sc,roles))
+                ck('actual selected roles',set(r for r,v in aa['how']['selected'].items() if v is not None)==set(roles))
+            if mode=='denial':sc['denial_observed']=True
+            outcome='AUTHORED' if mode=='authored' else 'ADVERSE' if mode=='adverse' else 'UNAVAILABLE'
+            rr=lab.report(cc,ff,sc,outcome=outcome,capture={} if mode=='capture' else None)
+            st=cc('status');safe=mode in ('pre','empty','authored')
+            ck('empty HOW exact fence disposition',st['transport_blocked'] is not safe)
+            ck('empty HOW exact result',rr['result']==('WHR_RESULT_NOT_OBSERVED' if safe else 'WHR_HOST_REPORTED_'+outcome))
+            ck('retired without cognitive effect',st['expected'] is None and rr['effect']=='NONE' and rr['new_turn'] is False and rr['native_visibility']=='NOT_ATTESTED')
+            ck('pending original preserved',bool(x.pending)==pending)
+            if safe:
+                reject('old graphic frame cannot replay',lambda:lab.ref(cc,sc,uncertain=pending,pending=pending),'IKCP_FRAME_PENDING_OR_REUSED')
+                sc2=lab.scope('empty-how-fresh')
+                ff2=lab.ref(cc,sc2,uncertain=pending,pending=pending)
+                aa2=lab.adopt(cc,ff2,sc2)
+                ck('later independently eligible pair survives',all(aa2['how']['selected'].values()))
+                lab.report(cc,ff2,sc2)
+            elif pending:
+                reject('existing graphic fence remains',lambda:lab.ref(cc,lab.scope('empty-how-fresh')),'IKCP_CONTINUITY_BLOCKED')
+    x,ss,cc=lab.fixture(phase='IDLE');sc=lab.scope('reserved-uncertainty');ff=lab.ref(cc,sc,uncertain=False,pending=False);aa=lab.adopt(cc,ff,sc)
+    ck('real reservation',cc('reserve_publication',expected=ff['expected'],planSha256=aa['how_sha256'],targetScope=sc)['status']=='WHR_PUBLICATION_RESERVED')
+    rr=lab.report(cc,ff,sc,outcome='UNAVAILABLE');ck('reserved effect remains fenced',rr['publication_reserved'] and cc('status')['transport_blocked'])
+    x,ss,cc=lab.fixture(phase='IDLE');sc=lab.scope('empty-omission');ff=lab.ref(cc,sc,uncertain=False,pending=False)
+    reject('eligible originals cannot be omitted',lambda:lab.adopt(cc,ff,sc,lab.choices(sc,())),'WHR_ELIGIBLE_PEER_OMITTED')
+    x,ss,cc=lab.fixture(phase='IDLE');sc=lab.scope('empty-reserve',public_fetch_allowed=False);ff=lab.ref(cc,sc,uncertain=False,pending=False);aa=lab.adopt(cc,ff,sc,lab.choices(sc,()))
+    reject('zero selection cannot reserve',lambda:cc('reserve_publication',expected=ff['expected'],planSha256=aa['how_sha256'],targetScope=sc),'WHR_PUBLICATION_FENCED')
+    x,ss,cc=lab.fixture();sc=lab.scope('empty-stale',public_fetch_allowed=False);ff=lab.ref(cc,sc);lab.adopt(cc,ff,sc,lab.choices(sc,()));ss.update(phase='TERMINAL',pending=False);x.pending=None
+    rr=lab.report(cc,ff,sc,outcome='UNAVAILABLE');ck('stale pending adoption remains fenced',rr['result']=='WHR_STALE_NOT_ATTESTED' and cc('status')['transport_blocked'])
+
     print(json.dumps(dict(mode='CANDIDATE',checks=lab.count,native_visibility='NOT_ATTESTED',node_children=0)))
 
 

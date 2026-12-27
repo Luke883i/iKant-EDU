@@ -10695,6 +10695,81 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "a5ea8e31363f9755bcf418a368b8ca6e32bafa41",
+      "source_base_tree": "700844da58713e31088f09f16fa167130c2a440c",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "2efd1624565a5a0ce68dd45c05ff6a0789243e11"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "583f05c31271362f48b0df0e3682845c93c28c57"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "8e5c8129c83e5adb03e55a4b72fb1e62b540b11c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e0bcc79c1e8110841fb90926503f966a1d065ff1"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "e5aab4fa6c7628f0b74665dd610b674c7e83ea79"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6cd5beec39a77bbac3cb51a838be3415ab96eb6d"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "af30bab336e15e720a04622c15cdaca5f0b6be2f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8f47c503339f48f65c6a5dcf4278dcdd5cfafc9e"
+          }
+        },
+        {
+          "path": "test/oneshell-dpi1-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "590898168c384ec618a248ca092d54fdc3f296eb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "364ac26592498958ab8144c47762d833caea3515"
+          }
+        },
+        {
+          "path": "test/oneshell-dpi1.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "aa47cd3426876d17a664a4046e3db8b9e2bf7f8e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "01efab6f8536f5e00872c9cd170d54d2ede0ad73"
+          }
+        }
+      ]
     }
   ]
 }
