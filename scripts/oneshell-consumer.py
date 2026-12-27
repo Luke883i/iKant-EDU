@@ -54,6 +54,16 @@ def local_image_reason(row,data,authorized,brand):
  if type(data) is not bytes or not brand.checked(row['role'],data):return 'LOCAL_ASSET_BYTES_INVALID'
  return 'LOCAL_IMAGE_SELECTED'
 
+def empty_voice_service(view):
+ """Host editorial label only: empty A is not proof that Core is stopped."""
+ if view['A']!='':return ''
+ facts={a['id']:a['value'] for a in view['PROVA']['atoms']}
+ gate=view['NEXT']['gate']
+ if gate=='reconcile_same_id':reason='richiesta in riconciliazione; nessuna nuova risposta ammessa'
+ elif facts.get('HOST.child_alive') is False:reason='Core non disponibile'
+ else:reason='nessuna nuova risposta ammessa'
+ return '<p id="host-voice-service" class="support"><em>'+esc('Host — voce iKant non attiva in questo frame: '+reason+'.')+'</em></p>'
+
 def render_field(field, *, local_preview_authorized=False, editorial=None, **scope):
  """Compile once from original FIELD and return an HTML preview + exact recipe.
  local_preview_authorized is an independent caller observation, not a grant.
@@ -77,7 +87,7 @@ def render_field(field, *, local_preview_authorized=False, editorial=None, **sco
  head='<header data-anchor="R0_HEADER">'+image('logo')+'<h1>OneShell v'+VERSION+' — Ambiente: iKant-EDU</h1></header>'
  a=section('A',image('voice')+'<span>A · iKant</span>',exact(v['A'],'a-original'))
  b=v['B'];ed='' if editorial is None else '<aside id="editorial"><strong>Ricostruzione editoriale — non attribuita al Core</strong>'+exact(editorial['text'],'editorial-text')+ '<small>'+esc(editorial['provenance'])+'</small></aside>'
- bbody=exact(b['host'],'b-host')+ed+details('B macchina originale',exact(b['machine_original'],'b-machine'))
+ bbody=empty_voice_service(v)+exact(b['host'],'b-host')+ed+details('B macchina originale',exact(b['machine_original'],'b-machine'))
  proof=v['PROVA'];link=proof['link'];n=v['NEXT'];ln=''
  if link:
   ln='<p id="handoff">'+('<a href="'+esc(link['url'])+'">'+esc(link['title'])+'</a>' if n['link_disposition']=='QUALIFIED_TRANSFER' and n['operational_links_max']==1 else esc(link['title']+' — '+link['url']))+'</p>'

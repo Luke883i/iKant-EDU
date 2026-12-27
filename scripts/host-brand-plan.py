@@ -1160,6 +1160,25 @@ def whr_scope(scope,binding):
         fences.add((e['role'],e['adapter']))
     return offers,fences
 
+def whr_public_identity_only(what):
+    """Narrow projection of observed cognitive uncertainty; never a grant."""
+    v=what['view']
+    if not (v.get('phase')=='NO_NEW_A' and v.get('A')=='' and v.get('A_sha256') is None
+            and v.get('voice_mode')=='IDLE_IDENTITY' and v.get('identity',{}).get('new_image_attempt_eligible') is False
+            and v.get('NEXT',{}).get('gate')=='reconcile_same_id' and v.get('NEXT',{}).get('pending_original_retained') is True
+            and v.get('source_head')==what['head']):
+        return False
+    facts={a['id']:a['value'] for a in v.get('PROVA',{}).get('atoms',[])}
+    return (facts.get('HOST.phase')=='UNRESOLVED' and facts.get('HOST.source_head')==what['head']
+            and facts.get('HOST.pending') is True and facts.get('HOST.child_alive') is True
+            and facts.get('HOST.journal_readback')=='MATCHED_LOCAL_READBACK'
+            and all(facts.get('HOST.'+k) is False for k in ('failed','reconciling','diary_control_pending','delivery_gap')))
+
+
+def _whr_identity_safe(what):
+    return (what['view']['identity']['new_image_attempt_eligible'] is True and not what['view'].get('NEXT',{}).get('pending_original_retained',False)) or whr_public_identity_only(what)
+
+
 def whr_how(what,scope,choices,*,surface,blocked=False,fences=()):
     """Host chooses any qualified current offer, never a catalogue priority.
     A selected offer is not an independent authorization or proof of rendering.
@@ -1167,9 +1186,9 @@ def whr_how(what,scope,choices,*,surface,blocked=False,fences=()):
     from copy import deepcopy
     binding=whr_binding(what,surface);offers,negative=whr_scope(scope,binding);negative.update(fences)
     if type(choices) is not dict or set(choices)!=set(ADAPTIVE_ROLES):raise ValueError('WHR_CHOICES_INVALID')
-    selected={};safe=not blocked and not scope['denial_observed'] and what['view']['identity']['new_image_attempt_eligible'] is True and not what['view'].get('NEXT',{}).get('pending_original_retained',False)
+    selected={};identity_only=whr_public_identity_only(what);safe=not blocked and not scope['denial_observed'] and _whr_identity_safe(what)
     for role in ADAPTIVE_ROLES:
-        eligible={k:e for k,e in offers.items() if safe and scope['rights'][role] is True and e['role']==role and e['asset_sha256']==brand.SPECS[role][2] and (role,e['adapter']) not in negative and ('all',e['adapter']) not in negative and (e['exposure']=='local_or_native' or scope['public_fetch_allowed'] and scope['public_attempt_authorized'])}
+        eligible={k:e for k,e in offers.items() if safe and (not identity_only or e['method']=='pinned_public_url') and scope['rights'][role] is True and e['role']==role and e['asset_sha256']==brand.SPECS[role][2] and (role,e['adapter']) not in negative and ('all',e['adapter']) not in negative and (e['exposure']=='local_or_native' or scope['public_fetch_allowed'] and scope['public_attempt_authorized'])}
         key=choices[role]
         if key is None:
             if eligible:raise ValueError('WHR_ELIGIBLE_PEER_OMITTED')
@@ -1231,6 +1250,7 @@ def whr_result(what,how,capture):
 def whr_publisher(what,how,*,expected_what_sha256,expected_how_sha256,expected_challenge,assets,reserve,publish):
     """Optional controlled adapter boundary; never an installed native hook."""
     if not callable(reserve) or not callable(publish) or _bridge_hash(what)!=expected_what_sha256 or _bridge_hash(how)!=expected_how_sha256 or how.get('what_sha256')!=expected_what_sha256:raise ValueError('WHR_PUBLISH_BINDING_INVALID')
+    if whr_public_identity_only(what):raise ValueError('WHR_PUBLICATION_FENCED')
     originals=[]
     for role in ADAPTIVE_ROLES:
         if how['selected'][role] is not None:
@@ -1266,7 +1286,7 @@ def whr_review(what,scope,choices,discovery,draft,*,surface,blocked=False,fences
     if type(discovery) is not dict or set(discovery)!=set(roles):raise ValueError('DISCOVERY_INCOMPLETE')
     if type(draft) is not list or any(type(v) is not dict for v in draft) or [v.get('role') for v in draft]!=[r for r in roles if how['selected'][r] is not None]:raise ValueError('MF_DRAFT_CARDINALITY_OR_ORDER')
     _,negative=whr_scope(scope,how['binding']);negative.update(fences)
-    fenced=blocked or scope['denial_observed'] or what['view']['identity']['new_image_attempt_eligible'] is not True or what['view'].get('NEXT',{}).get('pending_original_retained',False)
+    fenced=blocked or scope['denial_observed'] or not _whr_identity_safe(what)
     results={}
     for r in roles:
         d=discovery[r];selected=how['selected'][r];role=next(x for x in what['roles'] if x['role']==r)

@@ -27,7 +27,8 @@ def run(root,carrier_path):
         for k in ('pending','failed','closed','delivery_gap','reconciling','diary_command','focus_query','focus_pending'):setattr(c,k,False)
         c.field_extension=(types.SimpleNamespace(_reference_pins={x:sha((root/x).read_bytes()) for x in m.FIELD_HOST_FILES|{'source-lock.json','project/ONESHELL_PRESENTATION.md'}}),)
         snapshot={**pin,'journal_readback':'MATCHED_LOCAL_READBACK','child_alive':True,'seq':0};c.projection_status=lambda:dict(snapshot)
-        def reference(pin,frame_id,owner_observation,pending_original,ikcp_target):
+        def reference(pin,frame_id,owner_observation,pending_original,ikcp_target,uncertain_effect=False):
+            assert uncertain_effect is False, 'legacy MNA fixture must not receive cognitive uncertainty'
             r=p.prepare_v31_frame(field,expected_plan_sha256=field['plan_sha256'],head=head,trusted_head=head,frame_id=frame_id,assets=assets,metadata=metadata,owner_observation=owner_observation,pending_original=pending_original,**ikcp_target)
             return {'target_recipe':r,'target_recipe_sha256':sha(canon(r).encode())}
         c.oneshell_reference=reference
