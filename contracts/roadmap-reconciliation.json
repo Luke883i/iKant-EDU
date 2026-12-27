@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "552cb99ca6df25c49b30b3e7882e51336d3b9fe7",
+  "base_head": "1a67d13712aaaa77781c2981036dc70cc99b9dc5",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized DPI/1 Permanent Identity Closure: exact frozen source and fixture replay on PR191 package; rebased on merged MES PR192 with matching owner blobs. Source-derived reconciliation from actual Git metadata; native prepare and verify not yet observed. Follow-up retained-original counterexample and 91-check local amendment.",
+  "origin": "Host-requested post-PR193 PC/1 minimal support compression. Exact tested local consumer and source blobs; separate proposed external qualification.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / DPI/1 Permanent Identity Closure",
-  "next_action": "Run candidate census and independent native voting CI on the exact new HEAD; install native receipt, verify received handoff, then qualify actual recurring desktop/mobile FIELD, owner review and remaining external gates.",
+  "selected": "PC1-SOURCE",
+  "next_action": "Verify native candidate census, inherited voting suite and received handoff; qualify actual recurring native Project disclosure, identity and external acceptance without merge.",
   "session": {
     "global": [],
     "reticulum": [],
@@ -186,6 +186,58 @@
           "K4",
           "K5"
         ]
+      },
+      {
+        "id": "PC1-SOURCE",
+        "title": "Permanent identity with four compact support disclosures",
+        "needs": [
+          "DPI1-SOURCE"
+        ],
+        "status": "PROPOSED",
+        "owner": "project/ONESHELL_PRESENTATION.md; project/PROMPT.md; scripts/oneshell-consumer.py",
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "positive": "Exactly four initially closed independent support disclosures; preserve exact A, eligible original identity, visible material limits/link/gate, empty-A italic note and all underlying machine data.",
+        "negative": "Reject open defaults, missing peer, altered A, hidden material, false status, wrong link, unsafe callback, dropped body or nested disclosure.",
+        "oracle": "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; test/oneshell-lara.test.mjs",
+        "rollback": "Revert exact candidate and regenerate reader, source transition, census and roadmap; never restart the live Core.",
+        "covers": [
+          "E2:H2-H6"
+        ]
+      },
+      {
+        "id": "PC1-NATIVE",
+        "title": "Native source/consumer and received handoff qualification",
+        "needs": [
+          "PC1-SOURCE"
+        ],
+        "status": "PROPOSED",
+        "owner": "Existing Product Integrity and Conversation Handoff owners",
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "positive": "Fresh exact census, all inherited native oracles and verified package; independent local open/close at desktop and mobile.",
+        "negative": "Stale source, false receipt, dropped proposal, lost link, hidden A or grant promotion.",
+        "oracle": "Existing voting CI, handoff and received distribution oracle",
+        "rollback": "Restore preceding authenticated source; no new cognitive effect.",
+        "covers": [
+          "E2:H2-H6"
+        ]
+      },
+      {
+        "id": "PC1-EXTERNAL",
+        "title": "Independent recurring ChatGPT Project support compression",
+        "needs": [
+          "PC1-NATIVE"
+        ],
+        "status": "BLOCKED_EXTERNAL",
+        "owner": "Actual client observer and owner reviewer",
+        "scope": "EXTERNAL + TARGET_RUNTIME",
+        "positive": "Native four closed rows and independent local UI opening with logo/avatar whenever eligible across consecutive messages.",
+        "negative": "Unsupported disclosure, visible overflow/truncation, native image omission, changed A or new turn on expansion.",
+        "oracle": "Independent exact-frame client observation and longitudinal FIELD",
+        "rollback": "Faithful ordered full-content fallback, no dispatch or replay.",
+        "covers": [
+          "K4",
+          "K5"
+        ]
       }
     ]
   },
@@ -285,6 +337,18 @@
       },
       {
         "id": "REPO_ONLY:LOCAL:OPERATE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:PC1-EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:PC1-NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:PC1-SOURCE",
         "fields": []
       },
       {
@@ -399,6 +463,18 @@
       },
       {
         "id": "REPO_ONLY:LOCAL:OPERATE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:PC1-EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:PC1-NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:PC1-SOURCE",
         "fields": []
       },
       {
@@ -572,6 +648,24 @@
       "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
     },
     {
+      "id": "SESSION_ONLY:LOCAL:PC1-EXTERNAL",
+      "action": "KEEP_GAP",
+      "reason": "Keep this bounded session proposal distinct from canonical acceptance; independent native and external qualification remain necessary.",
+      "evidence": "Exact local PC/1 consumer blob and campaign receipt; no native promotion."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:PC1-NATIVE",
+      "action": "KEEP_GAP",
+      "reason": "Keep this bounded session proposal distinct from canonical acceptance; independent native and external qualification remain necessary.",
+      "evidence": "Exact local PC/1 consumer blob and campaign receipt; no native promotion."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:PC1-SOURCE",
+      "action": "KEEP_GAP",
+      "reason": "Keep this bounded session proposal distinct from canonical acceptance; independent native and external qualification remain necessary.",
+      "evidence": "Exact local PC/1 consumer blob and campaign receipt; no native promotion."
+    },
+    {
       "id": "SESSION_ONLY:LOCAL:README-R2-EXTERNAL",
       "action": "KEEP_GAP",
       "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
@@ -735,109 +829,100 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "552cb99ca6df25c49b30b3e7882e51336d3b9fe7",
-    "previous_packet": "6ccb57de2016761c2ea8a3407ce61b8dd84631d0",
+    "base_head": "1a67d13712aaaa77781c2981036dc70cc99b9dc5",
+    "previous_packet": "a81d7d32b56f23ef0b6026edcdf8f42164b661ce",
     "changes": [
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob d8c01dd6066b124e9391a68452fc9b027eb03338",
-        "after": "100644 blob 661e0f88318ce2922c089caabf09d11be65064f7"
+        "before": "100644 blob 661e0f88318ce2922c089caabf09d11be65064f7",
+        "after": "100644 blob 15fb03813972f4a77832d3fe58db49809a197ea7"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 014f5e945e30e83dc0f76e764ba2c0bccfcf0fd9",
-        "after": "100644 blob e3c03c313b8fe7a27e6de958ea86a64ae29b5eef"
+        "before": "100644 blob e3c03c313b8fe7a27e6de958ea86a64ae29b5eef",
+        "after": "100644 blob fe7a60cba1ad8b3dc539810f24dd11df1fbd764e"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob f05adb5ee85cbf6997fbda049187e3f5c9495d36",
-        "after": "100644 blob 8112ada58f70c0db1a98585f79126ed51f65ecf2"
-      },
-      {
-        "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 8e680eccc1390ab6929a378821d838c79697fec0",
-        "after": "100644 blob f5cbfee3331b934989533538b9597ea378733194"
+        "before": "100644 blob 8112ada58f70c0db1a98585f79126ed51f65ecf2",
+        "after": "100644 blob 536b58438b913d52cf99b92dab0a46c6433106af"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob b68398eab843843578f387902558bffe5bc43ef5",
-        "after": "100644 blob c46d3e3bd728a9f08f57587a113ff83970aff60e"
+        "before": "100644 blob c46d3e3bd728a9f08f57587a113ff83970aff60e",
+        "after": "100644 blob 5753a6681f2a801a5b3c0ea237ef9967b8570328"
       },
       {
-        "path": "scripts/host-brand-plan.py",
-        "before": "100644 blob 86770ab0ceff22754e3cff76c43e05f0e2869129",
-        "after": "100644 blob f75095a8636f2d3fcd6f33562a1befef1f593bb4"
+        "path": "project/PROMPT.md",
+        "before": "100644 blob 9d80621317a6b277748e8aac50d86adb2b100fb4",
+        "after": "100644 blob 4d782adeb3a1ef0d2a4e8bb27688b1719157caab"
       },
       {
         "path": "scripts/oneshell-consumer.py",
-        "before": "100644 blob 55337acbabbe02efbaeef12713953d522716d8ed",
-        "after": "100644 blob 63602f25d3b3d5fccb422ee642ccda53fb12f8ac"
+        "before": "100644 blob 63602f25d3b3d5fccb422ee642ccda53fb12f8ac",
+        "after": "100644 blob 41c8d172191fb18a26bc3c68b527e87a1d9f434b"
       },
       {
-        "path": "scripts/session-host-carrier.py",
-        "before": "100644 blob 406779319a7831b1a9c23bde8ae1376503887240",
-        "after": "100644 blob af30bab336e15e720a04622c15cdaca5f0b6be2f"
+        "path": "test/oneshell-133-distribution-test.py",
+        "before": "100644 blob ebff242b78934dfdd63c502a21a83ae42fb6960d",
+        "after": "100644 blob e01da591713b2ea769d38ebc17ef847fba031a4f"
       },
       {
-        "path": "test/oneshell-dpi1-test.py",
+        "path": "test/oneshell-lara.test.mjs",
+        "before": "100644 blob 34a31ebb5cde1c8004a805fba85c9bde69f87f1a",
+        "after": "100644 blob a34984778508eb1e6292841c89ebc90990ab59c9"
+      },
+      {
+        "path": "test/oneshell-pc1-test.py",
         "before": null,
-        "after": "100644 blob 590898168c384ec618a248ca092d54fdc3f296eb"
-      },
-      {
-        "path": "test/oneshell-dpi1.test.mjs",
-        "before": null,
-        "after": "100644 blob 47b2c5b0d090f0d3a152ed96dde55ec1fc24fb3d"
-      },
-      {
-        "path": "test/oneshell-lara-test.py",
-        "before": "100644 blob 8335de378e685b292092824040faa6542a23f371",
-        "after": "100644 blob 2ea1b689149a98ca2306dbd6812b9430e7fb986d"
-      },
-      {
-        "path": "test/oneshell-mna-ikcp-test.py",
-        "before": "100644 blob cb147e8be75807acd7ba5c8592a16035a314c95a",
-        "after": "100644 blob 87d35da8bf58c1b7d7e5b8b34b24a2614f611284"
+        "after": "100644 blob e4f2bce0e39088991e31f228d4525d736fd834ac"
       }
     ],
     "before_next": "ENGINEERING",
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Preserve the exact authenticated public identity pair in a fresh WHR frame during an unresolved Core request, without transferring cognitive authority.",
-    "before_assessment": "Frozen PR191 package reproduces zero-delta continuity and planner denials. Post-PR192 main changes CI and governance but preserves all five DPI owner blobs; native client recurrence is still external.",
-    "after_assessment": "Seven frozen postimages transplanted and reconciled; subsequent isolated counterexample found caller pendingOriginal=false could conceal the observed pending request in NEXT. Carrier and planner now require the retained original explicitly; six amended postimages match local bytes, amended Node wrapper passes 91 checks. Frozen candidate physical replay 14 killed / one neutral; both new physical mutants killed on amended candidate. Independent final native CI and current client evidence remain open. Native run 52087888782 confirms the census, roadmap and legacy LARA failure. Two historical reference fixtures lack the explicit uncertainty keyword now passed by the real carrier; their signatures are reconciled with a strict false-only assertion. No voting predicate or production owner is weakened. Full native replay of the amended fixtures and successor census remains required.",
-    "next_action": "Replay all voting native suites on the exact amended candidate, install the resulting native census, verify the received handoff and preserve independent FIELD and owner review.",
-    "rollback": "Revert the candidate source and two test additions, restore prior measured guide, reader binding and source successor, then regenerate native census and roadmap. Never replay or restart a live cognitive effect.",
+    "intent": "Contract OneShell support into four initially closed independent status disclosures while preserving DPI/1 permanent eligible identity and all machine payloads.",
+    "before_assessment": "Merged PR193 retains permanent eligible identity but the current local renderer exposes support and five subordinate disclosures; the source contract lacks a deterministic four-row default.",
+    "after_assessment": "The exact tested local consumer blob 41c8d172191fb18a26bc3c68b527e87a1d9f434b renders four closed details/summary regions. Local synthetic typed recipe campaign: 100000 full rendered frames, 100000 output lesions rejected, 1000 neutral controls, 20 families; aggregate campaign SHA-256 738dafbb0d14a60405552846b9920ac9f16337373b40d5b0d9bd32e787462cda. Local Chromium 15 scenarios at three widths and 60 reversible keyboard disclosures passed; no network. Native full checkout, independent Project client and census remain open. Native run 52098414679 reports the measured anatomy oracle failure; the prior DPI/1 inventory omitted the new PC/1 test path. Recompute the exact historical candidate tree 80cde095420d9810622310e5a723028a2728a726 from 606 Git blob sizes, including the distribution boundaries, and reconcile reader/source pins. Install the native census from run 52098414667. No production presentation or voting predicate changes; successor native replay remains required. Native Product Integrity runs 52101014245 and 52101009767 report missing host-observed operations in the compact prompt. Restore the original attribution clause while retaining all four default-closed rows and the exact owner PC/1 status semantics under the 8000-byte limit. Preserve the existing R0 oracle; no runtime or test change. Native successor replay and census refresh are required.",
+    "next_action": "Verify native candidate census, inherited voting suite and received handoff; qualify actual recurring native Project disclosure, identity and external acceptance without merge.",
+    "rollback": "Revert the precise prompt/owner/consumer and oracle changes, reconcile reader and source successor, regenerate native census and roadmap; preserve live pin and cognitive state.",
     "falsifiers": [
       {
-        "hypothesis": "No source delta is needed to manifest public originals in an unresolved Core context.",
-        "counterexample": "Both original carrier continuity and planner eligibility gates reject the frozen isolated same-request fixture despite authenticated asset metadata and valid current scope.",
-        "oracle": "DPI/1 baseline fixture and actual WHR carrier/planner",
+        "hypothesis": "No source delta is needed for exactly four default-closed support regions.",
+        "counterexample": "The merged local consumer renders expanded B/PROVA/EDGE/NEXT and five subordinate details; the existing oracle explicitly requires five. PC/1 requires four outer details.",
+        "oracle": "scripts/oneshell-consumer.py and test/oneshell-133-distribution-test.py",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The new exception authorizes any image method or controlled publication.",
-        "counterexample": "Frozen 88-check fixture rejects missing scope, denial, refuted route, native methods, other cognitive phases, controlled reservation, stale publication and forged A.",
-        "oracle": "test/oneshell-dpi1.test.mjs",
+        "hypothesis": "The new compact consumer can lose or misrepresent full support or identity without detection.",
+        "counterexample": "The exact local consumer rendered 100000 synthetic complete typed views and an independent output oracle rejected all 100000 designated adverse mutations in 20 families; 1000 neutral controls passed.",
+        "oracle": "test/oneshell-pc1-test.py",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "A successful local fixture guarantees native graphical recurrence.",
-        "counterexample": "Actual client and independent pixel/geometry witness are unavailable for this candidate; no automatic native claim.",
-        "oracle": "Independent post-handoff FIELD",
+        "hypothesis": "Four disclosures necessarily hide the handoff or require new effects to open.",
+        "counterexample": "Local Chromium across 15 scenario-width pairs preserved visible qualified H0 link, material EDGE and first gate; 60 independent keyboard cycles preserved A with no network.",
+        "oracle": "Local Chromium synthetic recipe probe and received-distribution structural oracle",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Local consumer and prompt guarantee recurring native ChatGPT Project pixels and controls.",
+        "counterexample": "No native enforcement hook or independent current-client recurring capture is available; local Chromium is a separate surface.",
+        "oracle": "Independent actual Project FIELD",
         "status": "BLOCKED_EXTERNAL"
       },
       {
-        "hypothesis": "Caller may declare pendingOriginal=false while the Core is actually unresolved.",
-        "counterexample": "Frozen candidate selected public identity despite false retained-original NEXT; amended carrier rejects before frame and planner rejects forged retention projection. Removing either new guard independently fails its named oracle.",
-        "oracle": "Amended test/oneshell-dpi1.test.mjs, 91 isolated checks; two physical mutations",
-        "status": "PASS_SCOPED"
+        "hypothesis": "The inherited DPI/1 inventory still covers every tracked path after adding the PC/1 test.",
+        "counterexample": "Native qualification reports Engineering measured anatomy failure; the prior table counts 605 paths while the exact PC/1 tree contains 606. The corrected historical table is measured from the candidate ancestor tree.",
+        "oracle": "test/repository-simplification-contract.test.mjs / Engineering measured anatomy",
+        "status": "REFUTED"
       },
       {
-        "hypothesis": "Historical reference fixture signatures can ignore the new explicit uncertainty argument.",
-        "counterexample": "Both legacy LARA and MNA fixtures omit the keyword used by the current carrier. The amended fixtures accept only the literal False in the legacy context; native replay is pending.",
-        "oracle": "test/oneshell-lara-test.py and test/oneshell-mna-ikcp-test.py",
-        "status": "NOT_RUN"
+        "hypothesis": "Compaction can omit the explicit Host observation attribution from the prompt.",
+        "counterexample": "Both native R0 checks reject the omission. Restore host-observed operations; retain the compact per-region disclosure requirement and all original payloads.",
+        "oracle": "test/oneshell-r0-project-source.test.mjs / runs 52101014245, 52101009767",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -847,87 +932,87 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Zero-delta refuted in bounded fixture; keep existing WHR route and only exact public RAW, never add a parallel renderer or relax global cognitive gates.",
-      "risk": "Public rights, current scope, graphic uncertainty, stale source and prior refutation remain hard fences; no native interception, no automatic authority. Pending-original declaration must agree with observed unresolved request.",
-      "survivors": "Exact original A, Core, StateVault, source-lock builder, consent and revocation, WHR/MF/2/G2, historical profiles, current MES voting CI and native external acceptance remain distinct.",
-      "stop_or_replan_reason": "Require inherited native CI, fresh native census, candidate handoff and independent client witness; no merge or release.",
+      "alternative": "Zero delta refuted by five existing inner disclosures; use four outer disclosures in existing renderer and one active owner rule, no new wire/profile/writer.",
+      "risk": "Do not hide material EDGE, qualified ZIP or gate; disclosure requires support, otherwise readable fallback. Exact DPI/1 scope and effect fences remain.",
+      "survivors": "Exact A, Core, StateVault, branding originals, DPI/1, WHR/MF/2/G2, FIELD, consent/revocation, prior native voting and external gates.",
+      "stop_or_replan_reason": "Require authentic native CI, exact generated census, received handoff and independent recurring Project observer; no merge or release.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Known coupled setup or package dependency changed; do not infer complete native parity.",
-          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
+          "reason": "Known coupled setup or package dependency changed; full native qualification is still open.",
+          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "docs/MCP_FIRST_DEVELOPER.md",
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
+            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Known coupled setup or package dependency changed; do not infer complete native parity.",
-          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
+          "reason": "Known coupled setup or package dependency changed; full native qualification is still open.",
+          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "docs/MCP_FIRST_DEVELOPER.md",
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
+            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
           ]
         },
         "PROMPT": {
-          "decision": "UNKNOWN",
-          "reason": "Known coupled setup or package dependency changed; do not infer complete native parity.",
-          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
+          "decision": "UPDATED",
+          "reason": "Existing owner updated for a compact support view; machine payload and permanent identity preserved.",
+          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
+            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
           ]
         },
         "ONESHELL": {
           "decision": "UPDATED",
-          "reason": "Existing presentation or guide owner changed; local functional fixture replayed, full native and external qualification remain open.",
-          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
+          "reason": "Existing owner updated for a compact support view; machine payload and permanent identity preserved.",
+          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
+            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UPDATED",
-          "reason": "Existing presentation or guide owner changed; local functional fixture replayed, full native and external qualification remain open.",
-          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
+          "decision": "UNKNOWN",
+          "reason": "Known coupled setup or package dependency changed; full native qualification is still open.",
+          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
+            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
-          "reason": "Known coupled setup or package dependency changed; do not infer complete native parity.",
-          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
+          "reason": "Known coupled setup or package dependency changed; full native qualification is still open.",
+          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
+            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
           ]
         }
       }
