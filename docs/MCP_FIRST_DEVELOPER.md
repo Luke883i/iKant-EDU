@@ -181,31 +181,31 @@ The [historical repository inventory](#historical-repository-inventory) identifi
 | Language and comparison | `openai-responses.mjs`, `paired-llm.mjs` | 2 | 26.592 | Optional language provider and local research comparator; not a second cognitive core. |
 | **Total** | | **21** | **603.492** | Tracked software, not a deployment. |
 
-**Distribution is a different perimeter.** At the historical source snapshot, [K1 builder](../scripts/k1-build.mjs) selects 39 source files (1258.411 kB uncompressed) plus two generated manifest/SBOM files. The [Project handoff builder](../scripts/build-session-handoff.mjs) selects 26 tracked inputs (1158.938 kB) plus a generated source lock, for 27 ZIP objects; At the same authentic snapshot, OneShell 1.0.133 FIELD3_HOST_EXTENSION/3 selects 35 tracked inputs (1540.660 kB) plus the lock, for 36 ZIP objects. Historical /2 selects 33 tracked inputs (34 ZIP objects), and /1 selects 29 tracked inputs (30 ZIP objects); their historical measurements remain in Git. The legacy profile remains supported; the Atlas is separate. The two inventories overlap. Neither is the complete maintenance checkout. These source measurements exclude archive headers and compression; regenerate the respective builds for exact-HEAD artifact sizes. A package does not prove installation, deployment, independent utility or permission.
+**Distribution is a different perimeter.** At the historical source snapshot, [K1 builder](../scripts/k1-build.mjs) selects 39 source files (1260.769 kB uncompressed) plus two generated manifest/SBOM files. The [Project handoff builder](../scripts/build-session-handoff.mjs) selects 26 tracked inputs (1161.296 kB) plus a generated source lock, for 27 ZIP objects; At the same authentic snapshot, OneShell 1.0.133 FIELD3_HOST_EXTENSION/3 selects 35 tracked inputs (1543.413 kB) plus the lock, for 36 ZIP objects. Historical /2 selects 33 tracked inputs (34 ZIP objects), and /1 selects 29 tracked inputs (30 ZIP objects); their historical measurements remain in Git. The legacy profile remains supported; the Atlas is separate. The two inventories overlap. Neither is the complete maintenance checkout. These source measurements exclude archive headers and compression; regenerate the respective builds for exact-HEAD artifact sizes. A package does not prove installation, deployment, independent utility or permission.
 
 The product is the governed answer and permitted revision experienced by the user; the core and its adapters realize that behavior. Research comparators and assurance fixtures are not additional product capabilities.
 
 ## Historical repository inventory
 
-> DPI/1 measurement at the exact source-transplant tree before this table. The [MES historical measurement (603 files)](https://github.com/Luke883i/iKant-EDU/blob/552cb99ca6df25c49b30b3e7882e51336d3b9fe7/docs/MCP_FIRST_DEVELOPER.md#historical-repository-inventory) and the [R4 historical measurement (607 files)](https://github.com/Luke883i/iKant-EDU/blob/1eeed69cec8917083bd9ee71cc866abb0ccd68ed/docs/MCP_FIRST_DEVELOPER.md#historical-repository-inventory) remain unchanged at their own sources. The table describes the named tree, not the live byte count of a later checkout. Regenerate the census for current evidence.
+> PC/1 measurement at the exact candidate tree before this table. The [DPI/1 historical measurement (605 files)](https://github.com/Luke883i/iKant-EDU/blob/1a67d13712aaaa77781c2981036dc70cc99b9dc5/docs/MCP_FIRST_DEVELOPER.md#historical-repository-inventory) remains available. The [MES historical measurement (603 files)](https://github.com/Luke883i/iKant-EDU/blob/552cb99ca6df25c49b30b3e7882e51336d3b9fe7/docs/MCP_FIRST_DEVELOPER.md#historical-repository-inventory) and the [R4 historical measurement (607 files)](https://github.com/Luke883i/iKant-EDU/blob/1eeed69cec8917083bd9ee71cc866abb0ccd68ed/docs/MCP_FIRST_DEVELOPER.md#historical-repository-inventory) remain unchanged at their own sources. The table describes the named tree, not the live byte count of a later checkout. Regenerate the census for current evidence.
 
 | Open | Files | Size (kB) | Purpose |
 | --- | ---: | ---: | --- |
 | [`src/`](../src/) | 21 | 603.492 | Core, state, access, presentation, comparators. |
-| [`contracts/`](../contracts/) | 90 | 1427.741 | Rules, qualification, historical evidence. |
-| [`project/`](../project/) | 5 | 353.183 | ChatGPT Project instructions and presentation. |
+| [`contracts/`](../contracts/) | 90 | 1439.388 | Rules, qualification, historical evidence. |
+| [`project/`](../project/) | 5 | 355.348 | ChatGPT Project instructions and presentation. |
 | [`assets/`](../assets/) | 5 | 34.364 | Branding, export and [client inputs](../assets/ikant-cognitive-gateway/). |
-| [`test/`](../test/) | 223 | 2958.801 | Native tests and experimental fixtures. |
+| [`test/`](../test/) | 224 | 2970.857 | Native tests and experimental fixtures. |
 | [`checks/`](../checks/) | 8 | 131.333 | Specialist oracles and falsifiers. |
-| [`scripts/`](../scripts/) | 155 | 1393.033 | Build, verify, maintain and recover. |
+| [`scripts/`](../scripts/) | 155 | 1393.428 | Build, verify, maintain and recover. |
 | [`.github/`](../.github/) | 15 | 167.551 | [CI workflows](../.github/workflows/). |
-| [`docs/`](../docs/) | 53 | 823.121 | Explanations, runbooks, evidence. |
+| [`docs/`](../docs/) | 53 | 823.314 | Explanations, runbooks, evidence. |
 | [`archive/`](../archive/) | 21 | 138.701 | Scientific memory and historical replay. |
 | [`.codex/`](../.codex/) | 1 | 0.056 | Optional agent configuration. |
 | Root files | 8 | 67.915 | [Constitution](../ontology.json), entry points, configuration. |
-| **Total** | **605** | **8099.291** | Complete tracked repository. |
+| **Total** | **606** | **8125.747** | Complete tracked repository. |
 
-Snapshot tree `e1887a171f31eb6d57344198b0e277b34b2e81c8` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l e1887a171f31eb6d57344198b0e277b34b2e81c8`.
+Snapshot tree `80cde095420d9810622310e5a723028a2728a726` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 80cde095420d9810622310e5a723028a2728a726`.
 
 **Software:** 21 modules, 247.827 kB cognitive core; [module anatomy and distribution boundaries](MCP_FIRST_DEVELOPER.md#software-anatomy).
 

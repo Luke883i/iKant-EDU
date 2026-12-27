@@ -835,12 +835,17 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 661e0f88318ce2922c089caabf09d11be65064f7",
-        "after": "100644 blob f0b92e27983c8eb35c255731876322eda9a35b3a"
+        "after": "100644 blob d69bb50e2501ea3f3f72924461e45d1645e887de"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob e3c03c313b8fe7a27e6de958ea86a64ae29b5eef",
-        "after": "100644 blob 43a770f2c160b79047744e09d2db9b3c39b5b32d"
+        "after": "100644 blob 7385cd1815842cf793bae7838979fed1dc133d70"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 8112ada58f70c0db1a98585f79126ed51f65ecf2",
+        "after": "100644 blob 536b58438b913d52cf99b92dab0a46c6433106af"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
@@ -879,7 +884,7 @@
     "decision": "KEEP",
     "intent": "Contract OneShell support into four initially closed independent status disclosures while preserving DPI/1 permanent eligible identity and all machine payloads.",
     "before_assessment": "Merged PR193 retains permanent eligible identity but the current local renderer exposes support and five subordinate disclosures; the source contract lacks a deterministic four-row default.",
-    "after_assessment": "The exact tested local consumer blob 41c8d172191fb18a26bc3c68b527e87a1d9f434b renders four closed details/summary regions. Local synthetic typed recipe campaign: 100000 full rendered frames, 100000 output lesions rejected, 1000 neutral controls, 20 families; aggregate campaign SHA-256 738dafbb0d14a60405552846b9920ac9f16337373b40d5b0d9bd32e787462cda. Local Chromium 15 scenarios at three widths and 60 reversible keyboard disclosures passed; no network. Native full checkout, independent Project client and census remain open.",
+    "after_assessment": "The exact tested local consumer blob 41c8d172191fb18a26bc3c68b527e87a1d9f434b renders four closed details/summary regions. Local synthetic typed recipe campaign: 100000 full rendered frames, 100000 output lesions rejected, 1000 neutral controls, 20 families; aggregate campaign SHA-256 738dafbb0d14a60405552846b9920ac9f16337373b40d5b0d9bd32e787462cda. Local Chromium 15 scenarios at three widths and 60 reversible keyboard disclosures passed; no network. Native full checkout, independent Project client and census remain open. Native run 52098414679 reports the measured anatomy oracle failure; the prior DPI/1 inventory omitted the new PC/1 test path. Recompute the exact historical candidate tree 80cde095420d9810622310e5a723028a2728a726 from 606 Git blob sizes, including the distribution boundaries, and reconcile reader/source pins. Install the native census from run 52098414667. No production presentation or voting predicate changes; successor native replay remains required.",
     "next_action": "Verify native candidate census, inherited voting suite and received handoff; qualify actual recurring native Project disclosure, identity and external acceptance without merge.",
     "rollback": "Revert the precise prompt/owner/consumer and oracle changes, reconcile reader and source successor, regenerate native census and roadmap; preserve live pin and cognitive state.",
     "falsifiers": [
@@ -906,6 +911,12 @@
         "counterexample": "No native enforcement hook or independent current-client recurring capture is available; local Chromium is a separate surface.",
         "oracle": "Independent actual Project FIELD",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "The inherited DPI/1 inventory still covers every tracked path after adding the PC/1 test.",
+        "counterexample": "Native qualification reports Engineering measured anatomy failure; the prior table counts 605 paths while the exact PC/1 tree contains 606. The corrected historical table is measured from the candidate ancestor tree.",
+        "oracle": "test/repository-simplification-contract.test.mjs / Engineering measured anatomy",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -928,6 +939,7 @@
           "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
@@ -941,6 +953,7 @@
           "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],

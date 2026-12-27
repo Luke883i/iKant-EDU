@@ -10553,7 +10553,18 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "f0b92e27983c8eb35c255731876322eda9a35b3a"
+            "sha": "d69bb50e2501ea3f3f72924461e45d1645e887de"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "8112ada58f70c0db1a98585f79126ed51f65ecf2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "536b58438b913d52cf99b92dab0a46c6433106af"
           }
         },
         {
