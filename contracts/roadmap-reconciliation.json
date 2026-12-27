@@ -1,248 +1,124 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "1a67d13712aaaa77781c2981036dc70cc99b9dc5",
+  "base_head": "7a3353013cab622242fb04b57d4184467419fb71",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Host-requested post-PR193 PC/1 minimal support compression. Exact tested local consumer and source blobs; separate proposed external qualification.",
+  "origin": "Authorized Host design proposal: single explicit H2 configuration, four finite model iterations, exact verified ZIP planner and Git postimages. Source-derived reconciliation, native prepare not executed.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "PC1-SOURCE",
-  "next_action": "Verify native candidate census, inherited voting suite and received handoff; qualify actual recurring native Project disclosure, identity and external acceptance without merge.",
+  "selected": "CIB-H2-CONFIG",
+  "next_action": "Run authentic native roadmap prepare/verify, exact candidate architecture census, full voting CI and received handoff; independently witness the first and recurring post-acceptance client frames; no merge or release.",
   "session": {
-    "global": [],
-    "reticulum": [],
+    "global": [
+      {
+        "id": "CIB-ROOT",
+        "title": "Both original public identities visible on every applicable post-acceptance frame",
+        "needs": [],
+        "owner": "project/ONESHELL_PRESENTATION.md",
+        "status": "BLOCKED_EXTERNAL",
+        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
+        "positive": "Independent current native client witness for each frame",
+        "negative": "Omission, wrong bytes, wrong anchor, wrong geometry, false native PASS",
+        "oracle": "test/oneshell-dpi1.test.mjs",
+        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
+        "covers": [
+          "E2:H2-H6"
+        ]
+      }
+    ],
+    "reticulum": [
+      {
+        "id": "CIB-RAW-KNOWLEDGE",
+        "title": "Retain field-derived exact RAW discovery without historical PR lookup",
+        "needs": [],
+        "owner": "project/ONESHELL_PRESENTATION.md",
+        "status": "PROPOSED",
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "positive": "Separate method knowledge, actual allowance, explicit user intent and current result",
+        "negative": "History or user consent alone cannot establish platform allowance",
+        "oracle": "test/oneshell-dpi1.test.mjs",
+        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
+        "covers": [
+          "E2:H2-H6"
+        ]
+      }
+    ],
     "local": [
       {
-        "id": "MF2-SOURCE",
-        "title": "Canonical per-frame discovery, choice and trace",
-        "needs": [
-          "authenticated main"
-        ],
-        "status": "PROPOSED",
-        "owner": "project/PROMPT.md; project/ONESHELL_PRESENTATION.md",
-        "scope": "Exact source proposal, no native installation claim",
-        "positive": "First-reply and recurring checklist, canonical RAW example, scoped rights and one eligible anchor per role",
-        "negative": "Missing choice, unsupported unreasoned omission, duplicated image, scope inference",
-        "oracle": "test/oneshell-lara.test.mjs",
-        "rollback": "Reviewed inverse delta; preserve live pin",
-        "covers": [
-          "E2:H2-H6",
-          "E5",
-          "E6"
-        ]
-      },
-      {
-        "id": "MF2-RUNTIME",
-        "title": "Local WHR review and bounded recovery",
-        "needs": [
-          "MF2-SOURCE"
-        ],
-        "status": "PROPOSED",
-        "owner": "scripts/host-brand-plan.py",
-        "scope": "Exact planner local replay: 128 synthetic configurations, 17 negative controls, 1 alternate HOW, 2 CLI checks; native suite pending",
-        "positive": "Digest-bound local caller projection, no new wire",
-        "negative": "Reject missing discovery, eligible omission, duplicate, wrong markup, revoked scope and forged witness",
-        "oracle": "test/oneshell-lara-adaptive-test.py; test/oneshell-lara.test.mjs",
-        "rollback": "Reviewed inverse; no replay",
-        "covers": [
-          "E2:H2-H6",
-          "E3",
-          "E6"
-        ]
-      },
-      {
-        "id": "MF2-EXTERNAL",
-        "title": "Independent fresh-handoff FIELD and recurrence",
-        "needs": [
-          "MF2-RUNTIME"
-        ],
-        "status": "BLOCKED_EXTERNAL",
-        "owner": "Independent client observer and owner reviewer",
-        "scope": "Human scoped positive on old main; successor native capture and longitudinal evidence open",
-        "positive": "Actual dual manifestation after fresh manual handoffs across all supported phases",
-        "negative": "Self-declaration, geometry-only and unsupported method do not establish native visibility",
-        "oracle": "Independent FIELD and K1.REVIEW",
-        "rollback": "Retain explicit EDGE, no promotion or replay",
-        "covers": [
-          "K1.REVIEW",
-          "E2:H2-H6"
-        ]
-      },
-      {
-        "id": "README-R2-SOURCE",
-        "title": "Product-first documentation reticulum and canonical startup",
-        "needs": [
-          "MF2-SOURCE",
-          "GOLD 073 verified"
-        ],
-        "status": "PROPOSED",
-        "owner": "README.md; project/PROMPT.md",
-        "scope": "R4 integrated successor of R2 and GOLD R3: 1376 whitespace tokens including compatibility headings, 7994 UTF-8 prompt bytes; exact 71/38 prior link destinations across owners, Atlas erratum and all 90 machine contracts inventoried and parsed. Direct canonical navigation restored.",
-        "positive": "Copyable exact startup, real paths, distinct surfaces, startup-only exception, scientific limits and evidence retained",
-        "negative": "Wrong trigger, appended substantive question, pre-runtime omission, wrong field, bypass or false admission",
-        "oracle": "test/readme-reticular.test.mjs; test/cognitive-documentation-contract.test.mjs",
-        "rollback": "Reviewed inverse owner delta; preserve live pin and historical evidence.",
-        "covers": [
-          "E2:H2-H6",
-          "E5",
-          "E6"
-        ]
-      },
-      {
-        "id": "README-R2-NATIVE",
-        "title": "Full consumer, governance and packaging qualification",
-        "needs": [
-          "README-R2-SOURCE"
-        ],
-        "status": "PROPOSED",
-        "owner": "Existing documentation, roadmap, census and handoff oracles",
-        "scope": "R4 three isolated entry/startup tests and 25 isolated EPI mutant predicates passed; all 31 direct consumers reviewed, native full suite and exact candidate census pending.",
-        "positive": "Exact reader pins, successor 51, canonical route preserved, full native suite and verified received ZIP",
-        "negative": "Stale source, omitted link, unsafe wording, false gap resolution, broken baseline, stale census or prompt drift",
-        "oracle": "test/documentation-reticulum.test.mjs; scripts/roadmap-alignment.mjs; scripts/architecture-census.mjs; inherited CI",
-        "rollback": "Reviewed inverse source change and regenerated governance on actual BASE",
-        "covers": [
-          "E5",
-          "E6",
-          "E2:H2-H6"
-        ]
-      },
-      {
-        "id": "README-R2-EXTERNAL",
-        "title": "Independent beginner and startup-only FIELD transfer",
-        "needs": [
-          "README-R2-NATIVE",
-          "MF2-EXTERNAL"
-        ],
-        "status": "BLOCKED_EXTERNAL",
-        "owner": "Independent reader/client and owner reviewer",
-        "scope": "No independent beginner study or actual new Host session performed",
-        "positive": "Fresh installed Project, exact trigger, no pending cognitive turn, correct gated ZIP path and native manifestation when eligible",
-        "negative": "Copying README is not installation; startup text wrongly dispatched; unsupported client, missing images or false proof",
-        "oracle": "Independent reader transfer, FIELD and K1.REVIEW",
-        "rollback": "Do not promote; retain recovery path and explicit limits",
-        "covers": [
-          "K1.REVIEW",
-          "E2:H2-H6",
-          "E5"
-        ]
-      },
-      {
-        "id": "MES.GOLD.CI",
-        "title": "Bounded native PR assurance contraction",
-        "status": "OPEN",
-        "owner": "Existing Product Integrity and knowledge-triangle workflow owners",
-        "positive": "One exact historical pair per grouped PR run, preserved specialist oracles, independent full voting CI, all eleven actual native producer outcomes, exact source succession and census",
-        "negative": "Lost oracle, skipped producer, forged receipt, changed check identity without policy migration, lost historical source or unverified cost",
-        "rollback": "Restore official BASE or inherited R2.7 without altering canonical roadmap"
-      },
-      {
-        "id": "DPI1-SOURCE",
-        "title": "Separate authorized public identity from unresolved Core request",
+        "id": "CIB-TRIGGER",
+        "title": "Single explicit H2 configuration with independent consent choices",
         "needs": [],
-        "status": "PROPOSED",
-        "owner": "Existing session-host-carrier, host-brand-plan and OneShell owner",
+        "owner": "project/PROMPT.md and project/INSTALL_SESSION_CHAT.md",
+        "status": "PASS_SCOPED",
         "scope": "SOURCE + TARGET_RUNTIME",
-        "positive": "Public RAW only on exact bound unresolved context; empty A and italic service note.",
-        "negative": "Reject other phases, revocation, refuted route, native/private methods, replay, stale effect and forged A.",
+        "positive": "Exact verified H2 control, independent opt-out, Focus, persistence and session RAW intent",
+        "negative": "Stale/malformed/repeated/wrong-HEAD control, pending effect, no turn or restart",
         "oracle": "test/oneshell-dpi1.test.mjs",
-        "rollback": "Reviewed inverse delta and regenerated native census; do not restart live runtime.",
+        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
         "covers": [
           "E2:H2-H6"
         ]
       },
       {
-        "id": "DPI1-NATIVE",
-        "title": "Qualify full candidate CI and received package",
+        "id": "CIB-LOCAL-CAMPAIGN",
+        "title": "Four iterated Host policy models against unchanged real WHR",
         "needs": [
-          "DPI1-SOURCE"
+          "CIB-TRIGGER"
         ],
+        "owner": "test/oneshell-dpi1.test.mjs",
+        "status": "PASS_SCOPED",
+        "scope": "SYNTHETIC_HOST_POLICY_REAL_WHR",
+        "positive": "10240 configurations per iteration; final zero unsafe or omitted roles",
+        "negative": "Earlier capture-gated, permission-conflated and pair-atomic alternatives fail",
+        "oracle": "test/oneshell-dpi1.test.mjs",
+        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
+        "covers": [
+          "E2:H2-H6"
+        ]
+      },
+      {
+        "id": "CIB-NATIVE",
+        "title": "Authenticate actual candidate full CI and received handoff",
+        "needs": [
+          "CIB-LOCAL-CAMPAIGN"
+        ],
+        "owner": "existing native workflow and census",
         "status": "PROPOSED",
-        "owner": "Existing native voting CI and FIELD handoff owners",
         "scope": "SOURCE + TARGET_RUNTIME",
-        "positive": "Exact candidate census, inherited voting oracles and verified candidate ZIP",
-        "negative": "Stale source, false witness, wrong artifact and unqualified permission remain denied.",
-        "oracle": "Product Integrity Verification and Conversation Handoff Package",
-        "rollback": "Restore preceding source and rebuild verified package.",
+        "positive": "Exact native suite, census, reader, source lineage and received archive",
+        "negative": "No synthetic proof transfer",
+        "oracle": "test/oneshell-dpi1.test.mjs",
+        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
         "covers": [
           "E2:H2-H6"
         ]
       },
       {
-        "id": "DPI1-EXTERNAL",
-        "title": "Independent recurring original identity in actual ChatGPT client",
+        "id": "CIB-FIELD",
+        "title": "Independent recurring Project client qualification",
         "needs": [
-          "DPI1-NATIVE"
+          "CIB-NATIVE"
         ],
+        "owner": "external observer",
         "status": "BLOCKED_EXTERNAL",
-        "owner": "Independent user and actual client observer",
         "scope": "EXTERNAL + TARGET_RUNTIME",
-        "positive": "Both eligible originals, exact geometry and italic Host note across applicable phases",
-        "negative": "Missing peer, alt text, unsupported renderer and fabricated A cannot count as success.",
-        "oracle": "Independent exact-frame FIELD witness",
-        "rollback": "Truthful existing fallback without private effect replay.",
-        "covers": [
-          "K4",
-          "K5"
-        ]
-      },
-      {
-        "id": "PC1-SOURCE",
-        "title": "Permanent identity with four compact support disclosures",
-        "needs": [
-          "DPI1-SOURCE"
-        ],
-        "status": "PROPOSED",
-        "owner": "project/ONESHELL_PRESENTATION.md; project/PROMPT.md; scripts/oneshell-consumer.py",
-        "scope": "SOURCE + TARGET_RUNTIME",
-        "positive": "Exactly four initially closed independent support disclosures; preserve exact A, eligible original identity, visible material limits/link/gate, empty-A italic note and all underlying machine data.",
-        "negative": "Reject open defaults, missing peer, altered A, hidden material, false status, wrong link, unsafe callback, dropped body or nested disclosure.",
-        "oracle": "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; test/oneshell-lara.test.mjs",
-        "rollback": "Revert exact candidate and regenerate reader, source transition, census and roadmap; never restart the live Core.",
+        "positive": "Actual both-original placement and visibility, controls and revocation",
+        "negative": "Single applicable adverse frame blocks universal root acceptance",
+        "oracle": "test/oneshell-dpi1.test.mjs",
+        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
         "covers": [
           "E2:H2-H6"
-        ]
-      },
-      {
-        "id": "PC1-NATIVE",
-        "title": "Native source/consumer and received handoff qualification",
-        "needs": [
-          "PC1-SOURCE"
-        ],
-        "status": "PROPOSED",
-        "owner": "Existing Product Integrity and Conversation Handoff owners",
-        "scope": "SOURCE + TARGET_RUNTIME",
-        "positive": "Fresh exact census, all inherited native oracles and verified package; independent local open/close at desktop and mobile.",
-        "negative": "Stale source, false receipt, dropped proposal, lost link, hidden A or grant promotion.",
-        "oracle": "Existing voting CI, handoff and received distribution oracle",
-        "rollback": "Restore preceding authenticated source; no new cognitive effect.",
-        "covers": [
-          "E2:H2-H6"
-        ]
-      },
-      {
-        "id": "PC1-EXTERNAL",
-        "title": "Independent recurring ChatGPT Project support compression",
-        "needs": [
-          "PC1-NATIVE"
-        ],
-        "status": "BLOCKED_EXTERNAL",
-        "owner": "Actual client observer and owner reviewer",
-        "scope": "EXTERNAL + TARGET_RUNTIME",
-        "positive": "Native four closed rows and independent local UI opening with logo/avatar whenever eligible across consecutive messages.",
-        "negative": "Unsupported disclosure, visible overflow/truncation, native image omission, changed A or new turn on expansion.",
-        "oracle": "Independent exact-frame client observation and longitudinal FIELD",
-        "rollback": "Faithful ordered full-content fallback, no dispatch or replay.",
-        "covers": [
-          "K4",
-          "K5"
         ]
       }
     ]
   },
   "report": {
     "base_gaps": [
+      {
+        "id": "SESSION_ONLY:GLOBAL:CIB-ROOT",
+        "fields": []
+      },
       {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
@@ -269,6 +145,10 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:CIB-RAW-KNOWLEDGE",
         "fields": []
       },
       {
@@ -304,15 +184,19 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:DPI1-EXTERNAL",
+        "id": "SESSION_ONLY:LOCAL:CIB-FIELD",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:DPI1-NATIVE",
+        "id": "SESSION_ONLY:LOCAL:CIB-LOCAL-CAMPAIGN",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:DPI1-SOURCE",
+        "id": "SESSION_ONLY:LOCAL:CIB-NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CIB-TRIGGER",
         "fields": []
       },
       {
@@ -320,47 +204,7 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MES.GOLD.CI",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:MF2-EXTERNAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:MF2-RUNTIME",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:MF2-SOURCE",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:LOCAL:OPERATE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:PC1-EXTERNAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:PC1-NATIVE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:PC1-SOURCE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:README-R2-EXTERNAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:README-R2-NATIVE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:README-R2-SOURCE",
         "fields": []
       },
       {
@@ -370,6 +214,10 @@
     ],
     "candidate_gaps": [
       {
+        "id": "SESSION_ONLY:GLOBAL:CIB-ROOT",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
       },
@@ -395,6 +243,10 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:CIB-RAW-KNOWLEDGE",
         "fields": []
       },
       {
@@ -430,15 +282,19 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:DPI1-EXTERNAL",
+        "id": "SESSION_ONLY:LOCAL:CIB-FIELD",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:DPI1-NATIVE",
+        "id": "SESSION_ONLY:LOCAL:CIB-LOCAL-CAMPAIGN",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:DPI1-SOURCE",
+        "id": "SESSION_ONLY:LOCAL:CIB-NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:CIB-TRIGGER",
         "fields": []
       },
       {
@@ -446,47 +302,7 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MES.GOLD.CI",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:MF2-EXTERNAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:MF2-RUNTIME",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:MF2-SOURCE",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:LOCAL:OPERATE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:PC1-EXTERNAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:PC1-NATIVE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:PC1-SOURCE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:README-R2-EXTERNAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:README-R2-NATIVE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:README-R2-SOURCE",
         "fields": []
       },
       {
@@ -498,190 +314,148 @@
   },
   "dispositions": [
     {
+      "id": "SESSION_ONLY:GLOBAL:CIB-ROOT",
+      "action": "KEEP_GAP",
+      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
+      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
+    },
+    {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:ENGINEERING",
-      "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:OPERATE",
-      "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:VERIFY",
-      "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:CIB-RAW-KNOWLEDGE",
+      "action": "KEEP_GAP",
+      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
+      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:DPI1-EXTERNAL",
+      "id": "SESSION_ONLY:LOCAL:CIB-FIELD",
       "action": "KEEP_GAP",
-      "reason": "Keep this explicitly proposed DPI/1 obligation open until exact native and independent evidence qualifies it; no canonical roadmap promotion.",
-      "evidence": "Exact frozen candidate source, local 88-check fixture replay; full native CI and current client evidence pending."
+      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
+      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:DPI1-NATIVE",
+      "id": "SESSION_ONLY:LOCAL:CIB-LOCAL-CAMPAIGN",
       "action": "KEEP_GAP",
-      "reason": "Keep this explicitly proposed DPI/1 obligation open until exact native and independent evidence qualifies it; no canonical roadmap promotion.",
-      "evidence": "Exact frozen candidate source, local 88-check fixture replay; full native CI and current client evidence pending."
+      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
+      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:DPI1-SOURCE",
+      "id": "SESSION_ONLY:LOCAL:CIB-NATIVE",
       "action": "KEEP_GAP",
-      "reason": "Keep this explicitly proposed DPI/1 obligation open until exact native and independent evidence qualifies it; no canonical roadmap promotion.",
-      "evidence": "Exact frozen candidate source, local 88-check fixture replay; full native CI and current client evidence pending."
+      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
+      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:MES.GOLD.CI",
+      "id": "SESSION_ONLY:LOCAL:CIB-TRIGGER",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
+      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:MF2-EXTERNAL",
+      "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:MF2-RUNTIME",
+      "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:MF2-SOURCE",
+      "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:PC1-EXTERNAL",
-      "action": "KEEP_GAP",
-      "reason": "Keep this bounded session proposal distinct from canonical acceptance; independent native and external qualification remain necessary.",
-      "evidence": "Exact local PC/1 consumer blob and campaign receipt; no native promotion."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:PC1-NATIVE",
-      "action": "KEEP_GAP",
-      "reason": "Keep this bounded session proposal distinct from canonical acceptance; independent native and external qualification remain necessary.",
-      "evidence": "Exact local PC/1 consumer blob and campaign receipt; no native promotion."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:PC1-SOURCE",
-      "action": "KEEP_GAP",
-      "reason": "Keep this bounded session proposal distinct from canonical acceptance; independent native and external qualification remain necessary.",
-      "evidence": "Exact local PC/1 consumer blob and campaign receipt; no native promotion."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:README-R2-EXTERNAL",
-      "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:README-R2-NATIVE",
-      "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:README-R2-SOURCE",
-      "action": "KEEP_GAP",
-      "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
-      "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
+      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
     }
   ],
   "source_decisions": [],
@@ -829,100 +603,79 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "1a67d13712aaaa77781c2981036dc70cc99b9dc5",
-    "previous_packet": "a81d7d32b56f23ef0b6026edcdf8f42164b661ce",
+    "base_head": "7a3353013cab622242fb04b57d4184467419fb71",
+    "previous_packet": "f7e6f7d7a1b20b38229143dfb23514e212bd2a82",
     "changes": [
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 661e0f88318ce2922c089caabf09d11be65064f7",
-        "after": "100644 blob 15fb03813972f4a77832d3fe58db49809a197ea7"
+        "before": "100644 blob 15fb03813972f4a77832d3fe58db49809a197ea7",
+        "after": "100644 blob e6854d2400d85b8f6486382df02a31e0a260ecc1"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob e3c03c313b8fe7a27e6de958ea86a64ae29b5eef",
-        "after": "100644 blob fe7a60cba1ad8b3dc539810f24dd11df1fbd764e"
+        "before": "100644 blob fe7a60cba1ad8b3dc539810f24dd11df1fbd764e",
+        "after": "100644 blob d65f1a6549a88812d9de77a97fdfdda08c13f1fd"
       },
       {
-        "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 8112ada58f70c0db1a98585f79126ed51f65ecf2",
-        "after": "100644 blob 536b58438b913d52cf99b92dab0a46c6433106af"
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob f5cbfee3331b934989533538b9597ea378733194",
+        "after": "100644 blob 8e5c8129c83e5adb03e55a4b72fb1e62b540b11c"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob c46d3e3bd728a9f08f57587a113ff83970aff60e",
-        "after": "100644 blob 5753a6681f2a801a5b3c0ea237ef9967b8570328"
+        "before": "100644 blob 5753a6681f2a801a5b3c0ea237ef9967b8570328",
+        "after": "100644 blob 292a2bf76614e9ff6c78193e87fb5306177b1d73"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob 9d80621317a6b277748e8aac50d86adb2b100fb4",
-        "after": "100644 blob 4d782adeb3a1ef0d2a4e8bb27688b1719157caab"
+        "before": "100644 blob 4d782adeb3a1ef0d2a4e8bb27688b1719157caab",
+        "after": "100644 blob 7bbbeb8da6f71f6ae570b875a11eb957d9b33c9a"
       },
       {
-        "path": "scripts/oneshell-consumer.py",
-        "before": "100644 blob 63602f25d3b3d5fccb422ee642ccda53fb12f8ac",
-        "after": "100644 blob 41c8d172191fb18a26bc3c68b527e87a1d9f434b"
-      },
-      {
-        "path": "test/oneshell-133-distribution-test.py",
-        "before": "100644 blob ebff242b78934dfdd63c502a21a83ae42fb6960d",
-        "after": "100644 blob e01da591713b2ea769d38ebc17ef847fba031a4f"
-      },
-      {
-        "path": "test/oneshell-lara.test.mjs",
-        "before": "100644 blob 34a31ebb5cde1c8004a805fba85c9bde69f87f1a",
-        "after": "100644 blob a34984778508eb1e6292841c89ebc90990ab59c9"
-      },
-      {
-        "path": "test/oneshell-pc1-test.py",
-        "before": null,
-        "after": "100644 blob e4f2bce0e39088991e31f228d4525d736fd834ac"
+        "path": "test/oneshell-dpi1.test.mjs",
+        "before": "100644 blob 47b2c5b0d090f0d3a152ed96dde55ec1fc24fb3d",
+        "after": "100644 blob 46576042e646be033e89e53556ce56ea3a3c97c6"
       }
     ],
     "before_next": "ENGINEERING",
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
-    "decision": "KEEP",
-    "intent": "Contract OneShell support into four initially closed independent status disclosures while preserving DPI/1 permanent eligible identity and all machine payloads.",
-    "before_assessment": "Merged PR193 retains permanent eligible identity but the current local renderer exposes support and five subordinate disclosures; the source contract lacks a deterministic four-row default.",
-    "after_assessment": "The exact tested local consumer blob 41c8d172191fb18a26bc3c68b527e87a1d9f434b renders four closed details/summary regions. Local synthetic typed recipe campaign: 100000 full rendered frames, 100000 output lesions rejected, 1000 neutral controls, 20 families; aggregate campaign SHA-256 738dafbb0d14a60405552846b9920ac9f16337373b40d5b0d9bd32e787462cda. Local Chromium 15 scenarios at three widths and 60 reversible keyboard disclosures passed; no network. Native full checkout, independent Project client and census remain open. Native run 52098414679 reports the measured anatomy oracle failure; the prior DPI/1 inventory omitted the new PC/1 test path. Recompute the exact historical candidate tree 80cde095420d9810622310e5a723028a2728a726 from 606 Git blob sizes, including the distribution boundaries, and reconcile reader/source pins. Install the native census from run 52098414667. No production presentation or voting predicate changes; successor native replay remains required. Native Product Integrity runs 52101014245 and 52101009767 report missing host-observed operations in the compact prompt. Restore the original attribution clause while retaining all four default-closed rows and the exact owner PC/1 status semantics under the 8000-byte limit. Preserve the existing R0 oracle; no runtime or test change. Native successor replay and census refresh are required.",
-    "next_action": "Verify native candidate census, inherited voting suite and received handoff; qualify actual recurring native Project disclosure, identity and external acceptance without merge.",
-    "rollback": "Revert the precise prompt/owner/consumer and oracle changes, reconcile reader and source successor, regenerate native census and roadmap; preserve live pin and cognitive state.",
+    "decision": "REPLAN",
+    "intent": "Reduce recurrent branding omission through single explicit multi-semantic H2 configuration in existing Host owners, not a new runtime protocol.",
+    "before_assessment": "Current active source knows pinned RAW but does not standardize a one-message H2 configuration with session-bounded identity intent; historical field success is scoped and omission before authoring is distinct.",
+    "after_assessment": "Exact tested setup and existing test postimages; four 10240-case model iterations, final 10240 real WHR synthetic fixture calls and H2 control model tests pass. No client emission, independent result, native census or full checkout claimed. Source and governance readback require native replay.",
+    "next_action": "Run authentic native roadmap prepare/verify, exact candidate architecture census, full voting CI and received handoff; independently witness the first and recurring post-acceptance client frames; no merge or release.",
+    "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
     "falsifiers": [
       {
-        "hypothesis": "No source delta is needed for exactly four default-closed support regions.",
-        "counterexample": "The merged local consumer renders expanded B/PROVA/EDGE/NEXT and five subordinate details; the existing oracle explicitly requires five. PC/1 requires four outer details.",
-        "oracle": "scripts/oneshell-consumer.py and test/oneshell-133-distribution-test.py",
+        "hypothesis": "Requiring an already observed capture before an otherwise eligible RAW attempt ensures recurrent identity.",
+        "counterexample": "Iteration 0 omitted 24 eligible roles across 10240 finite configurations.",
+        "oracle": "test/oneshell-dpi1.test.mjs",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The new compact consumer can lose or misrepresent full support or identity without detection.",
-        "counterexample": "The exact local consumer rendered 100000 synthetic complete typed views and an independent output oracle rejected all 100000 designated adverse mutations in 20 families; 1000 neutral controls passed.",
-        "oracle": "test/oneshell-pc1-test.py",
+        "hypothesis": "The single user acceptance alone can supply the public-fetch platform allowance.",
+        "counterexample": "Iteration 1 selected 48 ineligible roles where independent allowance was absent.",
+        "oracle": "test/oneshell-dpi1.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Treating both roles as an atomic pair is a safe completeness criterion.",
+        "counterexample": "Iteration 2 omitted 24 eligible peers across 10240 finite configurations.",
+        "oracle": "test/oneshell-dpi1.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Retained explicit intent with independent allowance and per-role selection fails the scoped modeled contract.",
+        "counterexample": "Iteration 3: 10240 real WHR WHAT/HOW/review/result calls on synthetic fixtures, zero unsafe and omitted roles; 12 pair and 24 partial cases; no capture. Campaign d61dc5e81c0eb1dec319169dc354ea5dd6be3c7dab891a41bb6071d2aa362b6f.",
+        "oracle": "test/oneshell-dpi1.test.mjs",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Four disclosures necessarily hide the handoff or require new effects to open.",
-        "counterexample": "Local Chromium across 15 scenario-width pairs preserved visible qualified H0 link, material EDGE and first gate; 60 independent keyboard cycles preserved A with no network.",
-        "oracle": "Local Chromium synthetic recipe probe and received-distribution structural oracle",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Local consumer and prompt guarantee recurring native ChatGPT Project pixels and controls.",
-        "counterexample": "No native enforcement hook or independent current-client recurring capture is available; local Chromium is a separate surface.",
-        "oracle": "Independent actual Project FIELD",
+        "hypothesis": "A local passing trigger and planner model demonstrate the recurring native root.",
+        "counterexample": "Actual supported Host authoring and independently observed client visibility for the successor remain untested; no hook installed.",
+        "oracle": "Independent native Project FIELD and exact received package",
         "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "The inherited DPI/1 inventory still covers every tracked path after adding the PC/1 test.",
-        "counterexample": "Native qualification reports Engineering measured anatomy failure; the prior table counts 605 paths while the exact PC/1 tree contains 606. The corrected historical table is measured from the candidate ancestor tree.",
-        "oracle": "test/repository-simplification-contract.test.mjs / Engineering measured anatomy",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Compaction can omit the explicit Host observation attribution from the prompt.",
-        "counterexample": "Both native R0 checks reject the omission. Restore host-observed operations; retain the compact per-region disclosure requirement and all original payloads.",
-        "oracle": "test/oneshell-r0-project-source.test.mjs / runs 52101014245, 52101009767",
-        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -932,87 +685,97 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Zero delta refuted by five existing inner disclosures; use four outer disclosures in existing renderer and one active owner rule, no new wire/profile/writer.",
-      "risk": "Do not hide material EDGE, qualified ZIP or gate; disclosure requires support, otherwise readable fallback. Exact DPI/1 scope and effect fences remain.",
-      "survivors": "Exact A, Core, StateVault, branding originals, DPI/1, WHR/MF/2/G2, FIELD, consent/revocation, prior native voting and external gates.",
-      "stop_or_replan_reason": "Require authentic native CI, exact generated census, received handoff and independent recurring Project observer; no merge or release.",
+      "alternative": "Keep original runtime and wire; reject capture-gated, permission-conflated and pair-atomic variants; use a single explicit H2 control in current owners.",
+      "risk": "Do not infer public-fetch allowance, platform capability or native pixels from user consent, historical reports or caller-local proof; stale controls have no effects.",
+      "survivors": "Exact A, H0, StateVault, source-lock, diary operator gates, PC/1, DPI/1, G2, WHR/MF/2, existing test and global ANDs unchanged.",
+      "stop_or_replan_reason": "Native full checkout and independent field proof required. Do not advance on the scoped model alone.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Known coupled setup or package dependency changed; full native qualification is still open.",
-          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
+          "reason": "Coupled setup changed; no claim of native qualification or unchanged diary/bootstrap execution.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
+            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
+            "test/oneshell-dpi1.test.mjs",
+            "Inherited native setup, consent, handoff and independent FIELD oracles"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Known coupled setup or package dependency changed; full native qualification is still open.",
-          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
+          "reason": "Coupled setup changed; no claim of native qualification or unchanged diary/bootstrap execution.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
+            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
+            "test/oneshell-dpi1.test.mjs",
+            "Inherited native setup, consent, handoff and independent FIELD oracles"
           ]
         },
         "PROMPT": {
           "decision": "UPDATED",
-          "reason": "Existing owner updated for a compact support view; machine payload and permanent identity preserved.",
-          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
+          "reason": "Existing owner updated for the single explicit H2 request and retained bounded public identity intent.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
+            "test/oneshell-dpi1.test.mjs",
+            "Inherited native setup, consent, handoff and independent FIELD oracles"
           ]
         },
         "ONESHELL": {
           "decision": "UPDATED",
-          "reason": "Existing owner updated for a compact support view; machine payload and permanent identity preserved.",
-          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
+          "reason": "Existing owner updated for the single explicit H2 request and retained bounded public identity intent.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
+            "test/oneshell-dpi1.test.mjs",
+            "Inherited native setup, consent, handoff and independent FIELD oracles"
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UNKNOWN",
-          "reason": "Known coupled setup or package dependency changed; full native qualification is still open.",
-          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
+          "decision": "UPDATED",
+          "reason": "Existing owner updated for the single explicit H2 request and retained bounded public identity intent.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
+            "test/oneshell-dpi1.test.mjs",
+            "Inherited native setup, consent, handoff and independent FIELD oracles"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
-          "reason": "Known coupled setup or package dependency changed; full native qualification is still open.",
-          "consumer_evidence": "Exact source blobs and scoped local consumer campaign; native full checkout and independent actual client pending.",
+          "reason": "Coupled setup changed; no claim of native qualification or unchanged diary/bootstrap execution.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "oracles": [
-            "test/oneshell-pc1-test.py; test/oneshell-133-distribution-test.py; inherited native and external gates"
+            "test/oneshell-dpi1.test.mjs",
+            "Inherited native setup, consent, handoff and independent FIELD oracles"
           ]
         }
       }
