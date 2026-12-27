@@ -158,19 +158,15 @@ The **minimum local entry point**, not a substitute for the voting suite, is `np
 | [`cognitive-utility.yml`](../.github/workflows/cognitive-utility.yml) | PR | Frozen native paired utility and physical falsification; not independent benefit. |
 | [`dialogue-composition-adoption.yml`](../.github/workflows/dialogue-composition-adoption.yml) | PR | Exact predecessor dialogue adoption and answer contrasts; historical bytes matter. |
 | [`dialogue-knowledge.yml`](../.github/workflows/dialogue-knowledge.yml) | PR | Dialogue knowledge assurance and diagnostic witness; inspect knowledge effects. |
-| [`functional-access.yml`](../.github/workflows/functional-access.yml) | PR | Paired local access, actual offline ZIP, authority and historical contracts. |
-| [`knowledge-triangle.yml`](../.github/workflows/knowledge-triangle.yml) | PR | Reciprocal knowledge trajectories, native provenance, finite campaigns and physical lesions. |
-| [`memory-ranking.yml`](../.github/workflows/memory-ranking.yml) | PR | Ranking, membership and ablation boundaries against the pinned predecessor. |
-| [`proposition-composition.yml`](../.github/workflows/proposition-composition.yml) | PR | Frozen proposition composition and runtime/source mutations. |
+| [`knowledge-triangle.yml`](../.github/workflows/knowledge-triangle.yml) | PR | Cognitive and Surface Assurance: knowledge triangle, functional access, memory ranking, proposition composition and surface unification; five independent domain recipes, one common historical source job and explicit scheduler-result AND. |
 | [`recurrent-integral.yml`](../.github/workflows/recurrent-integral.yml) | PR | Recurrent reflection, counterfactual revision, exact successor and historical handoff. |
-| [`surface-unification.yml`](../.github/workflows/surface-unification.yml) | PR | Shared local command, K2 parity, offline ZIP and source/authority boundaries. |
 | [`response-assurance-mutations.yml`](../.github/workflows/response-assurance-mutations.yml) | Path-filtered PR, manual | Response, transaction, semantic, coordination and qualification mutants; read-only diagnostics distinguish failure from proof. |
 | [`compositional-epistemic.yml`](../.github/workflows/compositional-epistemic.yml) | PR | Bounded composition models and physical counterexamples. |
 | [`scientific-validation.yml`](../.github/workflows/scientific-validation.yml) | Path-filtered PR, manual | Protocol oracles, sharded semantic mutation executions, aggregated evidence; synthetic coverage is not general superiority. |
 
 **How to read Actions:** open the PR Checks tab, confirm the exact HEAD SHA and event, then read the failing voting step and its diagnostic witness. A skipped diagnostic is not a passed voting test. Use the existing local command from the YAML to reproduce that counterexample before changing code. Do not retry an identical failure without a new hypothesis.
 
-**Economy, not cosmetic grouping.** The current checkout contains 19 workflow definitions, including [compositional epistemic assurance](../.github/workflows/compositional-epistemic.yml). Keep the voting identities, permissions, triggers, dependencies, artifacts and failure diagnostics unless equivalence and required-check compatibility are demonstrated. Earlier grouping and census-deduplication attempts were rejected by source-transition checks; no workflow is certified redundant.
+**Economy, not cosmetic grouping.** This candidate contains 15 workflow definitions. Four former PR-only paths (`functional-access.yml`, `memory-ranking.yml`, `proposition-composition.yml`, `surface-unification.yml`) are retained in Git history, not active configuration. The existing knowledge-triangle owner now runs their distinct native and physical oracles. The repository-simplification and decision-control tests execute in `Historical Source Assurance` once per grouped PR run, independently of the unchanged full Product Integrity suite. Four identical current-tree census producers and their echo witnesses are represented by one; the separate verified knowledge receipt, explicit candidate proposal and committed-receipt check remain. The `Cognitive and Surface AND` job must observe success for all eleven native producers; skipped, failed or cancelled producers cannot substitute for success. Diagnostic witnesses are not votes. Check names/run identities change: before accepting this candidate, the repository owner must qualify the effective required checks, replacing retired checks with this AND and retaining Product Integrity and the other independent gates. No permission, merge, or release approval follows from grouping. A shared producer is not independently authenticated by its result; the separate native suite remains necessary. The historical source files and test semantics remain intact.
 
 ## Software anatomy
 
@@ -185,31 +181,31 @@ The [historical repository inventory](#historical-repository-inventory) identifi
 | Language and comparison | `openai-responses.mjs`, `paired-llm.mjs` | 2 | 26.592 | Optional language provider and local research comparator; not a second cognitive core. |
 | **Total** | | **21** | **603.492** | Tracked software, not a deployment. |
 
-**Distribution is a different perimeter.** At the historical source snapshot, [K1 builder](../scripts/k1-build.mjs) selects 39 source files (1246.199 kB uncompressed) plus two generated manifest/SBOM files. The [Project handoff builder](../scripts/build-session-handoff.mjs) selects 26 tracked inputs (1146.726 kB) plus a generated source lock, for 27 ZIP objects; At the same authentic snapshot, OneShell 1.0.133 FIELD3_HOST_EXTENSION/3 selects 35 tracked inputs (1518.417 kB) plus the lock, for 36 ZIP objects. Historical /2 selects 33 tracked inputs (34 ZIP objects), and /1 selects 29 tracked inputs (30 ZIP objects); their historical measurements remain in Git. The legacy profile remains supported; the Atlas is separate. The two inventories overlap. Neither is the complete maintenance checkout. These source measurements exclude archive headers and compression; regenerate the respective builds for exact-HEAD artifact sizes. A package does not prove installation, deployment, independent utility or permission.
+**Distribution is a different perimeter.** At the historical source snapshot, [K1 builder](../scripts/k1-build.mjs) selects 39 source files (1252.435 kB uncompressed) plus two generated manifest/SBOM files. The [Project handoff builder](../scripts/build-session-handoff.mjs) selects 26 tracked inputs (1152.962 kB) plus a generated source lock, for 27 ZIP objects; At the same authentic snapshot, OneShell 1.0.133 FIELD3_HOST_EXTENSION/3 selects 35 tracked inputs (1531.737 kB) plus the lock, for 36 ZIP objects. Historical /2 selects 33 tracked inputs (34 ZIP objects), and /1 selects 29 tracked inputs (30 ZIP objects); their historical measurements remain in Git. The legacy profile remains supported; the Atlas is separate. The two inventories overlap. Neither is the complete maintenance checkout. These source measurements exclude archive headers and compression; regenerate the respective builds for exact-HEAD artifact sizes. A package does not prove installation, deployment, independent utility or permission.
 
 The product is the governed answer and permitted revision experienced by the user; the core and its adapters realize that behavior. Research comparators and assurance fixtures are not additional product capabilities.
 
 ## Historical repository inventory
 
-> Frozen measurement relocated from the root README at main `58bffaf89c7385f8f106c005df49ad0d61c0f41c`. It describes the named tree below, not the live count of a later checkout. Regenerate the census for current evidence.
+> Frozen MES measurement relocated from the PR192 predecessor snapshot. The [R4 historical measurement (607 files)](https://github.com/Luke883i/iKant-EDU/blob/1eeed69cec8917083bd9ee71cc866abb0ccd68ed/docs/MCP_FIRST_DEVELOPER.md#historical-repository-inventory) remains unchanged at its own source. The table below describes the named tree, not the live byte count of a later checkout. Regenerate the census for current evidence.
 
 | Open | Files | Size (kB) | Purpose |
 | --- | ---: | ---: | --- |
 | [`src/`](../src/) | 21 | 603.492 | Core, state, access, presentation, comparators. |
-| [`contracts/`](../contracts/) | 90 | 1454.434 | Rules, qualification, historical evidence. |
-| [`project/`](../project/) | 5 | 343.404 | ChatGPT Project instructions and presentation. |
+| [`contracts/`](../contracts/) | 90 | 1402.538 | Rules, qualification, historical evidence. |
+| [`project/`](../project/) | 5 | 348.906 | ChatGPT Project instructions and presentation. |
 | [`assets/`](../assets/) | 5 | 34.364 | Branding, export and [client inputs](../assets/ikant-cognitive-gateway/). |
-| [`test/`](../test/) | 221 | 2874.697 | Native tests and experimental fixtures. |
+| [`test/`](../test/) | 221 | 2913.236 | Native tests and experimental fixtures. |
 | [`checks/`](../checks/) | 8 | 131.333 | Specialist oracles and falsifiers. |
-| [`scripts/`](../scripts/) | 155 | 1377.040 | Build, verify, maintain and recover. |
-| [`.github/`](../.github/) | 19 | 169.233 | [CI workflows](../.github/workflows/). |
-| [`docs/`](../docs/) | 53 | 815.732 | Explanations, runbooks, evidence. |
+| [`scripts/`](../scripts/) | 155 | 1388.022 | Build, verify, maintain and recover. |
+| [`.github/`](../.github/) | 15 | 167.288 | [CI workflows](../.github/workflows/). |
+| [`docs/`](../docs/) | 53 | 816.420 | Explanations, runbooks, evidence. |
 | [`archive/`](../archive/) | 21 | 138.701 | Scientific memory and historical replay. |
 | [`.codex/`](../.codex/) | 1 | 0.056 | Optional agent configuration. |
 | Root files | 8 | 70.166 | [Constitution](../ontology.json), entry points, configuration. |
-| **Total** | **607** | **8012.652** | Complete tracked repository. |
+| **Total** | **603** | **8014.522** | Complete tracked repository. |
 
-Snapshot tree `3ee18796c7560c290ca797f2cd8787fc0489af30` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 3ee18796c7560c290ca797f2cd8787fc0489af30`.
+Snapshot tree `f6c8c5f6263e5398683f7fa7353d1951d9887258` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l f6c8c5f6263e5398683f7fa7353d1951d9887258`.
 
 **Software:** 21 modules, 247.827 kB cognitive core; [module anatomy and distribution boundaries](MCP_FIRST_DEVELOPER.md#software-anatomy).
 

@@ -20,10 +20,10 @@ const fixture=(fn)=>{
  try{return fn(dir);}finally{rmSync(dir,{recursive:true,force:true});}
 };
 // K3/M1/M2 runner: require a named test, not a green TAP file or unrelated red test.
-function nativeSuite(root,expect='FOCUS',change='answer = 2'){
+function nativeSuite(root,expect='FOCUS',change='answer = 2',observe=null){
  return runNativePhysicalMutants({root,mutations:[{id:'case',path:'src/core.mjs',anchor:'answer = 1',change,expect}],
   oracleTest:'test/focus.test.mjs',folders:['src','test'],files:['package.json','ontology.json'],
-  tempPrefix:'ikant-shared-native-test-',expectedTests:2,patterned:false,timeoutMs:8000});
+  tempPrefix:'ikant-shared-native-test-',expectedTests:2,patterned:false,timeoutMs:8000,observe});
 }
 test('shared native mutation runner preserves named target oracle',()=>fixture(dir=>{
  assert.deepEqual(nativeSuite(dir),[]);
@@ -69,3 +69,37 @@ test('shared Git mutation runner requires a real tree change and exact denial',(
   assert.equal(trial({replace:['1','1']}).survivors[0].reason,'NO_PHYSICAL_GIT_CHANGE');
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+// K3 parallel orchestration cannot substitute a missing or foreign worker result.
+import {mergeK3Shards} from '../scripts/k3-release-mutants.mjs';
+test('K3 shard aggregation requires complete exact identities and propagates survivors',()=>{
+ const all=['A','B','C'],groups=[['A','B'],['C']],report=ids=>({ids,survivors:[],observations:ids.map(id=>({id,status:'KILLED'}))}),good=groups.map(report);
+ assert.deepEqual(mergeK3Shards(groups,good,all),[]);
+ const red=structuredClone(good);red[1].survivors=[{id:'C',status:'BASELINE_NOT_GREEN'}];red[1].observations=structuredClone(red[1].survivors);
+ assert.deepEqual(mergeK3Shards(groups,red,all),red[1].survivors);
+ assert.throws(()=>mergeK3Shards(groups,good.slice(0,1),all),/K3_SHARD_CARDINALITY/);
+ for(const ids of [['A'],['B','A'],['A','A'],['A','X']]){
+  const bad=structuredClone(good);bad[0].ids=ids;
+  assert.throws(()=>mergeK3Shards(groups,bad,all),/K3_SHARD_IDENTITY/);
+ }
+ const foreign=structuredClone(good);foreign[0].survivors=[{id:'C',status:'SURVIVED'}];
+ assert.throws(()=>mergeK3Shards(groups,foreign,all),/K3_SHARD_FAILURE_IDENTITY/);
+ const duplicate=structuredClone(good);duplicate[0].survivors=[{id:'A',status:'SURVIVED'},{id:'A',status:'SURVIVED'}];
+ assert.throws(()=>mergeK3Shards(groups,duplicate,all),/K3_SHARD_FAILURE_IDENTITY/);
+ for(const edit of [r=>r[0].observations=[],r=>r[0].observations.pop(),r=>r[0].observations.reverse(),r=>r[0].observations[0].status='BASELINE_NOT_GREEN',r=>delete r[0].observations]){
+  const bad=structuredClone(good);edit(bad);
+  assert.throws(()=>mergeK3Shards(groups,bad,all),/K3_SHARD_NATIVE_OBSERVATION/);
+ }
+ assert.throws(()=>mergeK3Shards([['A','B']],[good[0]],all),/K3_SHARD_COVERAGE/);
+ assert.throws(()=>mergeK3Shards([['A'],['A']],[{ids:['A'],survivors:[]},{ids:['A'],survivors:[]}],['A','B']),/K3_SHARD_COVERAGE/);
+});
+
+test('shared runner emits actual native outcomes, not selected IDs',()=>fixture(dir=>{
+ const observed=[];assert.deepEqual(nativeSuite(dir,'FOCUS','answer = 2',x=>observed.push(x)),[]);
+ assert.deepEqual(observed,[{id:'case',status:'KILLED'}]);
+ observed.length=0;assert.equal(nativeSuite(dir,'FOCUS','answer = 1',x=>observed.push(x))[0].status,'SURVIVED_OR_WRONG_ORACLE');
+ assert.deepEqual(observed,[{id:'case',status:'SURVIVED_OR_WRONG_ORACLE'}]);
+ writeFileSync(join(dir,'src/core.mjs'),'export const answer = 3;\n');
+ observed.length=0;assert.equal(nativeSuite(dir,'FOCUS','answer = 2',x=>observed.push(x))[0].status,'BASELINE_NOT_GREEN');
+ assert.deepEqual(observed,[{id:'case',status:'BASELINE_NOT_GREEN'}]);
+}));

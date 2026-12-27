@@ -62,9 +62,13 @@ jobs:
         id: verify
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             test -n "$PR_BASE"
+            PR_BASE=$(node scripts/roadmap-alignment.mjs --resolve-pr-base)
             node scripts/roadmap-alignment.mjs --verify --base="$PR_BASE" > "$RUNNER_TEMP/roadmap-alignment.json"
           else
             node scripts/roadmap-alignment.mjs --verify > "$RUNNER_TEMP/roadmap-alignment.json"

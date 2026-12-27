@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,rmSync,existsSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
 import {join,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
@@ -126,12 +127,8 @@ const shallowCensusJobs=Object.freeze({
   'cognitive-utility.yml':'census',
   'compositional-epistemic.yml':'census',
   'dialogue-composition-adoption.yml':'census',
-  'functional-access.yml':'census',
   'knowledge-triangle.yml':'census',
-  'memory-ranking.yml':'census',
-  'proposition-composition.yml':'census',
   'recurrent-integral.yml':'census',
-  'surface-unification.yml':'census',
 });
 function ciJob(text,id){
  const lines=text.split('\n'),starts=lines.flatMap((line,i)=>line==='  '+id+':'?[i]:[]);
@@ -154,6 +151,8 @@ test('ARCH CI separates current-tree census checkout from historical assurance',
   assert.throws(()=>censusOnlyJob(text.replace(body,body.replace('fetch-depth: 1','fetch-depth: 0')),id),/CENSUS_DEPTH/);
   assert.throws(()=>censusOnlyJob(text.replace(body,body.replace('architecture-census.mjs --write','architecture-census.mjs --summary')),id),/CENSUS_ORACLE/);
  }
+ const combined=readFileSync(join(ROOT,'.github/workflows/knowledge-triangle.yml'),'utf8');
+ censusOnlyJob(combined,'memory-ranking--census');
  const ci=readFileSync(join(ROOT,'.github/workflows/ci.yml'),'utf8');
  for(const id of ['test','roadmap-alignment'])assert.match(ciJob(ci,id),/^\s*fetch-depth:\s*0\s*$/m,'HISTORICAL_DEPTH:'+id);
 });
@@ -167,4 +166,62 @@ test('ARCH archived mechanical proxy preserves exact research body and legacy CL
  for(const path of trackedFiles().filter(p=>p.startsWith('.github/workflows/')||p.startsWith('src/')||p==='package.json')){
   assert.ok(!readFileSync(join(ROOT,path),'utf8').includes('mcp-devex-proxy.mjs'),'AUTOMATIC_RESEARCH_CONSUMER:'+path);
  }
+});
+
+// Five domain families share a historical source obligation, not a copied vote.
+// This native source oracle is independently run by Product Integrity; the
+// grouped PR workflow's AND uses only the actual scheduler result of each job.
+const groupedVoters=['trajectory','campaign','physical','census','completion',
+ 'functional-access--native','memory-ranking--native','memory-ranking--census',
+ 'proposition-composition--native','surface-unification--native','historical-source'];
+const historyRecipe='node --test test/repository-simplification-contract.test.mjs test/decision-control-contract.test.mjs';
+const groupedPath='.github/workflows/knowledge-triangle.yml';
+function groupedAnd(text){
+ assert.match(text,/^name: Cognitive and Surface Assurance$/m,'MES_WORKFLOW_NAME');
+ assert.match(text,/^['"]?on['"]?:\n  pull_request: null\npermissions:\n  contents: read\njobs:$/m,'MES_TRIGGER_PERMISSION');
+ assert.equal((text.match(/^[^ \n#][^:\n]*:/gm)??[]).length,4,'MES_WORKFLOW_TOP_LEVEL');
+ const producer=ciJob(text,'historical-source');
+ assert.equal(producer.trim(),`name: Historical Source Assurance
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version-file: .node-version
+    - run: npm ci --ignore-scripts
+    - name: Exact source successor and decision control oracles
+      run: ${historyRecipe}`,'MES_HISTORY_RECIPE');
+ assert.equal((text.match(/test\/repository-simplification-contract\.test\.mjs/g)??[]).length,1,'MES_HISTORY_COUNT');
+ assert.equal((text.match(/test\/decision-control-contract\.test\.mjs/g)??[]).length,1,'MES_DECISION_COUNT');
+ for(const id of groupedVoters){const b=ciJob(text,id);assert.doesNotMatch(b,/^    (?:if|continue-on-error|needs):/m,'MES_VOTER_CONDITIONAL:'+id);assert.doesNotMatch(b,/^\s*continue-on-error:/m,'MES_VOTER_NONVOTING:'+id);}
+ const body=ciJob(text,'cognitive-surface-and');
+ const expected=[
+ '    name: Cognitive and Surface AND','    needs:',...groupedVoters.map(id=>'    - '+id),
+ '    if: always()','    runs-on: ubuntu-latest','    timeout-minutes: 2','    permissions: {}','    steps:',
+ '    - name: Require every native producer to succeed','      shell: bash','      env:',
+ ...groupedVoters.map((id,i)=>'        VOTE_'+i+': $'+'{{ needs.'+id+'.result }}'),
+ '      run: |','        set -euo pipefail',
+ ...groupedVoters.map((id,i)=>`        printf '%s: %s\\n' '${id}' "\${VOTE_${i}:-missing}"; test "\${VOTE_${i}:-missing}" = success`)
+ ].join('\n');
+ assert.equal(body.trim(),expected.trim(),'MES_AND_RECIPE');
+ return body.split('      run: |\n')[1].split('\n').map(l=>l.slice(8)).join('\n');
+}
+test('ARCH MES preserves independent history vote and fail-closed grouped AND',()=>{
+ const text=readFileSync(join(ROOT,groupedPath),'utf8'),gate=groupedAnd(text);
+ for(const file of ['functional-access','memory-ranking','proposition-composition','surface-unification'])assert.ok(!existsSync(join(ROOT,'.github/workflows',file+'.yml')),'MES_RETIRED_PATH:'+file);
+ const ci=ciJob(readFileSync(join(ROOT,'.github/workflows/ci.yml'),'utf8'),'test');
+ assert.match(ci,/npm test 2>&1 \| tee/,'MES_INDEPENDENT_VOTE');
+ assert.match(JSON.parse(readFileSync(join(ROOT,'package.json'),'utf8')).scripts.test,/node --test test\/\*\.test\.mjs/,'MES_FULL_SUITE');
+ const positive=Object.fromEntries(groupedVoters.map((_,i)=>['VOTE_'+i,'success']));
+ const run=env=>spawnSync('bash',['-c',gate],{env:{PATH:process.env.PATH,...env},encoding:'utf8',timeout:5000});
+ assert.equal(run(positive).status,0,'MES_AND_POSITIVE');
+ for(let i=0;i<groupedVoters.length;i++)for(const state of ['failure','cancelled','skipped','',null]){
+  const bad={...positive};if(state===null)delete bad['VOTE_'+i];else bad['VOTE_'+i]=state;
+  const r=run(bad);assert.equal(r.status,1,'MES_FALSE_GREEN:'+groupedVoters[i]+':'+state);
+ }
+ assert.equal(run(positive).status,0,'MES_AND_RESTORED');
 });

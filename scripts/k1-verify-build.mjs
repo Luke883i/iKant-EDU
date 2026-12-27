@@ -240,7 +240,7 @@ function collect({head,api,now=Date.now()}){
  const ref=()=>api(apiPath('git/ref/heads/main'));
  const first=ref();if(first.ref!==REF||first.object?.type!=='commit'||first.object.sha!==head)fail('MAIN_PIN');
  const c=api(apiPath('git/commits/'+head));if(c.sha!==head||!hex40(c.tree?.sha))fail('TREE_PIN');
- const query=apiPath('actions/runs?event=push&head_sha='+head+'&per_page=100');
+ const query=apiPath('actions/runs?event=push&head_sha='+head+'&branch=main&per_page=100');
  const list=()=>unique(rows(api(query,true),'workflow_runs'),r=>r.id);
  const rs=list();if(rs.some(r=>!apiRun(r,head)))fail('RUN_IDENTITY');
  const relevant=rs.map(r=>({id:r.id,path:r.path,attempt:r.run_attempt,status:r.status,conclusion:r.conclusion??null,updated_at:r.updated_at})).sort((a,b)=>a.id-b.id);
