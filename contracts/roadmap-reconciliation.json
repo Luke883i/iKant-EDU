@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "1eeed69cec8917083bd9ee71cc866abb0ccd68ed",
+  "base_head": "552cb99ca6df25c49b30b3e7882e51336d3b9fe7",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized PR192 reconciliation on actual post-PR191 main, GOLD 3/6 conflict dispositions; native push roadmap verified on f20f37f5; strict merge-ref base resolution candidate; native preparation not run in this Host.",
+  "origin": "Authorized DPI/1 Permanent Identity Closure: exact frozen source and fixture replay on PR191 package; rebased on merged MES PR192 with matching owner blobs. Source-derived reconciliation from actual Git metadata; native prepare and verify not yet observed.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / MES GOLD CI contraction reconciled with merged R4",
-  "next_action": "Run native merge-ref base resolver and inherited exact roadmap, historical and voting oracles on the new HEAD; install fresh exact census and reverify; required-check policy and external review remain open.",
+  "selected": "ENGINEERING / E2:H2-H6 / DPI/1 Permanent Identity Closure",
+  "next_action": "Run candidate census and independent native voting CI on the exact new HEAD; install native receipt, verify received handoff, then qualify actual recurring desktop/mobile FIELD, owner review and remaining external gates.",
   "session": {
     "global": [],
     "reticulum": [],
@@ -136,6 +136,56 @@
         "positive": "One exact historical pair per grouped PR run, preserved specialist oracles, independent full voting CI, all eleven actual native producer outcomes, exact source succession and census",
         "negative": "Lost oracle, skipped producer, forged receipt, changed check identity without policy migration, lost historical source or unverified cost",
         "rollback": "Restore official BASE or inherited R2.7 without altering canonical roadmap"
+      },
+      {
+        "id": "DPI1-SOURCE",
+        "title": "Separate authorized public identity from unresolved Core request",
+        "needs": [],
+        "status": "PROPOSED",
+        "owner": "Existing session-host-carrier, host-brand-plan and OneShell owner",
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "positive": "Public RAW only on exact bound unresolved context; empty A and italic service note.",
+        "negative": "Reject other phases, revocation, refuted route, native/private methods, replay, stale effect and forged A.",
+        "oracle": "test/oneshell-dpi1.test.mjs",
+        "rollback": "Reviewed inverse delta and regenerated native census; do not restart live runtime.",
+        "covers": [
+          "E2:H2-H6"
+        ]
+      },
+      {
+        "id": "DPI1-NATIVE",
+        "title": "Qualify full candidate CI and received package",
+        "needs": [
+          "DPI1-SOURCE"
+        ],
+        "status": "PROPOSED",
+        "owner": "Existing native voting CI and FIELD handoff owners",
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "positive": "Exact candidate census, inherited voting oracles and verified candidate ZIP",
+        "negative": "Stale source, false witness, wrong artifact and unqualified permission remain denied.",
+        "oracle": "Product Integrity Verification and Conversation Handoff Package",
+        "rollback": "Restore preceding source and rebuild verified package.",
+        "covers": [
+          "E2:H2-H6"
+        ]
+      },
+      {
+        "id": "DPI1-EXTERNAL",
+        "title": "Independent recurring original identity in actual ChatGPT client",
+        "needs": [
+          "DPI1-NATIVE"
+        ],
+        "status": "BLOCKED_EXTERNAL",
+        "owner": "Independent user and actual client observer",
+        "scope": "EXTERNAL + TARGET_RUNTIME",
+        "positive": "Both eligible originals, exact geometry and italic Host note across applicable phases",
+        "negative": "Missing peer, alt text, unsupported renderer and fabricated A cannot count as success.",
+        "oracle": "Independent exact-frame FIELD witness",
+        "rollback": "Truthful existing fallback without private effect replay.",
+        "covers": [
+          "K4",
+          "K5"
+        ]
       }
     ]
   },
@@ -199,6 +249,18 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:DPI1-EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:DPI1-NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:DPI1-SOURCE",
         "fields": []
       },
       {
@@ -301,6 +363,18 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:DPI1-EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:DPI1-NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:DPI1-SOURCE",
         "fields": []
       },
       {
@@ -454,6 +528,24 @@
       "action": "KEEP_GAP",
       "reason": "Preserve this named obligation or session proposal separately; neither merge nor grouped CI closes the canonical or independent acceptance gate.",
       "evidence": "Inherited exact canonical and session obligation; PR191 merged with 21/21 prior candidate workflows, PR192 old-base 16/16; combined native replay pending."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:DPI1-EXTERNAL",
+      "action": "KEEP_GAP",
+      "reason": "Keep this explicitly proposed DPI/1 obligation open until exact native and independent evidence qualifies it; no canonical roadmap promotion.",
+      "evidence": "Exact frozen candidate source, local 88-check fixture replay; full native CI and current client evidence pending."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:DPI1-NATIVE",
+      "action": "KEEP_GAP",
+      "reason": "Keep this explicitly proposed DPI/1 obligation open until exact native and independent evidence qualifies it; no canonical roadmap promotion.",
+      "evidence": "Exact frozen candidate source, local 88-check fixture replay; full native CI and current client evidence pending."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:DPI1-SOURCE",
+      "action": "KEEP_GAP",
+      "reason": "Keep this explicitly proposed DPI/1 obligation open until exact native and independent evidence qualifies it; no canonical roadmap promotion.",
+      "evidence": "Exact frozen candidate source, local 88-check fixture replay; full native CI and current client evidence pending."
     },
     {
       "id": "SESSION_ONLY:LOCAL:MES.GOLD.CI",
@@ -643,151 +735,87 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "1eeed69cec8917083bd9ee71cc866abb0ccd68ed",
-    "previous_packet": "fa6358b20c7ad9565386f511e379c91386c4d6dc",
+    "base_head": "552cb99ca6df25c49b30b3e7882e51336d3b9fe7",
+    "previous_packet": "6ccb57de2016761c2ea8a3407ce61b8dd84631d0",
     "changes": [
       {
-        "path": ".github/workflows/ci.yml",
-        "before": "100644 blob 66e8da16a42ad1947c0f08e2b0f89195d48963be",
-        "after": "100644 blob ffbf3f32df9057ee450859c35be56bcc72bae8a4"
-      },
-      {
-        "path": ".github/workflows/functional-access.yml",
-        "before": "100644 blob 227957b9e109d4ae7268856fdddc78487d0d6ab0",
-        "after": null
-      },
-      {
-        "path": ".github/workflows/knowledge-triangle.yml",
-        "before": "100644 blob 3bfb3f21bd7973cabed1d88c8a3cc65b834cbc9e",
-        "after": "100644 blob 0ccb695f12bbe72216d632c5e3517066ddaa3dc1"
-      },
-      {
-        "path": ".github/workflows/memory-ranking.yml",
-        "before": "100644 blob 45387a24f56a830f8d1547292af57a44eb551255",
-        "after": null
-      },
-      {
-        "path": ".github/workflows/proposition-composition.yml",
-        "before": "100644 blob 38c4b52e3d2a2b8365043c02189b9342e195615a",
-        "after": null
-      },
-      {
-        "path": ".github/workflows/surface-unification.yml",
-        "before": "100644 blob 6fed0b542afe3a9140a88873f683d607bced7e14",
-        "after": null
-      },
-      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob f3b0bb4ce920f1274888c5a832643a351216da53",
-        "after": "100644 blob d8c01dd6066b124e9391a68452fc9b027eb03338"
+        "before": "100644 blob d8c01dd6066b124e9391a68452fc9b027eb03338",
+        "after": "100644 blob 6526198c2114d2e04ca8a4c56e63e2456e90ad06"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 4fef36b43434890abb6e0a9fa8cf633ab8b10761",
-        "after": "100644 blob 014f5e945e30e83dc0f76e764ba2c0bccfcf0fd9"
-      },
-      {
-        "path": "docs/K1_ASSURANCE.md",
-        "before": "100644 blob cda8db87980b825b29fa3ca50bf37fe8fa0c4f04",
-        "after": "100644 blob 35cde4e39c7d83c52d5bb60f10ed0dfcb1fc9699"
+        "before": "100644 blob 014f5e945e30e83dc0f76e764ba2c0bccfcf0fd9",
+        "after": "100644 blob fe23d149780773282b77107745c13b6625c7c6d5"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 410197fd6827b16ff9f2417458c5fe9c11dfceac",
-        "after": "100644 blob f05adb5ee85cbf6997fbda049187e3f5c9495d36"
+        "before": "100644 blob f05adb5ee85cbf6997fbda049187e3f5c9495d36",
+        "after": "100644 blob 8112ada58f70c0db1a98585f79126ed51f65ecf2"
       },
       {
-        "path": "scripts/k1-verify-build.mjs",
-        "before": "100644 blob 1e0a16249f720197630a33a9295b5b8dea3535ea",
-        "after": "100644 blob aad46f73ea796deb3436b909b8a49bbf030e7fa5"
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob 8e680eccc1390ab6929a378821d838c79697fec0",
+        "after": "100644 blob 8300c69b3f3210a8952d4b69fbb73c7a52bd6e0e"
       },
       {
-        "path": "scripts/k3-release-mutants.mjs",
-        "before": "100644 blob 47920b4a01becf5e6674be77ac665fa6b8916051",
-        "after": "100644 blob 15c058c373881204595e38d928f266f2a2e59c3e"
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "before": "100644 blob b68398eab843843578f387902558bffe5bc43ef5",
+        "after": "100644 blob d9e362b6a8b4c54b982d73a4b5edb6c45966c030"
       },
       {
-        "path": "scripts/physical-counterexample-laboratory.mjs",
-        "before": "100644 blob 6c721e7fd645f8cc059442a979154f4cbc330c63",
-        "after": "100644 blob 4ccc380589f527b449e9c1e352372077b6348f1e"
+        "path": "scripts/host-brand-plan.py",
+        "before": "100644 blob 86770ab0ceff22754e3cff76c43e05f0e2869129",
+        "after": "100644 blob ad0aef651f99ba30d1e8df7cb362ee75789dc4bd"
       },
       {
-        "path": "scripts/roadmap-alignment.mjs",
-        "before": "100644 blob 859c1f073659f9cd9deea00a4d878fc18f1cb89e",
-        "after": "100644 blob a4a392d8757d9efc8f366680ddaedee4c861dc0b"
+        "path": "scripts/oneshell-consumer.py",
+        "before": "100644 blob 55337acbabbe02efbaeef12713953d522716d8ed",
+        "after": "100644 blob 63602f25d3b3d5fccb422ee642ccda53fb12f8ac"
       },
       {
-        "path": "test/architecture-census.test.mjs",
-        "before": "100644 blob 967c0bb1613642de652a9d4a8e4c815de7bbb1c6",
-        "after": "100644 blob 48eb807f6c20e77bb76c65dd449d2cc3c198d927"
+        "path": "scripts/session-host-carrier.py",
+        "before": "100644 blob 406779319a7831b1a9c23bde8ae1376503887240",
+        "after": "100644 blob 128c9704ff4bef524784aebba8475f6e9a110959"
       },
       {
-        "path": "test/k1-build.test.mjs",
-        "before": "100644 blob 879f1e3ed2762e67b6f660dadad7d75aea9bf34a",
-        "after": "100644 blob 803ec07ea888ea29148259a2867605c8a19d36f7"
+        "path": "test/oneshell-dpi1-test.py",
+        "before": null,
+        "after": "100644 blob 49adde3a8ca02265c3a04af0bcd4829c0510111d"
       },
       {
-        "path": "test/physical-counterexample-laboratory.test.mjs",
-        "before": "100644 blob 31cc30b593ddac7c0d5efacd04448128d41c7e66",
-        "after": "100644 blob b01a9c47b35df0f21c5cc4a2fe9704c22f2a0879"
-      },
-      {
-        "path": "test/roadmap-alignment.test.mjs",
-        "before": "100644 blob d59ccc3ddde8522853f843ca938710287754d213",
-        "after": "100644 blob f59cbdebff8458de1a81dee168344ff69c814a93"
+        "path": "test/oneshell-dpi1.test.mjs",
+        "before": null,
+        "after": "100644 blob f70b0a79e86938c5197793eafa29c29e43db9852"
       }
     ],
     "before_next": "ENGINEERING",
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Reconcile the qualified MES candidate with merged R4 while preserving the exact README, canonical startup, historical source rows and independent voting assurance.",
-    "before_assessment": "Reconciled HEAD f20f37f5: census confirmed by matching independent native producers; 13/16 workflows completed successfully at observation, push roadmap passed and PR roadmap failed in actual-base step; event base 58bffaf8 differs from current main and merge-ref first parent 1eeed69c. Exact merge-ref 888de02d has current main and candidate as ordered parents and identical tree to head.",
-    "after_assessment": "Candidate adds a strict read-only merge-ref resolver in existing roadmap owner, native physical Git fixture and existing CI caller. Isolated replay: two positive cases and eleven adverse controls rejected. Existing --verify --base exact equality, full canonical gap and successor checks are unchanged; no packet-selected base, no extra runtime owner, no approval. Native new-HEAD tests and fresh census pending.",
-    "next_action": "Run native merge-ref base resolver and inherited exact roadmap, historical and voting oracles on the new HEAD; install fresh exact census and reverify; required-check policy and external review remain open.",
-    "rollback": "Revert the three base resolver source changes, restore the previous exact successor/packet and regenerate census; the stale event must then fail closed again. No automatic merge or authority.",
+    "intent": "Preserve the exact authenticated public identity pair in a fresh WHR frame during an unresolved Core request, without transferring cognitive authority.",
+    "before_assessment": "Frozen PR191 package reproduces zero-delta continuity and planner denials. Post-PR192 main changes CI and governance but preserves all five DPI owner blobs; native client recurrence is still external.",
+    "after_assessment": "Seven exact frozen source and test postimages transplanted. Local Node wrapper reran 88 targeted fixture checks on PR191 package; prior physical mutation record reports 14 killed and one neutral. Measured inventory regenerated from actual intermediate source tree, all inherited report gaps preserved. Full native candidate CI and FIELD not yet observed.",
+    "next_action": "Run candidate census and independent native voting CI on the exact new HEAD; install native receipt, verify received handoff, then qualify actual recurring desktop/mobile FIELD, owner review and remaining external gates.",
+    "rollback": "Revert the candidate source and two test additions, restore prior measured guide, reader binding and source successor, then regenerate native census and roadmap. Never replay or restart a live cognitive effect.",
     "falsifiers": [
       {
-        "hypothesis": "A shared reported receipt proves native execution.",
-        "counterexample": "R2.5 through R2.7 forged producer and gate accepted omitted native test.",
-        "oracle": "Independent native oracle and actual scheduler job result",
+        "hypothesis": "No source delta is needed to manifest public originals in an unresolved Core context.",
+        "counterexample": "Both original carrier continuity and planner eligibility gates reject the frozen isolated same-request fixture despite authenticated asset metadata and valid current scope.",
+        "oracle": "DPI/1 baseline fixture and actual WHR carrier/planner",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Every specialist needs an independent identical history replay.",
-        "counterexample": "One common native historical job and independent Product Integrity cover the same declared source oracle, with scheduler AND; runtime/policy equivalence remains open.",
-        "oracle": "Full native candidate and external required-check migration",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "Grouping itself establishes product acceptance.",
-        "counterexample": "Hosted scheduler and independent review absent on local SHA.",
-        "oracle": "Native candidate CI and independent review",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Contraction preserved the complete measured anatomy of the repository.",
-        "counterexample": "Original PR192 README snapshot includes four retired workflow paths; hosted first failing oracle and local exact HEAD reproduce ANATOMY_TRACKED_PATHS.",
-        "oracle": "Engineering measured anatomy native test including its four physical mutations and neutral restoration",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Copying the old-base PR192 tree or its README is a valid reconciliation.",
-        "counterexample": "Seven overlapping paths include R4 reader limits, startup, source history and census; copying old README restores removed landing-page inventory. Exact union instead keeps R4 README and reconciles owner, K1 test and pins.",
-        "oracle": "Exact Git object union and inherited documentation and historical source oracles",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The original 607-file historical table still covers the active 603-file path set.",
-        "counterexample": "Four paths retire; actual MES snapshot has exactly the combined path set, verified 8014522 bytes and distribution sizes. Original historical table remains at the pinned merged R4 commit.",
-        "oracle": "Engineering measured anatomy native verifier and exact Git snapshot metadata",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "An event base can be replaced merely by the candidate packet or any ancestor.",
-        "counterexample": "Actual GitHub merge-ref first parent is the new main, second is exact candidate; mismatch recovery requires checked merge identity, target ref equality, both ancestry relations and identical candidate tree. Invalid hashes, wrong head/ref, wrong checkout, divergent or octopus merge, wrong target and changed tree rejected in eleven isolated cases.",
-        "oracle": "resolvePullRequestBase native physical Git fixture and unchanged roadmap --verify --base comparator",
+        "hypothesis": "The new exception authorizes any image method or controlled publication.",
+        "counterexample": "Frozen 88-check fixture rejects missing scope, denial, refuted route, native methods, other cognitive phases, controlled reservation, stale publication and forged A.",
+        "oracle": "test/oneshell-dpi1.test.mjs",
         "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "A successful local fixture guarantees native graphical recurrence.",
+        "counterexample": "Actual client and independent pixel/geometry witness are unavailable for this candidate; no automatic native claim.",
+        "oracle": "Independent post-handoff FIELD",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -797,64 +825,88 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Preserve independent Product Integrity and specialize one common historical job; do not copy native votes across runs.",
-      "risk": "Stale event base can only be reconciled with exact tested merge checkout and actual target ref; missing refs, mismatch, native test failure or required-check policy uncertainty remain fail closed.",
-      "survivors": "R4 README and setup, MF/2, F4, WHR, G2, Core and StateVault unchanged; all historical rows preserved, all MES specialist native recipes and independent Product Integrity retained.",
-      "stop_or_replan_reason": "No automatic merge; require native resolver, historical and voting checks, fresh census, independent review and required-check policy.",
+      "alternative": "Zero-delta refuted in bounded fixture; keep existing WHR route and only exact public RAW, never add a parallel renderer or relax global cognitive gates.",
+      "risk": "Public rights, current scope, graphic uncertainty, stale source and prior refutation remain hard fences; no native interception, no automatic authority.",
+      "survivors": "Exact original A, Core, StateVault, source-lock builder, consent and revocation, WHR/MF/2/G2, historical profiles, current MES voting CI and native external acceptance remain distinct.",
+      "stop_or_replan_reason": "Require inherited native CI, fresh native census, candidate handoff and independent client witness; no merge or release.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Delivered reader owner or coupled source binding changed; exact candidate native packaging and consumer requalification pending.",
-          "consumer_evidence": "Exact Git object readback and authentic historical measurement; native combined replay pending.",
+          "reason": "Known coupled setup or package dependency changed; do not infer complete native parity.",
+          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md"
+            "docs/MCP_FIRST_DEVELOPER.md",
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
           ],
           "oracles": [
-            "K1 build and separate verify; FIELD source-lock / received handoff native tests, external visibility separate"
+            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Delivered reader owner or coupled source binding changed; exact candidate native packaging and consumer requalification pending.",
-          "consumer_evidence": "Exact Git object readback and authentic historical measurement; native combined replay pending.",
+          "reason": "Known coupled setup or package dependency changed; do not infer complete native parity.",
+          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md"
+            "docs/MCP_FIRST_DEVELOPER.md",
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
           ],
           "oracles": [
-            "K1 build and separate verify; FIELD source-lock / received handoff native tests, external visibility separate"
+            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
           ]
         },
         "PROMPT": {
-          "decision": "NO_IMPACT",
-          "reason": "No direct or known coupled Host path in exact source delta; dynamic closure not asserted.",
-          "consumer_evidence": "Exact knownImpact projection on combined source objects.",
-          "changed_paths": [],
-          "oracles": []
+          "decision": "UNKNOWN",
+          "reason": "Known coupled setup or package dependency changed; do not infer complete native parity.",
+          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
+          "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
+          ],
+          "oracles": [
+            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
+          ]
         },
         "ONESHELL": {
-          "decision": "NO_IMPACT",
-          "reason": "No direct or known coupled Host path in exact source delta; dynamic closure not asserted.",
-          "consumer_evidence": "Exact knownImpact projection on combined source objects.",
-          "changed_paths": [],
-          "oracles": []
+          "decision": "UPDATED",
+          "reason": "Existing presentation or guide owner changed; local functional fixture replayed, full native and external qualification remain open.",
+          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
+          "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
+          ],
+          "oracles": [
+            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
+          ]
         },
         "INSTALL_GUIDE": {
-          "decision": "NO_IMPACT",
-          "reason": "No direct or known coupled Host path in exact source delta; dynamic closure not asserted.",
-          "consumer_evidence": "Exact knownImpact projection on combined source objects.",
-          "changed_paths": [],
-          "oracles": []
+          "decision": "UPDATED",
+          "reason": "Existing presentation or guide owner changed; local functional fixture replayed, full native and external qualification remain open.",
+          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
+          "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
+          ],
+          "oracles": [
+            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
+          ]
         },
         "DIARY": {
-          "decision": "NO_IMPACT",
-          "reason": "No direct or known coupled Host path in exact source delta; dynamic closure not asserted.",
-          "consumer_evidence": "Exact knownImpact projection on combined source objects.",
-          "changed_paths": [],
-          "oracles": []
+          "decision": "UNKNOWN",
+          "reason": "Known coupled setup or package dependency changed; do not infer complete native parity.",
+          "consumer_evidence": "Exact source objects and frozen local fixture readback; authentic full candidate runtime and independent FIELD pending.",
+          "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
+          ],
+          "oracles": [
+            "test/oneshell-dpi1.test.mjs; inherited native handoff, owner, consent and WHR oracles"
+          ]
         }
       }
     }

@@ -550,7 +550,7 @@
       "README.md": "d7b92117f6eac82d53ee10c3c406fe965463167b",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "372dea4a559560f502760b7acc9228612599f2aa",
-      "docs/MCP_FIRST_DEVELOPER.md": "f05adb5ee85cbf6997fbda049187e3f5c9495d36",
+      "docs/MCP_FIRST_DEVELOPER.md": "8112ada58f70c0db1a98585f79126ed51f65ecf2",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -578,8 +578,8 @@
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "3ccba7bdbe382d35c5c001d9a49393407e227bef",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "b68398eab843843578f387902558bffe5bc43ef5",
-      "project/INSTALL_SESSION_CHAT.md": "8e680eccc1390ab6929a378821d838c79697fec0"
+      "project/ONESHELL_PRESENTATION.md": "d9e362b6a8b4c54b982d73a4b5edb6c45966c030",
+      "project/INSTALL_SESSION_CHAT.md": "8300c69b3f3210a8952d4b69fbb73c7a52bd6e0e"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
