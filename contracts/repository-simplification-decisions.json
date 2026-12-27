@@ -10631,6 +10631,70 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "7a3353013cab622242fb04b57d4184467419fb71",
+      "source_base_tree": "7aa5b7c75899779affd1c6137202d488ad86544d",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "15fb03813972f4a77832d3fe58db49809a197ea7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2efd1624565a5a0ce68dd45c05ff6a0789243e11"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "f5cbfee3331b934989533538b9597ea378733194"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8e5c8129c83e5adb03e55a4b72fb1e62b540b11c"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "5753a6681f2a801a5b3c0ea237ef9967b8570328"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e5aab4fa6c7628f0b74665dd610b674c7e83ea79"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4d782adeb3a1ef0d2a4e8bb27688b1719157caab"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d1b2b101046849aabb61ff2d37c2a87f5f57381c"
+          }
+        },
+        {
+          "path": "test/oneshell-dpi1.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "47b2c5b0d090f0d3a152ed96dde55ec1fc24fb3d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "aa47cd3426876d17a664a4046e3db8b9e2bf7f8e"
+          }
+        }
+      ]
     }
   ]
 }
