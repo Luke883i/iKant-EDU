@@ -37,12 +37,13 @@ def compact_reference(page,view,images):
  """Independent structural oracle for local HTML, not native ChatGPT visibility."""
  class Frame(HTMLParser):
   def __init__(self):
-   super().__init__(convert_charrefs=True);self.articles=0;self.regions=[];self.details=0;self.depth=0;self.maxdepth=0;self.proposals=[];self.images=[];self.missing=[];self.links=[];self.capture=None;self.originals={};self.decorated=0;self.interactive=[]
+   super().__init__(convert_charrefs=True);self.articles=0;self.regions=[];self.details=0;self.depth=0;self.maxdepth=0;self.detail_regions=[];self.summary_ids=[];self.proposals=[];self.images=[];self.missing=[];self.links=[];self.capture=None;self.originals={};self.decorated=0;self.interactive=[]
   def handle_starttag(self,tag,attrs):
    a=dict(attrs);classes=a.get('class','').split()
    if tag=='article':self.articles+=1
    if tag=='section':self.regions.append(a.get('data-region'))
-   if tag=='details':self.details+=1;self.depth+=1;self.maxdepth=max(self.maxdepth,self.depth);assert 'open' not in a
+   if tag=='details':self.details+=1;self.depth+=1;self.maxdepth=max(self.maxdepth,self.depth);assert 'open' not in a;self.detail_regions.append(self.regions[-1])
+   if tag=='summary':self.summary_ids.append(a.get('id'))
    if 'card' in classes or 'tile' in classes:self.decorated+=1
    if tag in ('script','form','button','input','select','textarea','iframe'):self.interactive.append(tag)
    if tag=='img':self.images.append((a.get('data-role'),a.get('width'),a.get('height')))
@@ -58,7 +59,8 @@ def compact_reference(page,view,images):
    if self.capture:self.originals[self.capture[1]]+=data
  f=Frame();f.feed(page);f.close();assert anchored_reference(page,images)
  assert f.articles==1 and f.regions==['ESITO','A','B','PROVA','EDGE','NEXT']
- assert f.details==5 and f.maxdepth==1 and f.depth==0 and f.decorated==0 and not f.interactive
+ assert f.details==4 and f.maxdepth==1 and f.depth==0 and f.decorated==0 and not f.interactive
+ assert f.detail_regions==['B','PROVA','EDGE','NEXT'] and f.summary_ids==['h-B','h-PROVA','h-EDGE','h-NEXT']
  assert f.proposals==[(p['id'],'false','true',p['id']==view['NEXT']['gate']) for p in view['NEXT']['proposals']]
  assert len(f.proposals)==6
  assert f.originals['a-original']==view['A']

@@ -276,3 +276,13 @@ test('MF/2 mandatory discovery, review, recovery and trace clauses survive in ac
  for(const r of rules)assert.ok(!check(p,a.replace(r,'')),r);
  assert.ok(!check(p.replace('FIRST execute authenticated MF/2 checklist: choose, trace, recover.',''),a));
 });
+
+// PC/1: actual local HTML consumer, synthetic complete recipes; no native UI claim.
+test('PC/1: 100000 full consumer alternatives and preserved originals', {timeout: 360000}, () => {
+  const run = spawnSync('python3', [fileURLToPath(new URL('./oneshell-pc1-test.py', import.meta.url))], {encoding:'utf8',timeout:330000});
+  assert.equal(run.status,0,run.stderr || String(run.error));
+  const r=JSON.parse(run.stdout);
+  assert.equal(r.cases,100000);assert.equal(r.mutants,100000);assert.equal(r.survivors,0);
+  assert.deepEqual(r.families,Array(20).fill(5000));assert.equal(r.neutral,1000);
+  assert.equal(r.native_visibility,'NOT_ATTESTED');
+});
