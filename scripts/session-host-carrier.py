@@ -891,7 +891,14 @@ class Carrier:
                 if 'adaptive_refuted' in state:extra['adaptive_refuted']=[list(x) for x in sorted(state['adaptive_refuted'])]
                 if pending and 'adaptive_gains' in pending:extra.update(adaptive_gains=pending['adaptive_gains'],adaptive_attempts=pending['adaptive_attempts'],publication_reserved=pending['publication_reserved'])
                 return out('OBSERVATION_ONLY',contract=state['contract'],pin=state['pin'],expected=pending['expected'] if pending else None,last=state['last'],transport_blocked=state['transport_blocked'],**extra)
-            require(self.boot and snapshot['journal_readback']=='MATCHED_LOCAL_READBACK' and snapshot['child_alive'] and not any((self.pending,self.failed,self.closed,self.delivery_gap,self.reconciling,self.diary_command,self.focus_query,self.focus_pending)), 'IKCP_CONTINUITY_BLOCKED')
+            healthy=self.boot and snapshot['journal_readback']=='MATCHED_LOCAL_READBACK' and snapshot['child_alive'] and not any((self.failed,self.closed,self.delivery_gap,self.reconciling,self.diary_command,self.focus_query,self.focus_pending))
+            # A settled graphics lane can still describe public identity while a
+            # cognitive request is unresolved. Never relax the cognitive gate.
+            identity_only=bool(healthy and self.pending and snapshot['phase']=='UNRESOLVED' and snapshot['pending'] is True and (state['contract'] or {}).get('configuration')=='1.0.136-whr1' and state['pin'] is not None)
+            pending_identity=(state['pending'] or {}).get('public_identity_only') is True
+            last=state['last'] or {}
+            identity_action=(action=='reference' and state['pending'] is None and not state['transport_blocked'] and not (last.get('result')=='WHR_STALE_NOT_ATTESTED' and last.get('how_sha256') is not None) or action in ('adopt','report') and pending_identity)
+            require(healthy and (not self.pending or identity_only and identity_action), 'IKCP_CONTINUITY_BLOCKED')
             # Reopen the same locked bytes before accepting any new negotiation.
             pins=getattr(self.field_extension[0],'_reference_pins',None)
             require(type(pins) is dict and set(pins)==FIELD_HOST_FILES|{'source-lock.json','project/ONESHELL_PRESENTATION.md'},'IKCP_SOURCE_NOT_BOUND')
@@ -981,7 +988,7 @@ class Carrier:
                     pending.update(how=how,adopted=True,how_sha256=digest(json.dumps(how,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)))
                     return out('WHR_HOW_ADOPTED_SELF_DECLARED',what_sha256=pending['what_sha256'],how=how,how_sha256=pending['how_sha256'],frame_id=e['frame_id'])
                 if action=='reserve_publication' and set(obj)==common|{'expected','planSha256','targetScope'}:
-                    require(pending['adopted'] and not pending['publication_reserved'] and not stale,'WHR_PUBLICATION_FENCED')
+                    require(pending['adopted'] and not pending['publication_reserved'] and not stale and not pending_identity,'WHR_PUBLICATION_FENCED')
                     require(exact(obj['expected'],e) and all(type(obj['expected'][k]) is type(v) and obj['expected'][k]==v for k,v in e.items()) and obj['planSha256']==pending['how_sha256'],'WHR_PUBLICATION_BINDING_MISMATCH')
                     how=pending['how'];fresh=whr_selection(pending,obj['targetScope'],how['choices'])
                     require(not state['transport_blocked'] and any(how['selected'].values()) and lara_owner().whr_same_how(how,fresh),'WHR_PUBLICATION_FENCED')
@@ -999,7 +1006,7 @@ class Carrier:
                         if state['transport_blocked'] or any(not scope['rights'][r] or (r,how['selected'][r]['adapter']) in fences or ('all',how['selected'][r]['adapter']) in fences or how['selected'][r]['exposure']=='public_original_only' and not (scope['public_fetch_allowed'] and scope['public_attempt_authorized']) for r in ('logo','voice') if how['selected'][r] is not None):result='WHR_SCOPE_WITHDRAWN'
                         else:result=module.whr_result(what,how,capture)
                     elif not pre:result='WHR_HOST_REPORTED_'+report['outcome']
-                    if not stale and not pre and (report['outcome']!='AUTHORED' or result not in (*module.WHR_MATCHES,*module.WHR_G2_MATCHES,'WHR_RESULT_NOT_OBSERVED')):state['transport_blocked']=True
+                    if pending_identity and stale and pending['adopted'] or not stale and not pre and (report['outcome']!='AUTHORED' or result not in (*module.WHR_MATCHES,*module.WHR_G2_MATCHES,'WHR_RESULT_NOT_OBSERVED')):state['transport_blocked']=True
                     receipt=out('WHR_FRAME_RETIRED',frame_id=e['frame_id'],challenge=e['challenge'],pin_sha256=e['pin_sha256'],recipe_sha256=e['recipe_sha256'],what_sha256=pending['what_sha256'],how_sha256=pending.get('how_sha256'),result=result,proof='CALLER_OBSERVATION_NOT_INDEPENDENT',publication_reserved=pending['publication_reserved'])
                     state['last']=receipt;state['pending']=None;return receipt
                 raise GuardError('WHR_OPERATION_INVALID')
@@ -1022,7 +1029,7 @@ class Carrier:
             if action=='reference' and set(obj)==common|{'frameId','ownerObservation','pendingOriginal','uncertainEffect','targetScope'}:
                 f=obj['frameId'];scope=obj['targetScope']
                 require(state['pending'] is None and type(f) is str and NAME.fullmatch(f) and f not in state['ids'] and len(state['ids'])<4096,'IKCP_FRAME_PENDING_OR_REUSED')
-                require(obj['uncertainEffect'] is False and type(obj['pendingOriginal']) is bool,'IKCP_RECONCILE_FIRST')
+                require(obj['uncertainEffect'] is identity_only and type(obj['pendingOriginal']) is bool and (not identity_only or obj['ownerObservation'] is None),'IKCP_RECONCILE_FIRST')
                 if whr:
                     whr_scope(scope,dict(head=self.head,session=self.session,frame_id=f,surface=c['surface'],configuration=c['configuration']))
                 elif adaptive:
@@ -1035,7 +1042,7 @@ class Carrier:
                 # Adaptive profile retains a transport-neutral original FIELD view;
                 # the typed adoption is the only selected transport plan.
                 target={'surface':c['surface'],'configuration':c['configuration'],**({'rights':{'logo':False,'voice':False},'public_fetch_allowed':False,'public_attempt_authorized':False} if adaptive or whr else {k:v for k,v in scope.items() if k!='denial_observed'}),**({'denied':['all']} if state['transport_blocked'] else {})}
-                packet=self.oneshell_reference(pin,f,obj['ownerObservation'],pending_original=obj['pendingOriginal'],ikcp_target=target)
+                packet=self.oneshell_reference(pin,f,obj['ownerObservation'],pending_original=obj['pendingOriginal'],uncertain_effect=obj['uncertainEffect'],ikcp_target=target)
                 recipe=packet['target_recipe'];require(type(recipe) is dict,'IKCP_TARGET_RECIPE_REQUIRED')
                 expected={'pin_sha256':p['pin_sha256'],'challenge':uuid.uuid4().hex+uuid.uuid4().hex,'frame_id':f,'recipe_sha256':packet['target_recipe_sha256'],'uncertain':False}
                 adaptive_initial=adaptive_selection(recipe,scope) if adaptive else None
@@ -1044,7 +1051,9 @@ class Carrier:
                     module=lara_owner();data=module.v3_handoff_assets(self.field_source,head=self.head,trusted_head=self.head)
                     try:what=module.whr_what(recipe,self.session,data['assets'],data['metadata'])
                     except ValueError as e:raise GuardError(str(e)) from e
+                    require(module.whr_public_identity_only(what)==identity_only,'WHR_IDENTITY_CONTEXT_MISMATCH')
                 state['pending']={'expected':expected,'recipe':recipe,'snapshot_sha256':digest(json.dumps(snapshot,sort_keys=True,separators=(',',':'),allow_nan=False))}
+                if identity_only:state['pending']['public_identity_only']=True
                 state['ids'].add(f)
                 extra={}
                 if whr:
