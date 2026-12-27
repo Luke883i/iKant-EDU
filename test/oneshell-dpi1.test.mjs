@@ -8,7 +8,7 @@ test('DPI/1 public identity on an unresolved Core request, with empty-A Host ser
   assert.equal(run.status, 0, run.stderr || String(run.error));
   const result = JSON.parse(run.stdout);
   assert.equal(result.mode, 'CANDIDATE');
-  assert.ok(result.checks >= 88);
+  assert.ok(result.checks >= 91);
   assert.equal(result.node_children, 0);
   assert.equal(result.native_visibility, 'NOT_ATTESTED');
 });

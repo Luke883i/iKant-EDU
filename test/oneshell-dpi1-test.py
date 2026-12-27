@@ -226,6 +226,7 @@ def run(root, baseline=False):
     bad=copy.deepcopy(scope);bad['offers'][0]['asset_sha256']='0'*64;reject('wrong digest',lambda:sel(bad),'WHR_METHOD_NOT_ELIGIBLE')
     bad=copy.deepcopy(scope);bad['binding']['frame_id']='foreign';reject('scope frame mismatch',lambda:sel(bad),'WHR_SCOPE_INVALID')
     bad=copy.deepcopy(scope);bad['offers'][0].update(method='native_bytes',adapter='fixture-native',handle='native',qualification_observed=True,exposure='local_or_native');reject('native method denied only in pending context',lambda:sel(bad),'WHR_METHOD_NOT_ELIGIBLE')
+    bad=copy.deepcopy(w);bad['view']['NEXT']['pending_original_retained']=False;reject('false retained original projection',lambda:sel(ww=bad),'WHR_METHOD_NOT_ELIGIBLE')
     for key,value in [('A','forged'),('A_sha256','0'*64),('voice_mode','NEW_ADMITTED'),('phase','READY')]:
         bad=copy.deepcopy(w);bad['view'][key]=value;reject('forged '+key,lambda:sel(ww=bad),'WHR_METHOD_NOT_ELIGIBLE')
     for key,value in [('HOST.pending',False),('HOST.child_alive',False),('HOST.journal_readback','UNKNOWN'),('HOST.phase','AWAITING_HOST'),('HOST.failed',True),('HOST.reconciling',True),('HOST.diary_control_pending',True),('HOST.delivery_gap',True),('HOST.source_head','0'*40)]:
@@ -240,6 +241,8 @@ def run(root, baseline=False):
     x,ss,cc=lab.fixture();x._ikcp_state['transport_blocked']=True;reject('carrier transport fence retained',lambda:lab.ref(cc,lab.scope('fenced')),'IKCP_CONTINUITY_BLOCKED')
     x,ss,cc=lab.fixture();x._ikcp_state['last']={'result':'WHR_STALE_NOT_ATTESTED','how_sha256':'a'*64};reject('prior stale adopted frame not bypassed',lambda:lab.ref(cc,lab.scope('stale')),'IKCP_CONTINUITY_BLOCKED')
     x,ss,cc=lab.fixture();reject('must not erase uncertainty',lambda:lab.ref(cc,lab.scope('false-uncertain'),uncertain=False),'IKCP_RECONCILE_FIRST')
+    reject('must retain pending original',lambda:lab.ref(cc,lab.scope('false-pending'),pending=False),'IKCP_RECONCILE_FIRST')
+    ck('no graphics frame after false pending',cc('status')['expected'] is None and x.pending['request_id']=='synthetic-original')
     reject('must not forge owner',lambda:lab.ref(cc,lab.scope('forged-owner'),owner={'new_turn':True}),'IKCP_RECONCILE_FIRST')
     reject('other iKCP operation blocked',lambda:cc('profiles'),'IKCP_CONTINUITY_BLOCKED')
     # Preserve accumulated negative routes even after another fresh frame.

@@ -1029,7 +1029,7 @@ class Carrier:
             if action=='reference' and set(obj)==common|{'frameId','ownerObservation','pendingOriginal','uncertainEffect','targetScope'}:
                 f=obj['frameId'];scope=obj['targetScope']
                 require(state['pending'] is None and type(f) is str and NAME.fullmatch(f) and f not in state['ids'] and len(state['ids'])<4096,'IKCP_FRAME_PENDING_OR_REUSED')
-                require(obj['uncertainEffect'] is identity_only and type(obj['pendingOriginal']) is bool and (not identity_only or obj['ownerObservation'] is None),'IKCP_RECONCILE_FIRST')
+                require(obj['uncertainEffect'] is identity_only and type(obj['pendingOriginal']) is bool and (not identity_only or obj['ownerObservation'] is None and obj['pendingOriginal'] is True),'IKCP_RECONCILE_FIRST')
                 if whr:
                     whr_scope(scope,dict(head=self.head,session=self.session,frame_id=f,surface=c['surface'],configuration=c['configuration']))
                 elif adaptive:

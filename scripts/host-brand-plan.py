@@ -1165,7 +1165,8 @@ def whr_public_identity_only(what):
     v=what['view']
     if not (v.get('phase')=='NO_NEW_A' and v.get('A')=='' and v.get('A_sha256') is None
             and v.get('voice_mode')=='IDLE_IDENTITY' and v.get('identity',{}).get('new_image_attempt_eligible') is False
-            and v.get('NEXT',{}).get('gate')=='reconcile_same_id' and v.get('source_head')==what['head']):
+            and v.get('NEXT',{}).get('gate')=='reconcile_same_id' and v.get('NEXT',{}).get('pending_original_retained') is True
+            and v.get('source_head')==what['head']):
         return False
     facts={a['id']:a['value'] for a in v.get('PROVA',{}).get('atoms',[])}
     return (facts.get('HOST.phase')=='UNRESOLVED' and facts.get('HOST.source_head')==what['head']

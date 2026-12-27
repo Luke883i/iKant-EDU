@@ -4,7 +4,7 @@
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized DPI/1 Permanent Identity Closure: exact frozen source and fixture replay on PR191 package; rebased on merged MES PR192 with matching owner blobs. Source-derived reconciliation from actual Git metadata; native prepare and verify not yet observed.",
+  "origin": "Authorized DPI/1 Permanent Identity Closure: exact frozen source and fixture replay on PR191 package; rebased on merged MES PR192 with matching owner blobs. Source-derived reconciliation from actual Git metadata; native prepare and verify not yet observed. Follow-up retained-original counterexample and 91-check local amendment.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING / E2:H2-H6 / DPI/1 Permanent Identity Closure",
@@ -741,12 +741,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob d8c01dd6066b124e9391a68452fc9b027eb03338",
-        "after": "100644 blob 6526198c2114d2e04ca8a4c56e63e2456e90ad06"
+        "after": "100644 blob 661e0f88318ce2922c089caabf09d11be65064f7"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 014f5e945e30e83dc0f76e764ba2c0bccfcf0fd9",
-        "after": "100644 blob fe23d149780773282b77107745c13b6625c7c6d5"
+        "after": "100644 blob 5238cf0e5e08b45f69810bf07d2605f57d6d7cd3"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -756,17 +756,17 @@
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
         "before": "100644 blob 8e680eccc1390ab6929a378821d838c79697fec0",
-        "after": "100644 blob 8300c69b3f3210a8952d4b69fbb73c7a52bd6e0e"
+        "after": "100644 blob f5cbfee3331b934989533538b9597ea378733194"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob b68398eab843843578f387902558bffe5bc43ef5",
-        "after": "100644 blob d9e362b6a8b4c54b982d73a4b5edb6c45966c030"
+        "after": "100644 blob c46d3e3bd728a9f08f57587a113ff83970aff60e"
       },
       {
         "path": "scripts/host-brand-plan.py",
         "before": "100644 blob 86770ab0ceff22754e3cff76c43e05f0e2869129",
-        "after": "100644 blob ad0aef651f99ba30d1e8df7cb362ee75789dc4bd"
+        "after": "100644 blob f75095a8636f2d3fcd6f33562a1befef1f593bb4"
       },
       {
         "path": "scripts/oneshell-consumer.py",
@@ -776,17 +776,17 @@
       {
         "path": "scripts/session-host-carrier.py",
         "before": "100644 blob 406779319a7831b1a9c23bde8ae1376503887240",
-        "after": "100644 blob 128c9704ff4bef524784aebba8475f6e9a110959"
+        "after": "100644 blob af30bab336e15e720a04622c15cdaca5f0b6be2f"
       },
       {
         "path": "test/oneshell-dpi1-test.py",
         "before": null,
-        "after": "100644 blob 49adde3a8ca02265c3a04af0bcd4829c0510111d"
+        "after": "100644 blob 590898168c384ec618a248ca092d54fdc3f296eb"
       },
       {
         "path": "test/oneshell-dpi1.test.mjs",
         "before": null,
-        "after": "100644 blob f70b0a79e86938c5197793eafa29c29e43db9852"
+        "after": "100644 blob 47b2c5b0d090f0d3a152ed96dde55ec1fc24fb3d"
       }
     ],
     "before_next": "ENGINEERING",
@@ -795,7 +795,7 @@
     "decision": "KEEP",
     "intent": "Preserve the exact authenticated public identity pair in a fresh WHR frame during an unresolved Core request, without transferring cognitive authority.",
     "before_assessment": "Frozen PR191 package reproduces zero-delta continuity and planner denials. Post-PR192 main changes CI and governance but preserves all five DPI owner blobs; native client recurrence is still external.",
-    "after_assessment": "Seven exact frozen source and test postimages transplanted. Local Node wrapper reran 88 targeted fixture checks on PR191 package; prior physical mutation record reports 14 killed and one neutral. Measured inventory regenerated from actual intermediate source tree, all inherited report gaps preserved. Full native candidate CI and FIELD not yet observed.",
+    "after_assessment": "Seven frozen postimages transplanted and reconciled; subsequent isolated counterexample found caller pendingOriginal=false could conceal the observed pending request in NEXT. Carrier and planner now require the retained original explicitly; six amended postimages match local bytes, amended Node wrapper passes 91 checks. Frozen candidate physical replay 14 killed / one neutral; both new physical mutants killed on amended candidate. Independent final native CI and current client evidence remain open.",
     "next_action": "Run candidate census and independent native voting CI on the exact new HEAD; install native receipt, verify received handoff, then qualify actual recurring desktop/mobile FIELD, owner review and remaining external gates.",
     "rollback": "Revert the candidate source and two test additions, restore prior measured guide, reader binding and source successor, then regenerate native census and roadmap. Never replay or restart a live cognitive effect.",
     "falsifiers": [
@@ -816,6 +816,12 @@
         "counterexample": "Actual client and independent pixel/geometry witness are unavailable for this candidate; no automatic native claim.",
         "oracle": "Independent post-handoff FIELD",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Caller may declare pendingOriginal=false while the Core is actually unresolved.",
+        "counterexample": "Frozen candidate selected public identity despite false retained-original NEXT; amended carrier rejects before frame and planner rejects forged retention projection. Removing either new guard independently fails its named oracle.",
+        "oracle": "Amended test/oneshell-dpi1.test.mjs, 91 isolated checks; two physical mutations",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -826,7 +832,7 @@
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
       "alternative": "Zero-delta refuted in bounded fixture; keep existing WHR route and only exact public RAW, never add a parallel renderer or relax global cognitive gates.",
-      "risk": "Public rights, current scope, graphic uncertainty, stale source and prior refutation remain hard fences; no native interception, no automatic authority.",
+      "risk": "Public rights, current scope, graphic uncertainty, stale source and prior refutation remain hard fences; no native interception, no automatic authority. Pending-original declaration must agree with observed unresolved request.",
       "survivors": "Exact original A, Core, StateVault, source-lock builder, consent and revocation, WHR/MF/2/G2, historical profiles, current MES voting CI and native external acceptance remain distinct.",
       "stop_or_replan_reason": "Require inherited native CI, fresh native census, candidate handoff and independent client witness; no merge or release.",
       "affected_acceptance": "OPEN",
