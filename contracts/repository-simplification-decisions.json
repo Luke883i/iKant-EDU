@@ -10513,6 +10513,28 @@
             "mode": "100644",
             "sha": "47b2c5b0d090f0d3a152ed96dde55ec1fc24fb3d"
           }
+        },
+        {
+          "path": "test/oneshell-lara-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "8335de378e685b292092824040faa6542a23f371"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2ea1b689149a98ca2306dbd6812b9430e7fb986d"
+          }
+        },
+        {
+          "path": "test/oneshell-mna-ikcp-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "cb147e8be75807acd7ba5c8592a16035a314c95a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "87d35da8bf58c1b7d7e5b8b34b24a2614f611284"
+          }
         }
       ]
     }

@@ -746,7 +746,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 014f5e945e30e83dc0f76e764ba2c0bccfcf0fd9",
-        "after": "100644 blob 5238cf0e5e08b45f69810bf07d2605f57d6d7cd3"
+        "after": "100644 blob e3c03c313b8fe7a27e6de958ea86a64ae29b5eef"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -787,6 +787,16 @@
         "path": "test/oneshell-dpi1.test.mjs",
         "before": null,
         "after": "100644 blob 47b2c5b0d090f0d3a152ed96dde55ec1fc24fb3d"
+      },
+      {
+        "path": "test/oneshell-lara-test.py",
+        "before": "100644 blob 8335de378e685b292092824040faa6542a23f371",
+        "after": "100644 blob 2ea1b689149a98ca2306dbd6812b9430e7fb986d"
+      },
+      {
+        "path": "test/oneshell-mna-ikcp-test.py",
+        "before": "100644 blob cb147e8be75807acd7ba5c8592a16035a314c95a",
+        "after": "100644 blob 87d35da8bf58c1b7d7e5b8b34b24a2614f611284"
       }
     ],
     "before_next": "ENGINEERING",
@@ -795,8 +805,8 @@
     "decision": "KEEP",
     "intent": "Preserve the exact authenticated public identity pair in a fresh WHR frame during an unresolved Core request, without transferring cognitive authority.",
     "before_assessment": "Frozen PR191 package reproduces zero-delta continuity and planner denials. Post-PR192 main changes CI and governance but preserves all five DPI owner blobs; native client recurrence is still external.",
-    "after_assessment": "Seven frozen postimages transplanted and reconciled; subsequent isolated counterexample found caller pendingOriginal=false could conceal the observed pending request in NEXT. Carrier and planner now require the retained original explicitly; six amended postimages match local bytes, amended Node wrapper passes 91 checks. Frozen candidate physical replay 14 killed / one neutral; both new physical mutants killed on amended candidate. Independent final native CI and current client evidence remain open.",
-    "next_action": "Run candidate census and independent native voting CI on the exact new HEAD; install native receipt, verify received handoff, then qualify actual recurring desktop/mobile FIELD, owner review and remaining external gates.",
+    "after_assessment": "Seven frozen postimages transplanted and reconciled; subsequent isolated counterexample found caller pendingOriginal=false could conceal the observed pending request in NEXT. Carrier and planner now require the retained original explicitly; six amended postimages match local bytes, amended Node wrapper passes 91 checks. Frozen candidate physical replay 14 killed / one neutral; both new physical mutants killed on amended candidate. Independent final native CI and current client evidence remain open. Native run 52087888782 confirms the census, roadmap and legacy LARA failure. Two historical reference fixtures lack the explicit uncertainty keyword now passed by the real carrier; their signatures are reconciled with a strict false-only assertion. No voting predicate or production owner is weakened. Full native replay of the amended fixtures and successor census remains required.",
+    "next_action": "Replay all voting native suites on the exact amended candidate, install the resulting native census, verify the received handoff and preserve independent FIELD and owner review.",
     "rollback": "Revert the candidate source and two test additions, restore prior measured guide, reader binding and source successor, then regenerate native census and roadmap. Never replay or restart a live cognitive effect.",
     "falsifiers": [
       {
@@ -822,6 +832,12 @@
         "counterexample": "Frozen candidate selected public identity despite false retained-original NEXT; amended carrier rejects before frame and planner rejects forged retention projection. Removing either new guard independently fails its named oracle.",
         "oracle": "Amended test/oneshell-dpi1.test.mjs, 91 isolated checks; two physical mutations",
         "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Historical reference fixture signatures can ignore the new explicit uncertainty argument.",
+        "counterexample": "Both legacy LARA and MNA fixtures omit the keyword used by the current carrier. The amended fixtures accept only the literal False in the legacy context; native replay is pending.",
+        "oracle": "test/oneshell-lara-test.py and test/oneshell-mna-ikcp-test.py",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

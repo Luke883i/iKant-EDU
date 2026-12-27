@@ -73,7 +73,8 @@ class Fixture:
   pins={n:hashlib.sha256((self.field_source/n).read_bytes()).hexdigest() for n in C.FIELD_HOST_FILES|{'source-lock.json','project/ONESHELL_PRESENTATION.md'}}
   self.field_extension=(types.SimpleNamespace(_reference_pins=pins),);self.reads=0;self.drift=False
  def projection_status(self):return dict(self.snap)
- def oneshell_reference(self,pin,frame,owner_observation=None,*,pending_original=False,ikcp_target=None):
+ def oneshell_reference(self,pin,frame,owner_observation=None,*,pending_original=False,uncertain_effect=False,ikcp_target=None):
+  assert uncertain_effect is False, 'legacy LARA fixture must not receive cognitive uncertainty'
   self.reads+=1;s=ikcp_target;i=sum((1<<j) for j,r in enumerate(ROLES) if s['rights'][r])+4*s['public_fetch_allowed']+8*s['public_attempt_authorized'];r=recipe(i,frame=frame,denied=s.get('denied',()),config=s['configuration']);
   if self.drift:r['view']['A']='wrong'
   return {'target_recipe':r,'target_recipe_sha256':sha(r)}
