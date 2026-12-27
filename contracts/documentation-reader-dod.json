@@ -578,7 +578,7 @@
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "3ccba7bdbe382d35c5c001d9a49393407e227bef",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "292a2bf76614e9ff6c78193e87fb5306177b1d73",
+      "project/ONESHELL_PRESENTATION.md": "e5aab4fa6c7628f0b74665dd610b674c7e83ea79",
       "project/INSTALL_SESSION_CHAT.md": "8e5c8129c83e5adb03e55a4b72fb1e62b540b11c"
     },
     "source_snapshot": {

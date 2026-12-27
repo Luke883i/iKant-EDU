@@ -4,11 +4,11 @@
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized Host design proposal: single explicit H2 configuration, four finite model iterations, exact verified ZIP planner and Git postimages. Source-derived reconciliation, native prepare not executed.",
+  "origin": "Authorized Compact Path Pair refinement of the single H2 configuration; exact GOLD ZIP postimages, fresh offline replay and prior native CI/roadmap observations. Updated trace is source-derived; current native replay required.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "CIB-H2-CONFIG",
-  "next_action": "Run authentic native roadmap prepare/verify, exact candidate architecture census, full voting CI and received handoff; independently witness the first and recurring post-acceptance client frames; no merge or release.",
+  "next_action": "Acquire exact successor native architecture census, install its observed receipt, rerun full voting CI and verify the received candidate handoff. Compare compact trigger against zero-delta in actual independent Project frames; no merge or release.",
   "session": {
     "global": [
       {
@@ -52,8 +52,8 @@
         "owner": "project/PROMPT.md and project/INSTALL_SESSION_CHAT.md",
         "status": "PASS_SCOPED",
         "scope": "SOURCE + TARGET_RUNTIME",
-        "positive": "Exact verified H2 control, independent opt-out, Focus, persistence and session RAW intent",
-        "negative": "Stale/malformed/repeated/wrong-HEAD control, pending effect, no turn or restart",
+        "positive": "Exact verified H2 control with independent opt-out, Focus, persistence, session RAW intent and canonical R0/R2 path selectors resolved through SPECS and authenticated HEAD.",
+        "negative": "Stale/malformed/repeated/wrong-HEAD control, swapped or substituted paths, traversal, pending effect, no turn or restart.",
         "oracle": "test/oneshell-dpi1.test.mjs",
         "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
         "covers": [
@@ -69,7 +69,7 @@
         "owner": "test/oneshell-dpi1.test.mjs",
         "status": "PASS_SCOPED",
         "scope": "SYNTHETIC_HOST_POLICY_REAL_WHR",
-        "positive": "10240 configurations per iteration; final zero unsafe or omitted roles",
+        "positive": "10240 configurations per iteration; final zero unsafe or omitted roles; 100 additional path-pair cases (50 specification, 50 real WHR).",
         "negative": "Earlier capture-gated, permission-conflated and pair-atomic alternatives fail",
         "oracle": "test/oneshell-dpi1.test.mjs",
         "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
@@ -609,12 +609,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 15fb03813972f4a77832d3fe58db49809a197ea7",
-        "after": "100644 blob e6854d2400d85b8f6486382df02a31e0a260ecc1"
+        "after": "100644 blob 3de5220b8333ca59628ed393be943d6ae537a7a9"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob fe7a60cba1ad8b3dc539810f24dd11df1fbd764e",
-        "after": "100644 blob d65f1a6549a88812d9de77a97fdfdda08c13f1fd"
+        "after": "100644 blob 77f57916be44512954e792058066a10bd4efaf3b"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -624,7 +624,7 @@
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob 5753a6681f2a801a5b3c0ea237ef9967b8570328",
-        "after": "100644 blob 292a2bf76614e9ff6c78193e87fb5306177b1d73"
+        "after": "100644 blob e5aab4fa6c7628f0b74665dd610b674c7e83ea79"
       },
       {
         "path": "project/PROMPT.md",
@@ -634,17 +634,17 @@
       {
         "path": "test/oneshell-dpi1.test.mjs",
         "before": "100644 blob 47b2c5b0d090f0d3a152ed96dde55ec1fc24fb3d",
-        "after": "100644 blob 46576042e646be033e89e53556ce56ea3a3c97c6"
+        "after": "100644 blob aa47cd3426876d17a664a4046e3db8b9e2bf7f8e"
       }
     ],
     "before_next": "ENGINEERING",
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Reduce recurrent branding omission through single explicit multi-semantic H2 configuration in existing Host owners, not a new runtime protocol.",
+    "intent": "Reduce recurrent branding omission through single explicit multi-semantic H2 configuration in existing Host owners, not a new runtime protocol. Refine the exact accepted trigger with two canonical relative selectors and anchor-first composition, without adding a runtime or a new owner.",
     "before_assessment": "Current active source knows pinned RAW but does not standardize a one-message H2 configuration with session-bounded identity intent; historical field success is scoped and omission before authoring is distinct.",
-    "after_assessment": "Exact tested setup and existing test postimages; four 10240-case model iterations, final 10240 real WHR synthetic fixture calls and H2 control model tests pass. No client emission, independent result, native census or full checkout claimed. Source and governance readback require native replay.",
-    "next_action": "Run authentic native roadmap prepare/verify, exact candidate architecture census, full voting CI and received handoff; independently witness the first and recurring post-acceptance client frames; no merge or release.",
+    "after_assessment": "Exact tested setup and existing test postimages; four 10240-case model iterations, final 10240 real WHR synthetic fixture calls and H2 control model tests pass. No client emission, independent result, native census or full checkout claimed. Source and governance readback require native replay. Compact Path Pair GOLD ZIP c043a2bdf65ab547720ef38399ea23e33889c09eaba40ee6e0d48b30c0de8f74; exact two Git blobs match the frozen candidate. Fresh filtered local replay: 3/3 tests, 40960 model evaluations plus 100 path-pair cases, digest 95c4be5c4d5b212a292d4c0a24c897d8393dfc9df762dad43bc022599030328a. Prior HEAD native roadmap passed; 14/16 workflows passed, both Product Integrity failures report stale census, runs 52114487219 and 52114482421. The prior native census is not transferable to the changed source; exact successor census and full replay required.",
+    "next_action": "Acquire exact successor native architecture census, install its observed receipt, rerun full voting CI and verify the received candidate handoff. Compare compact trigger against zero-delta in actual independent Project frames; no merge or release.",
     "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
     "falsifiers": [
       {
@@ -676,6 +676,24 @@
         "counterexample": "Actual supported Host authoring and independently observed client visibility for the successor remain untested; no hook installed.",
         "oracle": "Independent native Project FIELD and exact received package",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Relative selectors can themselves be emitted as image transport, or swapped between roles without detection.",
+        "counterexample": "Actual unchanged WHR rejected 10 malformed or swapped offers and 5 relative Markdown fragments; 5 valid pairs and 10 eligible single peers preserved in 50 real planner fixtures.",
+        "oracle": "test/oneshell-dpi1.test.mjs Compact Path Pair",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Compact accepted selectors permit untrusted path substitution or stale configuration.",
+        "counterexample": "50 bounded ingress specification cases, including 35 no-effect, 9 same-ID recovery, 5 quoted data and one exact acceptance. This is not an installed Host parser.",
+        "oracle": "test/oneshell-dpi1.test.mjs Compact Path Pair",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "The inherited architecture census receipt still describes the initial H2 candidate.",
+        "counterexample": "Native Product Integrity runs 52114487219 and 52114482421 fail ARCH DoD I0; read-only proposal reports 606/193/5237/2805/83 and a different digest. Source refinement changes the required receipt again.",
+        "oracle": "test/architecture-census.test.mjs",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -685,7 +703,7 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep original runtime and wire; reject capture-gated, permission-conflated and pair-atomic variants; use a single explicit H2 control in current owners.",
+      "alternative": "Keep original runtime and wire; reject capture-gated, permission-conflated and pair-atomic variants; use a single explicit H2 control in current owners. Use exact relative path selectors checked against SPECS rather than full URL payloads; retain zero-delta as native field comparator.",
       "risk": "Do not infer public-fetch allowance, platform capability or native pixels from user consent, historical reports or caller-local proof; stale controls have no effects.",
       "survivors": "Exact A, H0, StateVault, source-lock, diary operator gates, PC/1, DPI/1, G2, WHR/MF/2, existing test and global ANDs unchanged.",
       "stop_or_replan_reason": "Native full checkout and independent field proof required. Do not advance on the scoped model alone.",
@@ -695,7 +713,7 @@
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "reason": "Coupled setup changed; no claim of native qualification or unchanged diary/bootstrap execution.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
@@ -710,7 +728,7 @@
         "HANDOFF": {
           "decision": "UNKNOWN",
           "reason": "Coupled setup changed; no claim of native qualification or unchanged diary/bootstrap execution.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
@@ -725,7 +743,7 @@
         "PROMPT": {
           "decision": "UPDATED",
           "reason": "Existing owner updated for the single explicit H2 request and retained bounded public identity intent.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -739,7 +757,7 @@
         "ONESHELL": {
           "decision": "UPDATED",
           "reason": "Existing owner updated for the single explicit H2 request and retained bounded public identity intent.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -753,7 +771,7 @@
         "INSTALL_GUIDE": {
           "decision": "UPDATED",
           "reason": "Existing owner updated for the single explicit H2 request and retained bounded public identity intent.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -767,7 +785,7 @@
         "DIARY": {
           "decision": "UNKNOWN",
           "reason": "Coupled setup changed; no claim of native qualification or unchanged diary/bootstrap execution.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required.",
+          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
