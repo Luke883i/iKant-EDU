@@ -614,7 +614,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob fe7a60cba1ad8b3dc539810f24dd11df1fbd764e",
-        "after": "100644 blob 77f57916be44512954e792058066a10bd4efaf3b"
+        "after": "100644 blob 136da2a8b239e3796554d249d8bcef3f663cc2c6"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -643,7 +643,7 @@
     "decision": "REPLAN",
     "intent": "Reduce recurrent branding omission through single explicit multi-semantic H2 configuration in existing Host owners, not a new runtime protocol. Refine the exact accepted trigger with two canonical relative selectors and anchor-first composition, without adding a runtime or a new owner.",
     "before_assessment": "Current active source knows pinned RAW but does not standardize a one-message H2 configuration with session-bounded identity intent; historical field success is scoped and omission before authoring is distinct.",
-    "after_assessment": "Exact tested setup and existing test postimages; four 10240-case model iterations, final 10240 real WHR synthetic fixture calls and H2 control model tests pass. No client emission, independent result, native census or full checkout claimed. Source and governance readback require native replay. Compact Path Pair GOLD ZIP c043a2bdf65ab547720ef38399ea23e33889c09eaba40ee6e0d48b30c0de8f74; exact two Git blobs match the frozen candidate. Fresh filtered local replay: 3/3 tests, 40960 model evaluations plus 100 path-pair cases, digest 95c4be5c4d5b212a292d4c0a24c897d8393dfc9df762dad43bc022599030328a. Prior HEAD native roadmap passed; 14/16 workflows passed, both Product Integrity failures report stale census, runs 52114487219 and 52114482421. The prior native census is not transferable to the changed source; exact successor census and full replay required.",
+    "after_assessment": "Exact tested setup and existing test postimages; four 10240-case model iterations, final 10240 real WHR synthetic fixture calls and H2 control model tests pass. No client emission, independent result, native census or full checkout claimed. Source and governance readback require native replay. Compact Path Pair GOLD ZIP c043a2bdf65ab547720ef38399ea23e33889c09eaba40ee6e0d48b30c0de8f74; exact two Git blobs match the frozen candidate. Fresh filtered local replay: 3/3 tests, 40960 model evaluations plus 100 path-pair cases, digest 95c4be5c4d5b212a292d4c0a24c897d8393dfc9df762dad43bc022599030328a. Prior HEAD native roadmap passed; 14/16 workflows passed, both Product Integrity failures report stale census, runs 52114487219 and 52114482421. The prior native census is not transferable to the changed source; exact successor census and full replay required. Intermediate successor a9b1318 failed native roadmap verification (run 52116960289, job 161152703460); the checked source requires exactly one new successor relative to PR base. Consolidated the two unmerged steps into a single exact cumulative step #55 from main, preserving all 54 accepted historical transitions. Native replay required.",
     "next_action": "Acquire exact successor native architecture census, install its observed receipt, rerun full voting CI and verify the received candidate handoff. Compare compact trigger against zero-delta in actual independent Project frames; no merge or release.",
     "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
     "falsifiers": [
@@ -693,6 +693,12 @@
         "hypothesis": "The inherited architecture census receipt still describes the initial H2 candidate.",
         "counterexample": "Native Product Integrity runs 52114487219 and 52114482421 fail ARCH DoD I0; read-only proposal reports 606/193/5237/2805/83 and a different digest. Source refinement changes the required receipt again.",
         "oracle": "test/architecture-census.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "An unmerged PR can append a second successor transition without violating the base-relative enterprise contract.",
+        "counterexample": "Native roadmap verification failed on a9b1318; source verify requires previous.length + 1 and final source_base_sha equal to actual PR base. Cumulative step #55 retains both source deltas and 54 original transitions.",
+        "oracle": "scripts/roadmap-alignment.mjs EC_SUCCESSOR_CHAIN_BASE",
         "status": "REFUTED"
       }
     ],

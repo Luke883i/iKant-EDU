@@ -10647,7 +10647,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "e6854d2400d85b8f6486382df02a31e0a260ecc1"
+            "sha": "3de5220b8333ca59628ed393be943d6ae537a7a9"
           }
         },
         {
@@ -10669,7 +10669,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "292a2bf76614e9ff6c78193e87fb5306177b1d73"
+            "sha": "e5aab4fa6c7628f0b74665dd610b674c7e83ea79"
           }
         },
         {
@@ -10688,48 +10688,6 @@
           "before": {
             "mode": "100644",
             "sha": "47b2c5b0d090f0d3a152ed96dde55ec1fc24fb3d"
-          },
-          "after": {
-            "mode": "100644",
-            "sha": "46576042e646be033e89e53556ce56ea3a3c97c6"
-          }
-        }
-      ]
-    },
-    {
-      "schema": "ikant-source-successor/1",
-      "source_base_sha": "b2ea04ea0a4906ed12568683038b8732ef27714a",
-      "source_base_tree": "767e61b7919b4f00cab4786ee03d54269e5e01da",
-      "authority": 0,
-      "external_release": "BLOCKED_EXTERNAL",
-      "files": [
-        {
-          "path": "contracts/documentation-reader-dod.json",
-          "before": {
-            "mode": "100644",
-            "sha": "e6854d2400d85b8f6486382df02a31e0a260ecc1"
-          },
-          "after": {
-            "mode": "100644",
-            "sha": "3de5220b8333ca59628ed393be943d6ae537a7a9"
-          }
-        },
-        {
-          "path": "project/ONESHELL_PRESENTATION.md",
-          "before": {
-            "mode": "100644",
-            "sha": "292a2bf76614e9ff6c78193e87fb5306177b1d73"
-          },
-          "after": {
-            "mode": "100644",
-            "sha": "e5aab4fa6c7628f0b74665dd610b674c7e83ea79"
-          }
-        },
-        {
-          "path": "test/oneshell-dpi1.test.mjs",
-          "before": {
-            "mode": "100644",
-            "sha": "46576042e646be033e89e53556ce56ea3a3c97c6"
           },
           "after": {
             "mode": "100644",
