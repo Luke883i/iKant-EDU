@@ -609,12 +609,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 2efd1624565a5a0ce68dd45c05ff6a0789243e11",
-        "after": "100644 blob 583f05c31271362f48b0df0e3682845c93c28c57"
+        "after": "100644 blob 873a2369351ece73bcfb0a20436fcb770e4b34bb"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 32adeff2eea21c6abe83cdbc5addd016c6147497",
-        "after": "100644 blob 16e3504e090598fdc981b5ffcef56f4d2df0cc44"
+        "after": "100644 blob d243282f9c0b3691e96b5deec914bcedadf6dd12"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -624,7 +624,7 @@
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob e5aab4fa6c7628f0b74665dd610b674c7e83ea79",
-        "after": "100644 blob 6cd5beec39a77bbac3cb51a838be3415ab96eb6d"
+        "after": "100644 blob 28a2d422728103bfc85e4f1df2cdaaac58242fa3"
       },
       {
         "path": "scripts/session-host-carrier.py",
@@ -647,7 +647,7 @@
     "decision": "REPLAN",
     "intent": "Reduce native bootstrap to permanent public identity plus H0/H1/H2/READY content; value iKCP as proof and correlation, not an unnecessary graphics effect for empty selection. Restore direct visible Atlas without a new wire or owner.",
     "before_assessment": "Current exact main carrier can adopt zero selected routes and subsequently UNAVAILABLE with null capture despite no graphic reservation, creating a global fence. Earlier direct Atlas offer alternated across onboarding phases; installed client is external.",
-    "after_assessment": "Carrier candidate blob 8f47c503339f48f65c6a5dcf4278dcdd5cfafc9e matches locally exercised postimage. Isolated actual method tests with synthetic carrier snapshots: 22 scenarios, 111 checks, BASE fails empty case, five physical mutants killed, neutral and restoration passed. Appended inherited test controls and source guidance; exact full repository replay and independent native capture not run. No Core process or actual user state used in experiment. Existing live pins not migrated.",
+    "after_assessment": "Carrier candidate blob 8f47c503339f48f65c6a5dcf4278dcdd5cfafc9e matches locally exercised postimage. Isolated actual method tests with synthetic carrier snapshots: 22 scenarios, 111 checks, BASE fails empty case, five physical mutants killed, neutral and restoration passed. Appended inherited test controls and source guidance; exact full repository replay and independent native capture not run. No Core process or actual user state used in experiment. Existing live pins not migrated. Exact HEAD a6808022: 15/17 workflow successes, both Product Integrity runs 52180127141 and 52180122698 fail the H0 Atlas physical oracle because two occurrences of the once-per-pin rule leave one after a single mutation. Native census proposal and installed receipt agree; roadmap succeeds. Reuse the sole Orientation rule instead of duplicating it; direct Atlas and all inherited tests unchanged. In-memory re-evaluation of the twelve actual source predicates/lesions: 11/12 before, 12/12 after; neutral and restored positive pass. Exact successor native replay and generated census remain required.",
     "next_action": "Acquire exact native census, run inherited voting suite and received ZIP; then independently observe the complete ChatGPT bootstrap and recurrent original identity without replay, extra transfer or substitute page. No merge.",
     "rollback": "Revert exact candidate carrier, two setup owners, appended tests, reader bindings and source successor through reviewed Git change; regenerate roadmap and census. Never change a live pin or replay Core/graphics.",
     "falsifiers": [
@@ -680,6 +680,12 @@
         "counterexample": "Independent browser download, installed instructions and actual original visibility are not observed. H0/Atlas source test and native CI pending.",
         "oracle": "Independent native ChatGPT FIELD and K1.REVIEW",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Duplicating the Atlas once-per-HEAD/chat constraint in the new bootstrap paragraph preserves the existing source mutation oracle.",
+        "counterexample": "Both native Product Integrity runs on a6808022 report Missing expected exception: once per HEAD/chat. Re-evaluation of the twelve source lesions shows 11/12 killed before and 12/12 after delegating to the sole Orientation rule. No oracle changed.",
+        "oracle": "test/handoff-link-live-contract.test.mjs H0 initial orientation and physical controls",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
