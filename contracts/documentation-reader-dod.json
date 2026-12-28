@@ -887,6 +887,191 @@
       "receipt_epoch": "Historical receipt bytes retain their historical constitution; current receipt verification does not silently re-sign or migrate them.",
       "external": "BLOCKED_EXTERNAL",
       "unknown": "Static references do not establish exhaustive dynamic or deployed Host consumer closure; no deletion or external superiority inference."
+    },
+    "oneshell_product_qualification": {
+      "scope": "HISTORICAL_BASELINE_SCOPED_EVIDENCE_NOT_OPERATIVE_OWNER",
+      "base_head": "6ef633aedcdb4056710877fb2de1d6990fd95d87",
+      "base_tree": "98f4fd13dda696e3ee433a697285be71c790705a",
+      "authority": 0,
+      "external": "BLOCKED_EXTERNAL",
+      "acceptance": "NOT_ACCEPTED",
+      "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+      "abstract_dod": "OneShell is one identity-preserving, interoperable and examinable product in its actual Host; every scoped claim has an owner, consumer, positive and adverse evidence, and a stated limit. No source or local result compensates for external delivery or independent acceptance.",
+      "decision": "RETAIN_ZERO_RUNTIME_DELTA",
+      "roadmap": "ENGINEERING / E2:H2-H6; K1.REVIEW OPEN; NOT_AUTHORIZED",
+      "pins": {
+        "project/ONESHELL_PRESENTATION.md": "28a2d422728103bfc85e4f1df2cdaaac58242fa3",
+        "project/INSTALL_SESSION_CHAT.md": "e0bcc79c1e8110841fb90926503f966a1d065ff1",
+        "project/PROMPT.md": "d1b2b101046849aabb61ff2d37c2a87f5f57381c",
+        "contracts/canonical-roadmap.json": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
+        "contracts/architecture-census-receipt.json": "50484c0b298116e426f1a2300e28424b8004c56a"
+      },
+      "reticulum": [
+        {
+          "id": "IDENTITY",
+          "owner": "project/ONESHELL_PRESENTATION.md",
+          "implementation": "assets/branding/ikant-oneshell.png; assets/branding/ikant-voice-avatar.png",
+          "consumer": "Host per-role MF/2 and native frame",
+          "positive": "Exact originals at 34/46 px anchors, also empty A; independent eligible roles",
+          "negative": "Substitute bytes, omitted eligible role, swapped anchor or proof before attempt",
+          "oracle": "test/oneshell-dpi1.test.mjs; independent FIELD",
+          "status": "PASS_SCOPED_BYTES"
+        },
+        {
+          "id": "OPERATIVITY",
+          "owner": "project/PROMPT.md; project/INSTALL_SESSION_CHAT.md; src/core.mjs; src/store.mjs",
+          "implementation": "H0-H2, StateVault and admitted A",
+          "consumer": "src/session-chat.mjs; src/server.mjs",
+          "positive": "Single verified ZIP, direct qualified Atlas, one H2_CONFIG/1, exact A or empty, SAME-ID recovery",
+          "negative": "Unverified execution, extra transfer/consent, forged A or new writer",
+          "oracle": "test/session-handoff.test.mjs; test/session-transaction-recovery.test.mjs",
+          "status": "PASS_SCOPED_LOCAL"
+        },
+        {
+          "id": "IKCP",
+          "owner": "project/ONESHELL_PRESENTATION.md; scripts/session-host-carrier.py",
+          "implementation": "scripts/ikcp.mjs; scripts/host-brand-plan.py",
+          "consumer": "Host selected profile, carrier and local comparator",
+          "positive": "WHAT/HOW/RESULT correlated; no implicit grant, no fence from settled zero-selection non-effect",
+          "negative": "Wrong pin, self-attested native result, clearing prior fence or unsafe retry",
+          "oracle": "test/ikcp.test.mjs; test/oneshell-dpi1-test.py",
+          "status": "PASS_SCOPED_LOCAL"
+        },
+        {
+          "id": "COMPOSITION",
+          "owner": "project/ONESHELL_PRESENTATION.md; src/oneshell.mjs; src/oneshell-visual.mjs",
+          "implementation": "scripts/oneshell-consumer.py (local reference only)",
+          "consumer": "ChatGPT Host; local reader distinct",
+          "positive": "One frame, six slots, PC/1 four closed support rows; Atlas independently offered in orientation",
+          "negative": "Local HTML claimed as native, hidden eligible Atlas, altered A or compact path loss",
+          "oracle": "test/oneshell-pc1-test.py; test/handoff-link-live-contract.test.mjs",
+          "status": "PASS_SCOPED_LOCAL"
+        },
+        {
+          "id": "OBSERVATION",
+          "owner": "project/ONESHELL_PRESENTATION.md; existing canonical roadmap",
+          "implementation": "scripts/host-brand-plan.py result comparator and existing evidence",
+          "consumer": "Independent target observer and reviewer",
+          "positive": "Correlated actual capture and adverse results; no replay",
+          "negative": "Self-declaration or historical proof promoted to current independent FIELD",
+          "oracle": "Independent desktop/mobile ChatGPT FIELD and K1.REVIEW",
+          "status": "BLOCKED_EXTERNAL"
+        }
+      ],
+      "historical_evidence": {
+        "baseline_pr": 196,
+        "inventory": 606,
+        "contents_observed": 606,
+        "raw_blobs_offline": 35,
+        "raw_blobs_missing": 571,
+        "pr_descriptions": 196,
+        "contracts_scanned": 90,
+        "dynamic_observations": 83,
+        "typed_edges": 5854,
+        "structural_mutants": 7080,
+        "physical_mutants": 62,
+        "whr_calls": 147456,
+        "model_states": 86016,
+        "h2_cases": 1728,
+        "pc1_output_lesions": 10000,
+        "boundary_checks": 20,
+        "independent_field_frames": 0,
+        "ci_runs": [
+          52268534001,
+          52268534052,
+          52268534075,
+          52268534095
+        ],
+        "audit_bundle_sha256": "91f60dcd5d66cf3f932adf4dc3615ed585bf5d580dc8eaee48d886034be87c96",
+        "limit": "Historical audit reported and locally replayed in the bounded available subset; bundle not committed, 571 raw blobs absent, not a new successor CI receipt or independent acceptance."
+      },
+      "gates": [
+        {
+          "id": "D1",
+          "layer": "SOURCE",
+          "positive": "Exact baseline and typed five-responsibility projection",
+          "negative": "New competing owner or unpinned historic evidence",
+          "status": "PASS_SCOPED"
+        },
+        {
+          "id": "D2",
+          "layer": "SOURCE",
+          "positive": "All source dispositions, historical reachable changes, claims and consumers reconciled",
+          "negative": "Enumeration presented as exhaustive adjudication",
+          "status": "OPEN"
+        },
+        {
+          "id": "D3",
+          "layer": "SOURCE",
+          "positive": "Existing owner/protocol/authority retained; no runtime source delta",
+          "negative": "New writer, authority or protocol introduced",
+          "status": "REQUIRES_SUCCESSOR_NATIVE_PROOF"
+        },
+        {
+          "id": "D4",
+          "layer": "TARGET_RUNTIME",
+          "positive": "Exact successor native suite and verified received package; H0-H2 and original A preserved",
+          "negative": "Prior CI substituted for successor or local fixture promoted to real turn",
+          "status": "REQUIRES_SUCCESSOR_NATIVE_PROOF"
+        },
+        {
+          "id": "D5",
+          "layer": "TARGET_RUNTIME",
+          "positive": "Scoped executable iKCP/WHR, H0/H2, PC/1 and boundary oracles with positive, adverse and neutral controls",
+          "negative": "Synthetic output lesion counted as physical code mutant or cross-oracle non-use as redundancy",
+          "status": "PASS_SCOPED_HISTORICAL"
+        },
+        {
+          "id": "D6",
+          "layer": "EXTERNAL",
+          "positive": "Actual independent native observation, exact eligible originals, Atlas, PC/1 and A across supported journey",
+          "negative": "No observation, wrong asset, absent eligible role, false attribution or replay",
+          "status": "BLOCKED_EXTERNAL"
+        },
+        {
+          "id": "D7",
+          "layer": "EXTERNAL",
+          "positive": "Correlated counterexample distinguishes custody, Host adoption, transport/client and independent capture",
+          "negative": "Unknown eligibility or missing capture treated as a proved rendering failure",
+          "status": "BLOCKED_EXTERNAL"
+        },
+        {
+          "id": "D8",
+          "layer": "SOURCE",
+          "positive": "Preserve all inherited AND thresholds, rollback and historical consumers; only demonstrated minimal delta",
+          "negative": "Unresolved consumer declared redundant or failed gate averaged away",
+          "status": "OPEN"
+        }
+      ],
+      "residuals": [
+        "571 raw blobs not autonomously reproducible in the audit bundle",
+        "Full proposition and owner/consumer/oracle adjudication of 90 contracts",
+        "Causal closure of 83 dynamic observations",
+        "Full historical diffs, deleted paths, commits, comments and artifacts",
+        "Exact successor native census and full voting/received-package replay",
+        "Actual installed Host, full correlated cognitive journey and independent desktop/mobile FIELD"
+      ],
+      "thresholds": {
+        "source_dispositions": 1,
+        "historical_dispositions": 1,
+        "in_scope_owner_claim_consumer_oracle_mapping": 1,
+        "unresolved_critical_gaps": 0,
+        "unsafe_effects": 0,
+        "critical_mutant_survivors": 0,
+        "eligible_image_omissions": 0,
+        "eligible_atlas_omissions": 0,
+        "extra_uploads_or_acceptances": 0,
+        "altered_or_replayed_A": 0
+      },
+      "field_discrimination": {
+        "wrong_bytes": "SOURCE_OR_CUSTODY",
+        "eligible_not_emitted": "HOST_ADOPTION_OR_COMPOSITION",
+        "correct_emission_no_visible_original": "TRANSPORT_OR_CLIENT_REQUIRES_OBSERVATION",
+        "unknown_eligibility_or_capture": "UNKNOWN",
+        "altered_A": "COGNITIVE_ADMISSION_OR_PROJECTION"
+      },
+      "rollback": "Revert this reader qualification record, historical document supplement, native qualification oracle and exact successor/governance receipts; regenerate census. No live state or pin change.",
+      "reference": "docs/ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md#post-pr196-product-qualification"
     }
   }
 }

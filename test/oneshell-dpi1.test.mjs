@@ -236,3 +236,31 @@ test('Bootstrap identity: direct Atlas offer is independent of ZIP and stays vis
   assert.match(prompt,/H2_CONFIG\/1/);
   assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
 });
+
+// Historical qualification record; no new renderer, runtime policy or authority.
+function qualificationErrors(x) {
+ const e=[],need=(ok,key)=>{if(!ok)e.push(key)};
+ need(x?.scope==="HISTORICAL_BASELINE_SCOPED_EVIDENCE_NOT_OPERATIVE_OWNER"&&x.authority===0,"AUTHORITY");
+ need(x?.logic==="SOURCE AND TARGET_RUNTIME AND EXTERNAL"&&x.external==="BLOCKED_EXTERNAL"&&x.acceptance==="NOT_ACCEPTED","AND_CEILING");
+ need(x?.decision==="RETAIN_ZERO_RUNTIME_DELTA"&&x.roadmap==="ENGINEERING / E2:H2-H6; K1.REVIEW OPEN; NOT_AUTHORIZED","DECISION");
+ need(x?.reticulum?.map(r=>r.id).join(",")==="IDENTITY,OPERATIVITY,IKCP,COMPOSITION,OBSERVATION"&&x.reticulum.every(r=>["owner","implementation","consumer","positive","negative","oracle","status"].every(k=>typeof r[k]==="string"&&r[k].length>5))&&x.reticulum[4].status==="BLOCKED_EXTERNAL","RETICULUM");
+ need(x?.gates?.map(r=>r.id).join(",")==="D1,D2,D3,D4,D5,D6,D7,D8"&&x.gates.map(r=>r.status).join(",")==="PASS_SCOPED,OPEN,REQUIRES_SUCCESSOR_NATIVE_PROOF,REQUIRES_SUCCESSOR_NATIVE_PROOF,PASS_SCOPED_HISTORICAL,BLOCKED_EXTERNAL,BLOCKED_EXTERNAL,OPEN"&&x.gates.every(r=>r.positive?.length>5&&r.negative?.length>5),"GATES");
+ const h=x?.historical_evidence;
+ need(h?.inventory===606&&h.raw_blobs_offline===35&&h.raw_blobs_missing===571&&h.raw_blobs_offline+h.raw_blobs_missing===h.inventory&&h.independent_field_frames===0&&h.physical_mutants===62&&h.pc1_output_lesions===10000&&h.limit?.includes("not a new successor"),"HISTORICAL_SCOPE");
+ const keys=["source_dispositions","historical_dispositions","in_scope_owner_claim_consumer_oracle_mapping","unresolved_critical_gaps","unsafe_effects","critical_mutant_survivors","eligible_image_omissions","eligible_atlas_omissions","extra_uploads_or_acceptances","altered_or_replayed_A"];
+ need(Object.keys(x?.thresholds??{}).length===keys.length&&keys.every((k,i)=>x.thresholds[k]===(i<3?1:0)),"THRESHOLDS");
+ need(x?.residuals?.length===6&&x.residuals.every(r=>typeof r==="string"&&r.length>20),"RESIDUALS");
+ need(x?.field_discrimination?.unknown_eligibility_or_capture==="UNKNOWN"&&x.field_discrimination.eligible_not_emitted==="HOST_ADOPTION_OR_COMPOSITION"&&x.field_discrimination.correct_emission_no_visible_original==="TRANSPORT_OR_CLIENT_REQUIRES_OBSERVATION","FIELD_DISCRIMINATION");
+ need(/^[a-f0-9]{40}$/.test(x?.base_head??"")&&/^[a-f0-9]{40}$/.test(x?.base_tree??"")&&Object.keys(x?.pins??{}).length===5&&Object.values(x.pins).every(v=>/^[a-f0-9]{40}$/.test(v)),"BASE_PINS");
+ return e;
+}
+test('OneShell product qualification: non-compensatory historical scope and independent FIELD', () => {
+  const q=JSON.parse(readFileSync(new URL('../contracts/documentation-reader-dod.json',import.meta.url),'utf8')).semantic_governance.oneshell_product_qualification;
+  assert.deepEqual(qualificationErrors(q),[]);
+  const git=(...args)=>{const r=spawnSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim()};
+  assert.equal(git('rev-parse',q.base_head+'^{tree}'),q.base_tree);
+  for(const [path,sha] of Object.entries(q.pins))assert.equal(git('rev-parse',q.base_head+':'+path),sha);
+  const lesions=[["AUTHORITY",x=>x.authority=1],["AND_CEILING",x=>x.acceptance="ACCEPTED"],["AND_CEILING",x=>x.external="PASS"],["DECISION",x=>x.decision="NEW_RENDERER"],["RETICULUM",x=>x.reticulum.pop()],["RETICULUM",x=>delete x.reticulum[0].owner],["GATES",x=>x.gates[5].status="PASS"],["GATES",x=>x.gates.splice(1,1)],["HISTORICAL_SCOPE",x=>x.historical_evidence.raw_blobs_missing=0],["HISTORICAL_SCOPE",x=>x.historical_evidence.independent_field_frames=1],["HISTORICAL_SCOPE",x=>x.historical_evidence.physical_mutants=10062],["THRESHOLDS",x=>x.thresholds.eligible_image_omissions=1],["RESIDUALS",x=>x.residuals.pop()],["FIELD_DISCRIMINATION",x=>x.field_discrimination.unknown_eligibility_or_capture="TRANSPORT_FAILURE"],["BASE_PINS",x=>delete x.pins["project/PROMPT.md"]]];
+  for(const [key,mutate] of lesions){const x=JSON.parse(JSON.stringify(q));mutate(x);assert.ok(qualificationErrors(x).includes(key),key);}
+  const neutral=JSON.parse(JSON.stringify(q));neutral.abstract_dod+=' This is a bounded engineering claim.';assert.deepEqual(qualificationErrors(neutral),[]);assert.deepEqual(qualificationErrors(q),[]);
+});
