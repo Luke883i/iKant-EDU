@@ -10770,6 +10770,48 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "6ef633aedcdb4056710877fb2de1d6990fd95d87",
+      "source_base_tree": "98f4fd13dda696e3ee433a697285be71c790705a",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "873a2369351ece73bcfb0a20436fcb770e4b34bb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fea473dc733f428a234cdf3ce6b5877a16545e77"
+          }
+        },
+        {
+          "path": "docs/ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md",
+          "before": {
+            "mode": "100644",
+            "sha": "108d5e110edaf52ba870a3350181128844091c42"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "91936514188d76fa1dd5553290d3281411bc73e7"
+          }
+        },
+        {
+          "path": "test/oneshell-dpi1.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "01efab6f8536f5e00872c9cd170d54d2ede0ad73"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a66fadbb421127bd291bda2598238df7a52153ad"
+          }
+        }
+      ]
     }
   ]
 }
