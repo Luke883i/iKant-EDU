@@ -999,7 +999,10 @@ class Carrier:
                     require(exact(report,('pin_sha256','challenge','frame_id','recipe_sha256','outcome')) and matching(report) and report['outcome'] in ('AUTHORED','ADVERSE','UNAVAILABLE'),'WHR_REPORT_MISMATCH')
                     module=lara_owner();module,fences=whr_scope(scope,module.whr_binding(what,c['surface']))
                     if report['outcome']=='AUTHORED':require(pending['adopted'],'WHR_ADOPTION_REQUIRED')
-                    pre=report['outcome']=='UNAVAILABLE' and not pending['adopted'] and capture is None
+                    # An adopted text-only HOW has no selected graphic effect.
+                    # No reservation, capture, or stale/denied scope may be laundered.
+                    empty_how=(pending['adopted'] and how is not None and not any(how['selected'].values()) and not pending['publication_reserved'])
+                    pre=report['outcome']=='UNAVAILABLE' and capture is None and (not pending['adopted'] or empty_how and not stale and not state['transport_blocked'])
                     result='WHR_RESULT_NOT_OBSERVED'
                     if stale:result='WHR_STALE_NOT_ATTESTED'
                     elif report['outcome']=='AUTHORED':

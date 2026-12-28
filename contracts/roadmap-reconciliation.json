@@ -1,27 +1,27 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "7a3353013cab622242fb04b57d4184467419fb71",
+  "base_head": "a5ea8e31363f9755bcf418a368b8ca6e32bafa41",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized Compact Path Pair refinement of the single H2 configuration; exact GOLD ZIP postimages, fresh offline replay and prior native CI/roadmap observations. Updated trace is source-derived; current native replay required.",
+  "origin": "Post-PR195 native-chat bootstrap study: historical source review; exact isolated candidate carrier comparison, 22 synthetic-snapshot scenarios, 111 checks and five killed physical mutants; no native client or release claim.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "CIB-H2-CONFIG",
-  "next_action": "Acquire exact native census for the corrected H0 prompt, install only its observed receipt, rerun voting CI and verify candidate handoff. Preserve Compact Path Pair and independently qualify Project FIELD; no merge or release.",
+  "selected": "NBI-IKCP",
+  "next_action": "Acquire exact native census, run inherited voting suite and received ZIP; then independently observe the complete ChatGPT bootstrap and recurrent original identity without replay, extra transfer or substitute page. No merge.",
   "session": {
     "global": [
       {
-        "id": "CIB-ROOT",
-        "title": "Both original public identities visible on every applicable post-acceptance frame",
+        "id": "NBI-ROOT",
+        "title": "Native ChatGPT identity and complete authenticated bootstrap",
         "needs": [],
         "owner": "project/ONESHELL_PRESENTATION.md",
         "status": "BLOCKED_EXTERNAL",
         "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "positive": "Independent current native client witness for each frame",
-        "negative": "Omission, wrong bytes, wrong anchor, wrong geometry, false native PASS",
-        "oracle": "test/oneshell-dpi1.test.mjs",
-        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
+        "positive": "Both originals visible at canonical anchors on every applicable frame, one verified transfer, one explicit independent configuration, direct Atlas, exact A, four closed support disclosures, no extra cognitive turn; independent observer",
+        "negative": "Any missing applicable identity, hidden Atlas, unauthorized effect, altered A, extra transfer or false native attestation fails the AND root",
+        "oracle": "Independent native ChatGPT FIELD, K1.REVIEW",
+        "rollback": "Revert exact candidate carrier, two setup owners, appended tests, reader bindings and source successor through reviewed Git change; regenerate roadmap and census. Never change a live pin or replay Core/graphics.",
         "covers": [
           "E2:H2-H6"
         ]
@@ -29,16 +29,16 @@
     ],
     "reticulum": [
       {
-        "id": "CIB-RAW-KNOWLEDGE",
-        "title": "Retain field-derived exact RAW discovery without historical PR lookup",
+        "id": "NBI-SOVEREIGNTY",
+        "title": "Existing iKCP WHAT/HOW/RESULT with no graphical effect for empty selection",
         "needs": [],
-        "owner": "project/ONESHELL_PRESENTATION.md",
+        "owner": "scripts/session-host-carrier.py; existing WHR owner",
         "status": "PROPOSED",
-        "scope": "SOURCE + TARGET_RUNTIME",
-        "positive": "Separate method knowledge, actual allowance, explicit user intent and current result",
-        "negative": "History or user consent alone cannot establish platform allowance",
-        "oracle": "test/oneshell-dpi1.test.mjs",
-        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
+        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
+        "positive": "Keep WHAT transport-neutral, per-role scope, same-pin result, no fence created by settled zero-selection unavailable; no earlier fence cleared",
+        "negative": "Any selected, reserved, adverse, stale pending, denied or contradictory capture path must preserve the existing guard",
+        "oracle": "test/oneshell-dpi1-test.py",
+        "rollback": "Revert exact candidate carrier, two setup owners, appended tests, reader bindings and source successor through reviewed Git change; regenerate roadmap and census. Never change a live pin or replay Core/graphics.",
         "covers": [
           "E2:H2-H6"
         ]
@@ -46,67 +46,66 @@
     ],
     "local": [
       {
-        "id": "CIB-TRIGGER",
-        "title": "Single explicit H2 configuration with independent consent choices",
+        "id": "NBI-IKCP",
+        "title": "Retire empty non-effect without self-fencing",
         "needs": [],
-        "owner": "project/PROMPT.md and project/INSTALL_SESSION_CHAT.md",
+        "owner": "scripts/session-host-carrier.py",
         "status": "PASS_SCOPED",
-        "scope": "SOURCE + TARGET_RUNTIME",
-        "positive": "Exact verified H2 control with independent opt-out, Focus, persistence, session RAW intent and canonical R0/R2 path selectors resolved through SPECS and authenticated HEAD.",
-        "negative": "Stale/malformed/repeated/wrong-HEAD control, swapped or substituted paths, traversal, pending effect, no turn or restart.",
-        "oracle": "test/oneshell-dpi1.test.mjs",
-        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
+        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
+        "positive": "Isolated actual carrier method: 22 scenarios, 111 checks, 5/5 physical lesions killed, neutral and restoration pass",
+        "negative": "BASE fails empty adopted UNAVAILABLE; selected single/pair, reserved, adverse, capture, denial and stale pending retain fences",
+        "oracle": "test/oneshell-dpi1-test.py",
+        "rollback": "Revert exact candidate carrier, two setup owners, appended tests, reader bindings and source successor through reviewed Git change; regenerate roadmap and census. Never change a live pin or replay Core/graphics.",
         "covers": [
           "E2:H2-H6"
         ]
       },
       {
-        "id": "CIB-LOCAL-CAMPAIGN",
-        "title": "Four iterated Host policy models against unchanged real WHR",
-        "needs": [
-          "CIB-TRIGGER"
-        ],
-        "owner": "test/oneshell-dpi1.test.mjs",
-        "status": "PASS_SCOPED",
-        "scope": "SYNTHETIC_HOST_POLICY_REAL_WHR",
-        "positive": "10240 configurations per iteration; final zero unsafe or omitted roles; 100 additional path-pair cases (50 specification, 50 real WHR).",
-        "negative": "Earlier capture-gated, permission-conflated and pair-atomic alternatives fail",
-        "oracle": "test/oneshell-dpi1.test.mjs",
-        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
-        "covers": [
-          "E2:H2-H6"
-        ]
-      },
-      {
-        "id": "CIB-NATIVE",
-        "title": "Authenticate actual candidate full CI and received handoff",
-        "needs": [
-          "CIB-LOCAL-CAMPAIGN"
-        ],
-        "owner": "existing native workflow and census",
+        "id": "NBI-H0",
+        "title": "Visible independently metadata-qualified direct Atlas and exact single ZIP",
+        "needs": [],
+        "owner": "project/ONESHELL_PRESENTATION.md; project/INSTALL_SESSION_CHAT.md",
         "status": "PROPOSED",
-        "scope": "SOURCE + TARGET_RUNTIME",
-        "positive": "Exact native suite, census, reader, source lineage and received archive",
-        "negative": "No synthetic proof transfer",
-        "oracle": "test/oneshell-dpi1.test.mjs",
-        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
+        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
+        "positive": "Direct pinned PPTX in visible B status row initial H0 or missing-at-H2, independently of exact ZIP; no Atlas on link-only refresh",
+        "negative": "Hidden, page substitution, stale HEAD, missing descriptor, link-only contamination, extra upload",
+        "oracle": "test/oneshell-dpi1.test.mjs; test/handoff-link-live-contract.test.mjs",
+        "rollback": "Revert exact candidate carrier, two setup owners, appended tests, reader bindings and source successor through reviewed Git change; regenerate roadmap and census. Never change a live pin or replay Core/graphics.",
         "covers": [
           "E2:H2-H6"
         ]
       },
       {
-        "id": "CIB-FIELD",
-        "title": "Independent recurring Project client qualification",
+        "id": "NBI-NATIVE",
+        "title": "Exact successor native CI and handoff",
         "needs": [
-          "CIB-NATIVE"
+          "NBI-IKCP",
+          "NBI-H0"
         ],
-        "owner": "external observer",
+        "owner": "existing workflows and census",
+        "status": "PROPOSED",
+        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
+        "positive": "All inherited native oracles and exact received package; architecture census bound to successor",
+        "negative": "No prior proof transfer; report exact native failures",
+        "oracle": "Existing Product Integrity Verification and Conversation Handoff Package",
+        "rollback": "Revert exact candidate carrier, two setup owners, appended tests, reader bindings and source successor through reviewed Git change; regenerate roadmap and census. Never change a live pin or replay Core/graphics.",
+        "covers": [
+          "E2:H2-H6"
+        ]
+      },
+      {
+        "id": "NBI-FIELD",
+        "title": "Independent actual native chat recurrent manifestation",
+        "needs": [
+          "NBI-NATIVE"
+        ],
+        "owner": "Independent client and owner",
         "status": "BLOCKED_EXTERNAL",
-        "scope": "EXTERNAL + TARGET_RUNTIME",
-        "positive": "Actual both-original placement and visibility, controls and revocation",
-        "negative": "Single applicable adverse frame blocks universal root acceptance",
-        "oracle": "test/oneshell-dpi1.test.mjs",
-        "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
+        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
+        "positive": "Pre-runtime and post-acceptance applicable frames: both originals loaded, visible at 34/46 px, original aspect, six regions, zero unsupported effect; no extra handoff/consent turn",
+        "negative": "Any adverse or unobserved applicable frame blocks universal native root; local HTML not substitute",
+        "oracle": "Independent ChatGPT desktop/mobile FIELD and K1.REVIEW",
+        "rollback": "Revert exact candidate carrier, two setup owners, appended tests, reader bindings and source successor through reviewed Git change; regenerate roadmap and census. Never change a live pin or replay Core/graphics.",
         "covers": [
           "E2:H2-H6"
         ]
@@ -115,10 +114,6 @@
   },
   "report": {
     "base_gaps": [
-      {
-        "id": "SESSION_ONLY:GLOBAL:CIB-ROOT",
-        "fields": []
-      },
       {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
@@ -144,11 +139,11 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:RETICULUM:AUDIT4",
+        "id": "SESSION_ONLY:GLOBAL:NBI-ROOT",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:CIB-RAW-KNOWLEDGE",
+        "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
       {
@@ -172,6 +167,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:NBI-SOVEREIGNTY",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
         "fields": []
       },
@@ -184,23 +183,23 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:CIB-FIELD",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:CIB-LOCAL-CAMPAIGN",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:CIB-NATIVE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:CIB-TRIGGER",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:LOCAL:ENGINEERING",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:NBI-FIELD",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:NBI-H0",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:NBI-IKCP",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:NBI-NATIVE",
         "fields": []
       },
       {
@@ -214,10 +213,6 @@
     ],
     "candidate_gaps": [
       {
-        "id": "SESSION_ONLY:GLOBAL:CIB-ROOT",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
       },
@@ -242,11 +237,11 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:RETICULUM:AUDIT4",
+        "id": "SESSION_ONLY:GLOBAL:NBI-ROOT",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:CIB-RAW-KNOWLEDGE",
+        "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
       {
@@ -270,6 +265,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:NBI-SOVEREIGNTY",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
         "fields": []
       },
@@ -282,23 +281,23 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:CIB-FIELD",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:CIB-LOCAL-CAMPAIGN",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:CIB-NATIVE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:CIB-TRIGGER",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:LOCAL:ENGINEERING",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:NBI-FIELD",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:NBI-H0",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:NBI-IKCP",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:NBI-NATIVE",
         "fields": []
       },
       {
@@ -314,148 +313,148 @@
   },
   "dispositions": [
     {
-      "id": "SESSION_ONLY:GLOBAL:CIB-ROOT",
-      "action": "KEEP_GAP",
-      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
-      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
-    },
-    {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:NBI-ROOT",
+      "action": "KEEP_GAP",
+      "reason": "Retain this session proposal as an explicit gap until reviewed native and independent evidence is available.",
+      "evidence": "Scoped carrier experiment or explicit not-run/external status in convergence trace."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:CIB-RAW-KNOWLEDGE",
-      "action": "KEEP_GAP",
-      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
-      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:NBI-SOVEREIGNTY",
+      "action": "KEEP_GAP",
+      "reason": "Retain this session proposal as an explicit gap until reviewed native and independent evidence is available.",
+      "evidence": "Scoped carrier experiment or explicit not-run/external status in convergence trace."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:CIB-FIELD",
-      "action": "KEEP_GAP",
-      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
-      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:CIB-LOCAL-CAMPAIGN",
-      "action": "KEEP_GAP",
-      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
-      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:CIB-NATIVE",
-      "action": "KEEP_GAP",
-      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
-      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:CIB-TRIGGER",
-      "action": "KEEP_GAP",
-      "reason": "Retain the session proposal separately until native and independent evidence supports any reviewed canonical change.",
-      "evidence": "Scoped laboratory model or explicitly untested successor/native target as recorded in convergence trace."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:NBI-FIELD",
+      "action": "KEEP_GAP",
+      "reason": "Retain this session proposal as an explicit gap until reviewed native and independent evidence is available.",
+      "evidence": "Scoped carrier experiment or explicit not-run/external status in convergence trace."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:NBI-H0",
+      "action": "KEEP_GAP",
+      "reason": "Retain this session proposal as an explicit gap until reviewed native and independent evidence is available.",
+      "evidence": "Scoped carrier experiment or explicit not-run/external status in convergence trace."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:NBI-IKCP",
+      "action": "KEEP_GAP",
+      "reason": "Retain this session proposal as an explicit gap until reviewed native and independent evidence is available.",
+      "evidence": "Scoped carrier experiment or explicit not-run/external status in convergence trace."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:NBI-NATIVE",
+      "action": "KEEP_GAP",
+      "reason": "Retain this session proposal as an explicit gap until reviewed native and independent evidence is available.",
+      "evidence": "Scoped carrier experiment or explicit not-run/external status in convergence trace."
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     },
     {
       "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains independently open; the scoped session proposal does not claim to replace it.",
-      "evidence": "Exact unchanged canonical roadmap at observed BASE; no closure claimed."
+      "reason": "Unchanged inherited canonical requirement remains open; this bounded proposal cannot close it.",
+      "evidence": "Unchanged canonical roadmap blob at observed main."
     }
   ],
   "source_decisions": [],
@@ -603,107 +602,88 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "7a3353013cab622242fb04b57d4184467419fb71",
-    "previous_packet": "f7e6f7d7a1b20b38229143dfb23514e212bd2a82",
+    "schema": "ikant-roadmap-convergence-trace/2",
+    "base_head": "a5ea8e31363f9755bcf418a368b8ca6e32bafa41",
+    "previous_packet": "32ca1597741ca9140947898f555bffae1c4afcbf",
     "changes": [
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 15fb03813972f4a77832d3fe58db49809a197ea7",
-        "after": "100644 blob 2efd1624565a5a0ce68dd45c05ff6a0789243e11"
+        "before": "100644 blob 2efd1624565a5a0ce68dd45c05ff6a0789243e11",
+        "after": "100644 blob 873a2369351ece73bcfb0a20436fcb770e4b34bb"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob fe7a60cba1ad8b3dc539810f24dd11df1fbd764e",
-        "after": "100644 blob 32adeff2eea21c6abe83cdbc5addd016c6147497"
+        "before": "100644 blob 32adeff2eea21c6abe83cdbc5addd016c6147497",
+        "after": "100644 blob d243282f9c0b3691e96b5deec914bcedadf6dd12"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob f5cbfee3331b934989533538b9597ea378733194",
-        "after": "100644 blob 8e5c8129c83e5adb03e55a4b72fb1e62b540b11c"
+        "before": "100644 blob 8e5c8129c83e5adb03e55a4b72fb1e62b540b11c",
+        "after": "100644 blob e0bcc79c1e8110841fb90926503f966a1d065ff1"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 5753a6681f2a801a5b3c0ea237ef9967b8570328",
-        "after": "100644 blob e5aab4fa6c7628f0b74665dd610b674c7e83ea79"
+        "before": "100644 blob e5aab4fa6c7628f0b74665dd610b674c7e83ea79",
+        "after": "100644 blob 28a2d422728103bfc85e4f1df2cdaaac58242fa3"
       },
       {
-        "path": "project/PROMPT.md",
-        "before": "100644 blob 4d782adeb3a1ef0d2a4e8bb27688b1719157caab",
-        "after": "100644 blob d1b2b101046849aabb61ff2d37c2a87f5f57381c"
+        "path": "scripts/session-host-carrier.py",
+        "before": "100644 blob af30bab336e15e720a04622c15cdaca5f0b6be2f",
+        "after": "100644 blob 8f47c503339f48f65c6a5dcf4278dcdd5cfafc9e"
+      },
+      {
+        "path": "test/oneshell-dpi1-test.py",
+        "before": "100644 blob 590898168c384ec618a248ca092d54fdc3f296eb",
+        "after": "100644 blob 364ac26592498958ab8144c47762d833caea3515"
       },
       {
         "path": "test/oneshell-dpi1.test.mjs",
-        "before": "100644 blob 47b2c5b0d090f0d3a152ed96dde55ec1fc24fb3d",
-        "after": "100644 blob aa47cd3426876d17a664a4046e3db8b9e2bf7f8e"
+        "before": "100644 blob aa47cd3426876d17a664a4046e3db8b9e2bf7f8e",
+        "after": "100644 blob 01efab6f8536f5e00872c9cd170d54d2ede0ad73"
       }
     ],
     "before_next": "ENGINEERING",
-    "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Reduce recurrent branding omission through single explicit multi-semantic H2 configuration in existing Host owners, not a new runtime protocol. Refine the exact accepted trigger with two canonical relative selectors and anchor-first composition, without adding a runtime or a new owner.",
-    "before_assessment": "Current active source knows pinned RAW but does not standardize a one-message H2 configuration with session-bounded identity intent; historical field success is scoped and omission before authoring is distinct.",
-    "after_assessment": "Exact tested setup and existing test postimages; four 10240-case model iterations, final 10240 real WHR synthetic fixture calls and H2 control model tests pass. No client emission, independent result, native census or full checkout claimed. Source and governance readback require native replay. Compact Path Pair GOLD ZIP c043a2bdf65ab547720ef38399ea23e33889c09eaba40ee6e0d48b30c0de8f74; exact two Git blobs match the frozen candidate. Fresh filtered local replay: 3/3 tests, 40960 model evaluations plus 100 path-pair cases, digest 95c4be5c4d5b212a292d4c0a24c897d8393dfc9df762dad43bc022599030328a. Prior HEAD native roadmap passed; 14/16 workflows passed, both Product Integrity failures report stale census, runs 52114487219 and 52114482421. The prior native census is not transferable to the changed source; exact successor census and full replay required. Intermediate successor a9b1318 failed native roadmap verification (run 52116960289, job 161152703460); the checked source requires exactly one new successor relative to PR base. Consolidated the two unmerged steps into a single exact cumulative step #55 from main, preserving all 54 accepted historical transitions. Native replay required. On 2534905 all 17 runs completed; 15 succeeded including Scientific Validation, both Product Integrity runs failed the inherited H0 Atlas literal anchor (runs 52123200687 and 52123196214), while the generated census matches both native observation and installed receipt and native roadmap passes. Restore Optional illustrated Atlas; compensate the 12 UTF-8 bytes with equivalent compact wording in experimental governance and same positive integer IDs, retaining 7998 bytes and H2 control. No oracle relaxation. Fresh native census and full replay required.",
-    "next_action": "Acquire exact native census for the corrected H0 prompt, install only its observed receipt, rerun voting CI and verify candidate handoff. Preserve Compact Path Pair and independently qualify Project FIELD; no merge or release.",
-    "rollback": "Revert the exact three setup-owner changes, appended existing test and reader/source bindings; regenerate governance and census without modifying or replaying a live session.",
+    "intent": "Reduce native bootstrap to permanent public identity plus H0/H1/H2/READY content; value iKCP as proof and correlation, not an unnecessary graphics effect for empty selection. Restore direct visible Atlas without a new wire or owner.",
+    "before_assessment": "Current exact main carrier can adopt zero selected routes and subsequently UNAVAILABLE with null capture despite no graphic reservation, creating a global fence. Earlier direct Atlas offer alternated across onboarding phases; installed client is external.",
+    "after_assessment": "Carrier candidate blob 8f47c503339f48f65c6a5dcf4278dcdd5cfafc9e matches locally exercised postimage. Isolated actual method tests with synthetic carrier snapshots: 22 scenarios, 111 checks, BASE fails empty case, five physical mutants killed, neutral and restoration passed. Appended inherited test controls and source guidance; exact full repository replay and independent native capture not run. No Core process or actual user state used in experiment. Existing live pins not migrated. Exact HEAD a6808022: 15/17 workflow successes, both Product Integrity runs 52180127141 and 52180122698 fail the H0 Atlas physical oracle because two occurrences of the once-per-pin rule leave one after a single mutation. Native census proposal and installed receipt agree; roadmap succeeds. Reuse the sole Orientation rule instead of duplicating it; direct Atlas and all inherited tests unchanged. In-memory re-evaluation of the twelve actual source predicates/lesions: 11/12 before, 12/12 after; neutral and restored positive pass. Exact successor native replay and generated census remain required.",
+    "next_action": "Acquire exact native census, run inherited voting suite and received ZIP; then independently observe the complete ChatGPT bootstrap and recurrent original identity without replay, extra transfer or substitute page. No merge.",
+    "rollback": "Revert exact candidate carrier, two setup owners, appended tests, reader bindings and source successor through reviewed Git change; regenerate roadmap and census. Never change a live pin or replay Core/graphics.",
     "falsifiers": [
       {
-        "hypothesis": "Requiring an already observed capture before an otherwise eligible RAW attempt ensures recurrent identity.",
-        "counterexample": "Iteration 0 omitted 24 eligible roles across 10240 finite configurations.",
-        "oracle": "test/oneshell-dpi1.test.mjs",
+        "hypothesis": "No code delta is sufficient even if Host adopts a zero-route HOW and reports unavailable.",
+        "counterexample": "Actual BASE carrier fails False/empty/fence; pre-adoption unavailable is already safe, but the defensive zero-selection case creates a new global fence.",
+        "oracle": "test/oneshell-dpi1-test.py; isolated actual carrier lab",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The single user acceptance alone can supply the public-fetch platform allowance.",
-        "counterexample": "Iteration 1 selected 48 ineligible roles where independent allowance was absent.",
-        "oracle": "test/oneshell-dpi1.test.mjs",
+        "hypothesis": "Any unreserved adopted HOW can be treated as an innocuous fallback.",
+        "counterexample": "Selected logo, voice, or pair can carry uncertain non-controlled publication; selected-as-empty mutant fails and a real reserved pair remains fenced.",
+        "oracle": "test/oneshell-dpi1-test.py; isolated actual carrier lab",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Treating both roles as an atomic pair is a safe completeness criterion.",
-        "counterexample": "Iteration 2 omitted 24 eligible peers across 10240 finite configurations.",
-        "oracle": "test/oneshell-dpi1.test.mjs",
+        "hypothesis": "Null capture, denial, or adverse result guards can be removed without semantic loss.",
+        "counterexample": "Ignore-capture, ignore-denial and adverse-as-unavailable mutants each fail independent observed assertions; all original fences retained.",
+        "oracle": "test/oneshell-dpi1-test.py; isolated actual carrier lab",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Retained explicit intent with independent allowance and per-role selection fails the scoped modeled contract.",
-        "counterexample": "Iteration 3: 10240 real WHR WHAT/HOW/review/result calls on synthetic fixtures, zero unsafe and omitted roles; 12 pair and 24 partial cases; no capture. Campaign d61dc5e81c0eb1dec319169dc354ea5dd6be3c7dab891a41bb6071d2aa362b6f.",
-        "oracle": "test/oneshell-dpi1.test.mjs",
+        "hypothesis": "Narrow zero-selection settled fallback can preserve both eligible originals in a later frame without replay.",
+        "counterexample": "111 scoped checks across 22 synthetic snapshot scenarios; all actual method controls pass, five physical lesions rejected, neutral/restored pass. No native observation.",
+        "oracle": "test/oneshell-dpi1-test.py; isolated actual carrier lab",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "A local passing trigger and planner model demonstrate the recurring native root.",
-        "counterexample": "Actual supported Host authoring and independently observed client visibility for the successor remain untested; no hook installed.",
-        "oracle": "Independent native Project FIELD and exact received package",
+        "hypothesis": "Direct Atlas and native dual identity are demonstrated by source and local carrier tests.",
+        "counterexample": "Independent browser download, installed instructions and actual original visibility are not observed. H0/Atlas source test and native CI pending.",
+        "oracle": "Independent native ChatGPT FIELD and K1.REVIEW",
         "status": "BLOCKED_EXTERNAL"
       },
       {
-        "hypothesis": "Relative selectors can themselves be emitted as image transport, or swapped between roles without detection.",
-        "counterexample": "Actual unchanged WHR rejected 10 malformed or swapped offers and 5 relative Markdown fragments; 5 valid pairs and 10 eligible single peers preserved in 50 real planner fixtures.",
-        "oracle": "test/oneshell-dpi1.test.mjs Compact Path Pair",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Compact accepted selectors permit untrusted path substitution or stale configuration.",
-        "counterexample": "50 bounded ingress specification cases, including 35 no-effect, 9 same-ID recovery, 5 quoted data and one exact acceptance. This is not an installed Host parser.",
-        "oracle": "test/oneshell-dpi1.test.mjs Compact Path Pair",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "The inherited architecture census receipt still describes the initial H2 candidate.",
-        "counterexample": "Native Product Integrity runs 52114487219 and 52114482421 fail ARCH DoD I0; read-only proposal reports 606/193/5237/2805/83 and a different digest. Source refinement changes the required receipt again.",
-        "oracle": "test/architecture-census.test.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "An unmerged PR can append a second successor transition without violating the base-relative enterprise contract.",
-        "counterexample": "Native roadmap verification failed on a9b1318; source verify requires previous.length + 1 and final source_base_sha equal to actual PR base. Cumulative step #55 retains both source deltas and 54 original transitions.",
-        "oracle": "scripts/roadmap-alignment.mjs EC_SUCCESSOR_CHAIN_BASE",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Shortening the Atlas label without changing its meaning preserves all inherited H0 consumers.",
-        "counterexample": "Both native Product Integrity runs reject the missing Optional illustrated Atlas anchor; restore it, keep the 7998-byte limit and existing H2 trigger, use equivalent compression elsewhere.",
+        "hypothesis": "Duplicating the Atlas once-per-HEAD/chat constraint in the new bootstrap paragraph preserves the existing source mutation oracle.",
+        "counterexample": "Both native Product Integrity runs on a6808022 report Missing expected exception: once per HEAD/chat. Re-evaluation of the twelve source lesions shows 11/12 killed before and 12/12 after delegating to the sole Orientation rule. No oracle changed.",
         "oracle": "test/handoff-link-live-contract.test.mjs H0 initial orientation and physical controls",
         "status": "REFUTED"
       }
@@ -715,97 +695,97 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep original runtime and wire; reject capture-gated, permission-conflated and pair-atomic variants; use a single explicit H2 control in current owners. Use exact relative path selectors checked against SPECS rather than full URL payloads; retain zero-delta as native field comparator.",
-      "risk": "Do not infer public-fetch allowance, platform capability or native pixels from user consent, historical reports or caller-local proof; stale controls have no effects.",
-      "survivors": "Exact A, H0, StateVault, source-lock, diary operator gates, PC/1, DPI/1, G2, WHR/MF/2, existing test and global ANDs unchanged.",
-      "stop_or_replan_reason": "Native full checkout and independent field proof required. Do not advance on the scoped model alone.",
+      "alternative": "Zero-delta correct pre-adoption fallback retained, defensive zero-selection retirement selected over weakening all unreserved adoption fences or adding a parallel identity protocol.",
+      "risk": "No reservation is not proof of no uncontrolled publication for a selected route. Unknown platform allowance remains unknown; direct Atlas metadata does not establish access.",
+      "survivors": "Core, StateVault, source-lock, H0 single operational link, H2_CONFIG/1, Compact Path Pair, PC/1, DPI/1, WHR/G2, MF/2, revocation, same-ID and all historical global ANDs remain.",
+      "stop_or_replan_reason": "Only scoped source and actual isolated method evidence; native exact successor and independent native client field verification required.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Coupled setup changed; no claim of native qualification or unchanged diary/bootstrap execution.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor. Prior native roadmap and 15/17 workflow successes; exact successor replay still required.",
+          "reason": "Coupled setup changed; carrier distribution and unchanged Core/diary require exact target replay, no qualified parity claimed.",
+          "consumer_evidence": "Exact pinned source delta; isolated carrier comparison; full target checkout, package, native census and client FIELD pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
           "oracles": [
             "test/oneshell-dpi1.test.mjs",
-            "Inherited native setup, consent, handoff and independent FIELD oracles"
+            "test/handoff-link-live-contract.test.mjs",
+            "Inherited target-native and received-package checks"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Coupled setup changed; no claim of native qualification or unchanged diary/bootstrap execution.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor. Prior native roadmap and 15/17 workflow successes; exact successor replay still required.",
+          "reason": "Coupled setup changed; carrier distribution and unchanged Core/diary require exact target replay, no qualified parity claimed.",
+          "consumer_evidence": "Exact pinned source delta; isolated carrier comparison; full target checkout, package, native census and client FIELD pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
           "oracles": [
             "test/oneshell-dpi1.test.mjs",
-            "Inherited native setup, consent, handoff and independent FIELD oracles"
+            "test/handoff-link-live-contract.test.mjs",
+            "Inherited target-native and received-package checks"
           ]
         },
         "PROMPT": {
-          "decision": "UPDATED",
-          "reason": "Existing owner updated for the single explicit H2 request and retained bounded public identity intent. Restored the H0 illustrated Atlas anchor within the existing 7998-byte budget.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor. Prior native roadmap and 15/17 workflow successes; exact successor replay still required.",
+          "decision": "UNKNOWN",
+          "reason": "Coupled setup changed; carrier distribution and unchanged Core/diary require exact target replay, no qualified parity claimed.",
+          "consumer_evidence": "Exact pinned source delta; isolated carrier comparison; full target checkout, package, native census and client FIELD pending.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
           "oracles": [
             "test/oneshell-dpi1.test.mjs",
-            "Inherited native setup, consent, handoff and independent FIELD oracles"
+            "test/handoff-link-live-contract.test.mjs",
+            "Inherited target-native and received-package checks"
           ]
         },
         "ONESHELL": {
           "decision": "UPDATED",
-          "reason": "Existing owner updated for the single explicit H2 request and retained bounded public identity intent.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor. Prior native roadmap and 15/17 workflow successes; exact successor replay still required.",
+          "reason": "Existing setup owner clarifies direct Atlas and empty HOW; no new renderer or protocol.",
+          "consumer_evidence": "Exact pinned source delta; isolated carrier comparison; full target checkout, package, native census and client FIELD pending.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
           "oracles": [
             "test/oneshell-dpi1.test.mjs",
-            "Inherited native setup, consent, handoff and independent FIELD oracles"
+            "test/handoff-link-live-contract.test.mjs",
+            "Inherited target-native and received-package checks"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UPDATED",
-          "reason": "Existing owner updated for the single explicit H2 request and retained bounded public identity intent.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor. Prior native roadmap and 15/17 workflow successes; exact successor replay still required.",
+          "reason": "Existing setup owner clarifies direct Atlas and empty HOW; no new renderer or protocol.",
+          "consumer_evidence": "Exact pinned source delta; isolated carrier comparison; full target checkout, package, native census and client FIELD pending.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
           "oracles": [
             "test/oneshell-dpi1.test.mjs",
-            "Inherited native setup, consent, handoff and independent FIELD oracles"
+            "test/handoff-link-live-contract.test.mjs",
+            "Inherited target-native and received-package checks"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
-          "reason": "Coupled setup changed; no claim of native qualification or unchanged diary/bootstrap execution.",
-          "consumer_evidence": "Exact local-to-Git postimage equality and scoped candidate campaign; authentic full checkout and native target still required. Fresh exact GOLD local 3/3 filtered replay; prior native results do not attest successor. Prior native roadmap and 15/17 workflow successes; exact successor replay still required.",
+          "reason": "Coupled setup changed; carrier distribution and unchanged Core/diary require exact target replay, no qualified parity claimed.",
+          "consumer_evidence": "Exact pinned source delta; isolated carrier comparison; full target checkout, package, native census and client FIELD pending.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
           "oracles": [
             "test/oneshell-dpi1.test.mjs",
-            "Inherited native setup, consent, handoff and independent FIELD oracles"
+            "test/handoff-link-live-contract.test.mjs",
+            "Inherited target-native and received-package checks"
           ]
         }
       }
