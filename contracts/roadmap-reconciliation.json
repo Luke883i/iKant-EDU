@@ -587,7 +587,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob fea473dc733f428a234cdf3ce6b5877a16545e77",
-        "after": "100644 blob a45fbe32a08818883e73fc62e9760a9555523e83"
+        "after": "100644 blob d315d713930850b3c228d2e25112d1de40b3c323"
       },
       {
         "path": "contracts/k3-post44-minimal-deploy-dod.json",
@@ -632,7 +632,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob b82bf804a1c402702d3ccb0d2010bde915d4a5ac",
-        "after": "100644 blob c3a089f65c071faa55f7951edf1455cdbc064a1e"
+        "after": "100644 blob 5c50c171b6a9fdbe237ce523e499507a90db02da"
       },
       {
         "path": "docs/K3_POST44_RENDER_PILOT.md",
@@ -665,6 +665,16 @@
         "after": "100644 blob a60ba678f7ea027bae9ad9085c53b80a88a94c96"
       },
       {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob a2eb145d2aef2b85612ba52bc10b852c28be6d13",
+        "after": "100644 blob ee513e1dac316f6b89f426daa1ff2e6ed3d270c1"
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob f1852b2397db85997ae617856f5841e0656ce50e",
+        "after": "100644 blob 1e528655271c65cc37a896875b7d4ae12445982a"
+      },
+      {
         "path": "scripts/k4-dual-surface-check.mjs",
         "before": "100644 blob acc0f0468416fb00eaf4c783ab2d5e074cbbebc7",
         "after": "100644 blob dbea5fd56167b17a305f1370879f92731ce79954"
@@ -695,6 +705,11 @@
         "after": "100644 blob f2e9f22be17007f02122b00dd74d85d104a79538"
       },
       {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob d31f4d543799f02d07cae9d018d9f6cc8d85d092",
+        "after": "100644 blob 21940023fdd7c7dc242392c79465e45992d60e1e"
+      },
+      {
         "path": "test/k4-plugin-project-shared-ux.test.mjs",
         "before": "100644 blob 9881411682998f323f546c46936708d660d73090",
         "after": "100644 blob 4e0b64bb22cc5151503cfd5e31f42a3fbae07f0c"
@@ -708,6 +723,11 @@
         "path": "test/render-ingress.test.mjs",
         "before": "100644 blob c79f0bad2d630bfef8b56eb668b660d414004ace",
         "after": "100644 blob 4ac8f6a1420804949d1972eeafb9ae187b49ffdb"
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "before": "100644 blob 511d16ae18329c8ac7cfb376dbb6bd1af9583100",
+        "after": "100644 blob 3d6f561deabb260d6ab557c1cbe439ea5f902058"
       }
     ],
     "before_next": "ENGINEERING",
@@ -715,7 +735,7 @@
     "decision": "REPLAN",
     "intent": "Qualify the isolated MCP Apps OneShell candidate and preserve the original cognitive and Project owners; use existing voting CI rather than change approval or deployment.",
     "before_assessment": "Exact R7 tree was transplanted; native GitHub Actions on df25316972a3780018744f63025760c69b2a52af reported CRI_COMPLETION_SUCCESSOR_SCOPE and roadmap governance failure. Two stale reader pins were confirmed from source bytes. Official headless SDK and Product Delivery passed; UI SDK case absent.",
-    "after_assessment": "Append exact source successor, reconcile only changed reader bindings, add a separate official SDK UI case, and compose this packet using exact observed Git object maps and native pure comparator functions. Full authentic checkout CLI verification and UI SDK execution await successor CI. Census generated locally on byte-exact source fixture; no external acceptance.",
+    "after_assessment": "Append exact source successor, reconcile only changed reader bindings, add a separate official SDK UI case, and compose this packet using exact observed Git object maps and native pure comparator functions. Full authentic checkout CLI verification and UI SDK execution await successor CI. Census generated locally on byte-exact source fixture; no external acceptance. Native Product Integrity first failure SOURCE_DRIFT:src/m2-loopback.mjs exposed two stale active MCP pins. Update those pins only; retain the exact BASE adaptive method as an explicit migration predecessor and add its native checkpoint oracle. Historical qualification remains on authentic successor CI. The inherited repository simplification oracle also compared the live relocated MCP client skill with its historical relocation blob even after an authorized exact successor. Keep historical relocation equality and use the existing authenticated successor resolver for current bytes; retain physical-drift lesions.",
     "next_action": "Read exact successor CI; reconcile any named native failure without weakening inherited gates; obtain authorized independent Render and OpenAI pilot before operational acceptance.",
     "rollback": "Revert scoped branch changes, restore original contracts and regenerate the exact census and reconciliation for the resulting Git tree; no change to main, deployment, CORE or StateVault.",
     "falsifiers": [
@@ -742,6 +762,18 @@
         "counterexample": "No authenticated deployment SHA, actual OAuth or independent mounted frame acquired.",
         "oracle": "K3/K4 external pilot and K1.REVIEW",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "The active adaptive source lock remains valid after MCP presentation changes.",
+        "counterexample": "Product Integrity diagnostic 162568327566 reported SOURCE_DRIFT:src/m2-loopback.mjs; exact bytes also differ for src/render-ingress.mjs.",
+        "oracle": "test/adaptive-local-adoption.test.mjs and predecessor checkpoint migration in test/adaptive-recurrent-learning.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Historical relocation identity is also the immutable live client skill identity.",
+        "counterexample": "Authenticated relocation and BASE blob 4bcaca08642decde63e35a449910127559dc1a48 differs from the declared candidate successor 9628e31d3abf5c5dd0bb0b4689dddeb8dc374d87; native qualification job 162570473964 failed repository simplification.",
+        "oracle": "test/repository-simplification-contract.test.mjs historical equality plus resolveEngineeringPin and existing physical drift tests",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

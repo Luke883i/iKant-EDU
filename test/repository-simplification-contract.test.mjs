@@ -113,7 +113,7 @@ function verifyEngineering(c=load(),root=ROOT){
  for(const [path,destination] of CLIENT_RELOCATIONS){
   assert.ok(!after.has(path),'CLIENT_OLD_PATH_RETAINED:'+path);
   assert.deepEqual(before.get(path),after.get(destination),'CLIENT_RELOCATION_BYTES:'+path);
-  assert.equal(gitBlob(readFileSync(join(root,destination))),before.get(path).sha,'CLIENT_RELOCATION_WORKTREE:'+path);
+  assert.equal(gitBlob(readFileSync(join(root,destination))),resolveEngineeringPin(c,destination,before.get(path).sha,root),'CLIENT_RELOCATION_WORKTREE:'+path);
  }
  for(const [path,change] of RESEARCH_RELOCATIONS){
   const r=spawnSync('git',['--no-replace-objects','show',ENGINEERING_BASE+':'+path],{cwd:root});assert.equal(r.status,0,path);
@@ -989,7 +989,8 @@ test('SIMPLIFY 02 physical source check: every unmodified object retains its ori
   if(CLIENT_RELOCATIONS.has(path)){
    assert.equal(engineeringRows.get(path)?.before?.sha,sha,'CLIENT_ORIGINAL_PIN:'+path);
    assert.equal(engineeringRows.get(path)?.after,null);
-   assert.equal(gitBlob(readFileSync(join(ROOT,CLIENT_RELOCATIONS.get(path)))),sha);
+   const destination=CLIENT_RELOCATIONS.get(path);
+   assert.equal(gitBlob(readFileSync(join(ROOT,destination))),resolveEngineeringPin(load(),destination,sha));
    continue;
   }
   if(RESEARCH_RELOCATIONS.has(path)){

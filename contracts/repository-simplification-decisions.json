@@ -10869,7 +10869,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "a45fbe32a08818883e73fc62e9760a9555523e83"
+            "sha": "d315d713930850b3c228d2e25112d1de40b3c323"
           }
         },
         {
@@ -11027,6 +11027,28 @@
           }
         },
         {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "a2eb145d2aef2b85612ba52bc10b852c28be6d13"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ee513e1dac316f6b89f426daa1ff2e6ed3d270c1"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f1852b2397db85997ae617856f5841e0656ce50e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1e528655271c65cc37a896875b7d4ae12445982a"
+          }
+        },
+        {
           "path": "scripts/k4-dual-surface-check.mjs",
           "before": {
             "mode": "100644",
@@ -11093,6 +11115,17 @@
           }
         },
         {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "d31f4d543799f02d07cae9d018d9f6cc8d85d092"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "21940023fdd7c7dc242392c79465e45992d60e1e"
+          }
+        },
+        {
           "path": "test/k4-plugin-project-shared-ux.test.mjs",
           "before": {
             "mode": "100644",
@@ -11123,6 +11156,17 @@
           "after": {
             "mode": "100644",
             "sha": "4ac8f6a1420804949d1972eeafb9ae187b49ffdb"
+          }
+        },
+        {
+          "path": "test/repository-simplification-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "511d16ae18329c8ac7cfb376dbb6bd1af9583100"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3d6f561deabb260d6ab557c1cbe439ea5f902058"
           }
         }
       ]
