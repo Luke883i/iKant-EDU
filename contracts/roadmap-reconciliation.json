@@ -587,7 +587,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob fea473dc733f428a234cdf3ce6b5877a16545e77",
-        "after": "100644 blob d315d713930850b3c228d2e25112d1de40b3c323"
+        "after": "100644 blob 71071e891de9ad0b9f84c07e83b6160fd3ade6b0"
       },
       {
         "path": "contracts/k3-post44-minimal-deploy-dod.json",
@@ -632,7 +632,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob b82bf804a1c402702d3ccb0d2010bde915d4a5ac",
-        "after": "100644 blob 5c50c171b6a9fdbe237ce523e499507a90db02da"
+        "after": "100644 blob 1da540ec4ecf4c20d69d6322381866c179153cd0"
       },
       {
         "path": "docs/K3_POST44_RENDER_PILOT.md",
@@ -652,7 +652,7 @@
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
         "before": "100644 blob 536b58438b913d52cf99b92dab0a46c6433106af",
-        "after": "100644 blob c1accbfaf516b14c8523472eb4ae40003e240664"
+        "after": "100644 blob db363fc2c3d27a81f7b1b6bb5ad4f2e821f74cef"
       },
       {
         "path": "docs/MCP_RENDER_GATES.md",
@@ -735,7 +735,7 @@
     "decision": "REPLAN",
     "intent": "Qualify the isolated MCP Apps OneShell candidate and preserve the original cognitive and Project owners; use existing voting CI rather than change approval or deployment.",
     "before_assessment": "Exact R7 tree was transplanted; native GitHub Actions on df25316972a3780018744f63025760c69b2a52af reported CRI_COMPLETION_SUCCESSOR_SCOPE and roadmap governance failure. Two stale reader pins were confirmed from source bytes. Official headless SDK and Product Delivery passed; UI SDK case absent.",
-    "after_assessment": "Append exact source successor, reconcile only changed reader bindings, add a separate official SDK UI case, and compose this packet using exact observed Git object maps and native pure comparator functions. Full authentic checkout CLI verification and UI SDK execution await successor CI. Census generated locally on byte-exact source fixture; no external acceptance. Native Product Integrity first failure SOURCE_DRIFT:src/m2-loopback.mjs exposed two stale active MCP pins. Update those pins only; retain the exact BASE adaptive method as an explicit migration predecessor and add its native checkpoint oracle. Historical qualification remains on authentic successor CI. The inherited repository simplification oracle also compared the live relocated MCP client skill with its historical relocation blob even after an authorized exact successor. Keep historical relocation equality and use the existing authenticated successor resolver for current bytes; retain physical-drift lesions.",
+    "after_assessment": "Append exact source successor, reconcile only changed reader bindings, add a separate official SDK UI case, and compose this packet using exact observed Git object maps and native pure comparator functions. Full authentic checkout CLI verification and UI SDK execution await successor CI. Census generated locally on byte-exact source fixture; no external acceptance. Native Product Integrity first failure SOURCE_DRIFT:src/m2-loopback.mjs exposed two stale active MCP pins. Update those pins only; retain the exact BASE adaptive method as an explicit migration predecessor and add its native checkpoint oracle. Historical qualification remains on authentic successor CI. The inherited repository simplification oracle also compared the live relocated MCP client skill with its historical relocation blob even after an authorized exact successor. Keep historical relocation equality and use the existing authenticated successor resolver for current bytes; retain physical-drift lesions. Native qualification on d758c72bebfd0882139146cdda6760adff513c58 reported Engineering measured anatomy covers the complete pinned tree and distribution boundaries. The authentic historical tree 80cde095420d9810622310e5a723028a2728a726 contains 606 files; its successor contains 607 with precisely assets/mcp-oneshell.html added. Refresh only the historical measurement to the actual predecessor tree b8c5dd7c07aa728e60efdbc8b922f0e1c2728d82, all root/module/distribution byte sums, and its exact reader pin; preserve the historical test and all four physical counterexamples. Local target-function arithmetic and mutations passed with injected snapshot data, not authentic Git ancestry replay.",
     "next_action": "Read exact successor CI; reconcile any named native failure without weakening inherited gates; obtain authorized independent Render and OpenAI pilot before operational acceptance.",
     "rollback": "Revert scoped branch changes, restore original contracts and regenerate the exact census and reconciliation for the resulting Git tree; no change to main, deployment, CORE or StateVault.",
     "falsifiers": [
@@ -773,6 +773,12 @@
         "hypothesis": "Historical relocation identity is also the immutable live client skill identity.",
         "counterexample": "Authenticated relocation and BASE blob 4bcaca08642decde63e35a449910127559dc1a48 differs from the declared candidate successor 9628e31d3abf5c5dd0bb0b4689dddeb8dc374d87; native qualification job 162570473964 failed repository simplification.",
         "oracle": "test/repository-simplification-contract.test.mjs historical equality plus resolveEngineeringPin and existing physical drift tests",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The historical anatomy table still covers the full current tracked path set.",
+        "counterexample": "Native qualification witness 162579670357 failed the measured anatomy test. Exact Git tree comparison identifies one new path assets/mcp-oneshell.html absent from the previous table snapshot.",
+        "oracle": "test/repository-simplification-contract.test.mjs verifyMeasuredAnatomy and four physical counterexamples; no test delta",
         "status": "REFUTED"
       }
     ],
