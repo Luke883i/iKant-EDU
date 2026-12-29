@@ -11049,6 +11049,17 @@
           }
         },
         {
+          "path": "scripts/k3-preflight-mutants.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5b634517b3eea779e5f7645f015b5b3a889b86f4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "65bff21a8d2afe86d4757f3cbce9cb17aea7aef4"
+          }
+        },
+        {
           "path": "scripts/k4-dual-surface-check.mjs",
           "before": {
             "mode": "100644",

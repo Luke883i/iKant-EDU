@@ -632,7 +632,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob b82bf804a1c402702d3ccb0d2010bde915d4a5ac",
-        "after": "100644 blob 1da540ec4ecf4c20d69d6322381866c179153cd0"
+        "after": "100644 blob ecc2e463795e7b61fb5d4d31be1ce3f3fdc3efd2"
       },
       {
         "path": "docs/K3_POST44_RENDER_PILOT.md",
@@ -673,6 +673,11 @@
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob f1852b2397db85997ae617856f5841e0656ce50e",
         "after": "100644 blob 1e528655271c65cc37a896875b7d4ae12445982a"
+      },
+      {
+        "path": "scripts/k3-preflight-mutants.mjs",
+        "before": "100644 blob 5b634517b3eea779e5f7645f015b5b3a889b86f4",
+        "after": "100644 blob 65bff21a8d2afe86d4757f3cbce9cb17aea7aef4"
       },
       {
         "path": "scripts/k4-dual-surface-check.mjs",
@@ -735,7 +740,7 @@
     "decision": "REPLAN",
     "intent": "Qualify the isolated MCP Apps OneShell candidate and preserve the original cognitive and Project owners; use existing voting CI rather than change approval or deployment.",
     "before_assessment": "Exact R7 tree was transplanted; native GitHub Actions on df25316972a3780018744f63025760c69b2a52af reported CRI_COMPLETION_SUCCESSOR_SCOPE and roadmap governance failure. Two stale reader pins were confirmed from source bytes. Official headless SDK and Product Delivery passed; UI SDK case absent.",
-    "after_assessment": "Append exact source successor, reconcile only changed reader bindings, add a separate official SDK UI case, and compose this packet using exact observed Git object maps and native pure comparator functions. Full authentic checkout CLI verification and UI SDK execution await successor CI. Census generated locally on byte-exact source fixture; no external acceptance. Native Product Integrity first failure SOURCE_DRIFT:src/m2-loopback.mjs exposed two stale active MCP pins. Update those pins only; retain the exact BASE adaptive method as an explicit migration predecessor and add its native checkpoint oracle. Historical qualification remains on authentic successor CI. The inherited repository simplification oracle also compared the live relocated MCP client skill with its historical relocation blob even after an authorized exact successor. Keep historical relocation equality and use the existing authenticated successor resolver for current bytes; retain physical-drift lesions. Native qualification on d758c72bebfd0882139146cdda6760adff513c58 reported Engineering measured anatomy covers the complete pinned tree and distribution boundaries. The authentic historical tree 80cde095420d9810622310e5a723028a2728a726 contains 606 files; its successor contains 607 with precisely assets/mcp-oneshell.html added. Refresh only the historical measurement to the actual predecessor tree b8c5dd7c07aa728e60efdbc8b922f0e1c2728d82, all root/module/distribution byte sums, and its exact reader pin; preserve the historical test and all four physical counterexamples. Local target-function arithmetic and mutations passed with injected snapshot data, not authentic Git ancestry replay.",
+    "after_assessment": "Append exact source successor, reconcile only changed reader bindings, add a separate official SDK UI case, and compose this packet using exact observed Git object maps and native pure comparator functions. Full authentic checkout CLI verification and UI SDK execution await successor CI. Census generated locally on byte-exact source fixture; no external acceptance. Native Product Integrity first failure SOURCE_DRIFT:src/m2-loopback.mjs exposed two stale active MCP pins. Update those pins only; retain the exact BASE adaptive method as an explicit migration predecessor and add its native checkpoint oracle. Historical qualification remains on authentic successor CI. The inherited repository simplification oracle also compared the live relocated MCP client skill with its historical relocation blob even after an authorized exact successor. Keep historical relocation equality and use the existing authenticated successor resolver for current bytes; retain physical-drift lesions. Native qualification on d758c72bebfd0882139146cdda6760adff513c58 reported Engineering measured anatomy covers the complete pinned tree and distribution boundaries. The authentic historical tree 80cde095420d9810622310e5a723028a2728a726 contains 606 files; its successor contains 607 with precisely assets/mcp-oneshell.html added. Refresh only the historical measurement to the actual predecessor tree b8c5dd7c07aa728e60efdbc8b922f0e1c2728d82, all root/module/distribution byte sums, and its exact reader pin; preserve the historical test and all four physical counterexamples. Local target-function arithmetic and mutations passed with injected snapshot data, not authentic Git ancestry replay. Native CI on 98781102a7329edbed03637989168e293f40c0a1 passed the full native suite, Historical Source Assurance, qualification oracles, SDK UI, roadmap and exact census, but both Product Integrity runs failed K3 physical source falsifiers. On the exact reconstructed tree PRIVATE_TOOL_DISCOVERY had an invalid old anchor because the headless catalog is now a conditional branch. Retarget only that physical mutation to the headless branch, retaining duplicate tool injection, named K3 T02 oracle, positive control and all six mutations. Local native preflight 6/6 and physical mutants 6/6 passed. Authentic full successor CI remains required.",
     "next_action": "Read exact successor CI; reconcile any named native failure without weakening inherited gates; obtain authorized independent Render and OpenAI pilot before operational acceptance.",
     "rollback": "Revert scoped branch changes, restore original contracts and regenerate the exact census and reconciliation for the resulting Git tree; no change to main, deployment, CORE or StateVault.",
     "falsifiers": [
@@ -779,6 +784,12 @@
         "hypothesis": "The historical anatomy table still covers the full current tracked path set.",
         "counterexample": "Native qualification witness 162579670357 failed the measured anatomy test. Exact Git tree comparison identifies one new path assets/mcp-oneshell.html absent from the previous table snapshot.",
         "oracle": "test/repository-simplification-contract.test.mjs verifyMeasuredAnatomy and four physical counterexamples; no test delta",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The inherited K3 private-tool discovery mutation still has a unique executable source anchor.",
+        "counterexample": "Both Product Integrity jobs 162584652771 and 162584605938 failed K3 physical source falsifiers. Local exact-source replay reported PRIVATE_TOOL_DISCOVERY INVALID_MUTANT_ANCHOR; the corrected headless branch mutation is killed by K3 T02.",
+        "oracle": "node scripts/k3-preflight-mutants.mjs and test/k3-staging-preflight.test.mjs",
         "status": "REFUTED"
       }
     ],
