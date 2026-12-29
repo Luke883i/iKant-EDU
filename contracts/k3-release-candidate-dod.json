@@ -5,7 +5,7 @@
   "base_main": "38374dc27a26c661721b70c5c2ea67f2b229cbcc",
   "base_tree": "51834cde17d8a4bc48be9807f8bdf5dccff9cbd8",
   "stage": "K3.RELEASE_CANDIDATE",
-  "abstract_dod": "An authorized reviewer can reproduce one exact-source iKant-EDU MCP candidate, independently verify the complete packaged code before executing its only permitted tool, and observe bounded authenticated local behavior under hostile inputs, restart, failure and rollback, while the software itself makes it impossible to mistake an unsigned local manifest or synthetic identity for a deployed, consent-bound Render service.",
+  "abstract_dod": "An authorized reviewer can reproduce one exact-source iKant-EDU MCP candidate, independently verify the complete packaged code before executing its only permitted cognitive tool and optional presentation-only tool, and observe bounded authenticated local behavior under hostile inputs, restart, failure and rollback, while the software itself makes it impossible to mistake an unsigned local manifest or synthetic identity for a deployed, consent-bound Render service.",
   "global_engineering_dod": "SOURCE: exactly pin the PR40-merged K0-K5 canonical plan and reuse K1 reproducible source bundle, independent verifier and owner-bound test infrastructure AND TARGET_RUNTIME: start the extracted K1 artifact through the existing M2 gateway with per-file integrity, explicit public-key policy, no public bind, source-pinned startup denial, real HTTP positive/negative/retry/isolation and explicit ephemeral restart semantics AND EXTERNAL: independently verify signer and source digest, real OAuth issuer and consent, authorized TLS staging, identity of live release and an image rollback; missing any necessary leaf blocks global acceptance.",
   "acceptance": "STRICT_AND",
   "globals": [
@@ -209,7 +209,7 @@
       "layer": "TARGET_RUNTIME",
       "title": "One exposed cognitive tool",
       "owner": "src/m2-loopback.mjs",
-      "positive": "Only ikant_turn exists on the local MCP wire.",
+      "positive": "Headless local MCP wire exposes only ikant_turn; negotiated UI adds only ikant_render and one canonical resource, no additional cognitive or private tools.",
       "negative": "Private export and memory tools cannot be invoked.",
       "oracle": "node --test test/k3-release-candidate.test.mjs",
       "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",

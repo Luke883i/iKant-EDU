@@ -135,10 +135,10 @@
         "hosting"
       ],
       "local": [
-        "One tool; local actual HTTP transport; 100 admitted turns and 100 retries in 10 isolated scopes; M1 common turn parity and existing official SDK gate"
+        "Headless one tool; local actual HTTP transport; 100 admitted turns and 100 retries in 10 isolated scopes; M1 common turn parity and existing official SDK gate; negotiated UI additionally requires presentation-only tool/resource, no second commit and current-view recovery"
       ],
       "external": [
-        "Actual authorized ChatGPT client two-turn/retry and separately preregistered 100-turn native reliability witness"
+        "Actual authorized ChatGPT client two-turn/retry and separately preregistered 100-turn native reliability witness; UI profile requires actual display, Host attribution, remount and no retry of uncertain cognition across restart"
       ],
       "oracle": [
         "test/product-delivery.test.mjs",

@@ -182,7 +182,7 @@
       "layer": "TARGET_RUNTIME",
       "intermediate": "I_BOUNDARY",
       "owner": "src/m2-loopback.mjs",
-      "positive": "Only ikant_turn is exposed; body bounds, isolation and same-process idempotency hold.",
+      "positive": "Only ikant_turn is cognitive; headless exposes it alone, UI-negotiated also ikant_render and one canonical resource; body bounds, pre-auth admission, isolation and same-process idempotency hold. Restart may lose ledger; do not retry uncertain cognition.",
       "negative": "Unlisted private tool, oversized body or repeated request writes twice.",
       "oracle": "node --test test/render-ingress.test.mjs",
       "rollback": "Return to sealed profile and revert ingress only.",

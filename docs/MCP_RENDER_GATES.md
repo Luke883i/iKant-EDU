@@ -322,7 +322,7 @@ node src/k3-release-candidate.mjs \
 ```
 
 The process reports `RUNNING_LOCAL_ONLY` and an ephemeral loopback port.
-Anonymous MCP is denied, only `ikant_turn` is advertised, source tampering
+Anonymous MCP is denied, only `ikant_turn` is advertised headlessly, source tampering
 blocks startup, readiness is opt-in and minimal, and SIGTERM closes the service.
 An ephemeral restart does **not** preserve replay keys: the operator must not
 claim cross-process idempotency or durable recovery. A changed/unsigned
@@ -383,7 +383,7 @@ permission. K3 global remains `NOT_DEPLOYED`; K4.M remains `NOT_CONNECTED`.
    explicit header allowlist to the existing loopback M2 server, without trusting
    caller-supplied forwarded headers or revealing private error messages. M2 then
    verifies issuer, audience, Ed25519 signature, expiry, scope and identity.
-   Only `ikant_turn` is available; no persistence, media, export, extra tool or
+   Only `ikant_turn` is cognitive; negotiated UI adds only `ikant_render` and one canonical resource; no persistence, media, export, private tool or
    self-issued OAuth server is added. A host URL alone is never a client integration.
 6. Obtain independent TLS, token revocation, genuine client, supply-chain HEAD to
    live deploy digest and rollback witnesses. Render's manual rollback must restore
@@ -411,3 +411,7 @@ tokens at the actual issuer and use the Render rollback UI under human control.
 ## Post-PR44 deployment pilot · measurable continuation
 
 [post-PR44 minimal Render pilot DoDs](K3_POST44_RENDER_PILOT.md) refine the **same** canonical K3 checkpoint into 12 necessary and 2 post-pilot leaves, each with owner, metric, positive/negative oracle and operator checklist. Render Blueprint now explicitly selects Frankfurt/Free. In **gated** mode only, the ingress publishes OAuth protected-resource metadata and a resource-metadata 401 challenge; this is an OAuth **resource-server** capability, not an issuer or consent service. The existing sealed default, single M2 writer and external acceptance blockers remain unchanged. Runtime and source gates: `node --test test/render-oauth-resource.test.mjs`, `node scripts/k3-post44-gate.mjs`, `node scripts/k3-post44-mutants.mjs`.
+
+## MCP Apps profile — scoped candidate
+
+The one-tool assertions below remain headless oracles. For the negotiated UI profile, verify exactly one cognitive tool and one presentation-only tool, one canonical resource, actual OAuth, actual SDK, and no new turn from presentation. On Free, measure cold start separately from health; restart loses the ephemeral witness. Never automatically repeat uncertain cognition. No live acceptance follows from local packaging.

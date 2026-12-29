@@ -19,8 +19,9 @@ async function fixture(){
    return {principal,scopes:['ikant:turn']};}});
  await new Promise(resolve=>m2.server.once('listening',resolve));
  const url='http://127.0.0.1:'+m2.server.address().port+'/mcp';
- async function call(method,args={},requestId=1,token='local-fixture'){
-  const body={jsonrpc:'2.0',id:requestId,method,params:{...args,_meta:meta}};
+ async function call(method,args={},requestId=1,token='local-fixture',ui=false){
+  const m=ui?{...meta,'io.modelcontextprotocol/clientCapabilities':{extensions:{'io.modelcontextprotocol/ui':{mimeTypes:['text/html;profile=mcp-app']}}}}:meta;
+  const body={jsonrpc:'2.0',id:requestId,method,params:{...args,_meta:m}};
   const response=await fetch(url,{method:'POST',headers:{
    'Content-Type':'application/json',Accept:'application/json, text/event-stream',
    'Mcp-Method':method,'MCP-Protocol-Version':M2_PROTOCOL_VERSION,
@@ -47,7 +48,14 @@ test('K4 UX source: exactly one M2 tool, independent manual Project handoff stay
 test('K4 UX runtime: two real M2 HTTP turns and Project Node turns share answer, receipts, state and normalized six-region UX',async()=>{
  const f=await fixture();
  try{
-  assert.deepEqual(f.m2.exposedTools,['ikant_turn']);
+  // The internal inventory is the capability superset; the headless wire remains M1.
+  assert.deepEqual(f.m2.exposedTools,['ikant_turn','ikant_render']);
+  const headless=await f.call('tools/list');assert.equal(headless.status,200);
+  assert.deepEqual(headless.body.result.tools.map(t=>t.name),['ikant_turn']);
+  const ui=await f.call('tools/list',{},99,'local-fixture',true);assert.equal(ui.status,200);
+  assert.deepEqual(ui.body.result.tools.map(t=>t.name),['ikant_turn','ikant_render']);
+  assert.equal(ui.body.result.tools[0]._meta?.ui?.resourceUri,undefined);
+  assert.match(ui.body.result.tools[1]._meta.ui.resourceUri,/^ui:\/\/ikant\/oneshell-/);
   for(const id of ['ux_001','ux_002']){
    const a={...base,requestId:id};
    const projectTurn=await f.project.turn(a);

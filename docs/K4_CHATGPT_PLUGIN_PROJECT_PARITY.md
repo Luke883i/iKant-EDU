@@ -70,7 +70,7 @@ npm test
 
 The **service owner** must first prove the real deployed URL, matching signed
 build subject, OAuth authorization server/PKCE, per-user scopes, consent,
-revocation, single public tool, and negative cross-tenant cases. Then, for an
+revocation, single cognitive tool and profile-bound presentation, and negative cross-tenant cases. Then, for an
 operator who has reviewed the authorization-server client-registration mode:
 
 ```sh
@@ -172,3 +172,7 @@ remove the staged plugin package; independently disconnect installed MCP,
 revoke grants and reseal Render if already deployed; Project removal and
 runner stop are separate operator actions. Neither action is authorized
 by source documentation.
+
+## MCP Apps profile — scoped candidate
+
+MCP Apps candidate P1: one cognitive `ikant_turn`; optional model-visible `ikant_render` and one canonical HTML resource only after UI capability. The original A and receipt remain exact; Host notes are HOST_REPORTED. Current original is recoverable for its original 60 s lifetime until superseded, within 4 sessions per principal / 32 globally; older server references are denied. Actual Host remount, SDK UI interoperability, Render Free cold start, OAuth and independent review remain blocked; no cross-restart cognitive retry. P2 historical server recovery reopens if actual Host retention fails or owner requires it. The canonical profile is [K4 parity contract](../contracts/k4-plugin-project-ux-parity.json).

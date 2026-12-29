@@ -19,7 +19,11 @@ const cases=[
  ['q_zero_admitted','src/m2-loopback.mjs',"if(quality<=0)return false;","if(quality<0)return false;",'M2 P04'],
  ['absolute_deadline_extended','src/m2-loopback.mjs',"const bytes=await readBoundedM2Body(req,bodyReadDeadlineMs);","const bytes=await readBoundedM2Body(req,15000);",'M2 P05'],
  ['concurrency_limit_disabled','src/m2-loopback.mjs',"if(active>=maxInFlight){send(429);return;}","if(false){send(429);return;}",'M2 P05'],
- ['occupied_slot_never_released','src/m2-loopback.mjs',"finally{active--;}","finally{active=active;}",'M2 P05']
+ ['occupied_slot_never_released','src/m2-loopback.mjs',"finally{active--;}","finally{active=active;}",'M2 P05'],
+ ['preauth_slot_not_reserved','src/m2-loopback.mjs',"  active++;","  active+=0;",'M2 P06'],
+ ['ui_resource_uri_unbound','src/m2-loopback.mjs',"if(body.params.uri!==ui.uri)","if(false)",'M2 UI01'],
+ ['ui_headless_render_bypass','src/m2-loopback.mjs',"body.params.name==='ikant_render'&&ui","body.params.name==='ikant_render'",'M2 UI01'],
+ ['ui_host_A_overwrite','src/m2-loopback.mjs',"!['B','PROVA','EDGE','NEXT'].includes(k)","!['A','B','PROVA','EDGE','NEXT'].includes(k)",'M2 UI01']
 ];
 
 const mutants=cases.map(([id,path,anchor,change,expect])=>({id,path,anchor,change,expect}));

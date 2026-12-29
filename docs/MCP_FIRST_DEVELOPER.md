@@ -219,7 +219,7 @@ Snapshot tree `80cde095420d9810622310e5a723028a2728a726` (before this table); de
 | Memory, replay, consent | `src/store.mjs` + caller adapter | `test/pr3-session-chat.test.mjs` | duplicate request no new A |
 | JSONL endpoint | `src/session-chat.mjs` | `test/w4-reader-provenance.test.mjs` | untrusted client cannot enable opt-in |
 | Legacy 11-tool MCP | `src/server.mjs` | `test/mcp-release-gate.test.mjs` | public bind, false approval rejected |
-| Modern M2 one-tool boundary | `src/m2-loopback.mjs`, `src/m2-identity.mjs`, `src/render-ingress.mjs` | `test/m2-loopback.test.mjs`, `test/render-oauth-resource.test.mjs` | forged bearer, wrong audience or extra tool rejected |
+| Modern M2 one-cognitive-tool boundary | `src/m2-loopback.mjs`, `src/m2-identity.mjs`, `src/render-ingress.mjs` | `test/m2-loopback.test.mjs`, `test/render-oauth-resource.test.mjs` | forged bearer, wrong audience or extra tool rejected |
 | Private plugin + shared six-slot parity | `assets/ikant-cognitive-gateway/`, `src/shared-ux-projection.mjs` | `test/k4-plugin-project-shared-ux.test.mjs`, `test/prepare-ikant-plugin.test.mjs` | replay/forged A cannot create a second answer or installation claim |
 | Six-slot presentation | `src/oneshell.mjs`, `src/oneshell-visual.mjs` | `test/w3-cross-boundary-projection.test.mjs` | fake A/forged frame rejected |
 | Generated Gold Atlas | `src/core.mjs#atlasText` + `docs/REFERENCE_GOLD_ATLAS.md` | `npm run atlas:check` | missing/duplicated marker rejected |
@@ -230,7 +230,7 @@ Snapshot tree `80cde095420d9810622310e5a723028a2728a726` (before this table); de
 
 `npm run http` is **loopback-only**. `IKANT_HOST=0.0.0.0` currently fails intentionally, and the bearer protected health endpoint is not a Render readiness probe. **Do not deploy by changing these variables**. Read [MCP readiness](MCP_RELEASE_READINESS.md) and the [conditional Render plan](MCP_RENDER_GATES.md).
 
-The **legacy** protocol constant is `2025-06-18`; the **modern M2 loopback** declares `2026-07-28` and only `ikant_turn`. The [PR46 scaffold and parity tests](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) reuse this core but do not install ChatGPT or activate the sealed [Render staging](MCP_RENDER_GATES.md). A real external OAuth issuer, consent/revocation, signed deployed artifact and client trace are still required; a local `tools/list` is not native ChatGPT discovery.
+The **legacy** protocol constant is `2025-06-18`; the **modern M2 loopback** declares `2026-07-28` and headless `ikant_turn`; negotiated MCP Apps adds the presentation-only `ikant_render` and one canonical resource. The [PR46 scaffold and parity tests](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) reuse this core but do not install ChatGPT or activate the sealed [Render staging](MCP_RENDER_GATES.md). A real external OAuth issuer, consent/revocation, signed deployed artifact and client trace are still required; a local `tools/list` is not native ChatGPT discovery.
 
 ## New developer benchmark protocol (external)
 
@@ -278,3 +278,7 @@ The output directory `aeb-capture` and `aeb-pins.json` match CORA PR126's candid
 Raw export is disabled by default; only the repository owner's explicit IKANT_AEB_EXPORT=1 variable on a main push permits the existing pinned upload action to publish the retained files for seven days. Review raw logs and data exposure before enabling it, especially on a public repository. Capture is non-voting; explicitly enabled artifact delivery uses the ordinary upload action and may fail the workflow on delivery error, without altering the recorded native exit or original test step. No continue-on-error exception is added. Artifact delivery does not authenticate the producer. Keep private inputs and separately observed pins for replay. To roll back, revert the adapter slice (including the two scoped historical CI oracle updates); disable export by removing the variable. Existing source and cognitive acceptance, K0-K5, handoff, diary and OneShell are unchanged in behavior. No release or independent approval follows.
 
 DoD (AND): pre-run source identity and expected IDs; original byte/exit retention; no physical diagnostic rerun; fail closed on changed/missing/oversized input; producer/consumer replay and no new authority; 10,000 finite adverse context combinations plus native voting controls; inherited native and received-package CI, source census, independent review and external consumer proof. The finite matrix is not 10,000 physical code lesions or an authenticity claim.
+
+## MCP Apps profile — scoped candidate
+
+The headless M2 catalog remains one tool. A negotiated MCP Apps profile adds only `ikant_render` (presentation, not cognition) and one canonical HTML resource. See [K4 profile](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md).

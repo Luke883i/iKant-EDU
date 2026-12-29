@@ -27,7 +27,7 @@ Every **required** leaf is AND. `RELIABLE_PRODUCT` is deliberately distinct (res
 | Build/config | P01, P02 | Node 22.24.0, clean install exit 0; Frankfurt/Free, one instance, auto-deploy off | Git/Render source |
 | Default denial | P03, P04 | local and live: health 200; MCP 503; PRM hidden (404) while sealed | Ingress / Render operator |
 | Discovery/identity | A01, A02, A03 | PRM 200 **only when gated**; unauthenticated MCP 401 with metadata; real external consent/revocation witnessed; false token acceptances = 0 | M2 + real issuer |
-| MCP interoperability | A04 | tool list exactly `['ikant_turn']`; official client and real client traces separately observed | Protocol / workspace |
+| MCP interoperability | A04 | headless tool list exactly `['ikant_turn']`; negotiated UI adds only `ikant_render` and one canonical resource; official client and real client traces separately observed | Protocol / workspace |
 | Live security/provenance | E01, E02 | zero successful unauthorized/cross-tenant requests, zero private logs; signed subject matches actual deployed SHA | Reviewer |
 | Live client/rollback | E03, E04 | operator restores a prior release, real ChatGPT two turns + no second write on retry; 100-turn stress separately | Release / workspace |
 | Post-pilot optional | O01, O02 | restart replay reliability and cold-start SLO, only if claimed by product | StateVault / product |
@@ -60,3 +60,7 @@ The MCP gateway owns `2026-07-28` requests; the Render adapter merely proxies to
 Free services can suspend and lose ephemeral state. Exactly-once **across restarts is NOT_ATTESTED**. Local signed receipts do not establish external truth, current ChatGPT use, or durable conversational identity.
 
 References: [Render Blueprint schema](https://render.com/docs/blueprint-spec), [Render Node version](https://render.com/docs/node-version), [Render free limits](https://render.com/docs/free), [MCP authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization).
+
+## MCP Apps profile — scoped candidate
+
+Keep the headless one-tool check and the original external gates. Add a negotiated UI journey with `ikant_render`, one canonical resource and actual native display; verify cold start, expiry, supersession, lost presentation and restart without cognitive retry.
