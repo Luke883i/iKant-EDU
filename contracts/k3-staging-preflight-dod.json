@@ -148,7 +148,7 @@
       "layer": "TARGET_RUNTIME",
       "title": "Only intended MCP capability",
       "owner": "src/m2-loopback.mjs",
-      "positive": "M2 discovery advertises only ikant_turn with text, requestId and session.",
+      "positive": "Headless M2 discovery advertises only ikant_turn with text, requestId and session; negotiated UI adds only presentation and a canonical resource.",
       "negative": "ikant_export, ikant_memory_view and other private tools remain unreachable.",
       "status": "NOT_RUN_UNTIL_NATIVE_CI"
     },

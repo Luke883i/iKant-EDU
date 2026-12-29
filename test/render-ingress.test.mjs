@@ -40,11 +40,12 @@ async function exactHttp(root,body,headers){
  });
 }
 async function send(root,method='tools/list',params={},opts={}){
- const body={jsonrpc:'2.0',id:1,method,params:{...params,_meta:meta}};
+ const m=opts.ui?{...meta,'io.modelcontextprotocol/clientCapabilities':{extensions:{'io.modelcontextprotocol/ui':{mimeTypes:['text/html;profile=mcp-app']}}}}:meta;
+ const body={jsonrpc:'2.0',id:1,method,params:{...params,_meta:m}};
  const headers={'Host':opts.host??HOST,'Content-Type':'application/json',
   'Accept':'application/json, text/event-stream','Mcp-Protocol-Version':M2_PROTOCOL_VERSION,
   'Mcp-Method':method,'Authorization':'Bearer '+(opts.token??token()),
-  ...(method==='tools/call'?{'Mcp-Name':params.name}:{}),
+  ...(method==='tools/call'?{'Mcp-Name':params.name}:method==='resources/read'?{'Mcp-Name':params.uri}:{}),
   ...(opts.origin===false?{}:{Origin:opts.origin??ORIGIN})};
  return exactHttp(root,JSON.stringify(body),headers);
 }
@@ -97,7 +98,7 @@ test('Render source channel rejects candidate, foreign repository and preview ev
 test('Render gated entry forwards one tool to *local* M2 and denies wrong host, origin, JWT and private tools',async()=>{
  const f=await ready(base);
  try{
-  assert.equal(f.app.mode,'gated');assert.deepEqual(f.app.mcpTools,['ikant_turn']);
+  assert.equal(f.app.mode,'gated');assert.deepEqual(f.app.mcpTools,['ikant_turn','ikant_render']);
   const health=await fetch(f.baseURL+'/healthz');assert.equal(health.status,200);
   assert.equal((await health.json()).mode,'GATED');
   assert.equal((await send(f,'tools/list',{}, {host:'attacker.example.test'})).status,403);
@@ -106,6 +107,13 @@ test('Render gated entry forwards one tool to *local* M2 and denies wrong host, 
   assert.equal((await send(f,'tools/list',{}, {token:token('user',{scope:'ikant:admin'})})).status,401);
   const listed=await send(f);assert.equal(listed.status,200);
   assert.deepEqual(listed.body.result.tools.map(x=>x.name),['ikant_turn']);
+  const ui=await send(f,'tools/list',{}, {ui:true});assert.equal(ui.status,200);
+  assert.deepEqual(ui.body.result.tools.map(t=>t.name),['ikant_turn','ikant_render']);
+  const uri=ui.body.result.tools[1]._meta.ui.resourceUri;
+  const resource=await send(f,'resources/read',{uri},{ui:true});assert.equal(resource.status,200);
+  assert.equal(resource.body.result.contents[0].mimeType,'text/html;profile=mcp-app');
+  assert.equal((await send(f,'resources/read',{uri:'ui://ikant/unknown'},{ui:true})).status,404);
+  assert.equal((await send(f,'tools/call',{name:'ikant_render',arguments:{}},{})).status,404);
   const privateTool=await send(f,'tools/call',{name:'ikant_export',arguments:{}});
   assert.equal(privateTool.status,404);
   assert.equal((await fetch(f.baseURL+'/admin',{headers:{Host:HOST}})).status,404);

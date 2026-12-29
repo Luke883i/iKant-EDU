@@ -149,7 +149,7 @@
         "M4_TWO_TURNS_RETRY",
         "EDU_PROJECT_REAL_DELIVERY"
       ],
-      "positive": "K4.E: independently observe ChatGPT Project instructions and verified ZIP, authorized per-message local Node dispatch, exact iKant A and functional K2 delta/OneShell; K4.M: separately observe authorized ChatGPT MCP client one-tool discovery, two actual turns and retry, then preregistered 100-turn reliability; K4.P: preserve only M1 common-turn parity. All three AND gates must pass independently.",
+      "positive": "K4.E: independently observe ChatGPT Project instructions and verified ZIP, authorized per-message local Node dispatch, exact iKant A and functional K2 delta/OneShell; K4.M: separately observe authorized ChatGPT MCP client headless one-tool discovery and negotiated UI profile (one cognitive tool, one presentation-only tool, one canonical resource), two actual turns and same-process retry, actual OneShell and recovery, then preregistered 100-turn reliability; K4.P: preserve only M1 common-turn parity. All three AND gates must pass independently.",
       "negative": "Two-turn smoke is not a distinct preregistered 100-turn real-client reliability proof. MCP client success never proves EDU Project installation or dispatch; an EDU Project simulated Node transcript never proves MCP; no runner implies blank A; SDK fixtures do not attest native ChatGPT; cross-restart ephemeral replay is not durable; K2 commands do not silently become additional M2 tools.",
       "oracle": "Independent native EDU Project prompt/source/artifact/runner/UI/cognitive witness AND independent native ChatGPT MCP client trace and 100-turn witness AND bounded target-native M1 positive/negative parity oracles; missing any witness blocks K4.",
       "rollback": "EDU: stop runner, un-install Project instructions/sources and invalidate temporary handoff; MCP: disconnect app, revoke identities and restore prior approved service; each surface must be reversible separately."
@@ -525,7 +525,7 @@
           "R24"
         ],
         "early_prototype_for": [],
-        "positive": "Deploy source-attributable immutable artifact to restricted Render staging with HTTPS, least-privilege one-tool surface, bounded logs and executed rollback.",
+        "positive": "Deploy source-attributable immutable artifact to restricted Render staging with HTTPS, least-privilege headless or negotiated UI surface (one cognitive tool), bounded logs and executed rollback.",
         "negative": "A healthy URL without per-user identity, leaked memory, unpinned digest or failed rollback is not release acceptance.",
         "rollback": "Restore previously signed artifact and revoke exposed credentials on failed staging.",
         "status": "NOT_RUN",
@@ -542,7 +542,7 @@
             "id": "K3.STAGING:T",
             "layer": "TARGET_RUNTIME",
             "owner": "Target-native runtime and falsifier",
-            "positive_oracle": "Negative ingress and identity tests validate TLS, one-tool contract, no memory default and real rollback drill",
+            "positive_oracle": "Negative ingress and identity tests validate TLS, profile-bound tool/resource contract, no durable memory default and real rollback drill",
             "negative_oracle": "Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle.",
             "status": "NOT_RUN"
           },

@@ -223,3 +223,59 @@ test('M2 P05: incomplete authenticated body times out, releases its only slot an
   assert.equal(f.vault.load(slowPrincipal,'edu').seq,0,'incomplete body cannot commit');
  }finally{await f.close();}
 });
+
+test('M2 P06: pending verifier consumes capacity; denied verifier releases it',async()=>{
+ let entered,release,arrivals=0;
+ const enteredPromise=new Promise(r=>entered=r), gate=new Promise(r=>release=r);
+ const f=await fixture({maxInFlight:1,verifyAccessToken:async t=>{
+  arrivals++; if(t==='pending'){entered();await gate;throw Error('denied');}
+  return {principal:'one',scopes:['ikant:turn']};
+ }});
+ let first;
+ try{
+  first=f.post('tools/list',{}, {auth:'pending'}); await enteredPromise;
+  // With the first verification still pending, second request must not reach it.
+  const second=await f.post('tools/list',{}, {auth:'valid'});
+  assert.equal(second.status,429,'preauth capacity');assert.equal(arrivals,1);
+  release();assert.equal((await first).status,401);
+  assert.equal((await f.post('tools/list',{}, {auth:'valid'})).status,200);
+  assert.equal(arrivals,2);
+ }finally{release();await first?.catch(()=>{});await f.close();}
+});
+
+test('M2 UI01: one negotiated resource, two tools, current original only and read-only recovery',async()=>{
+ const f=await fixture();
+ const metadata={'io.modelcontextprotocol/clientCapabilities':{extensions:{'io.modelcontextprotocol/ui':{mimeTypes:['text/html;profile=mcp-app']}}}};
+ const ui=(method,args={},opts={})=>f.post(method,args,{metadata,...opts});
+ const call=(name,args,opts={})=>ui('tools/call',{name,arguments:args},opts);
+ try{
+  const headless=(await f.post('tools/list')).body.result.tools;
+  assert.deepEqual(headless.map(t=>t.name),['ikant_turn']);
+  const tools=(await ui('tools/list')).body.result.tools;
+  assert.deepEqual(tools.map(t=>t.name),['ikant_turn','ikant_render']);
+  assert.ok(tools.every(t=>t.outputSchema?.type==='object'&&JSON.stringify(t._meta.ui.visibility)==='["model"]'));
+  assert.equal(tools[0]._meta.ui.resourceUri,undefined);
+  const uri=tools[1]._meta.ui.resourceUri;
+  assert.deepEqual((await ui('resources/list')).body.result.resources.map(r=>r.uri),[uri]);
+  assert.equal((await ui('resources/read',{uri},{nameHeader:uri})).body.result.contents[0].mimeType,'text/html;profile=mcp-app');
+  assert.equal((await ui('resources/read',{uri},{nameHeader:'wrong'})).status,400);
+  assert.equal((await ui('resources/read',{uri:'ui://foreign'},{nameHeader:'ui://foreign'})).status,404);
+  assert.equal((await f.post('resources/read',{uri},{nameHeader:uri})).status,404);
+  const first=(await call('ikant_turn',baseArgs)).body.result.structuredContent;
+  assert.equal(first.new_turn,true);assert.ok(first.view_ref);
+  const args={viewRef:first.view_ref,session:baseArgs.session,requestId:baseArgs.requestId,host:{B:'Host note'}};
+  const r=await call('ikant_render',args);assert.equal(r.status,200);
+  const {view_ref,...original}=first;
+  assert.deepEqual(r.body.result.structuredContent.original,original);
+  assert.equal(r.body.result.structuredContent.new_turn,false);
+  assert.deepEqual((await call('ikant_render',args)).body.result,r.body.result);
+  assert.equal((await call('ikant_render',{...args,host:{A:'forged'}})).status,400);
+  assert.equal((await call('ikant_render',args,{subject:'foreign'})).status,404);
+  assert.equal((await f.post('tools/call',{name:'ikant_render',arguments:args})).status,404);
+  const second=await call('ikant_turn',{...baseArgs,requestId:'m2_turn_2'});assert.equal(second.status,200);
+  assert.equal(second.body.result.structuredContent.receipt.seq,first.receipt.seq+1);
+  assert.equal((await call('ikant_render',args)).status,404);
+  const repeat=(await call('ikant_turn',baseArgs)).body.result.structuredContent;
+  assert.equal(repeat.status,'ALREADY_APPLIED');assert.equal(repeat.answer,null);assert.equal(repeat.new_turn,false);
+ }finally{await f.close();}
+});

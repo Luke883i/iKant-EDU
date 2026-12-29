@@ -1,0 +1,77 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iKant OneShell - research</title><style>*{box-sizing:border-box}html{color-scheme:light dark;--bg:#fff;--fg:#20242a;--sub:#4b5563;--line:#c5cbd2;--panel:#f5f7f9}html[data-theme=dark]{--bg:#15181c;--fg:#f0f3f6;--sub:#c0c9d2;--line:#616a75;--panel:#242a30}@media(prefers-color-scheme:dark){html:not([data-theme]){--bg:#15181c;--fg:#f0f3f6;--sub:#c0c9d2;--line:#616a75;--panel:#242a30}}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:12px auto;padding:12px}article{border:1px solid var(--line);border-radius:14px;overflow:hidden}header,section{padding:10px 14px;border-bottom:1px solid var(--line)}section:last-child{border:0}header,h2{display:flex;align-items:center;gap:8px;min-width:0}header h1,#h-A span{min-width:0;overflow-wrap:anywhere}header>img[data-role=logo]{width:34px;height:34px}#h-A>img[data-role=voice]{width:46px;height:46px}h1{font-size:1.05rem;margin:0}h2{font-size:.875rem;margin:0 0 5px}p{margin:4px 0 8px}small,.muted{color:var(--sub)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.proposal{min-width:0;padding:4px 0;overflow-wrap:anywhere}.proposal small{display:block}.support{margin:4px 0;overflow-wrap:anywhere}#a-original:empty{min-height:0}#a-original{font-size:1.125rem}details{margin-top:5px;min-width:0}summary{cursor:pointer;font-size:.875rem;min-height:28px;padding:3px 0;overflow-wrap:anywhere;white-space:normal}@media(pointer:coarse){summary{min-height:44px}}summary:focus-visible,a:focus-visible{outline:2px solid #3378c7;outline-offset:3px}.exact,pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}pre{font:12px/1.45 ui-monospace,monospace;margin:6px 0}img{flex:none;object-fit:contain;background:#fff;border-radius:50%}.host-mark{display:inline-flex;flex:none;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;align-items:center;justify-content:center;font-size:12px}.identity-gap{border:1px dashed var(--line);display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:10px;overflow:hidden}.limits{padding-left:20px;margin:5px 0 10px}.limits li{overflow-wrap:anywhere}.gate{border-left:2px solid var(--fg);padding-left:8px}a{color:inherit;overflow-wrap:anywhere}.exact{min-height:1em}.lab{font-size:12px;color:var(--sub);margin-bottom:8px} @media(max-width:600px){main{margin:0;padding:6px}header,section{padding:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){.grid{grid-template-columns:1fr}}
+.support-summary{font-size:.875rem;overflow-wrap:anywhere} #a-original{white-space:pre-wrap;overflow-wrap:anywhere} #lab-note{padding:8px 14px} summary{min-height:44px} #esito,#edge-short,#next-short{overflow-wrap:anywhere} [data-region]{min-width:0}  .proposals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.proposals button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;min-height:44px;overflow-wrap:anywhere;cursor:pointer}.proposals button:disabled{opacity:.55;cursor:default}@media(max-width:480px){.proposals{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:320px){.proposals{grid-template-columns:1fr}}</style></head><body><main><article>
+<header data-anchor="R0_HEADER"><img data-role="logo" alt="Logo iKant" width="34" height="34" src="data:image/png;base64,__LOGO__"><h1>OneShell v3.1 — Ambiente: iKant-EDU</h1></header>
+<section data-region="ESITO"><h2>ESITO</h2><p id="esito" role="status">NOT_RUN | in attesa del bridge</p></section>
+<section data-region="A"><h2 id="h-A" data-anchor="R2_A_IDENTITY"><img data-role="voice" alt="Avatar iKant" width="46" height="46" src="data:image/png;base64,__VOICE__"><span>A · iKant</span></h2><div class="exact" id="a-original"></div></section>
+<section data-region="B"><details><summary>B · Operatività — <span id="b-short" class="support-summary">Nessun turno osservato.</span><i id="host-service-note"> Host — voce iKant non attiva in questo frame.</i></summary><p id="b-full">Nessun risultato.</p></details></section>
+<section data-region="PROVA"><details><summary>PROVA · Evidenze — <span id="proof-short" class="support-summary">Nessuna ricevuta.</span></summary><pre id="proof-full"></pre></details></section>
+<section data-region="EDGE"><details><summary>EDGE · Limiti — <span id="edge-short" class="support-summary">Manifestazione ChatGPT e accettazione esterna non attestate.</span></summary><p id="edge-full">La vista non costituisce un verificatore indipendente del CORE.</p></details></section>
+<section data-region="NEXT"><details><summary>NEXT · Proposta — <span id="next-short" class="support-summary">Attendere un esito correlato, senza ripetere una richiesta incerta.</span></summary><p>Le proposte sono messaggi utente, non permessi o chiamate dirette.</p><div id="proposals" class="proposals"></div><p id="action-status" role="status"></p></details></section>
+</article><p id="lab-note" class="lab">CANDIDATO MCP R4 — consegna ChatGPT non attestata; nessuna autorità.</p></main><script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), put=(id,t)=>{$(id).textContent=t;};
+const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const HEX=/^[a-f0-9]{64}$/; const SAFE=/^[A-Za-z0-9_-]{1,90}$/;
+const UNSAFE=/[\u0000-\u0008\u000b-\u001f\u007f\u2028-\u202e\u2066-\u2069]/u;
+const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),x=>x.toString(16).padStart(2,'0')).join('');
+let phase='BOOT', origin=null, input=null, generation=0, timer=null, pending=null, actionSeq=0, messages=false, resize=null,lastSize='';
+const activeProposals=[['challenge','Sfida la risposta'],['sources','Chiedi le fonti'],['alternatives','Esplora alternative'],['apply','Valuta applicazione'],['perspective','Cambia prospettiva'],['revise','Proponi revisione']];
+const gatedProposals=[['reconcile','Verifica lo stesso ID senza rieseguire'],['evidence','Consulta evidenze disponibili'],['boundary','Spiega i limiti'],['versions','Verifica le versioni'],['review','Riesamina le fonti'],['stop','Fermati senza effetti']];
+function propose(list,allow){const el=$('proposals');el.replaceChildren();for(const [id,label] of list){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=!allow||!messages||pending!==null;b.addEventListener('click',e=>{if(!e.isTrusted||b.disabled||pending!==null||phase!=='TERMINAL'||!messages)return;pending='intent-'+(++actionSeq);for(const n of el.children)n.disabled=true;put('action-status','Richiesta Host inviata; esito non ancora noto.');send({id:pending,method:'ui/message',params:{role:'user',content:[{type:'text',text:label+'; proposta riferita al requestId '+input.requestId+' / sessione '+input.session+'. Rivalida il contesto, rispetta i gate e non ripetere una richiesta incerta.'}]}});});el.appendChild(b);}}
+function measure(){if(!origin||phase==='TEARDOWN')return;const w=Math.ceil(document.body.scrollWidth),h=Math.ceil(document.body.scrollHeight),key=w+':'+h;if(w>0&&h>0&&key!==lastSize){lastSize=key;send({method:'ui/notifications/size-changed',params:{width:w,height:h}});}}
+function arm(ms,reason){clearTimeout(timer);timer=setTimeout(()=>{if(phase!=='TERMINAL'&&phase!=='TEARDOWN')fail(reason);},ms);}
+const send=(m,o=origin||'*')=>window.parent.postMessage({jsonrpc:'2.0',...m},o);
+const status=(s)=>{put('esito',s);document.documentElement.dataset.phase=phase;$('host-service-note').hidden=$('a-original').textContent.length>0;};
+function fail(reason){generation++;phase='TERMINAL';clearTimeout(timer);put('a-original','');put('b-short','Nessuna nuova risposta ammessa.');put('b-full',reason);put('proof-short','Nessuna nuova ricevuta ammessa.');put('proof-full','');put('edge-short','Esito non qualificato: nessuna ripetizione automatica. '+reason);put('next-short','Riconciliare la richiesta precedente senza nuovo turno.');propose(gatedProposals,false);status('UNKNOWN | '+reason);}
+function theme(c){if(c?.theme==='light'||c?.theme==='dark')document.documentElement.dataset.theme=c.theme;}
+async function consume(p){
+ if(phase!=='INPUT')return;phase='VALIDATING';const g=++generation;
+ try{
+ const wrap=p?.structuredContent;
+ const t=wrap?.original;
+ if(!object(wrap)||wrap.status!=='PASS_SCOPED'||wrap.render_only!==true||wrap.new_turn!==false||wrap.view_ref!==input.viewRef||!object(wrap.host_reported)||Object.keys(wrap.host_reported).some(k=>!['B','PROVA','EDGE','NEXT'].includes(k)||typeof wrap.host_reported[k]!=='string'||wrap.host_reported[k].length>512||UNSAFE.test(wrap.host_reported[k])))throw Error('RENDER_BINDING_INVALID');
+ if(Object.keys(wrap.host_reported).sort().join('|')!==Object.keys(input.host).sort().join('|')||Object.keys(input.host).some(k=>wrap.host_reported[k]!==input.host[k]))throw Error('HOST_NOTES_MISMATCH');
+ if(!object(p)||p.isError===true||!object(t))throw Error('RESULT_INVALID');
+ if(t.status==='ALREADY_APPLIED'){
+  // Experimental additive correlation field, absent in target AS-IS replay.
+  if(t.request_id!==input.requestId||t.new_turn!==false||t.answer!==null||Object.hasOwn(t,'receipt'))throw Error('REPLAY_UNBOUND');
+  if(g!==generation)return;phase='TERMINAL';clearTimeout(timer);put('a-original','');put('b-short','Replay: nessun nuovo turno.');put('b-full','Esito correlato al request_id del runtime; nessuna nuova risposta.');put('edge-short','Nessuna nuova A; recupero della risposta precedente non attestato.');put('next-short','Verificare lo stesso ID senza rieseguire.');propose(gatedProposals,false);status('UNKNOWN | ALREADY_APPLIED');return;
+ }
+ const r=t.receipt;
+ if(t.status!=='PASS_SCOPED'||t.new_turn!==true||typeof t.answer!=='string'||!t.answer.trim()||UNSAFE.test(t.answer)||!object(r)||!object(t.persistence)||t.persistence.durable!==false||r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT'||r.external_truth!=='NOT_ATTESTED'||r.request_id!==input.requestId||typeof r.scope!=='string'||!r.scope.endsWith(':'+input.session)||!Number.isSafeInteger(r.turn)||r.turn<1||!['request_sha256','answer_sha256','state_sha256','constitution_sha256'].every(k=>typeof r[k]==='string'&&HEX.test(r[k])))throw Error('ADMISSION_FIELDS_INVALID');
+ if(await sha(t.answer)!==r.answer_sha256)throw Error('DIGEST_MISMATCH');
+ if(g!==generation)return;
+ const support=p?._meta?.['ikant/oneshell'];if(!object(support)||support.request_id!==r.request_id||support.answer_sha256!==r.answer_sha256||Object.keys(support).sort().join('|')!=='B|EDGE|ESITO|NEXT|PROVA|answer_sha256|request_id'||!['ESITO','B','PROVA','EDGE','NEXT'].every(k=>typeof support[k]==='string'&&support[k].trim()&&!UNSAFE.test(support[k])&&support[k].length<=4096)||!support.ESITO.startsWith('PASS_SCOPED'))throw Error('SUPPORT_INVALID');
+ phase='TERMINAL';clearTimeout(timer);put('a-original',t.answer);put('b-short',support.B+(wrap.host_reported.B?' | HOST_REPORTED (non verificato): '+wrap.host_reported.B:''));put('b-full','Proiezione del server. HOST_REPORTED (non verificato): '+(wrap.host_reported.B??'nessuna nota')); put('proof-short',support.PROVA+(wrap.host_reported.PROVA?' | HOST_REPORTED (non verificato): '+wrap.host_reported.PROVA:''));put('proof-full',JSON.stringify(r,null,2)+'\nHOST_REPORTED (non verificato): '+(wrap.host_reported.PROVA??'nessuna nota'));put('edge-short',support.EDGE+' | Provenienza indipendente e manifestazione Host NOT_ATTESTED. | HOST_REPORTED (non verificato): '+(wrap.host_reported.EDGE??'nessuna nota'));put('edge-full','Controllo della risposta e correlazione: il testo della domanda non viene duplicato nella vista; il digest della domanda e la ricevuta sono del runtime, non una verifica indipendente.');put('next-short',support.NEXT+' | HOST_REPORTED (solo proposta): '+(wrap.host_reported.NEXT??'nessuna nota'));propose(activeProposals,true);status(support.ESITO+' | RENDER_ONLY_NO_NEW_TURN | VIEW_UNATTESTED');measure();
+ }catch(e){if(g===generation)fail(e.message);}
+}
+window.addEventListener('message',e=>{
+ if(e.source!==window.parent||!object(e.data)||e.data.jsonrpc!=='2.0')return;
+ const m=e.data;
+ if(phase==='BOOT'&&m.id==='init-1'){
+  if(m.error||m.result?.protocolVersion!=='2026-01-26'||!object(m.result?.hostCapabilities)||e.origin==='null'){fail('INIT_UNSUPPORTED');return;}
+  origin=e.origin;theme(m.result.hostContext);messages=object(m.result.hostCapabilities.message?.text);phase='READY';status('NOT_RUN | attesa input');send({method:'ui/notifications/initialized',params:{}});arm(30000,'INPUT_TIMEOUT_NO_RETRY');if(typeof ResizeObserver==='function'){resize=new ResizeObserver(measure);resize.observe(document.body);}measure();return;
+ }
+ if(!origin||e.origin!==origin||phase==='TEARDOWN')return;
+ if(pending!==null&&m.id===pending){pending=null;put('action-status',m.error||!object(m.result)||m.result.isError?'Host ha rifiutato o non qualificato il messaggio. Nessun retry.':'Host ha risposto al messaggio; nessun esito cognitivo attestato.');return;}
+ if(m.method==='ui/resource-teardown'&&Object.hasOwn(m,'id')){generation++;phase='TEARDOWN';clearTimeout(timer);resize?.disconnect();put('a-original','');put('proof-full','');$('proposals').replaceChildren();put('b-short','Sessione vista chiusa.');put('b-full','');put('proof-short','');put('edge-short','Vista terminata; nessun nuovo turno.');put('edge-full','');put('next-short','');put('action-status','');status('NOT_RUN | TEARDOWN');send({id:m.id,result:{}});return;}
+ if(m.method==='ui/notifications/host-context-changed'){theme(m.params);return;}
+ if(m.method==='ui/notifications/tool-cancelled'&&phase!=='TERMINAL'){fail('TOOL_CANCELLED');return;}
+ if(m.method==='ui/notifications/tool-input'){
+  if(phase!=='READY')return;const a=m.params?.arguments;
+  if(!object(a)||typeof a.requestId!=='string'||!SAFE.test(a.requestId)||typeof a.session!=='string'||!SAFE.test(a.session)||typeof a.viewRef!=='string'||!SAFE.test(a.viewRef)){fail('INPUT_INVALID');return;}
+  if(!object(a.host)||Object.keys(a.host).some(k=>!['B','PROVA','EDGE','NEXT'].includes(k)||typeof a.host[k]!=='string'||a.host[k].length>512||UNSAFE.test(a.host[k]))){fail('HOST_INPUT_INVALID');return;}
+  input={requestId:a.requestId,viewRef:a.viewRef,session:a.session,host:{...a.host}};phase='INPUT';status('NOT_RUN | attesa risultato');arm(60000,'RESULT_TIMEOUT_NO_RETRY');return;
+ }
+ if(m.method==='ui/notifications/tool-result'){
+  if(phase==='READY'){fail('RESULT_BEFORE_INPUT');return;}
+  void consume(m.params);
+ }
+});
+propose(gatedProposals,false);
+if(window.parent===window){fail('HOST_ABSENT');return;}
+arm(10000,'BRIDGE_TIMEOUT_NO_RETRY');
+// Initial message has no sensitive input, and is addressed to the immediate parent only.
+send({id:'init-1',method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'iKant OneShell R4 candidato',version:'0.0.4'},appCapabilities:{}}});
+})();
+</script></body></html>

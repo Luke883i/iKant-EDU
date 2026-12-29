@@ -7,7 +7,7 @@
   "engineering_dod": "M2_LOCAL = PROVENANCE AND PROTOCOL AND IDENTITY AND MINIMALITY AND ADVERSARIAL_ORACLES. All AND leaves vote in target-native CI on one immutable Git commit. No new writer, network bind, or client privilege is implied.",
   "global_dod": "M2_GLOBAL = M2_LOCAL AND OFFICIAL_CLIENT AND AUTHORITY_EXTERNAL. Local generated key fixtures do not attest a real authorization server, token issuer, ChatGPT client or production tenant.",
   "scope": {
-    "implemented": "Opt-in 2026-07-28 stateless JSON-RPC Streamable HTTP loopback candidate; only an ephemeral text ikant_turn; independent per-subject identity binding via pinned EdDSA access token verifier for local proof. Legacy 2025-06-18 transport unchanged.",
+    "implemented": "Opt-in 2026-07-28 stateless JSON-RPC Streamable HTTP loopback candidate; only one ephemeral cognitive tool ikant_turn (headless catalog); optional negotiated presentation-only ikant_render and one canonical UI resource; independent per-subject identity binding via pinned EdDSA access token verifier for local proof. Legacy 2025-06-18 transport unchanged.",
     "intentionally_not_claimed": [
       "Full official SDK interoperability",
       "OAuth 2.1 authorization code and consent flow",
@@ -23,6 +23,7 @@
     ],
     "original_tools": 11,
     "exposed_tools": 1,
+    "exposed_tools_scope": "HEADLESS; UI extension adds only ikant_render, never a cognitive tool",
     "exposed_tool": "ikant_turn",
     "mcp_protocol_version": "2026-07-28",
     "max_body_bytes": 16384,
@@ -30,7 +31,7 @@
     "http_hardening": {
       "content_type": "Strict application/json, optional charset=utf-8 only",
       "accept": "Both application/json and text/event-stream advertised at positive finite quality, no wildcard or invalid token acceptance",
-      "bounded_body": "Authorized partial body absolute wall-clock deadline before parsing; default 5000ms; 16384 bytes; limit 8 active requests",
+      "bounded_body": "Authorized partial body absolute wall-clock deadline before parsing; default 5000ms; 16384 bytes; limit 8 active requests including asynchronous verification",
       "not_proven": [
         "Header-byte-level slowloris before Node HTTP request callback",
         "General asynchronous provider/cognitive execution timeout",
@@ -61,7 +62,7 @@
     "read_deadline_default_ms": 5000,
     "inflight_limit_default": 8,
     "active_slot_leaks_after_deadline": 0,
-    "physical_mutants_target": 15
+    "physical_mutants_target": 19
   },
   "root": "M2_GLOBAL",
   "gates": {
@@ -199,7 +200,7 @@
       "id": "T01",
       "kind": "TARGET_RUNTIME",
       "owner": "src/m2-loopback.mjs",
-      "positive": "Exactly one exposed minimal text tool; three allowed caller fields; no private resource",
+      "positive": "Exactly one exposed minimal cognitive text tool; three allowed caller fields; headless no resource, UI-negotiated only canonical OneShell and presentation-only ikant_render; no private resource",
       "negative": "Non-allow-listed tool or memory/media/feedback flag admitted",
       "depends_on": [
         "P01",
@@ -281,7 +282,7 @@
       "id": "N03",
       "kind": "TARGET_RUNTIME",
       "owner": "checks/m2-sdk-client.test.mjs + pinned official @modelcontextprotocol/client@2.4.0 CI",
-      "positive": "Independent official SDK v2 code negotiates 2026-07-28, lists one tool, invokes a scoped turn and reconciles replay on real localhost",
+      "positive": "Independent official SDK v2 code negotiates 2026-07-28, lists one tool in the headless profile, invokes a scoped turn and reconciles replay on real localhost; separate UI SDK journey remains required",
       "negative": "Hand-written fetch harness or source README substituted for an official SDK client; failed SDK probe ignored",
       "depends_on": [
         "P01",

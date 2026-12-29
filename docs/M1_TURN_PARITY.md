@@ -62,3 +62,7 @@ Engineering behavior after hardening:
 **Native falsifiers:** `node --test --test-name-pattern='M1 R7|M1 R8' test/m1-parity.test.mjs`, `node scripts/m1-parity-mutants.mjs`, plus the entire unchanged voting CI pipeline. Three additional physical lesions target durable snapshot refresh, ephemeral-branch tracking and direct-writer refusal. The negative baseline must be red on the authentic pre-fix Git tree; only a green final candidate and all expected killed mutations qualify this leaf.
 
 **Rollback:** revert the hardening commits in reverse order after an operator verifies there are no in-flight durable writers. Do not roll back the database or trust local hashes as external signatures.
+
+## MCP Apps profile — scoped candidate
+
+The original M1 scope and headless one-tool parity remain unchanged; negotiated UI is a separate K4 presentation obligation and does not broaden M1.

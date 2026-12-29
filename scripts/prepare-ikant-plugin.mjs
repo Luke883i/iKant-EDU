@@ -58,7 +58,7 @@ export function prepareIkantPlugin({endpoint,outputDirectory,oauthMode,clientId=
  writeFileSync(join(out,SRC_SKILL),skill,{mode:0o600});
  writeFileSync(join(out,'mcp.json'),JSON.stringify(mcp,null,2)+'\n',{mode:0o600});
  return Object.freeze({schema:'ikant-plugin-candidate-build/1',status:'CANDIDATE_ONLY',
-  output_directory:out,tool_allowlist:['ikant_turn'],auth_provider:provider,endpoint_live:'NOT_ATTESTED',
+  output_directory:out,tool_allowlist:['ikant_turn'],optional_ui_tool_allowlist:['ikant_render'],ui_tool_condition:'DISCOVERED_UI_CAPABILITY_AND_VALID_VIEW_REF',auth_provider:provider,endpoint_live:'NOT_ATTESTED',
   oauth_consent:'NOT_ATTESTED',chatgpt_connected:'NOT_ATTESTED',
   project_handoff:'INDEPENDENT_NOT_INSTALLED',deployment:'NOT_RUN'});
 }

@@ -7,8 +7,8 @@
     "base_head": "8700d23f9e18069545c99a6a5d2eff80be986c1c",
     "pr45_merge": "8700d23f9e18069545c99a6a5d2eff80be986c1c"
   },
-  "abstract_dod": "One iKant-EDU cognitive core admits equivalent scoped text turns through the manual ChatGPT Project prompt plus authenticated ZIP and authorized local Node runner, and through a separately authorized ChatGPT MCP plugin with a single ikant_turn tool; each route presents the same answer, outcome, evidence identity and fail-closed retry semantics without inventing ChatGPT invocation, OAuth consent, live deployment or human UX equivalence.",
-  "engineering_dod": "PRODUCT_UX_PARITY = SOURCE_COMMON_CORE AND TARGET_NATIVE_SHARED_PROJECTION AND EXTERNAL_TWO_CHATGPT_SURFACES_AND_HUMAN_UX. Existing K4.E, K4.M and K4.P remain distinct AND gates; no subgraph may close the parent canonical roadmap. No second core, StateVault writer, Gold role, tool or deployment permission.",
+  "abstract_dod": "One iKant-EDU cognitive core admits equivalent scoped text turns through the manual ChatGPT Project prompt plus authenticated ZIP and authorized local Node runner, and through a separately authorized ChatGPT MCP plugin with a single cognitive ikant_turn tool and an optional presentation-only negotiated UI profile; each route presents the same answer, outcome, evidence identity and fail-closed retry semantics without inventing ChatGPT invocation, OAuth consent, live deployment or human UX equivalence.",
+  "engineering_dod": "PRODUCT_UX_PARITY = SOURCE_COMMON_CORE AND TARGET_NATIVE_SHARED_PROJECTION AND EXTERNAL_TWO_CHATGPT_SURFACES_AND_HUMAN_UX. Existing K4.E, K4.M and K4.P remain distinct AND gates; no subgraph may close the parent canonical roadmap. No second core, StateVault writer, Gold role, cognitive tool or deployment permission.",
   "scope": "M1_COMMON_EPHEMERAL_TEXT_ONLY",
   "global_status": "BLOCKED_EXTERNAL",
   "gates": [
@@ -55,7 +55,7 @@
     {
       "id": "S02",
       "layer": "SOURCE",
-      "positive": "Portable plugin skeleton uses exactly the current one-tool MCP surface and no invented MCP URL.",
+      "positive": "Portable plugin uses headless one-tool MCP surface and optional negotiated presentation-only UI profile; no invented MCP URL.",
       "status": "REQUIRES_TARGET_NATIVE_ORACLE"
     },
     {
@@ -103,7 +103,7 @@
     {
       "id": "X03",
       "layer": "EXTERNAL",
-      "positive": "Human installs the plugin with real OAuth; native ChatGPT discovers only ikant_turn and runs two turns and retry.",
+      "positive": "Human installs the plugin with real OAuth; native ChatGPT discovers ikant_turn and the negotiated UI presentation-only tool/resource, runs two turns, same-process replay and presentation recovery; no uncertain cognitive retry.",
       "status": "BLOCKED_EXTERNAL"
     },
     {
@@ -120,5 +120,39 @@
     "NO_OAUTH_NO_REMOTE_ADMISSION",
     "NO_MERGE_OR_DEPLOY_AUTHORITY"
   ],
-  "rollback": "Close or revert only the plugin/UX slice. Project uninstall is separate from MCP disconnect and token revocation. Existing core StateVault and canonical roadmap remain unchanged."
+  "rollback": "Close or revert only the plugin/UX slice. Project uninstall is separate from MCP disconnect and token revocation. Existing core StateVault and canonical roadmap remain unchanged.",
+  "mcp_apps": {
+    "status": "REQUIRES_TARGET_NATIVE_ORACLE_AND_BLOCKED_EXTERNAL",
+    "authority": 0,
+    "profile": "P1_CURRENT_VIEW_CANDIDATE",
+    "headless_tools": [
+      "ikant_turn"
+    ],
+    "ui_tools": [
+      "ikant_turn",
+      "ikant_render"
+    ],
+    "cognitive_tools": 1,
+    "canonical_ui_resources": 1,
+    "new_cognitive_writers": 0,
+    "owner": "src/m2-loopback.mjs; assets/mcp-oneshell.html; existing CORE/StateVault and Project contract unchanged",
+    "local_oracles": [
+      "test/m2-loopback.test.mjs: M2 UI01 and P06",
+      "test/k4-plugin-project-shared-ux.test.mjs",
+      "test/render-ingress.test.mjs"
+    ],
+    "positive": [
+      "Exact A and receipt; attributed HOST_REPORTED support only; model visibility; outputSchema; same-process presentation recovery without cognition; resource URI binding; limits and supersession; headless fallback."
+    ],
+    "negative": [
+      "No private resource, no Host overwrite of A or ESITO, no cross-scope reference, no rendering write, no new cognitive call after uncertain delivery, no external PASS from local checks."
+    ],
+    "limits": [
+      "Current view only; 60 seconds original expiry; 4 sessions/principal and 32 globally; 32 KiB serialized record; superseded view server recovery denied; prior view Host remount remains external; no durable continuity or cross-restart exactly-once."
+    ],
+    "external": [
+      "Official SDK UI interoperability on exact candidate; actual OAuth and Render identity/cold start/rollback; real ChatGPT UI and remount of prior view; owner P1/P2 decision and independent K1 review; inherited 100-turn reliability witness."
+    ],
+    "rollback": "Revert MCP-only slice and preserve headless route; no automatic retry, deployment, merge or new writer."
+  }
 }

@@ -10,6 +10,9 @@ const file='contracts/k4-dual-surface-dod.json',roadmap='contracts/canonical-roa
 const routeHeading=k4RouteHeading(readFileSync(resolve(root,'project/PROMPT.md'),'utf8'));
 if(!routeHeading)throw Error('K4_EDU_SURFACE_OR_HOOK_DRIFT');
 const mutations=[
+ {id:'UI_SECOND_COGNITIVE_TOOL',file:'contracts/k4-plugin-project-ux-parity.json',transform:x=>{x.mcp_apps.cognitive_tools=2;return x;},expected:'K4_MCP_APPS_PROFILE_DRIFT'},
+ {id:'UI_EXTERNAL_FALSE_PASS',file:'contracts/k4-plugin-project-ux-parity.json',transform:x=>{x.mcp_apps.status='PASS';return x;},expected:'K4_MCP_APPS_PROFILE_DRIFT'},
+ {id:'UI_HEADLESS_SCOPE_DRIFT',file:'contracts/k4-plugin-project-ux-parity.json',transform:x=>{x.mcp_apps.headless_tools.push('ikant_render');return x;},expected:'K4_MCP_APPS_PROFILE_DRIFT'},
  {id:'EDU_DEPENDS_ON_RENDER',file,transform:x=>{x.global_gates[0].requires_k3=true;return x;},expected:'K4_GATE_COVERAGE_OR_DEPENDENCY'},
  {id:'REAL_IDENTITY_DROPPED_FROM_MCP',file,transform:x=>{x.global_gates[1].requires=x.global_gates[1].requires.filter(i=>i!=='K2_OAUTH_REAL');return x;},expected:'K4_FALSE_EDU_RENDER_DEPENDENCY'},
  {id:'DUAL_SURFACE_GATE_ERASED',file,transform:x=>{x.global_gates.pop();return x;},expected:'K4_GATE_COVERAGE_OR_DEPENDENCY'},

@@ -982,3 +982,6 @@ test('CANARY human veto source migration preserves the actual predecessor checkp
 
 // The pre-provenance main remains a replayable predecessor; no automatic grant.
 test('Canonical provenance migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('505ee96841e37072a7c69d2c73ff48efdd3bcae9','c2d69900423fb0c5d04b037694281c7a41c9565dd1355c9b378527a49a56d985','e3e4f983a3f162b78e92b0716affca31c5cd5bca'));
+
+// MCP Apps source-pin successor: preserve the actual pre-PR198 checkpoint, never its grant.
+test('MCP Apps source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('6ec85f74ab14620f4ab4b910c470138d5bc1696b','40c3b0ec99dbc01fdc5e7f34149f2481d3722fef5de80ad85f5a8a508863826e','a2eb145d2aef2b85612ba52bc10b852c28be6d13'));

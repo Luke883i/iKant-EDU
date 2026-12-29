@@ -82,6 +82,15 @@ export function verifyK4DualFiles(){
  const errors=[];
  const c=json('contracts/k4-dual-surface-dod.json');
  errors.push(...verifyK4DualContract(c));
+ const profile=json('contracts/k4-plugin-project-ux-parity.json').mcp_apps;
+ if(profile?.authority!==0||profile?.status!=='REQUIRES_TARGET_NATIVE_ORACLE_AND_BLOCKED_EXTERNAL'||
+    profile?.profile!=='P1_CURRENT_VIEW_CANDIDATE'||profile?.cognitive_tools!==1||
+    profile?.canonical_ui_resources!==1||profile?.new_cognitive_writers!==0||
+    JSON.stringify(profile?.headless_tools)!==JSON.stringify(['ikant_turn'])||
+    JSON.stringify(profile?.ui_tools)!==JSON.stringify(['ikant_turn','ikant_render'])||
+    !profile?.external?.some(s=>s.includes('Official SDK UI interoperability')&&s.includes('owner P1/P2 decision'))||
+    !profile?.limits?.some(s=>s.includes('no durable continuity or cross-restart exactly-once')))
+  errors.push('K4_MCP_APPS_PROFILE_DRIFT');
  const roadmap=json('contracts/canonical-roadmap.json');
  const k4=roadmap.stages?.find(s=>s.id==='K4');
  const p=roadmap.k4_dual_surface;

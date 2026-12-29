@@ -220,10 +220,10 @@
       "layer": "SOURCE",
       "gate": "I_M_CLIENT",
       "owner": "src/m2-loopback.mjs#M2_TOOL",
-      "positive": "MCP only advertises the bounded ikant_turn tool; explicit K2 commands remain separate EDU session-chat lane.",
+      "positive": "MCP headless only advertises the bounded ikant_turn tool; negotiated UI adds only presentation-only ikant_render and one resource; explicit K2 commands remain separate EDU session-chat lane.",
       "negative": "K2 commands are silently added to MCP or private memory/export tools are exposed.",
       "oracle": "node --test test/m2-loopback.test.mjs",
-      "rollback": "Restore strict one-tool allowlist and deny private tools.",
+      "rollback": "Restore strict headless one-tool allowlist (disable UI) and deny private tools.",
       "status": "REQUIRES_TARGET_NATIVE_ORACLE"
     },
     {
@@ -242,7 +242,7 @@
       "layer": "EXTERNAL",
       "gate": "I_M_CLIENT",
       "owner": "external:workspace-identity-and-client-owner",
-      "positive": "Authorized real ChatGPT MCP client uses real OAuth and an approved service, discovering one tool and receiving its real receipt.",
+      "positive": "Authorized real ChatGPT MCP client uses real OAuth and an approved service, discovering one cognitive tool and, in the negotiated UI profile, one presentation-only tool and canonical resource, receiving the real receipt and observing OneShell.",
       "negative": "Client not installed, issuer fabricated or an anonymous server is treated as MCP connected.",
       "oracle": "independent ChatGPT MCP workspace plus issuer and service logs",
       "rollback": "Disconnect client and revoke its credentials.",

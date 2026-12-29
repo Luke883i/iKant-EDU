@@ -10,7 +10,7 @@ const mutations=[
  {id:'READINESS_LEAK',path:'src/m2-loopback.mjs',
   anchor:'send(200,{ready:true});return;',change:"send(200,{ready:true,principal:'leaked'});return;",expect:'K3 T01'},
  {id:'PRIVATE_TOOL_DISCOVERY',path:'src/m2-loopback.mjs',
-  anchor:'tools:[M2_TOOL],ttlMs:0',change:'tools:[M2_TOOL,M2_TOOL],ttlMs:0',expect:'K3 T02'},
+  anchor:':[M2_TOOL],ttlMs:0',change:':[M2_TOOL,M2_TOOL],ttlMs:0',expect:'K3 T02'},
  {id:'REPLAY_SECOND_ANSWER',path:'src/server.mjs',
   anchor:'if(r.noWrite===true){',change:'if(false){',expect:'K3 T02'},
  {id:'ROLLBACK_TOKEN_MISMATCH',path:'scripts/k3-staging-preflight.mjs',
