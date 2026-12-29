@@ -10812,6 +10812,320 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "6ec85f74ab14620f4ab4b910c470138d5bc1696b",
+      "source_base_tree": "041273e3fc678dc71b38103e2dcb0af355dc562d",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "assets/ikant-cognitive-gateway/SKILL.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4bcaca08642decde63e35a449910127559dc1a48"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9628e31d3abf5c5dd0bb0b4689dddeb8dc374d87"
+          }
+        },
+        {
+          "path": "assets/mcp-oneshell.html",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "5915fd97d2a7bee1d2bedc012d73fcd0d7917f54"
+          }
+        },
+        {
+          "path": "checks/m2-sdk-client.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "8fd6b00982edca9aa170adafb00e1c8c6550ec89"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4ebc11d882bef3293d8452d23c1071c6faabf4b6"
+          }
+        },
+        {
+          "path": "contracts/canonical-roadmap.json",
+          "before": {
+            "mode": "100644",
+            "sha": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7973ae39f52116997c549704f25c4a9eeb469fdc"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "fea473dc733f428a234cdf3ce6b5877a16545e77"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a45fbe32a08818883e73fc62e9760a9555523e83"
+          }
+        },
+        {
+          "path": "contracts/k3-post44-minimal-deploy-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "a4cc2d3d728efae4fe09b351bf752f996f9e1532"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d1feb596ea588ffce6acf5a6f8253656bad4e6bd"
+          }
+        },
+        {
+          "path": "contracts/k3-release-candidate-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "0930307e8428d534b715bcedfbb1f62619cedc10"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b187510d72ca0692cb1d24ad3af44b5a0ffaf322"
+          }
+        },
+        {
+          "path": "contracts/k3-render-deployment-readiness-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "018fe7ecab2c1db803781df434b5594df0337062"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b7850e06e0b07cd3842e6e241aacd4deeb32e2c5"
+          }
+        },
+        {
+          "path": "contracts/k3-staging-preflight-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "24e1fbb811920d931895c642895f5a16f7f8c387"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3414482fa696320872eea3997334040938cf5fef"
+          }
+        },
+        {
+          "path": "contracts/k4-dual-surface-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "f16640d55d9ef177b5514da7d60489c0fc0b0509"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "09c19056ce8dfd27abba4eda5f6d5308feeb5e6e"
+          }
+        },
+        {
+          "path": "contracts/k4-plugin-project-ux-parity.json",
+          "before": {
+            "mode": "100644",
+            "sha": "5b2618935bc8a16005a8fdb876a192e643187937"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f31bd622b67ddc64ae124f4084358dc642a1b299"
+          }
+        },
+        {
+          "path": "contracts/m2-security-protocol.json",
+          "before": {
+            "mode": "100644",
+            "sha": "f0ea4ca085c523e9a40260172cb49822b7ff7a72"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "03032581f8e0555f3f61093c5fcfcd4c88a576e3"
+          }
+        },
+        {
+          "path": "contracts/product-delivery.json",
+          "before": {
+            "mode": "100644",
+            "sha": "8eb175ca842d80bd3abab7f84118e50ddaa18e14"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "09f362023a819e5271702a81e6280124aead86a2"
+          }
+        },
+        {
+          "path": "docs/K3_POST44_RENDER_PILOT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "2adeef192b6cc8be0f604c2e438125d81a28e06c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4045a7eabbc02bb43c46983a3bd269c8506c9e69"
+          }
+        },
+        {
+          "path": "docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md",
+          "before": {
+            "mode": "100644",
+            "sha": "de8ecb2253fb139f9e1513b6bc4457ab12dcd8a3"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "407ab9c8cbc11401433d91e67f2aa566d8b2c815"
+          }
+        },
+        {
+          "path": "docs/M1_TURN_PARITY.md",
+          "before": {
+            "mode": "100644",
+            "sha": "7f9edffd6374058ccc185b0bcf8bc1f766dcab75"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "33ffbde7bc46a7ccc99f499b82e9099ca8b5e64a"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "536b58438b913d52cf99b92dab0a46c6433106af"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c1accbfaf516b14c8523472eb4ae40003e240664"
+          }
+        },
+        {
+          "path": "docs/MCP_RENDER_GATES.md",
+          "before": {
+            "mode": "100644",
+            "sha": "03347e2a35e7e77c811d8bae562ba888a20a71f2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a95b8524e97bd3db35533ea76cfe26fe8d5e2664"
+          }
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "before": {
+            "mode": "100644",
+            "sha": "8154541b35fb6994081198363e169f7019379289"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a60ba678f7ea027bae9ad9085c53b80a88a94c96"
+          }
+        },
+        {
+          "path": "scripts/k4-dual-surface-check.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "acc0f0468416fb00eaf4c783ab2d5e074cbbebc7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "dbea5fd56167b17a305f1370879f92731ce79954"
+          }
+        },
+        {
+          "path": "scripts/k4-dual-surface-mutants.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b87f146aab4ef11c4e1dbc7fa102d1795a0146bd"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cc747ac54e35a1c866987e44c9b5257552c5519f"
+          }
+        },
+        {
+          "path": "scripts/m2-mutants.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "6aa43106d02a7c0873f7bf2fc9990dd1ec9f1128"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f18999e5ac5f63b881273b8927144615ce557793"
+          }
+        },
+        {
+          "path": "scripts/prepare-ikant-plugin.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "06a0cbda34b7eeb83f34ca6e0bcc4fb606e70c08"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "506ca0990370b9bd3b159d4d384356fa1f2a501a"
+          }
+        },
+        {
+          "path": "src/m2-loopback.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "0c006208dc3e834be10f044185a14a3d10cdca4a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "41dc675f07b719f7b7a7411361f20ad9021e43fb"
+          }
+        },
+        {
+          "path": "src/render-ingress.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "7bb16ab7769620875115b48d5d27b4efce420ebf"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f2e9f22be17007f02122b00dd74d85d104a79538"
+          }
+        },
+        {
+          "path": "test/k4-plugin-project-shared-ux.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "9881411682998f323f546c46936708d660d73090"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4e0b64bb22cc5151503cfd5e31f42a3fbae07f0c"
+          }
+        },
+        {
+          "path": "test/m2-loopback.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "683e6bbf2b6d3ef7edf6c45569512f41e1c008f8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bd4613a8ae2c2054d9749dba2ae6fe63e7ed766a"
+          }
+        },
+        {
+          "path": "test/render-ingress.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "c79f0bad2d630bfef8b56eb668b660d414004ace"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4ac8f6a1420804949d1972eeafb9ae187b49ffdb"
+          }
+        }
+      ]
     }
   ]
 }

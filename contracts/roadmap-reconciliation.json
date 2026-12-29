@@ -1,97 +1,71 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "6ef633aedcdb4056710877fb2de1d6990fd95d87",
+  "base_head": "6ec85f74ab14620f4ab4b910c470138d5bc1696b",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
-  "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
+  "candidate_blob": "7973ae39f52116997c549704f25c4a9eeb469fdc",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized OneShell 0–5/N audit consolidation; exact observed source and candidate blobs; method-level connector reconciliation, native checkout preparation unavailable.",
+  "origin": "Operator-authorized PR198 MCP campaign R1-R8 and scoped exact-HEAD convergence; no private transcript or automatic relay.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "OSQ-CONSOLIDATE",
-  "next_action": "Obtain exact successor native census and full inherited voting conclusions; then discriminate actual FIELD on a separately authorized exact supported journey. Preserve all remaining source, consumer and history gaps; no merge.",
+  "selected": "MCP-SOURCE",
+  "next_action": "Read exact successor CI; reconcile any named native failure without weakening inherited gates; obtain authorized independent Render and OpenAI pilot before operational acceptance.",
   "session": {
     "global": [
       {
-        "id": "OSQ-ROOT",
-        "title": "OneShell Product Qualification and Semantic Consolidation",
-        "needs": [],
-        "owner": "project/ONESHELL_PRESENTATION.md; existing reader contract",
-        "status": "BLOCKED_EXTERNAL",
-        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "positive": "Five semantic responsibilities; SOURCE AND TARGET_RUNTIME AND EXTERNAL, all inherited gates",
-        "negative": "Any unresolved gate or false native attestation prohibits product acceptance",
-        "oracle": "Independent FIELD and K1.REVIEW",
-        "rollback": "Revert the reader qualification record, historical supplement, appended oracle and exact governance/source succession; regenerate census. No live pin, state, grant or replay.",
-        "covers": [
-          "E2:H2-H6"
-        ]
+        "id": "MCP-ROOT",
+        "title": "Authentic canonical OneShell in ChatGPT via MCP Apps on Render Free; CORE, StateVault and iKCP unchanged",
+        "scope": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+        "status": "PROPOSED",
+        "owner": "MCP owners and independent service owner",
+        "positive": "Actual authorized ChatGPT turn, attributed Host contributions and canonical iframe",
+        "negative": "A rewritten, duplicate cognition, or local test represented as external delivery",
+        "rollback": "Revert scoped PR branch; keep headless and protected owners"
       }
     ],
     "reticulum": [
       {
-        "id": "OSQ-RETICULUM",
-        "title": "Existing identity, operativity, iKCP, composition, observation and recovery",
-        "needs": [],
-        "owner": "contracts/documentation-reader-dod.json",
-        "status": "PROPOSED",
-        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "positive": "Existing owners and exact baseline, zero runtime delta, scoped evidence and counterexamples",
-        "negative": "New owner, protocol, unauthorized effect, threshold shrink or false promotion",
-        "oracle": "test/oneshell-dpi1.test.mjs",
-        "rollback": "Revert the reader qualification record, historical supplement, appended oracle and exact governance/source succession; regenerate census. No live pin, state, grant or replay.",
-        "covers": [
-          "E2:H2-H6"
-        ]
+        "id": "MCP-AND",
+        "logic": "P AND C AND W AND V AND S AND R AND E",
+        "status": "OPEN",
+        "scope": "P1 latest-view pilot conditional on actual Host remount; P2 not waived",
+        "needs": [
+          "exact-source",
+          "native-ci",
+          "official-ui-sdk",
+          "external-pilot"
+        ],
+        "limits": "Ephemeral state, no same-ID retry across unknown restart; no new cognitive writer or authority"
       }
     ],
     "local": [
       {
-        "id": "OSQ-CONSOLIDATE",
-        "title": "Consolidate bounded 0–5/N audit in existing reader and historical document",
-        "needs": [],
-        "owner": "contracts/documentation-reader-dod.json; docs/ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md",
+        "id": "MCP-SOURCE",
         "status": "PROPOSED",
-        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "positive": "Five responsibilities, eight non-compensatory qualification gates, six residuals and baseline metrics distinctly scoped",
-        "negative": "False FIELD, removed gap, conflated evidence, changed thresholds, missing owner or altered authority",
-        "oracle": "test/oneshell-dpi1.test.mjs",
-        "rollback": "Revert the reader qualification record, historical supplement, appended oracle and exact governance/source succession; regenerate census. No live pin, state, grant or replay.",
-        "covers": [
-          "E2:H2-H6"
+        "owner": "Existing M2/K3/K4 and governance owners",
+        "positive": "Exact source successor, reader pins, reconciliation, census and inherited CI",
+        "negative": "Missing blob, stale packet, lost oracle or protected source delta",
+        "rollback": "Revert candidate changes on isolated branch"
+      },
+      {
+        "id": "MCP-SDK",
+        "status": "PROPOSED",
+        "owner": "Existing official SDK CI check",
+        "positive": "Headless retained and UI negotiation/read/render/recovery/supersession tested",
+        "negative": "Unknown resource or superseded render accepted; presentation advances cognition",
+        "rollback": "Revert added SDK case only if superseded by equivalent stronger test",
+        "needs": [
+          "MCP-SOURCE"
         ]
       },
       {
-        "id": "OSQ-NATIVE",
-        "title": "Exact successor voting, source lineage and census",
-        "needs": [
-          "OSQ-CONSOLIDATE"
-        ],
-        "owner": "Existing native CI and census",
-        "status": "PROPOSED",
-        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "positive": "Exact successor native conclusions and received package, reproducible source identities",
-        "negative": "Prior baseline proof used as successor, stale census or unknown check",
-        "oracle": "Product Integrity Verification; Conversation Handoff Package",
-        "rollback": "Revert the reader qualification record, historical supplement, appended oracle and exact governance/source succession; regenerate census. No live pin, state, grant or replay.",
-        "covers": [
-          "E2:H2-H6"
-        ]
-      },
-      {
-        "id": "OSQ-FIELD",
-        "title": "Independent actual native chat and causal discrimination",
-        "needs": [
-          "OSQ-NATIVE"
-        ],
-        "owner": "Independent client and owner",
+        "id": "MCP-FIELD",
         "status": "BLOCKED_EXTERNAL",
-        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "positive": "Observe eligible originals, A, Atlas and compact support in full journey",
-        "negative": "Any missed role, stale pin or missing independent capture; no self-attested acceptance",
-        "oracle": "Independent ChatGPT desktop/mobile FIELD and K1.REVIEW",
-        "rollback": "Revert the reader qualification record, historical supplement, appended oracle and exact governance/source succession; regenerate census. No live pin, state, grant or replay.",
-        "covers": [
-          "E2:H2-H6"
+        "owner": "Authorized Render/OpenAI operator and independent reviewer",
+        "positive": "Actual deployed SHA, cold start, OAuth, bridge mount/remount, accepted pilot",
+        "negative": "Health-only or local VM promoted to actual Host acceptance",
+        "rollback": "No merge or deployment; service owner controls operational rollback",
+        "needs": [
+          "MCP-SDK"
         ]
       }
     ]
@@ -123,7 +97,7 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:GLOBAL:OSQ-ROOT",
+        "id": "SESSION_ONLY:GLOBAL:MCP-ROOT",
         "fields": []
       },
       {
@@ -151,11 +125,11 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
+        "id": "SESSION_ONLY:RETICULUM:MCP-AND",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:OSQ-RETICULUM",
+        "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
         "fields": []
       },
       {
@@ -171,19 +145,19 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:LOCAL:MCP-FIELD",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:MCP-SDK",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:MCP-SOURCE",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:LOCAL:OPERATE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OSQ-CONSOLIDATE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OSQ-FIELD",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OSQ-NATIVE",
         "fields": []
       },
       {
@@ -217,7 +191,7 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:GLOBAL:OSQ-ROOT",
+        "id": "SESSION_ONLY:GLOBAL:MCP-ROOT",
         "fields": []
       },
       {
@@ -245,11 +219,11 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
+        "id": "SESSION_ONLY:RETICULUM:MCP-AND",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:OSQ-RETICULUM",
+        "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
         "fields": []
       },
       {
@@ -265,19 +239,19 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:LOCAL:MCP-FIELD",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:MCP-SDK",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:MCP-SOURCE",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:LOCAL:OPERATE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OSQ-CONSOLIDATE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OSQ-FIELD",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OSQ-NATIVE",
         "fields": []
       },
       {
@@ -285,149 +259,163 @@
         "fields": []
       }
     ],
-    "source_changes": []
+    "source_changes": [
+      "$.refactor_hypothesis.sequence",
+      "$.stages"
+    ]
   },
   "dispositions": [
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation remains in force; bounded proposal cannot close it.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Canonical inherited obligation remains in force; bounded MCP proposal does not close or override it.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
-      "id": "SESSION_ONLY:GLOBAL:OSQ-ROOT",
+      "id": "SESSION_ONLY:GLOBAL:MCP-ROOT",
       "action": "KEEP_GAP",
-      "reason": "Bounded audit proposal is not a competing canonical priority or acceptance; preserve for owner review.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Bounded MCP campaign proposal is not an implicit new canonical priority; retain scope and owner review.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:OSQ-CONSOLIDATE",
+      "id": "SESSION_ONLY:LOCAL:MCP-FIELD",
       "action": "KEEP_GAP",
-      "reason": "Bounded audit proposal is not a competing canonical priority or acceptance; preserve for owner review.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Bounded MCP campaign proposal is not an implicit new canonical priority; retain scope and owner review.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:OSQ-FIELD",
+      "id": "SESSION_ONLY:LOCAL:MCP-SDK",
       "action": "KEEP_GAP",
-      "reason": "Bounded audit proposal is not a competing canonical priority or acceptance; preserve for owner review.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Bounded MCP campaign proposal is not an implicit new canonical priority; retain scope and owner review.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:OSQ-NATIVE",
+      "id": "SESSION_ONLY:LOCAL:MCP-SOURCE",
       "action": "KEEP_GAP",
-      "reason": "Bounded audit proposal is not a competing canonical priority or acceptance; preserve for owner review.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Bounded MCP campaign proposal is not an implicit new canonical priority; retain scope and owner review.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:OSQ-RETICULUM",
+      "id": "SESSION_ONLY:RETICULUM:MCP-AND",
       "action": "KEEP_GAP",
-      "reason": "Bounded audit proposal is not a competing canonical priority or acceptance; preserve for owner review.",
-      "evidence": "Exact unchanged canonical roadmap and observed source transition."
+      "reason": "Bounded MCP campaign proposal is not an implicit new canonical priority; retain scope and owner review.",
+      "evidence": "Exact BASE and candidate comparison; PR198 source and observed native CI on df25316972a3780018744f63025760c69b2a52af."
     }
   ],
-  "source_decisions": [],
+  "source_decisions": [
+    {
+      "path": "$.refactor_hypothesis.sequence",
+      "reason": "Reconcile the existing M2/K3/K4 source description with one cognitive tool and an optional presentation-only UI profile; retain all gate IDs, states and independent acceptance.",
+      "evidence": "Exact R7 source transplant, existing M2 UI native tests and PR198 CI; SDK and actual Host pilot remain open."
+    },
+    {
+      "path": "$.stages",
+      "reason": "Reconcile the existing M2/K3/K4 source description with one cognitive tool and an optional presentation-only UI profile; retain all gate IDs, states and independent acceptance.",
+      "evidence": "Exact R7 source transplant, existing M2 UI native tests and PR198 CI; SDK and actual Host pilot remain open."
+    }
+  ],
   "f05_development_stop": {
     "schema": "ikant-f05-development-stop/1",
     "scope": "SCOPED_DEVELOPMENT_DELIVERY_ONLY",
@@ -573,67 +561,186 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "6ef633aedcdb4056710877fb2de1d6990fd95d87",
-    "previous_packet": "dbf6c25f619b1151657e81dc107d34c83bd5fc88",
+    "base_head": "6ec85f74ab14620f4ab4b910c470138d5bc1696b",
+    "previous_packet": "a7d74ee91b2e4502e9175d06e016ccc6b3cd5393",
     "changes": [
       {
+        "path": "assets/ikant-cognitive-gateway/SKILL.md",
+        "before": "100644 blob 4bcaca08642decde63e35a449910127559dc1a48",
+        "after": "100644 blob 9628e31d3abf5c5dd0bb0b4689dddeb8dc374d87"
+      },
+      {
+        "path": "assets/mcp-oneshell.html",
+        "before": null,
+        "after": "100644 blob 5915fd97d2a7bee1d2bedc012d73fcd0d7917f54"
+      },
+      {
+        "path": "checks/m2-sdk-client.test.mjs",
+        "before": "100644 blob 8fd6b00982edca9aa170adafb00e1c8c6550ec89",
+        "after": "100644 blob 4ebc11d882bef3293d8452d23c1071c6faabf4b6"
+      },
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "before": "100644 blob 24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
+        "after": "100644 blob 7973ae39f52116997c549704f25c4a9eeb469fdc"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 873a2369351ece73bcfb0a20436fcb770e4b34bb",
-        "after": "100644 blob fea473dc733f428a234cdf3ce6b5877a16545e77"
+        "before": "100644 blob fea473dc733f428a234cdf3ce6b5877a16545e77",
+        "after": "100644 blob a45fbe32a08818883e73fc62e9760a9555523e83"
+      },
+      {
+        "path": "contracts/k3-post44-minimal-deploy-dod.json",
+        "before": "100644 blob a4cc2d3d728efae4fe09b351bf752f996f9e1532",
+        "after": "100644 blob d1feb596ea588ffce6acf5a6f8253656bad4e6bd"
+      },
+      {
+        "path": "contracts/k3-release-candidate-dod.json",
+        "before": "100644 blob 0930307e8428d534b715bcedfbb1f62619cedc10",
+        "after": "100644 blob b187510d72ca0692cb1d24ad3af44b5a0ffaf322"
+      },
+      {
+        "path": "contracts/k3-render-deployment-readiness-dod.json",
+        "before": "100644 blob 018fe7ecab2c1db803781df434b5594df0337062",
+        "after": "100644 blob b7850e06e0b07cd3842e6e241aacd4deeb32e2c5"
+      },
+      {
+        "path": "contracts/k3-staging-preflight-dod.json",
+        "before": "100644 blob 24e1fbb811920d931895c642895f5a16f7f8c387",
+        "after": "100644 blob 3414482fa696320872eea3997334040938cf5fef"
+      },
+      {
+        "path": "contracts/k4-dual-surface-dod.json",
+        "before": "100644 blob f16640d55d9ef177b5514da7d60489c0fc0b0509",
+        "after": "100644 blob 09c19056ce8dfd27abba4eda5f6d5308feeb5e6e"
+      },
+      {
+        "path": "contracts/k4-plugin-project-ux-parity.json",
+        "before": "100644 blob 5b2618935bc8a16005a8fdb876a192e643187937",
+        "after": "100644 blob f31bd622b67ddc64ae124f4084358dc642a1b299"
+      },
+      {
+        "path": "contracts/m2-security-protocol.json",
+        "before": "100644 blob f0ea4ca085c523e9a40260172cb49822b7ff7a72",
+        "after": "100644 blob 03032581f8e0555f3f61093c5fcfcd4c88a576e3"
+      },
+      {
+        "path": "contracts/product-delivery.json",
+        "before": "100644 blob 8eb175ca842d80bd3abab7f84118e50ddaa18e14",
+        "after": "100644 blob 09f362023a819e5271702a81e6280124aead86a2"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob d243282f9c0b3691e96b5deec914bcedadf6dd12",
-        "after": "100644 blob b82bf804a1c402702d3ccb0d2010bde915d4a5ac"
+        "before": "100644 blob b82bf804a1c402702d3ccb0d2010bde915d4a5ac",
+        "after": "100644 blob c3a089f65c071faa55f7951edf1455cdbc064a1e"
       },
       {
-        "path": "docs/ONESHELL_NATIVE_MANIFESTATION_CLOSURE.md",
-        "before": "100644 blob 108d5e110edaf52ba870a3350181128844091c42",
-        "after": "100644 blob 91936514188d76fa1dd5553290d3281411bc73e7"
+        "path": "docs/K3_POST44_RENDER_PILOT.md",
+        "before": "100644 blob 2adeef192b6cc8be0f604c2e438125d81a28e06c",
+        "after": "100644 blob 4045a7eabbc02bb43c46983a3bd269c8506c9e69"
       },
       {
-        "path": "test/oneshell-dpi1.test.mjs",
-        "before": "100644 blob 01efab6f8536f5e00872c9cd170d54d2ede0ad73",
-        "after": "100644 blob a66fadbb421127bd291bda2598238df7a52153ad"
+        "path": "docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md",
+        "before": "100644 blob de8ecb2253fb139f9e1513b6bc4457ab12dcd8a3",
+        "after": "100644 blob 407ab9c8cbc11401433d91e67f2aa566d8b2c815"
+      },
+      {
+        "path": "docs/M1_TURN_PARITY.md",
+        "before": "100644 blob 7f9edffd6374058ccc185b0bcf8bc1f766dcab75",
+        "after": "100644 blob 33ffbde7bc46a7ccc99f499b82e9099ca8b5e64a"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 536b58438b913d52cf99b92dab0a46c6433106af",
+        "after": "100644 blob c1accbfaf516b14c8523472eb4ae40003e240664"
+      },
+      {
+        "path": "docs/MCP_RENDER_GATES.md",
+        "before": "100644 blob 03347e2a35e7e77c811d8bae562ba888a20a71f2",
+        "after": "100644 blob a95b8524e97bd3db35533ea76cfe26fe8d5e2664"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "before": "100644 blob 8154541b35fb6994081198363e169f7019379289",
+        "after": "100644 blob a60ba678f7ea027bae9ad9085c53b80a88a94c96"
+      },
+      {
+        "path": "scripts/k4-dual-surface-check.mjs",
+        "before": "100644 blob acc0f0468416fb00eaf4c783ab2d5e074cbbebc7",
+        "after": "100644 blob dbea5fd56167b17a305f1370879f92731ce79954"
+      },
+      {
+        "path": "scripts/k4-dual-surface-mutants.mjs",
+        "before": "100644 blob b87f146aab4ef11c4e1dbc7fa102d1795a0146bd",
+        "after": "100644 blob cc747ac54e35a1c866987e44c9b5257552c5519f"
+      },
+      {
+        "path": "scripts/m2-mutants.mjs",
+        "before": "100644 blob 6aa43106d02a7c0873f7bf2fc9990dd1ec9f1128",
+        "after": "100644 blob f18999e5ac5f63b881273b8927144615ce557793"
+      },
+      {
+        "path": "scripts/prepare-ikant-plugin.mjs",
+        "before": "100644 blob 06a0cbda34b7eeb83f34ca6e0bcc4fb606e70c08",
+        "after": "100644 blob 506ca0990370b9bd3b159d4d384356fa1f2a501a"
+      },
+      {
+        "path": "src/m2-loopback.mjs",
+        "before": "100644 blob 0c006208dc3e834be10f044185a14a3d10cdca4a",
+        "after": "100644 blob 41dc675f07b719f7b7a7411361f20ad9021e43fb"
+      },
+      {
+        "path": "src/render-ingress.mjs",
+        "before": "100644 blob 7bb16ab7769620875115b48d5d27b4efce420ebf",
+        "after": "100644 blob f2e9f22be17007f02122b00dd74d85d104a79538"
+      },
+      {
+        "path": "test/k4-plugin-project-shared-ux.test.mjs",
+        "before": "100644 blob 9881411682998f323f546c46936708d660d73090",
+        "after": "100644 blob 4e0b64bb22cc5151503cfd5e31f42a3fbae07f0c"
+      },
+      {
+        "path": "test/m2-loopback.test.mjs",
+        "before": "100644 blob 683e6bbf2b6d3ef7edf6c45569512f41e1c008f8",
+        "after": "100644 blob bd4613a8ae2c2054d9749dba2ae6fe63e7ed766a"
+      },
+      {
+        "path": "test/render-ingress.test.mjs",
+        "before": "100644 blob c79f0bad2d630bfef8b56eb668b660d414004ace",
+        "after": "100644 blob 4ac8f6a1420804949d1972eeafb9ae187b49ffdb"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Consolidate the bounded OneShell product qualification in existing reader and historical owners, no change to the operative Host or runtime.",
-    "before_assessment": "Baseline PR196 CI success and local scoped audit; exact independent native FIELD absent. The 0–5/N audit retained zero runtime delta and unresolved source, historical and dynamic consumer obligations.",
-    "after_assessment": "Existing reader and historical dossier gain a bounded qualification record; appended existing oracle checks its evidence ceiling. The pure candidate predicate rejected 15 deliberate in-memory record lesions; neutral and original passed. Prior exact audit bundle replay passed. No authentic complete checkout or successor voting/census yet; no external observation. Git tree/packet composed by connector using observed exact objects, not a local native --prepare invocation.",
-    "next_action": "Obtain exact successor native census and full inherited voting conclusions; then discriminate actual FIELD on a separately authorized exact supported journey. Preserve all remaining source, consumer and history gaps; no merge.",
-    "rollback": "Revert the reader qualification record, historical supplement, appended oracle and exact governance/source succession; regenerate census. No live pin, state, grant or replay.",
+    "intent": "Qualify the isolated MCP Apps OneShell candidate and preserve the original cognitive and Project owners; use existing voting CI rather than change approval or deployment.",
+    "before_assessment": "Exact R7 tree was transplanted; native GitHub Actions on df25316972a3780018744f63025760c69b2a52af reported CRI_COMPLETION_SUCCESSOR_SCOPE and roadmap governance failure. Two stale reader pins were confirmed from source bytes. Official headless SDK and Product Delivery passed; UI SDK case absent.",
+    "after_assessment": "Append exact source successor, reconcile only changed reader bindings, add a separate official SDK UI case, and compose this packet using exact observed Git object maps and native pure comparator functions. Full authentic checkout CLI verification and UI SDK execution await successor CI. Census generated locally on byte-exact source fixture; no external acceptance.",
+    "next_action": "Read exact successor CI; reconcile any named native failure without weakening inherited gates; obtain authorized independent Render and OpenAI pilot before operational acceptance.",
+    "rollback": "Revert scoped branch changes, restore original contracts and regenerate the exact census and reconciliation for the resulting Git tree; no change to main, deployment, CORE or StateVault.",
     "falsifiers": [
       {
-        "hypothesis": "Every additional OneShell qualification requires a new runtime or renderer.",
-        "counterexample": "Historical eight physical ablations and non-equivalent section deletions favor zero-runtime-delta; existing scoped reader can express qualification without changing the owner.",
-        "oracle": "0–5/N retained dossier and existing test/oneshell-dpi1.test.mjs",
+        "hypothesis": "The exact R7 transplant is already sufficient for inherited source history.",
+        "counterexample": "Dialogue Composition Adoption native job 162564648026 and witness 162565133617 report CRI_COMPLETION_SUCCESSOR_SCOPE.",
+        "oracle": "scripts/recurrent-integral-completion.mjs and inherited native CI",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "A local proof or prior CI can qualify native ChatGPT visibility.",
-        "counterexample": "No independent client frame in the audit; PC/1 local consumer uses synthetic recipe and is not the native surface.",
-        "oracle": "Existing independent FIELD procedure and appended qualification oracle",
+        "hypothesis": "Existing semantic reader pins remain valid after changing public documentation.",
+        "counterexample": "Two actual document blob IDs differ from their retained semantic bindings.",
+        "oracle": "test/documentation-reticulum.test.mjs exact source binding",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The new bounded qualification record resists false promotion and lost gaps.",
-        "counterexample": "15 deliberate in-memory lesions rejected; neutral and restored positive; exact native test pending.",
-        "oracle": "test/oneshell-dpi1.test.mjs appended predicate",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "All successor native tests and census are complete.",
-        "counterexample": "No exact successor native conclusions acquired yet; full checkout unavailable.",
-        "oracle": "Product Integrity Verification; exact native census",
+        "hypothesis": "Passing headless official SDK proves MCP Apps UI interoperability.",
+        "counterexample": "Existing SDK01 only discovers ikant_turn; SDK02 is now proposed with UI resource and read-only recovery.",
+        "oracle": "checks/m2-sdk-client.test.mjs on official pinned SDK",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "The native product is independently accepted.",
-        "counterexample": "No exact native FIELD capture; preserve original AND acceptance.",
-        "oracle": "Independent desktop/mobile ChatGPT FIELD and K1.REVIEW",
+        "hypothesis": "Local source or CI proves actual Render and ChatGPT availability.",
+        "counterexample": "No authenticated deployment SHA, actual OAuth or independent mounted frame acquired.",
+        "oracle": "K3/K4 external pilot and K1.REVIEW",
         "status": "BLOCKED_EXTERNAL"
       }
     ],
@@ -644,76 +751,72 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Zero-runtime-delta consolidation selected over changing code without a discriminating counterexample or duplicating the presentation owner.",
-      "risk": "Historical metrics and local test outcomes may be mistaken for successor or independent proof; missing source and FIELD remain explicit.",
-      "survivors": "All Core, StateVault, source-lock, H0 single operational link, H2_CONFIG/1, Compact Path Pair, PC/1, DPI/1, iKCP/WHR, MF/2, revocation, SAME-ID and inherited global AND obligations unchanged.",
-      "stop_or_replan_reason": "Consolidation only; exact successor CI and external FIELD remain open. No automatic progression or merge.",
+      "alternative": "Prefer one resource, one cognitive tool and separate read-only presentation over a second writer or new service; RETAIN headless and keep P2 open.",
+      "risk": "Ephemeral restart loses cognitive witness; actual client may not remount history or observe retry restrictions; no independent approval inferred.",
+      "survivors": "CORE, StateVault, iKCP, PC/1, source lock, consent and all inherited gates; P1 conditional, P2 not waived; coherent Host forgery, restart same-ID, SDK and external pilot remain open.",
+      "stop_or_replan_reason": "Demonstrated native source-history and governance failures plus stale reader pins require source repair; no global advancement or release.",
       "affected_acceptance": "OPEN",
       "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Reader contract is distributed; actual package and exact successor native replay pending.",
-          "consumer_evidence": "Observed exact Git delta and unchanged active owners. Native successor checks still required.",
+          "reason": "Delivered source and reader pins changed; exact successor package and native surface requalification still required.",
+          "consumer_evidence": "Verified exact Git object delta against authenticated BASE; independent Host observation remains unavailable.",
           "changed_paths": [
-            "contracts/documentation-reader-dod.json"
+            "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
+            "docs/ROADMAP.md",
+            "src/m2-loopback.mjs",
+            "src/render-ingress.mjs"
           ],
           "oracles": [
-            "test/oneshell-dpi1.test.mjs",
-            "Existing inherited native and package checks"
+            "Existing native handoff and source lock checks",
+            "Product Integrity Verification on exact successor"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Reader contract is distributed; actual package and exact successor native replay pending.",
-          "consumer_evidence": "Observed exact Git delta and unchanged active owners. Native successor checks still required.",
+          "reason": "Delivered source and reader pins changed; exact successor package and native surface requalification still required.",
+          "consumer_evidence": "Verified exact Git object delta against authenticated BASE; independent Host observation remains unavailable.",
           "changed_paths": [
-            "contracts/documentation-reader-dod.json"
+            "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
+            "docs/ROADMAP.md",
+            "src/m2-loopback.mjs",
+            "src/render-ingress.mjs"
           ],
           "oracles": [
-            "test/oneshell-dpi1.test.mjs",
-            "Existing inherited native and package checks"
+            "Existing native handoff and source lock checks",
+            "Product Integrity Verification on exact successor"
           ]
         },
         "PROMPT": {
           "decision": "NO_IMPACT",
-          "reason": "No known operative source changed in this surface; not a claim of exhaustive dynamic closure.",
-          "consumer_evidence": "Observed exact Git delta and unchanged active owners. Native successor checks still required.",
+          "reason": "No known operative owner in this surface changed; dynamic consumer closure is not asserted.",
+          "consumer_evidence": "Verified exact Git object delta against authenticated BASE; independent Host observation remains unavailable.",
           "changed_paths": [],
-          "oracles": [
-            "test/oneshell-dpi1.test.mjs",
-            "Existing inherited native and package checks"
-          ]
+          "oracles": []
         },
         "ONESHELL": {
           "decision": "NO_IMPACT",
-          "reason": "No known operative source changed in this surface; not a claim of exhaustive dynamic closure.",
-          "consumer_evidence": "Observed exact Git delta and unchanged active owners. Native successor checks still required.",
+          "reason": "No known operative owner in this surface changed; dynamic consumer closure is not asserted.",
+          "consumer_evidence": "Verified exact Git object delta against authenticated BASE; independent Host observation remains unavailable.",
           "changed_paths": [],
-          "oracles": [
-            "test/oneshell-dpi1.test.mjs",
-            "Existing inherited native and package checks"
-          ]
+          "oracles": []
         },
         "INSTALL_GUIDE": {
           "decision": "NO_IMPACT",
-          "reason": "No known operative source changed in this surface; not a claim of exhaustive dynamic closure.",
-          "consumer_evidence": "Observed exact Git delta and unchanged active owners. Native successor checks still required.",
+          "reason": "No known operative owner in this surface changed; dynamic consumer closure is not asserted.",
+          "consumer_evidence": "Verified exact Git object delta against authenticated BASE; independent Host observation remains unavailable.",
           "changed_paths": [],
-          "oracles": [
-            "test/oneshell-dpi1.test.mjs",
-            "Existing inherited native and package checks"
-          ]
+          "oracles": []
         },
         "DIARY": {
           "decision": "NO_IMPACT",
-          "reason": "No known operative source changed in this surface; not a claim of exhaustive dynamic closure.",
-          "consumer_evidence": "Observed exact Git delta and unchanged active owners. Native successor checks still required.",
+          "reason": "No known operative owner in this surface changed; dynamic consumer closure is not asserted.",
+          "consumer_evidence": "Verified exact Git object delta against authenticated BASE; independent Host observation remains unavailable.",
           "changed_paths": [],
-          "oracles": [
-            "test/oneshell-dpi1.test.mjs",
-            "Existing inherited native and package checks"
-          ]
+          "oracles": []
         }
       }
     }
