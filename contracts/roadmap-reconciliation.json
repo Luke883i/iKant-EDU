@@ -4,21 +4,21 @@
   "benchmark_blob": "7973ae39f52116997c549704f25c4a9eeb469fdc",
   "candidate_blob": "7973ae39f52116997c549704f25c4a9eeb469fdc",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Bounded PPF permanent-identity Host proposal; exact Git connector reads, pure source comparator executed in isolated JS; native CLI NOT_RUN.",
+  "origin": "Bounded PPF permanent identity and PC/1 projection proposal; exact Git connector reads, pure source comparator executed in isolated JS; native CLI NOT_RUN.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "PPF_RUNTIME / ENGINEERING E2:H2-H6",
-  "next_action": "Generate native candidate census; run target snapshot, inventory, prepare, verify and native positive/negative oracles on authenticated exact Git.",
+  "next_action": "Generate native candidate census; run target snapshot, inventory, prepare, verify and native positive/negative oracles on authenticated exact Git; independently observe full Host PC/1.",
   "session": {
     "global": [
       {
         "id": "PPF_DODA",
-        "title": "Canonical permanent OneShell identity with autonomous preflight and truthful observation",
+        "title": "Permanent canonical identity and one complete PC/1 OneShell",
         "scope": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
         "status": "OPEN",
         "owner": "Existing Host presentation and iKCP/WHR owners",
-        "positive": "Both exact originals at canonical anchors on each applicable fresh frame",
-        "negative": "Missing trigger, omission, false visibility or unsafe retry",
+        "positive": "One frame, exact A, both eligible originals, four independent closed support regions, mandatory visible information; truthful fallback",
+        "negative": "Open or escaped support, lost content, hidden gate, false visibility or unsafe retry",
         "oracle": "Target native suite and independent FIELD",
         "rollback": "Reviewed inverse successor; preserve live pin and Core state",
         "covers": [
@@ -56,9 +56,9 @@
         "id": "PPF.T1",
         "owner": "host-brand-plan.py and session-host-carrier.py",
         "status": "PASS_SCOPED_LAB",
-        "positive": "Adoption requires projected review and bounded correction",
-        "negative": "Missing review, wrong anchor, repeated bad input",
-        "oracle": "Native WHR fixtures and physical falsifiers"
+        "positive": "Full actual-draft projection review before adopt, independent controls, exact A and anchors, bounded correction",
+        "negative": "Missing actual projection, expanded support, wrong anchor, repeated bad input",
+        "oracle": "36 scoped review excerpt controls and nine physical predicate lesions; native suite pending"
       },
       {
         "id": "PPF.T2",
@@ -91,6 +91,14 @@
         "positive": "Longitudinal and cross-session recurrence",
         "negative": "Reference loss, common failure or false witness",
         "oracle": "54 scoped FIELD cells, 12 adversarial controls and 300 longitudinal frames planned"
+      },
+      {
+        "id": "PPF.PC1",
+        "owner": "Existing WHR MF/2 planner/carrier and PC/1 presentation owner",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Exactly six ordered regions, open ESITO/A, four closed independent support disclosures; no escaped body, visible proof and limits/gate, exact retained content; declared text fallback only",
+        "negative": "Open support, extra body outside disclosure, shared control, side effect, hidden required summary or changed A",
+        "oracle": "test/oneshell-lara-adaptive-test.py; test/oneshell-dpi1-test.py; independent actual Host FIELD; no pixel inference"
       }
     ],
     "local": [
@@ -100,9 +108,9 @@
         "status": "PASS_SCOPED_LAB",
         "scope": "SOURCE + TARGET_RUNTIME",
         "owner": "Existing iKCP/WHR planner and carrier",
-        "positive": "Mandatory reviewed adoption, qualified local method",
-        "negative": "Zero-delta admits unreviewed adoption and rejects local reference",
-        "oracle": "Exact changed Git objects and excerpt fixtures",
+        "positive": "Mandatory full PC/1 reviewed adoption, qualified local method, no Core delta",
+        "negative": "Prior digest-only review admits identical declaration for expanded or compact support",
+        "oracle": "Exact changed Git objects and scoped planner/carrier excerpt fixtures; native voting pending",
         "rollback": "Discard isolated branch or reviewed inverse successor",
         "covers": [
           "E2:H2-H6"
@@ -213,6 +221,10 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:PPF.E3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:PPF.PC1",
         "fields": []
       },
       {
@@ -335,6 +347,10 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:PPF.E3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:PPF.PC1",
         "fields": []
       },
       {
@@ -544,6 +560,12 @@
       "evidence": "Exact unchanged canonical roadmap 7973ae39f52116997c549704f25c4a9eeb469fdc and PPF session proposal; native comparator CLI not run."
     },
     {
+      "id": "SESSION_ONLY:RETICULUM:PPF.PC1",
+      "action": "KEEP_GAP",
+      "reason": "Session-specific PC/1 obligation remains a bounded slice; no canonical plan or external acceptance change.",
+      "evidence": "Exact unchanged canonical roadmap 7973ae39f52116997c549704f25c4a9eeb469fdc; PC/1 scoped review controls and pending native suite."
+    },
+    {
       "id": "SESSION_ONLY:RETICULUM:PPF.S1",
       "action": "KEEP_GAP",
       "reason": "Session-specific manifestation qualification is a bounded engineering slice, not a normative roadmap extension; retain separately for owner review.",
@@ -725,100 +747,52 @@
     "changes": [
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": {
-          "mode": "100644",
-          "sha": "71071e891de9ad0b9f84c07e83b6160fd3ade6b0"
-        },
-        "after": {
-          "mode": "100644",
-          "sha": "d573060b8906764fbc6c8fcb391bdebe99e60f49"
-        }
+        "before": "100644 blob 71071e891de9ad0b9f84c07e83b6160fd3ade6b0",
+        "after": "100644 blob e0a7da06881e90b66ffffe457527b1e64a7860d3"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": {
-          "mode": "100644",
-          "sha": "ecc2e463795e7b61fb5d4d31be1ce3f3fdc3efd2"
-        },
-        "after": {
-          "mode": "100644",
-          "sha": "bea0e57368d9d4f13dffe622c7609af065d0ad56"
-        }
+        "before": "100644 blob ecc2e463795e7b61fb5d4d31be1ce3f3fdc3efd2",
+        "after": "100644 blob 9424057ed5a44bc6406910feca2d70544f84d670"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": {
-          "mode": "100644",
-          "sha": "e0bcc79c1e8110841fb90926503f966a1d065ff1"
-        },
-        "after": {
-          "mode": "100644",
-          "sha": "51fcf9e436ecdc6622dce982b68822a4074786fc"
-        }
+        "before": "100644 blob e0bcc79c1e8110841fb90926503f966a1d065ff1",
+        "after": "100644 blob 938f4be0f7c1bd483912c0fb90569b06b6025d6c"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": {
-          "mode": "100644",
-          "sha": "28a2d422728103bfc85e4f1df2cdaaac58242fa3"
-        },
-        "after": {
-          "mode": "100644",
-          "sha": "d9be3b4452667c760cf9d98f6161780db0038a15"
-        }
+        "before": "100644 blob 28a2d422728103bfc85e4f1df2cdaaac58242fa3",
+        "after": "100644 blob 066a68bcd621c1fc28d9983fd2ac1d0e81dc9694"
       },
       {
         "path": "scripts/host-brand-plan.py",
-        "before": {
-          "mode": "100644",
-          "sha": "f75095a8636f2d3fcd6f33562a1befef1f593bb4"
-        },
-        "after": {
-          "mode": "100644",
-          "sha": "d8960df1e77d4528f1e959198e51cfb7cf306b6f"
-        }
+        "before": "100644 blob f75095a8636f2d3fcd6f33562a1befef1f593bb4",
+        "after": "100644 blob 2cc2b3ae1842a0caad2b5ec8263ef73deddb2802"
       },
       {
         "path": "scripts/session-host-carrier.py",
-        "before": {
-          "mode": "100644",
-          "sha": "8f47c503339f48f65c6a5dcf4278dcdd5cfafc9e"
-        },
-        "after": {
-          "mode": "100644",
-          "sha": "19cab1db38e49afabeca4af11fa1acc66c8920a4"
-        }
+        "before": "100644 blob 8f47c503339f48f65c6a5dcf4278dcdd5cfafc9e",
+        "after": "100644 blob 26363e0bc40d3f6318c91e9dbdba6ced99f47277"
       },
       {
         "path": "test/oneshell-dpi1-test.py",
-        "before": {
-          "mode": "100644",
-          "sha": "364ac26592498958ab8144c47762d833caea3515"
-        },
-        "after": {
-          "mode": "100644",
-          "sha": "8b33d8abe5154f989d9d0cf08b0175a87538745c"
-        }
+        "before": "100644 blob 364ac26592498958ab8144c47762d833caea3515",
+        "after": "100644 blob c9abc83da2d1dd3184b82d5cc38361c34376b0cb"
       },
       {
         "path": "test/oneshell-lara-adaptive-test.py",
-        "before": {
-          "mode": "100644",
-          "sha": "4b0367b26aee8574ff490bdfd0c4c6fff6f04f8b"
-        },
-        "after": {
-          "mode": "100644",
-          "sha": "54d0a7c77f2ed030f4fa64b7e723e3ffe669db68"
-        }
+        "before": "100644 blob 4b0367b26aee8574ff490bdfd0c4c6fff6f04f8b",
+        "after": "100644 blob 2588555da1fbd449510dd158dc64bb9e04d818bc"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Require a per-frame MF/2 projected review in existing iKCP/WHR, with optional verified local original references and no Core delta.",
-    "before_assessment": "Main admits HOW without carrier-side review and rejects exact local reference handles in WHR; native client permanence remains unqualified.",
-    "after_assessment": "Eight exact changed files on a real draft; local extracted planner and carrier branch checks pass, source successor and active document pins reconciled, native suite and census still pending.",
-    "next_action": "Use repository-owned native candidate census and authorized authentic Git checkout to run snapshot, inventory, prepare and verify; keep all external gates open.",
+    "intent": "Require a complete per-frame MF/2/PC/1 caller draft projection before WHR adoption and controlled reservation; preserve exact originals and A, all fences and honest fallback.",
+    "before_assessment": "Main lacks mandatory carrier review; prior PR199 review hashed intended view/layout without actual disclosure states, allowing compact and expanded drafts to share the same declaration.",
+    "after_assessment": "Scoped full projection review rejects escaped support, open rows, shared/effectful controls, changed A and hidden required facts. 36 excerpt controls and nine physical predicate lesions; Git-bound source and document pins. Native voting, census and independent Host behavior remain open.",
+    "next_action": "Generate native candidate census; run target snapshot, inventory, prepare, verify and native positive/negative oracles on authenticated exact Git; independently observe full Host PC/1.",
     "rollback": "Discard draft branch or reviewed inverse successor without changing live pin, replaying uncertain effects or mutating Core or StateVault.",
     "falsifiers": [
       {
@@ -844,6 +818,18 @@
         "counterexample": "Same projected declaration can yield visible pixels or absent images; no independent client witness.",
         "oracle": "Independent FIELD and K1.REVIEW.",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "The prior expected-view digest plus graphic descriptors is sufficient for complete PC/1 review.",
+        "counterexample": "Compact and expanded frames have identical prior input; extra long body outside closed support is not represented.",
+        "oracle": "36 scoped controls including prior acceptance, new source-bound excerpt and nine physical predicate lesions.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Full caller projection proves actual final message layout and interactive native closure.",
+        "counterexample": "Self-declared conforming projection can differ from actual uninstrumented publication; no native interception.",
+        "oracle": "Independent actual Host frame/capture and PC/1 interaction witness.",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -853,10 +839,10 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep Host-only MF/2 instructions, or rewrite entire renderer; excerpt counterexamples motivate minimal carrier review instead.",
-      "risk": "Host caller projection is not actual final message or client observation; local runner cannot obtain authentic checkout.",
-      "survivors": "Full native consumer tests, census, authentic CLI reconciliation, independent installation and FIELD remain open.",
-      "stop_or_replan_reason": "Keep existing engineering route; no external promotion. Native evidence required before further advancement.",
+      "alternative": "Retain image-only review or replace the renderer; counterexample motivates extending the existing projected review only.",
+      "risk": "Self-declared projection is not a trusted actual final message or client observation. Authentic checkout DNS blocked; native census and full suite pending.",
+      "survivors": "Native carrier, all consumer tests, census, CLI reconciliation and actual installed Host PC/1/graphics FIELD remain open.",
+      "stop_or_replan_reason": "Keep current engineering route; no canonical change or external promotion. Obtain native evidence before readiness.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
@@ -866,7 +852,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Conservative shared setup/package dependency requires exact successor native consumer and handoff tests; not run in local runner.",
-          "consumer_evidence": "Actual Git tree delta at b0fe9c61002e337659ddfcb946ef875a16110671; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
           "oracles": [
             "test/session-handoff.test.mjs",
             "test/progressive-bootstrap.test.mjs"
@@ -880,7 +866,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Conservative shared setup/package dependency requires exact successor native consumer and handoff tests; not run in local runner.",
-          "consumer_evidence": "Actual Git tree delta at b0fe9c61002e337659ddfcb946ef875a16110671; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
           "oracles": [
             "test/session-handoff.test.mjs",
             "test/oneshell-lara.test.mjs"
@@ -893,7 +879,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Conservative shared setup/package dependency requires exact successor native consumer and handoff tests; not run in local runner.",
-          "consumer_evidence": "Actual Git tree delta at b0fe9c61002e337659ddfcb946ef875a16110671; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
           "oracles": [
             "test/ikcp.test.mjs",
             "test/oneshell-presentation-owner.test.mjs"
@@ -906,7 +892,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Existing owner changed for mandatory projected MF/2 review and qualified local reference; no additional authority.",
-          "consumer_evidence": "Actual Git tree delta at b0fe9c61002e337659ddfcb946ef875a16110671; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
           "oracles": [
             "test/oneshell-lara.test.mjs",
             "test/oneshell-dpi1.test.mjs"
@@ -919,7 +905,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Existing owner changed for mandatory projected MF/2 review and qualified local reference; no additional authority.",
-          "consumer_evidence": "Actual Git tree delta at b0fe9c61002e337659ddfcb946ef875a16110671; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
           "oracles": [
             "test/oneshell-lara.test.mjs",
             "test/session-handoff.test.mjs"
@@ -932,7 +918,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Conservative shared setup/package dependency requires exact successor native consumer and handoff tests; not run in local runner.",
-          "consumer_evidence": "Actual Git tree delta at b0fe9c61002e337659ddfcb946ef875a16110671; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
           "oracles": [
             "test/diary-single-consent.test.mjs",
             "test/oneshell-dpi1.test.mjs"
