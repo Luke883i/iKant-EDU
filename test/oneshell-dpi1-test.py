@@ -27,6 +27,19 @@ def blob(data):
     return hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
 
 
+def mf_wire_input(p,w,s,choices):
+ discovery={};draft=[]
+ negative={(x['role'],x['adapter']) for x in s['refuted']}
+ for r in ('logo','voice'):
+  offers=[x for x in s['offers'] if x['role']==r];raw=any(x['method']=='pinned_public_url' for x in offers)
+  selected=next((x for x in offers if p.whr_route_id(x)==choices[r]),None)
+  status='DRAFT_READY' if selected else 'DENIED_OR_FENCED' if s['denial_observed'] else 'SCOPE_MISSING' if not s['rights'][r] or raw and not(s['public_fetch_allowed'] and s['public_attempt_authorized']) else 'DENIED_OR_FENCED' if offers and all((r,x['adapter']) in negative or ('all',x['adapter']) in negative for x in offers) else 'NO_ELIGIBLE_METHOD' if offers else 'NO_SUPPORTED_METHOD'
+  discovery[r]=dict(raw='OFFERED' if raw else 'UNSUPPORTED',evidence_sha256='e'*64,disposition=status)
+  if selected:
+   role=next(x for x in w['roles'] if x['role']==r)
+   draft.append(dict(role=r,anchor=role['anchor'],container_px=role['display_px'],asset_sha256=role['asset_sha256'],method=selected['method'],handle=selected['handle'],markdown='!['+r+']('+selected['handle']+')' if selected['method'] in ('pinned_public_url','verified_local_reference') else None,aspect_preserved=True))
+ return dict(frame_sha256=p._bridge_hash([w['view'],w['layout']]),discovery=discovery,draft=draft)
+
 class Lab:
     def __init__(self, root):
         self.root = root
@@ -102,6 +115,7 @@ class Lab:
     def adopt(self,call,frame,scope,choices=None):
         dec={k:frame['expected'][k] for k in ('pin_sha256','challenge','frame_id','recipe_sha256')}
         dec.update(what_sha256=frame['what_sha256'],choices=choices if choices is not None else self.choices(scope))
+        if not getattr(self,'baseline',False):dec['review']=mf_wire_input(self.plan,frame['what'],scope,dec['choices'])
         return call('adopt',declaration=dec,targetScope=scope)
 
     def report(self,call,frame,scope,*,outcome='AUTHORED',capture=None):
@@ -133,7 +147,7 @@ class Lab:
 
 
 def run(root, baseline=False):
-    lab=Lab(root);ck=lab.check;reject=lab.reject;p=lab.plan
+    lab=Lab(root);lab.baseline=baseline;ck=lab.check;reject=lab.reject;p=lab.plan
     c,s,call=lab.fixture(phase='IDLE')
     profiles=call('profiles')
     ck('authenticated profile slices available',profiles['preferred_configuration']==lab.config and len(profiles['whr_algorithms'])==2)
