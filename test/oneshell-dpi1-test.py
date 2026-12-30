@@ -38,7 +38,14 @@ def mf_wire_input(p,w,s,choices):
   if selected:
    role=next(x for x in w['roles'] if x['role']==r)
    draft.append(dict(role=r,anchor=role['anchor'],container_px=role['display_px'],asset_sha256=role['asset_sha256'],method=selected['method'],handle=selected['handle'],markdown='!['+r+']('+selected['handle']+')' if selected['method'] in ('pinned_public_url','verified_local_reference') else None,aspect_preserved=True))
- return dict(frame_sha256=p._bridge_hash([w['view'],w['layout']]),discovery=discovery,draft=draft)
+ v=w['view'];proof=v.get('PROVA',{});edge=v.get('EDGE',{});nxt=v.get('NEXT',{})
+ visible={
+  'B':dict(phase=v['phase'],empty_A_service=not bool(v['A'])),
+  'PROVA':dict(summaries=proof.get('summaries',[]),link=proof.get('link'),link_disposition=nxt.get('link_disposition','NONE')),
+  'EDGE':dict(material=edge.get('material',[]),role_gaps={r:x['disposition'] for r,x in discovery.items() if x['disposition']!='DRAFT_READY'},disclosure=None),
+  'NEXT':dict(gate=nxt.get('gate'),first_proposal=next(iter(nxt.get('proposals',[])),None),observed=nxt.get('observed'))}
+ frame=copy.deepcopy(dict(view=v,layout=w['layout'],open_regions=['ESITO','A'],anchors=dict(logo='R0_HEADER',voice='R2_A_IDENTITY'),mode='COMPACT',blocker=None,outside_regions_blocks=0,support=[dict(region=k,closed=True,status_rows=1,nested=False,wrap=True,body_location='DISCLOSURE',outside_body_blocks=0,control=dict(id='control-'+k,target=k,in_flow=True,read_only=True,reversible=True,effects=[]),visible=visible[k]) for k in ('B','PROVA','EDGE','NEXT')]))
+ return dict(frame_sha256=p._bridge_hash(frame),frame=frame,discovery=discovery,draft=draft)
 
 class Lab:
     def __init__(self, root):

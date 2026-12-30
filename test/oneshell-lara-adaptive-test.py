@@ -440,6 +440,51 @@ def mf_local_controls(p,w,surface,assets,ck):
    p.brand.export_original('logo',assets['logo'],folder);ck('local restore',p.whr_adopt_review(w,s,choices,review,surface=surface)['roles']=={'logo':'DRAFT_READY','voice':'DRAFT_READY'})
   finally:p._WHR_LOCAL_ROOT=old
 
+
+def mf_pc1_controls(p,w,s,surface,ck):
+ # A real caller-projection check, not a native client observation.
+ w=copy.deepcopy(w);w['view'].update(B={'host':'fixture attributed Host','machine_original':'fixture B'},PROVA={'summaries':[{'title':'Proof','value':'Observed fixture'}],'link':{'title':'fixture.zip','url':'fixture:link'},'atoms':[{'id':'fixture','value':True}]},EDGE={'material':['fixture material limit'],'machine_original':'fixture EDGE'},NEXT={'gate':'fixture-gate','proposals':[{'id':'fixture-gate','dispatch':False}],'observed':'fixture gate pending','link_disposition':'QUALIFIED_TRANSFER'})
+ choices=whr_choices(p,s,('fixture-render-v4','native_bytes'))
+ rv=mf_wire_input(p,w,s,choices)
+ def check(label,edit,reason):
+  bad=copy.deepcopy(rv);edit(bad['frame']);bad['frame_sha256']=p._bridge_hash(bad['frame'])
+  try:p.whr_adopt_review(w,s,choices,bad,surface=surface)
+  except ValueError as e:ck('PC1 '+label,str(e)==reason)
+  else:raise AssertionError(label)
+ ck('PC1 positive compact',p.whr_adopt_review(w,s,choices,rv,surface=surface)['pc1_mode']=='COMPACT')
+ check('open B',lambda f:f['support'][0].update(closed=False),'MF_PC1_ROW')
+ check('escaped long support body',lambda f:f['support'][0].update(outside_body_blocks=1),'MF_PC1_OUTSIDE_CONTENT')
+ check('body not in disclosure',lambda f:f['support'][0].update(body_location='INLINE'),'MF_PC1_OUTSIDE_CONTENT')
+ check('extra content outside all regions',lambda f:f.update(outside_regions_blocks=1),'MF_PC1_OUTSIDE_CONTENT')
+ check('all expanded',lambda f:[r.update(closed=False) for r in f['support']],'MF_PC1_ROW')
+ check('shared control',lambda f:f['support'][1]['control'].update(id=f['support'][0]['control']['id']),'MF_PC1_CONTROL')
+ check('wrong target',lambda f:f['support'][0]['control'].update(target='NEXT'),'MF_PC1_CONTROL')
+ check('side effect',lambda f:f['support'][0]['control'].update(effects=['dispatch']),'MF_PC1_CONTROL')
+ check('not reversible',lambda f:f['support'][0]['control'].update(reversible=False),'MF_PC1_CONTROL')
+ check('not in flow',lambda f:f['support'][0]['control'].update(in_flow=False),'MF_PC1_CONTROL')
+ check('nested',lambda f:f['support'][0].update(nested=True),'MF_PC1_ROW')
+ check('no wrap',lambda f:f['support'][2].update(wrap=False),'MF_PC1_ROW')
+ check('two status rows',lambda f:f['support'][0].update(status_rows=2),'MF_PC1_ROW')
+ check('wrong order',lambda f:f['support'].reverse(),'MF_PC1_SUPPORT_ORDER')
+ check('missing support',lambda f:f['support'].pop(),'MF_PC1_SUPPORT_ORDER')
+ check('hidden A',lambda f:f.update(open_regions=['ESITO']),'MF_PC1_OPEN_REGIONS')
+ check('second frame',lambda f:f['layout'].update(frame_count=2),'MF_FRAME_SEMANTICS_MISMATCH')
+ check('forged A',lambda f:f['view'].update(A='forged original'),'MF_FRAME_SEMANTICS_MISMATCH')
+ check('wrong anchor',lambda f:f['anchors'].update(voice='B'),'MF_PC1_IDENTITY')
+ check('missing phase',lambda f:f['support'][0]['visible'].pop('phase'),'MF_PC1_VISIBLE')
+ check('missing link',lambda f:f['support'][1]['visible'].pop('link'),'MF_PC1_VISIBLE')
+ check('missing limits',lambda f:f['support'][2]['visible'].pop('material'),'MF_PC1_VISIBLE')
+ check('missing gate',lambda f:f['support'][3]['visible'].pop('gate'),'MF_PC1_VISIBLE')
+ fallback=copy.deepcopy(rv);f=fallback['frame'];f.update(mode='TEXT_FALLBACK',blocker='UNKNOWN',open_regions=list(ORDER))
+ for row in f['support']:row.update(closed=False,control=None,body_location='INLINE')
+ f['support'][2]['visible']['disclosure']='DISCLOSURE_NOT_ATTESTED';fallback['frame_sha256']=p._bridge_hash(f)
+ result=p.whr_adopt_review(w,s,choices,fallback,surface=surface)
+ ck('PC1 honest fallback keeps both eligible peers',result['pc1_mode']=='TEXT_FALLBACK' and result['native_visibility']=='NOT_ATTESTED' and all(x=='DRAFT_READY' for x in result['roles'].values()))
+ f['blocker']=None;fallback['frame_sha256']=p._bridge_hash(f)
+ try:p.whr_adopt_review(w,s,choices,fallback,surface=surface)
+ except ValueError as e:ck('PC1 silent fallback rejected',str(e)=='MF_PC1_MODE')
+ else:raise AssertionError('silent fallback')
+
 def whr_controls(root=ROOT):
  p,a,m=data(root,HEAD);r=recipe(phase='ADMITTED');r['configuration']=WHR;checks=[]
  def ck(label,ok):assert ok,label;checks.append(label)
@@ -450,6 +495,7 @@ def whr_controls(root=ROOT):
  w=p.whr_what(r,'fixture',a,m);binding=p.whr_binding(w,r['surface']);s=whr_scope_fixture(p,binding);none={x:None for x in ROLES}
  mf_review_controls(p,w,s,r['surface'],ck)
  mf_local_controls(p,w,r['surface'],a,ck)
+ mf_pc1_controls(p,w,s,r['surface'],ck)
  def choose(methods=('fixture-render-v4','native_bytes'),scope=s,what=w,**kw):return p.whr_how(what,scope,whr_choices(p,scope,methods),surface=r['surface'],**kw)
  try:h=choose();h2=choose(('pinned_public_url','project_image_source'))
  except ValueError as e:raise AssertionError('WHR06 new qualified method accepted without priority') from e
@@ -525,7 +571,14 @@ def mf_wire_input(p,w,s,choices):
   if selected:
    role=next(x for x in w['roles'] if x['role']==r)
    draft.append(dict(role=r,anchor=role['anchor'],container_px=role['display_px'],asset_sha256=role['asset_sha256'],method=selected['method'],handle=selected['handle'],markdown='!['+r+']('+selected['handle']+')' if selected['method'] in ('pinned_public_url','verified_local_reference') else None,aspect_preserved=True))
- return dict(frame_sha256=p._bridge_hash([w['view'],w['layout']]),discovery=discovery,draft=draft)
+ v=w['view'];proof=v.get('PROVA',{});edge=v.get('EDGE',{});nxt=v.get('NEXT',{})
+ visible={
+  'B':dict(phase=v['phase'],empty_A_service=not bool(v['A'])),
+  'PROVA':dict(summaries=proof.get('summaries',[]),link=proof.get('link'),link_disposition=nxt.get('link_disposition','NONE')),
+  'EDGE':dict(material=edge.get('material',[]),role_gaps={r:x['disposition'] for r,x in discovery.items() if x['disposition']!='DRAFT_READY'},disclosure=None),
+  'NEXT':dict(gate=nxt.get('gate'),first_proposal=next(iter(nxt.get('proposals',[])),None),observed=nxt.get('observed'))}
+ frame=copy.deepcopy(dict(view=v,layout=w['layout'],open_regions=['ESITO','A'],anchors=dict(logo='R0_HEADER',voice='R2_A_IDENTITY'),mode='COMPACT',blocker=None,outside_regions_blocks=0,support=[dict(region=k,closed=True,status_rows=1,nested=False,wrap=True,body_location='DISCLOSURE',outside_body_blocks=0,control=dict(id='control-'+k,target=k,in_flow=True,read_only=True,reversible=True,effects=[]),visible=visible[k]) for k in ('B','PROVA','EDGE','NEXT')]))
+ return dict(frame_sha256=p._bridge_hash(frame),frame=frame,discovery=discovery,draft=draft)
 
 def whr_received_checks(m,src,ext,head,root,check):
  p,a,meta=data(src,head);c=m.Carrier(root/'isolated-whr-carrier',src,head,'whr-test',lock_path=src/'source-lock.json',env={'IKANT_DIARY_AUTO_ENABLED':'0'},field_extension=ext)
@@ -559,15 +612,15 @@ def whr_received_checks(m,src,ext,head,root,check):
   bad=decl(f,whr_choices(p,s,('fixture-render-v4','native_bytes')));bad['what_sha256']='0'*64;ck('forged WHAT refused',blocked(op('adopt',declaration=bad,targetScope=s)))
   choices=whr_choices(p,s,('fixture-render-v4','native_bytes'));bare=decl(f,choices)
   ck('missing MF review rejected',blocked(op('adopt',declaration=bare,targetScope=s)))
-  damaged=dict(bare,review=mf_wire_input(p,w,s,choices));damaged['review']['draft'][0]['container_px']=35
+  damaged=dict(bare,review=mf_wire_input(p,w,s,choices));damaged['review']['frame']['support'][0]['closed']=False;damaged['review']['frame_sha256']=p._bridge_hash(damaged['review']['frame'])
   ck('bad draft before adoption rejected',blocked(op('adopt',declaration=damaged,targetScope=s)))
   ck('identical bad draft not retried',blocked(op('adopt',declaration=damaged,targetScope=s)) and call('status')['mf_review_attempts']==1)
-  ad=adopt(f,s,('fixture-render-v4','native_bytes'));how=ad['how'];ck('review bound after one repair',len(ad['mf_review_sha256'])==64 and call('status')['mf_review_attempts']==2);ck('host choice not RAW priority',ad['status']=='WHR_HOW_ADOPTED_SELF_DECLARED' and how['selected']['logo']['method']=='fixture-render-v4' and ad['what_sha256']==f['what_sha256']);ck('adopt once',blocked(adopt(f,s,('pinned_public_url','native_bytes'))))
+  ad=adopt(f,s,('fixture-render-v4','native_bytes'));how=ad['how'];ck('review bound after one repair',len(ad['mf_review_sha256'])==64 and ad['pc1_mode']=='COMPACT' and call('status')['pc1_mode']=='COMPACT' and call('status')['mf_review_attempts']==2);ck('host choice not RAW priority',ad['status']=='WHR_HOW_ADOPTED_SELF_DECLARED' and how['selected']['logo']['method']=='fixture-render-v4' and ad['what_sha256']==f['what_sha256']);ck('adopt once',blocked(adopt(f,s,('pinned_public_url','native_bytes'))))
   ck('wrong HOW reservation refused',blocked(reserve(f,s,'0'*64)));bad=copy.deepcopy(s);bad['rights']['logo']=False;ck('right withdrawal refuses reserve',blocked(reserve(f,bad,ad['how_sha256'])))
   renewed=copy.deepcopy(s);renewed['offers'][3]['evidence_sha256']='a'*64;calls=[];exact=canon({'what':w,'how':how})
   def factory(res=None):return p.whr_publisher(w,how,expected_what_sha256=f['what_sha256'],expected_how_sha256=ad['how_sha256'],expected_challenge=f['expected']['challenge'],assets=a,reserve=res or (lambda d:reserve(f,renewed,d)),publish=lambda *x:calls.append(x) or True)
   ck('single real reservation two factories',factory()(exact)=='WHR_CALL_RETURNED_NO_CAPTURE' and factory()(exact)=='WHR_RESERVATION_REFUSED' and len(calls)==1);ck('reserved status',call('status')['publication_reserved'] is True)
-  result=report(f,renewed,capture=whr_capture(p,w,how));ck('matching result never native proof',result['result']==p.WHR_MATCHES[0] and result['native_visibility']=='NOT_ATTESTED' and result['proof']=='CALLER_OBSERVATION_NOT_INDEPENDENT');ck('retired frame not reusable',blocked(ref('one',s)))
+  result=report(f,renewed,capture=whr_capture(p,w,how));ck('matching result never native proof',result['result']==p.WHR_MATCHES[0] and result['native_visibility']=='NOT_ATTESTED' and result['proof']=='CALLER_OBSERVATION_NOT_INDEPENDENT' and result['pc1_mode']=='COMPACT' and result['pc1_native_visibility']=='NOT_ATTESTED');ck('retired frame not reusable',blocked(ref('one',s)))
   s=sc('review-cap');f=ref('review-cap',s);choices=whr_choices(p,s,('fixture-render-v4','native_bytes'));bare=decl(f,choices)
   for px in (35,36):
    damaged=dict(bare,review=mf_wire_input(p,f['what'],s,choices));damaged['review']['draft'][0]['container_px']=px;ck('review correction bound',blocked(op('adopt',declaration=damaged,targetScope=s)))

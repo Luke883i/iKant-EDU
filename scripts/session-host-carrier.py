@@ -886,7 +886,7 @@ class Carrier:
             if action=='status' and set(obj)==common:
                 pending=state['pending']
                 extra={'adoption':pending['adoption'],'adopted':pending['adopted']} if pending and 'adoption' in pending else {}
-                if pending and 'what' in pending:extra.update(what=pending['what'],what_sha256=pending['what_sha256'],how=pending['how'],publication_reserved=pending['publication_reserved'],whr_attempts=pending['whr_attempts'],mf_review_attempts=pending['mf_review_attempts'],mf_review_sha256=pending.get('mf_review_sha256'))
+                if pending and 'what' in pending:extra.update(what=pending['what'],what_sha256=pending['what_sha256'],how=pending['how'],publication_reserved=pending['publication_reserved'],whr_attempts=pending['whr_attempts'],mf_review_attempts=pending['mf_review_attempts'],mf_review_sha256=pending.get('mf_review_sha256'),pc1_mode=pending.get('pc1_mode'))
                 if pending and 'lara_feedback' in pending:extra['lara_feedback']=pending['lara_feedback']
                 if 'adaptive_refuted' in state:extra['adaptive_refuted']=[list(x) for x in sorted(state['adaptive_refuted'])]
                 if pending and 'adaptive_gains' in pending:extra.update(adaptive_gains=pending['adaptive_gains'],adaptive_attempts=pending['adaptive_attempts'],publication_reserved=pending['publication_reserved'])
@@ -999,17 +999,18 @@ class Carrier:
                     require(attempt!=pending.get('mf_last_attempt'),'MF_REVIEW_NO_PROGRESS')
                     pending.update(mf_last_attempt=attempt,mf_review_attempts=pending['mf_review_attempts']+1)
                     review=mf_review(pending,obj['targetScope'],d['choices'],review_input,how)
-                    pending.update(how=how,adopted=True,how_sha256=module._bridge_hash(how),mf_review_sha256=module._bridge_hash(review),mf_review_input=json.loads(json.dumps(review_input)))
-                    return out('WHR_HOW_ADOPTED_SELF_DECLARED',what_sha256=pending['what_sha256'],how=how,how_sha256=pending['how_sha256'],frame_id=e['frame_id'],mf_review_sha256=pending['mf_review_sha256'])
+                    pending.update(how=how,adopted=True,how_sha256=module._bridge_hash(how),mf_review_sha256=module._bridge_hash(review),mf_review_input=json.loads(json.dumps(review_input)),pc1_mode=review['pc1_mode'])
+                    return out('WHR_HOW_ADOPTED_SELF_DECLARED',what_sha256=pending['what_sha256'],how=how,how_sha256=pending['how_sha256'],frame_id=e['frame_id'],mf_review_sha256=pending['mf_review_sha256'],pc1_mode=pending['pc1_mode'])
                 if action=='reserve_publication' and set(obj)==common|{'expected','planSha256','targetScope'}:
                     require(pending['adopted'] and not pending['publication_reserved'] and not stale and not pending_identity,'WHR_PUBLICATION_FENCED')
                     require(exact(obj['expected'],e) and all(type(obj['expected'][k]) is type(v) and obj['expected'][k]==v for k,v in e.items()) and obj['planSha256']==pending['how_sha256'],'WHR_PUBLICATION_BINDING_MISMATCH')
                     how=pending['how'];fresh=whr_selection(pending,obj['targetScope'],how['choices'])
                     require(not state['transport_blocked'] and any(how['selected'].values()) and lara_owner().whr_same_how(how,fresh),'WHR_PUBLICATION_FENCED')
                     require(pending.get('mf_review_sha256') is not None,'MF_REVIEW_REQUIRED')
-                    mf_review(pending,obj['targetScope'],how['choices'],pending['mf_review_input'],fresh)
+                    checked=mf_review(pending,obj['targetScope'],how['choices'],pending['mf_review_input'],fresh)
+                    require(checked['pc1_mode']==pending['pc1_mode'],'MF_PC1_MODE_MISMATCH')
                     pending['publication_reserved']=True
-                    return out('WHR_PUBLICATION_RESERVED',frame_id=e['frame_id'],what_sha256=pending['what_sha256'],how_sha256=pending['how_sha256'],challenge=e['challenge'],mf_review_sha256=pending['mf_review_sha256'])
+                    return out('WHR_PUBLICATION_RESERVED',frame_id=e['frame_id'],what_sha256=pending['what_sha256'],how_sha256=pending['how_sha256'],challenge=e['challenge'],mf_review_sha256=pending['mf_review_sha256'],pc1_mode=pending['pc1_mode'])
                 if action=='report' and set(obj)==common|{'report','capture','targetScope'}:
                     report=obj['report'];capture=obj['capture'];scope=obj['targetScope'];what=pending['what'];how=pending['how']
                     require(exact(report,('pin_sha256','challenge','frame_id','recipe_sha256','outcome')) and matching(report) and report['outcome'] in ('AUTHORED','ADVERSE','UNAVAILABLE'),'WHR_REPORT_MISMATCH')
@@ -1026,7 +1027,7 @@ class Carrier:
                         else:result=module.whr_result(what,how,capture)
                     elif not pre:result='WHR_HOST_REPORTED_'+report['outcome']
                     if pending_identity and stale and pending['adopted'] or not stale and not pre and (report['outcome']!='AUTHORED' or result not in (*module.WHR_MATCHES,*module.WHR_G2_MATCHES,'WHR_RESULT_NOT_OBSERVED')):state['transport_blocked']=True
-                    receipt=out('WHR_FRAME_RETIRED',frame_id=e['frame_id'],challenge=e['challenge'],pin_sha256=e['pin_sha256'],recipe_sha256=e['recipe_sha256'],what_sha256=pending['what_sha256'],how_sha256=pending.get('how_sha256'),result=result,proof='CALLER_OBSERVATION_NOT_INDEPENDENT',publication_reserved=pending['publication_reserved'],mf_review_sha256=pending.get('mf_review_sha256'))
+                    receipt=out('WHR_FRAME_RETIRED',frame_id=e['frame_id'],challenge=e['challenge'],pin_sha256=e['pin_sha256'],recipe_sha256=e['recipe_sha256'],what_sha256=pending['what_sha256'],how_sha256=pending.get('how_sha256'),result=result,proof='CALLER_OBSERVATION_NOT_INDEPENDENT',publication_reserved=pending['publication_reserved'],mf_review_sha256=pending.get('mf_review_sha256'),pc1_mode=pending.get('pc1_mode'),pc1_native_visibility='NOT_ATTESTED')
                     state['last']=receipt;state['pending']=None;return receipt
                 raise GuardError('WHR_OPERATION_INVALID')
             def adaptive_scope(scope):

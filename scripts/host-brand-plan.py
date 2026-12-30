@@ -1338,12 +1338,47 @@ def whr_review(what,scope,choices,discovery,draft,*,surface,blocked=False,fences
     return dict(status='DRAFT_REVIEW_SELF_DECLARED',binding=how['binding'],what_sha256=how['what_sha256'],how_sha256=_bridge_hash(how),scope_sha256=_bridge_hash(scope),discovery_sha256=_bridge_hash(discovery),draft_sha256=_bridge_hash(draft),roles=results,native_visibility='NOT_ATTESTED')
 
 
+def _whr_pc1_review(what,frame,roles):
+    """Check actual-draft projection; no native interception or new authority."""
+    def need(ok,reason):
+        if not ok:raise ValueError(reason)
+    need(type(frame) is dict and set(frame)=={'view','layout','open_regions','anchors','mode','blocker','support','outside_regions_blocks'},'MF_FRAME_PROJECTION_MISMATCH')
+    need(_bridge_hash(frame['view'])==_bridge_hash(what['view']) and _bridge_hash(frame['layout'])==_bridge_hash(what['layout']),'MF_FRAME_SEMANTICS_MISMATCH')
+    need(type(frame['outside_regions_blocks']) is int and frame['outside_regions_blocks']==0,'MF_PC1_OUTSIDE_CONTENT')
+    need(frame['anchors']=={'logo':'R0_HEADER','voice':'R2_A_IDENTITY'},'MF_PC1_IDENTITY')
+    mode=frame['mode'];compact=mode=='COMPACT'
+    need((compact and frame['blocker'] is None) or (mode=='TEXT_FALLBACK' and frame['blocker'] in ('UNSUPPORTED','UNKNOWN')),'MF_PC1_MODE')
+    support=list(_RAW_SLOTS[2:])
+    need(frame['open_regions']==(list(_RAW_SLOTS[:2]) if compact else list(_RAW_SLOTS)),'MF_PC1_OPEN_REGIONS')
+    rows=frame['support']
+    need(type(rows) is list and all(type(r) is dict for r in rows) and [r.get('region') for r in rows]==support,'MF_PC1_SUPPORT_ORDER')
+    v=what['view'];proof=v.get('PROVA',{});edge=v.get('EDGE',{});nxt=v.get('NEXT',{})
+    visible={
+        'B':{'phase':v['phase'],'empty_A_service':not bool(v['A'])},
+        'PROVA':{'summaries':proof.get('summaries',[]),'link':proof.get('link'),'link_disposition':nxt.get('link_disposition','NONE')},
+        'EDGE':{'material':edge.get('material',[]),'role_gaps':{r:d for r,d in roles.items() if d!='DRAFT_READY'},'disclosure':None if compact else 'DISCLOSURE_NOT_ATTESTED'},
+        'NEXT':{'gate':nxt.get('gate'),'first_proposal':next(iter(nxt.get('proposals',[])),None),'observed':nxt.get('observed')}}
+    controls=set()
+    for r in rows:
+        k=r['region']
+        need(set(r)=={'region','closed','status_rows','nested','wrap','control','visible','body_location','outside_body_blocks'} and r['closed'] is compact and type(r['status_rows']) is int and r['status_rows']==1 and r['nested'] is False and r['wrap'] is True,'MF_PC1_ROW')
+        need(r['body_location']==('DISCLOSURE' if compact else 'INLINE') and type(r['outside_body_blocks']) is int and r['outside_body_blocks']==0,'MF_PC1_OUTSIDE_CONTENT')
+        need(_bridge_hash(r['visible'])==_bridge_hash(visible[k]),'MF_PC1_VISIBLE')
+        c=r['control']
+        if compact:
+            need(type(c) is dict and set(c)=={'id','target','in_flow','read_only','reversible','effects'} and _bridge_token(c['id']) and c['id'] not in controls and c['target']==k and c['in_flow'] is True and c['read_only'] is True and c['reversible'] is True and c['effects']==[],'MF_PC1_CONTROL')
+            controls.add(c['id'])
+        else:need(c is None,'MF_PC1_CONTROL')
+    return mode
+
+
 def whr_adopt_review(what,scope,choices,review,*,surface,blocked=False,fences=()):
-    """Review the caller's actual-draft projection, not client pixels."""
-    if type(review) is not dict or set(review)!={'frame_sha256','discovery','draft'} or review['frame_sha256']!=_bridge_hash([what['view'],what['layout']]):
+    """Review the full caller draft projection, not the intended digest alone."""
+    if type(review) is not dict or set(review)!={'frame_sha256','frame','discovery','draft'} or review['frame_sha256']!=_bridge_hash(review['frame']):
         raise ValueError('MF_FRAME_PROJECTION_MISMATCH')
     receipt=whr_review(what,scope,choices,review['discovery'],review['draft'],surface=surface,blocked=blocked,fences=fences)
-    return dict(receipt,frame_sha256=review['frame_sha256'])
+    mode=_whr_pc1_review(what,review['frame'],receipt['roles'])
+    return dict(receipt,frame_sha256=review['frame_sha256'],pc1_mode=mode)
 
 
 if __name__=='__main__':
