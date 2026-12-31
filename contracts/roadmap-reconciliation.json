@@ -4,11 +4,11 @@
   "benchmark_blob": "7973ae39f52116997c549704f25c4a9eeb469fdc",
   "candidate_blob": "7973ae39f52116997c549704f25c4a9eeb469fdc",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Bounded PPF permanent identity and PC/1 projection proposal; exact Git connector reads, pure source comparator executed in isolated JS; native CLI NOT_RUN.",
+  "origin": "Bounded PPF permanent identity and PC/1 projection proposal; exact Git connector reads, pure source comparator executed in isolated JS; native comparator passed on prior HEAD, successor CLI pending.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "PPF_RUNTIME / ENGINEERING E2:H2-H6",
-  "next_action": "Generate native candidate census; run target snapshot, inventory, prepare, verify and native positive/negative oracles on authenticated exact Git; independently observe full Host PC/1.",
+  "next_action": "Regenerate exact successor census and rerun target-native voting; preserve the full PC/1 projection and independent FIELD gate.",
   "session": {
     "global": [
       {
@@ -748,12 +748,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 71071e891de9ad0b9f84c07e83b6160fd3ade6b0",
-        "after": "100644 blob e0a7da06881e90b66ffffe457527b1e64a7860d3"
+        "after": "100644 blob 0e261253dbe56c49c893c7b8b8ffd7b5dc1c5761"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob ecc2e463795e7b61fb5d4d31be1ce3f3fdc3efd2",
-        "after": "100644 blob 9424057ed5a44bc6406910feca2d70544f84d670"
+        "after": "100644 blob f685133d7c717e32aaa817d2697b6ffc62b9ef57"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -763,7 +763,7 @@
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob 28a2d422728103bfc85e4f1df2cdaaac58242fa3",
-        "after": "100644 blob 066a68bcd621c1fc28d9983fd2ac1d0e81dc9694"
+        "after": "100644 blob 9411ccc3ef403f77420536b0f59a6c7c7ca49907"
       },
       {
         "path": "scripts/host-brand-plan.py",
@@ -791,8 +791,8 @@
     "decision": "KEEP",
     "intent": "Require a complete per-frame MF/2/PC/1 caller draft projection before WHR adoption and controlled reservation; preserve exact originals and A, all fences and honest fallback.",
     "before_assessment": "Main lacks mandatory carrier review; prior PR199 review hashed intended view/layout without actual disclosure states, allowing compact and expanded drafts to share the same declaration.",
-    "after_assessment": "Scoped full projection review rejects escaped support, open rows, shared/effectful controls, changed A and hidden required facts. 36 excerpt controls and nine physical predicate lesions; Git-bound source and document pins. Native voting, census and independent Host behavior remain open.",
-    "next_action": "Generate native candidate census; run target snapshot, inventory, prepare, verify and native positive/negative oracles on authenticated exact Git; independently observe full Host PC/1.",
+    "after_assessment": "Prior full projection review retained. Native roadmap governance passed and census correction exposed the next native oracle: profile-specific RAW/WHR precedence. Restored required literal and mutation anchor order without changing meaning or tests. Exact guard block executed with 33 assertions passing; full successor CI and census pending.",
+    "next_action": "Regenerate exact successor census and rerun target-native voting; preserve the full PC/1 projection and independent FIELD gate.",
     "rollback": "Discard draft branch or reviewed inverse successor without changing live pin, replaying uncertain effects or mutating Core or StateVault.",
     "falsifiers": [
       {
@@ -830,6 +830,12 @@
         "counterexample": "Self-declared conforming projection can differ from actual uninstrumented publication; no native interception.",
         "oracle": "Independent actual Host frame/capture and PC/1 interaction witness.",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "The prior profile-specific presentation wording preserves its existing positive and negative oracle.",
+        "counterexample": "Both push and PR native tests failed guard(prompt,owner); a lower-case literal and an earlier duplicate of the qualification phrase obstructed the intended mutation.",
+        "oracle": "test/ikcp.test.mjs exact documentary guard block; prior positive fails, corrected 33 assertions pass using actual file contents in isolated JS.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -841,7 +847,7 @@
       "next_obligation": "E2:H2-H6",
       "alternative": "Retain image-only review or replace the renderer; counterexample motivates extending the existing projected review only.",
       "risk": "Self-declared projection is not a trusted actual final message or client observation. Authentic checkout DNS blocked; native census and full suite pending.",
-      "survivors": "Native carrier, all consumer tests, census, CLI reconciliation and actual installed Host PC/1/graphics FIELD remain open.",
+      "survivors": "Successor native suite and census regeneration, actual installed Host PC/1 and independent FIELD remain open.",
       "stop_or_replan_reason": "Keep current engineering route; no canonical change or external promotion. Obtain native evidence before readiness.",
       "impacts": {
         "BOOTSTRAP": {
@@ -852,7 +858,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Conservative shared setup/package dependency requires exact successor native consumer and handoff tests; not run in local runner.",
-          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git delta at 7560a9da3c414e8d6b4e0b764e23726535dd1de5; prior native governance passed; corrected documentary guard 33 assertions; successor native voting pending.",
           "oracles": [
             "test/session-handoff.test.mjs",
             "test/progressive-bootstrap.test.mjs"
@@ -866,7 +872,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Conservative shared setup/package dependency requires exact successor native consumer and handoff tests; not run in local runner.",
-          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git delta at 7560a9da3c414e8d6b4e0b764e23726535dd1de5; prior native governance passed; corrected documentary guard 33 assertions; successor native voting pending.",
           "oracles": [
             "test/session-handoff.test.mjs",
             "test/oneshell-lara.test.mjs"
@@ -879,7 +885,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Conservative shared setup/package dependency requires exact successor native consumer and handoff tests; not run in local runner.",
-          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git delta at 7560a9da3c414e8d6b4e0b764e23726535dd1de5; prior native governance passed; corrected documentary guard 33 assertions; successor native voting pending.",
           "oracles": [
             "test/ikcp.test.mjs",
             "test/oneshell-presentation-owner.test.mjs"
@@ -892,7 +898,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Existing owner changed for mandatory projected MF/2 review and qualified local reference; no additional authority.",
-          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git delta at 7560a9da3c414e8d6b4e0b764e23726535dd1de5; prior native governance passed; corrected documentary guard 33 assertions; successor native voting pending.",
           "oracles": [
             "test/oneshell-lara.test.mjs",
             "test/oneshell-dpi1.test.mjs"
@@ -905,7 +911,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Existing owner changed for mandatory projected MF/2 review and qualified local reference; no additional authority.",
-          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git delta at 7560a9da3c414e8d6b4e0b764e23726535dd1de5; prior native governance passed; corrected documentary guard 33 assertions; successor native voting pending.",
           "oracles": [
             "test/oneshell-lara.test.mjs",
             "test/session-handoff.test.mjs"
@@ -918,7 +924,7 @@
             "project/ONESHELL_PRESENTATION.md"
           ],
           "reason": "Conservative shared setup/package dependency requires exact successor native consumer and handoff tests; not run in local runner.",
-          "consumer_evidence": "Actual Git tree delta at 560e3caee588bafae426e43db0eb6a2d6b9d5ea3; scoped excerpt controls only, native voting pending.",
+          "consumer_evidence": "Actual Git delta at 7560a9da3c414e8d6b4e0b764e23726535dd1de5; prior native governance passed; corrected documentary guard 33 assertions; successor native voting pending.",
           "oracles": [
             "test/diary-single-consent.test.mjs",
             "test/oneshell-dpi1.test.mjs"
