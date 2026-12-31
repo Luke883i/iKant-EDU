@@ -1139,6 +1139,29 @@ def whr_route_id(offer):
     # Evidence may renew; a change of route, asset or exposure is not renewal.
     return _bridge_hash({k:v for k,v in offer.items() if k not in ('evidence_sha256','qualification_observed')})
 
+_WHR_LOCAL_ROOT=pathlib.Path('/mnt/data')
+
+def _whr_local_uri(head,role):
+    return 'sandbox:/mnt/data/ikant-brand-'+head+'/'+brand.SPECS[role][0]
+
+def _whr_local_original(head,role):
+    """Bounded readback of an original, never a writer or a permission."""
+    import os,stat
+    if role not in brand.SPECS or not brand.valid_pin(head,head):return False
+    try:
+        flags=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
+        root=os.open(_WHR_LOCAL_ROOT,flags)
+        try:
+            folder=os.open('ikant-brand-'+head,flags,dir_fd=root)
+            try:
+                fd=os.open(brand.SPECS[role][0],os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=folder)
+                with os.fdopen(fd,'rb') as f:
+                    st=os.fstat(f.fileno());size=brand.SPECS[role][3]
+                    return stat.S_ISREG(st.st_mode) and st.st_size==size and brand.checked(role,f.read(size+1))
+            finally:os.close(folder)
+        finally:os.close(root)
+    except (OSError,AttributeError):return False
+
 def whr_scope(scope,binding):
     """Validate observations, not the truth of caller declarations or grants."""
     def token(s):return type(s) is str and 0<len(s)<=128 and all(c.isascii() and (c.isalnum() or c in '_.:-') for c in s)
@@ -1151,6 +1174,8 @@ def whr_scope(scope,binding):
         if e['method']=='pinned_public_url':
             uri=f'https://raw.githubusercontent.com/{brand.REPOSITORY}/{binding["head"]}/assets/branding/{brand.SPECS[e["role"]][0]}'
             if e['handle']!=uri or e['exposure']!='public_original_only':raise ValueError('WHR_OFFER_INVALID')
+        elif e['method']=='verified_local_reference':
+            if e['handle']!=_whr_local_uri(binding['head'],e['role']) or e['adapter']!='sandbox-markdown' or e['exposure']!='local_or_native':raise ValueError('WHR_OFFER_INVALID')
         elif not token(e['handle']):raise ValueError('WHR_OFFER_INVALID')
         key=whr_route_id(e)
         if key in offers:raise ValueError('WHR_DUPLICATE_OFFER')
@@ -1188,7 +1213,7 @@ def whr_how(what,scope,choices,*,surface,blocked=False,fences=()):
     if type(choices) is not dict or set(choices)!=set(ADAPTIVE_ROLES):raise ValueError('WHR_CHOICES_INVALID')
     selected={};identity_only=whr_public_identity_only(what);safe=not blocked and not scope['denial_observed'] and _whr_identity_safe(what)
     for role in ADAPTIVE_ROLES:
-        eligible={k:e for k,e in offers.items() if safe and (not identity_only or e['method']=='pinned_public_url') and scope['rights'][role] is True and e['role']==role and e['asset_sha256']==brand.SPECS[role][2] and (role,e['adapter']) not in negative and ('all',e['adapter']) not in negative and (e['exposure']=='local_or_native' or scope['public_fetch_allowed'] and scope['public_attempt_authorized'])}
+        eligible={k:e for k,e in offers.items() if safe and (not identity_only or e['method']=='pinned_public_url') and scope['rights'][role] is True and e['role']==role and e['asset_sha256']==brand.SPECS[role][2] and (role,e['adapter']) not in negative and ('all',e['adapter']) not in negative and (e['exposure']=='local_or_native' or scope['public_fetch_allowed'] and scope['public_attempt_authorized']) and (e['method']!='verified_local_reference' or _whr_local_original(what['head'],role))}
         key=choices[role]
         if key is None:
             if eligible:raise ValueError('WHR_ELIGIBLE_PEER_OMITTED')
@@ -1298,8 +1323,8 @@ def whr_review(what,scope,choices,discovery,draft,*,surface,blocked=False,fences
         if selected is not None:
             expected='DRAFT_READY';v=next(x for x in draft if x['role']==r)
             if set(v)!={'role','anchor','container_px','asset_sha256','method','handle','markdown','aspect_preserved'} or type(v['container_px']) is not int or v['aspect_preserved'] is not True or (v['anchor'],v['container_px'],v['asset_sha256'],v['method'],v['handle'])!=(role['anchor'],role['display_px'],role['asset_sha256'],selected['method'],selected['handle']):raise ValueError('MF_DRAFT_MISMATCH')
-            if selected['method']=='pinned_public_url':
-                if type(v['markdown']) is not str or not re.fullmatch(r'!\[[^\]\n]+\]\('+re.escape(selected['handle'])+r'\)',v['markdown']):raise ValueError('MF_RAW_MARKUP_MISMATCH')
+            if selected['method'] in ('pinned_public_url','verified_local_reference'):
+                if type(v['markdown']) is not str or not re.fullmatch(r'!\[[^\]\n]+\]\('+re.escape(selected['handle'])+r'\)',v['markdown']):raise ValueError('MF_RAW_MARKUP_MISMATCH' if selected['method']=='pinned_public_url' else 'MF_LOCAL_MARKUP_MISMATCH')
             elif v['markdown'] is not None:raise ValueError('MF_NONRAW_MARKUP')
         else:
             if fenced:expected='DENIED_OR_FENCED'
@@ -1311,6 +1336,49 @@ def whr_review(what,scope,choices,discovery,draft,*,surface,blocked=False,fences
         if d['disposition']!=expected:raise ValueError('MF_DISPOSITION_MISMATCH')
         results[r]=expected
     return dict(status='DRAFT_REVIEW_SELF_DECLARED',binding=how['binding'],what_sha256=how['what_sha256'],how_sha256=_bridge_hash(how),scope_sha256=_bridge_hash(scope),discovery_sha256=_bridge_hash(discovery),draft_sha256=_bridge_hash(draft),roles=results,native_visibility='NOT_ATTESTED')
+
+
+def _whr_pc1_review(what,frame,roles):
+    """Check actual-draft projection; no native interception or new authority."""
+    def need(ok,reason):
+        if not ok:raise ValueError(reason)
+    need(type(frame) is dict and set(frame)=={'view','layout','open_regions','anchors','mode','blocker','support','outside_regions_blocks'},'MF_FRAME_PROJECTION_MISMATCH')
+    need(_bridge_hash(frame['view'])==_bridge_hash(what['view']) and _bridge_hash(frame['layout'])==_bridge_hash(what['layout']),'MF_FRAME_SEMANTICS_MISMATCH')
+    need(type(frame['outside_regions_blocks']) is int and frame['outside_regions_blocks']==0,'MF_PC1_OUTSIDE_CONTENT')
+    need(frame['anchors']=={'logo':'R0_HEADER','voice':'R2_A_IDENTITY'},'MF_PC1_IDENTITY')
+    mode=frame['mode'];compact=mode=='COMPACT'
+    need((compact and frame['blocker'] is None) or (mode=='TEXT_FALLBACK' and frame['blocker'] in ('UNSUPPORTED','UNKNOWN')),'MF_PC1_MODE')
+    support=list(_RAW_SLOTS[2:])
+    need(frame['open_regions']==(list(_RAW_SLOTS[:2]) if compact else list(_RAW_SLOTS)),'MF_PC1_OPEN_REGIONS')
+    rows=frame['support']
+    need(type(rows) is list and all(type(r) is dict for r in rows) and [r.get('region') for r in rows]==support,'MF_PC1_SUPPORT_ORDER')
+    v=what['view'];proof=v.get('PROVA',{});edge=v.get('EDGE',{});nxt=v.get('NEXT',{})
+    visible={
+        'B':{'phase':v['phase'],'empty_A_service':not bool(v['A'])},
+        'PROVA':{'summaries':proof.get('summaries',[]),'link':proof.get('link'),'link_disposition':nxt.get('link_disposition','NONE')},
+        'EDGE':{'material':edge.get('material',[]),'role_gaps':{r:d for r,d in roles.items() if d!='DRAFT_READY'},'disclosure':None if compact else 'DISCLOSURE_NOT_ATTESTED'},
+        'NEXT':{'gate':nxt.get('gate'),'first_proposal':next(iter(nxt.get('proposals',[])),None),'observed':nxt.get('observed')}}
+    controls=set()
+    for r in rows:
+        k=r['region']
+        need(set(r)=={'region','closed','status_rows','nested','wrap','control','visible','body_location','outside_body_blocks'} and r['closed'] is compact and type(r['status_rows']) is int and r['status_rows']==1 and r['nested'] is False and r['wrap'] is True,'MF_PC1_ROW')
+        need(r['body_location']==('DISCLOSURE' if compact else 'INLINE') and type(r['outside_body_blocks']) is int and r['outside_body_blocks']==0,'MF_PC1_OUTSIDE_CONTENT')
+        need(_bridge_hash(r['visible'])==_bridge_hash(visible[k]),'MF_PC1_VISIBLE')
+        c=r['control']
+        if compact:
+            need(type(c) is dict and set(c)=={'id','target','in_flow','read_only','reversible','effects'} and _bridge_token(c['id']) and c['id'] not in controls and c['target']==k and c['in_flow'] is True and c['read_only'] is True and c['reversible'] is True and c['effects']==[],'MF_PC1_CONTROL')
+            controls.add(c['id'])
+        else:need(c is None,'MF_PC1_CONTROL')
+    return mode
+
+
+def whr_adopt_review(what,scope,choices,review,*,surface,blocked=False,fences=()):
+    """Review the full caller draft projection, not the intended digest alone."""
+    if type(review) is not dict or set(review)!={'frame_sha256','frame','discovery','draft'} or review['frame_sha256']!=_bridge_hash(review['frame']):
+        raise ValueError('MF_FRAME_PROJECTION_MISMATCH')
+    receipt=whr_review(what,scope,choices,review['discovery'],review['draft'],surface=surface,blocked=blocked,fences=fences)
+    mode=_whr_pc1_review(what,review['frame'],receipt['roles'])
+    return dict(receipt,frame_sha256=review['frame_sha256'],pc1_mode=mode)
 
 
 if __name__=='__main__':

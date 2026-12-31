@@ -27,6 +27,26 @@ def blob(data):
     return hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
 
 
+def mf_wire_input(p,w,s,choices):
+ discovery={};draft=[]
+ negative={(x['role'],x['adapter']) for x in s['refuted']}
+ for r in ('logo','voice'):
+  offers=[x for x in s['offers'] if x['role']==r];raw=any(x['method']=='pinned_public_url' for x in offers)
+  selected=next((x for x in offers if p.whr_route_id(x)==choices[r]),None)
+  status='DRAFT_READY' if selected else 'DENIED_OR_FENCED' if s['denial_observed'] else 'SCOPE_MISSING' if not s['rights'][r] or raw and not(s['public_fetch_allowed'] and s['public_attempt_authorized']) else 'DENIED_OR_FENCED' if offers and all((r,x['adapter']) in negative or ('all',x['adapter']) in negative for x in offers) else 'NO_ELIGIBLE_METHOD' if offers else 'NO_SUPPORTED_METHOD'
+  discovery[r]=dict(raw='OFFERED' if raw else 'UNSUPPORTED',evidence_sha256='e'*64,disposition=status)
+  if selected:
+   role=next(x for x in w['roles'] if x['role']==r)
+   draft.append(dict(role=r,anchor=role['anchor'],container_px=role['display_px'],asset_sha256=role['asset_sha256'],method=selected['method'],handle=selected['handle'],markdown='!['+r+']('+selected['handle']+')' if selected['method'] in ('pinned_public_url','verified_local_reference') else None,aspect_preserved=True))
+ v=w['view'];proof=v.get('PROVA',{});edge=v.get('EDGE',{});nxt=v.get('NEXT',{})
+ visible={
+  'B':dict(phase=v['phase'],empty_A_service=not bool(v['A'])),
+  'PROVA':dict(summaries=proof.get('summaries',[]),link=proof.get('link'),link_disposition=nxt.get('link_disposition','NONE')),
+  'EDGE':dict(material=edge.get('material',[]),role_gaps={r:x['disposition'] for r,x in discovery.items() if x['disposition']!='DRAFT_READY'},disclosure=None),
+  'NEXT':dict(gate=nxt.get('gate'),first_proposal=next(iter(nxt.get('proposals',[])),None),observed=nxt.get('observed'))}
+ frame=copy.deepcopy(dict(view=v,layout=w['layout'],open_regions=['ESITO','A'],anchors=dict(logo='R0_HEADER',voice='R2_A_IDENTITY'),mode='COMPACT',blocker=None,outside_regions_blocks=0,support=[dict(region=k,closed=True,status_rows=1,nested=False,wrap=True,body_location='DISCLOSURE',outside_body_blocks=0,control=dict(id='control-'+k,target=k,in_flow=True,read_only=True,reversible=True,effects=[]),visible=visible[k]) for k in ('B','PROVA','EDGE','NEXT')]))
+ return dict(frame_sha256=p._bridge_hash(frame),frame=frame,discovery=discovery,draft=draft)
+
 class Lab:
     def __init__(self, root):
         self.root = root
@@ -102,6 +122,7 @@ class Lab:
     def adopt(self,call,frame,scope,choices=None):
         dec={k:frame['expected'][k] for k in ('pin_sha256','challenge','frame_id','recipe_sha256')}
         dec.update(what_sha256=frame['what_sha256'],choices=choices if choices is not None else self.choices(scope))
+        if not getattr(self,'baseline',False):dec['review']=mf_wire_input(self.plan,frame['what'],scope,dec['choices'])
         return call('adopt',declaration=dec,targetScope=scope)
 
     def report(self,call,frame,scope,*,outcome='AUTHORED',capture=None):
@@ -133,7 +154,7 @@ class Lab:
 
 
 def run(root, baseline=False):
-    lab=Lab(root);ck=lab.check;reject=lab.reject;p=lab.plan
+    lab=Lab(root);lab.baseline=baseline;ck=lab.check;reject=lab.reject;p=lab.plan
     c,s,call=lab.fixture(phase='IDLE')
     profiles=call('profiles')
     ck('authenticated profile slices available',profiles['preferred_configuration']==lab.config and len(profiles['whr_algorithms'])==2)
